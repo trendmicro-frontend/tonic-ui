@@ -18,18 +18,18 @@ const fixture = (fn) => {
     put('.git', 'fixture');
     put('tonic-ui-version.config.js', 'module.exports = {};');
     for (const file of ['check-mcp-llms.mjs', 'repo-root.mjs']) {
-      put(`skills/tonic-ui-version/scripts/${file}`, readFileSync(join(source, file)));
+      put(`internal/skills/tonic-ui-version/scripts/${file}`, readFileSync(join(source, file)));
     }
     const page = (path, body = '# Guide\n') => put(`packages/react-docs/pages/${path}`, body);
     const index = (text) => page('llms.txt', text);
-    const run = (...args) => spawnSync(process.execPath, [join(root, 'skills/tonic-ui-version/scripts/check-mcp-llms.mjs'), ...args], { cwd: root, encoding: 'utf8' });
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs'), ...args], { cwd: root, encoding: 'utf8' });
     fn({ root, page, index, run });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 };
 
-describe('skills/tonic-ui-version / Documentation index', () => {
+describe('internal/skills/tonic-ui-version / Documentation index', () => {
   test('complete source coverage and legitimate cross-classification duplicates pass', () => fixture(({ page, index, run }) => {
     page('guide/index.page.mdx');
     page('_app.page.js', 'framework');
@@ -109,7 +109,7 @@ describe('skills/tonic-ui-version / Documentation index', () => {
       assert.equal(missing.status, 1, missing.stdout + missing.stderr);
       assert.match(missing.stderr, /A Tonic UI checkout is required/);
 
-      const inCheckout = join(root, 'skills/tonic-ui-version/scripts/check-mcp-llms.mjs');
+      const inCheckout = join(root, 'internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs');
       const fallback = spawnSync(process.execPath, [inCheckout], { cwd: cache, encoding: 'utf8' });
       assert.equal(fallback.status, 0, fallback.stdout + fallback.stderr);
       assert.match(fallback.stdout, /routes on disk: 1   links in llms\.txt: 1/);

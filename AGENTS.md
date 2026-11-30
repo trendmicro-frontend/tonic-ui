@@ -24,12 +24,12 @@
 
 ## Shared Agent Skills
 
-OMP is the primary agent. `skills/` owns eight repository contributor skills;
+OMP is the primary agent. `internal/skills/` owns repository contributor skills;
 `plugins/` owns three independently installable application skills.
-`.agents/skills/` and `.claude/skills/` each contain the same eight direct relative
-discovery links to `skills/<name>/` only. Edit the physical source, never the adapters.
+`.agents/skills/` and `.claude/skills/` each contain the same direct relative
+discovery links to `internal/skills/<name>/` only. Edit the physical source, never the adapters.
 Application skills are exposed through their individual plugins, not native adapters;
-see [the catalog](skills/README.md).
+see [the catalog](internal/skills/README.md).
 
 Before starting a matching task, load the relevant skill's `SKILL.md`. Use more
 than one skill when the task spans multiple areas, and read its linked references
@@ -40,14 +40,15 @@ when instructed. The paths below are relative to the repository root, not the CW
 | Figma/screenshot token resolution and typography | [tonic-ui-tokens](plugins/tonic-ui-tokens/skills/tonic-ui-tokens/SKILL.md) |
 | Application frontend development highlights and optional release checks | [tonic-ui-dev](plugins/tonic-ui-dev/skills/tonic-ui-dev/SKILL.md) |
 | Consuming application upgrades; current v2-to-v3 migration guidance | [tonic-ui-upgrade](plugins/tonic-ui-upgrade/skills/tonic-ui-upgrade/SKILL.md) |
-| Library component structure, hooks, exports, browser E2E fixtures, and repository conventions | [tonic-ui-patterns](skills/tonic-ui-patterns/SKILL.md) |
-| Library change plans, acceptance tests, PR preparation, and delivery | [tonic-ui-plan](skills/tonic-ui-plan/SKILL.md) |
-| Library PR descriptions, commit message drafts, and changesets | [tonic-ui-pr](skills/tonic-ui-pr/SKILL.md) |
-| Library `slots`, `slotProps`, `useSlot`, and legacy component/props migration | [tonic-ui-slots](skills/tonic-ui-slots/SKILL.md) |
-| Library `sx`, `__sx`, `composeSx`, and style precedence | [tonic-ui-sx](skills/tonic-ui-sx/SKILL.md) |
-| Token snapshot capture, freshness, regeneration, reviewed relations and report generation | [tonic-ui-tokens-maintenance](skills/tonic-ui-tokens-maintenance/SKILL.md) |
-| Library React component JSDoc and props types | [tonic-ui-types](skills/tonic-ui-types/SKILL.md) |
-| Library version bumps, prereleases, and maintenance branches | [tonic-ui-version](skills/tonic-ui-version/SKILL.md) |
+| Library component structure, hooks, exports, browser E2E fixtures, and repository conventions | [tonic-ui-conventions](internal/skills/tonic-ui-conventions/SKILL.md) |
+| Write, translate, or review documentation | [tonic-ui-technical-writing](internal/skills/tonic-ui-technical-writing/SKILL.md) |
+| Library change plans, acceptance tests, PR preparation, and delivery | [tonic-ui-plan](internal/skills/tonic-ui-plan/SKILL.md) |
+| Library PR descriptions, commit message drafts, and changesets | [tonic-ui-pr](internal/skills/tonic-ui-pr/SKILL.md) |
+| Library `slots`, `slotProps`, `useSlot`, and legacy component/props migration | [tonic-ui-slots](internal/skills/tonic-ui-slots/SKILL.md) |
+| Library `sx`, `__sx`, `composeSx`, and style precedence | [tonic-ui-sx](internal/skills/tonic-ui-sx/SKILL.md) |
+| Token snapshot capture, freshness, regeneration, reviewed relations and report generation | [tonic-ui-tokens-maintenance](internal/skills/tonic-ui-tokens-maintenance/SKILL.md) |
+| Library React component JSDoc and props types | [tonic-ui-types](internal/skills/tonic-ui-types/SKILL.md) |
+| Library version bumps, prereleases, and maintenance branches | [tonic-ui-version](internal/skills/tonic-ui-version/SKILL.md) |
 
 Skills are task-specific instructions, not replacements for the policies above
 or the host agent's tool and safety rules.

@@ -11,7 +11,7 @@ const reporter = fileURLToPath(new URL('../test-reporter.mjs', import.meta.url))
 describe('test             / Test reporter', () => {
   test('keeps interleaved suite results under one heading per target', async () => {
     async function* events() {
-      for (const name of ['skills/demo / First check', 'plugins/demo / Plugin check', 'skills/demo / Second check']) {
+      for (const name of ['internal/skills/demo / First check', 'plugins/demo / Plugin check', 'internal/skills/demo / Second check']) {
         yield { type: 'test:pass', data: { name, nesting: 0, file: name, details: { type: 'suite', ['duration_ms']: 1 } } };
       }
       yield { type: 'test:summary', data: {
@@ -23,7 +23,7 @@ describe('test             / Test reporter', () => {
     for await (const text of report(events())) {
       output += text;
     }
-    assert.equal(output.split('\nskills/demo\n').length, 2);
+    assert.equal(output.split('\ninternal/skills/demo\n').length, 2);
     assert.ok(output.indexOf('First check') < output.indexOf('Second check'));
     assert.ok(output.indexOf('Second check') < output.indexOf('\nplugins/demo\n'));
   });

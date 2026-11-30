@@ -1,18 +1,20 @@
 ---
-name: tonic-ui-patterns
-description: Apply Tonic UI repository conventions when creating or reviewing components, hooks, exports, browser E2E tests, and commit messages. Use for component structure, style hooks, documentation, and changeset workflows.
+name: tonic-ui-conventions
+description: Apply Tonic UI repository conventions for components, hooks, exports, browser E2E tests, commits, and changesets.
 metadata:
   version: "1.0.0"
   source: "local-git-analysis"
   analyzed_commits: "200"
 ---
 
-# Tonic UI Patterns
+# Tonic UI conventions
 
 All `packages/` and `.changeset/` paths below are relative to the repository root.
 Read the root `AGENTS.md` policy before PR or changeset work. Use the styling skill
 when authoring Box-based styles; examples here describe component structure, not
 an alternative to the `sx` / `__sx` precedence rules.
+
+To write or review documentation, use [tonic-ui-technical-writing](../tonic-ui-technical-writing/SKILL.md).
 
 ## Commit Conventions
 

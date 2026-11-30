@@ -26,7 +26,7 @@ Follow the repository root `AGENTS.md` and the host's approval rules. Saving a p
 
 | When the plan covers | Read before planning that part |
 | --- | --- |
-| Library components, hooks, exports, or browser tests | [tonic-ui-patterns](../tonic-ui-patterns/SKILL.md) |
+| Library components, hooks, exports, or browser tests | [tonic-ui-conventions](../tonic-ui-conventions/SKILL.md) |
 | Slots or legacy slot migration | [tonic-ui-slots](../tonic-ui-slots/SKILL.md) |
 | `sx` / `__sx` precedence | [tonic-ui-sx](../tonic-ui-sx/SKILL.md) |
 | React prop types or JSDoc | [tonic-ui-types](../tonic-ui-types/SKILL.md) |

@@ -32,7 +32,7 @@ This local branch is *not* the same thing as cutting the new maintenance branch 
 Before editing anything, see what's already out of sync:
 
 ```bash
-node skills/tonic-ui-version/scripts/check-mcp-version.mjs
+node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs
 ```
 
 It resolves the expected label from `tonic-ui-version.config.js`, then requires all four duplicated-literal files plus `README.md` and its expected `(current)` marker, comparing each label against it. Run it again at the end — it's the verification step, and it exits non-zero on mismatch or a missing required file/marker so it works in a pre-commit hook.
@@ -47,7 +47,7 @@ It prints how it resolved the label, which is worth a glance before trusting the
 If it guesses wrong or reports ambiguity, name the line explicitly:
 
 ```bash
-node skills/tonic-ui-version/scripts/check-mcp-version.mjs --label=v3
+node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs --label=v3
 ```
 
 CI and the composed validation entry can name the line with `VALIDATION_BRANCH=<branch>`.
@@ -135,7 +135,7 @@ A major bump needs a migration guide, and adding the page is only half of it —
 Then confirm nothing was missed:
 
 ```bash
-node skills/tonic-ui-version/scripts/check-mcp-llms.mjs
+node internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs
 ```
 
 This read-only audit fails on unindexed pages, broken links, empty titles or classifications, and malformed `{{PAGE_BASE}}` links. CI runs the same checker through `yarn validate-ai-tooling`.
@@ -144,7 +144,7 @@ This read-only audit fails on unindexed pages, broken links, empty titles or cla
 - **Broken links** must be fixed.
 - **Duplicate links** remain valid cross-classification listings.
 
-Source mode counts `.page.mdx` and `.page.mdx.template` routes once. Non-index pages need explicit file URLs such as `{{PAGE_BASE}}/guide.page.mdx`. After the docs build, run `VALIDATION_MCP=1 VALIDATION_BRANCH=<registry-branch> yarn validate-ai-tooling`, or `node skills/tonic-ui-version/scripts/check-mcp-llms.mjs --mcp` for this check alone, to require physical MDX for every indexed URL; templates alone cannot be loaded by MCP.
+Source mode counts `.page.mdx` and `.page.mdx.template` routes once. Non-index pages need explicit file URLs such as `{{PAGE_BASE}}/guide.page.mdx`. After the docs build, run `VALIDATION_MCP=1 VALIDATION_BRANCH=<registry-branch> yarn validate-ai-tooling`, or `node internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs --mcp` for this check alone, to require physical MDX for every indexed URL; templates alone cannot be loaded by MCP.
 
 ## Step 7: Prerelease mode — driven by changesets, not by hand
 
@@ -170,8 +170,8 @@ These are all generated, and manual edits get clobbered:
 ## Verify before committing
 
 ```bash
-node skills/tonic-ui-version/scripts/check-mcp-version.mjs   # labels agree
-node skills/tonic-ui-version/scripts/check-mcp-llms.mjs      # docs index intact
+node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs   # labels agree
+node internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs      # docs index intact
 node -e "require('./tonic-ui-mcp.config.js')"                # config still parses
 ```
 

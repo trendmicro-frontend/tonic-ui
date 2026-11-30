@@ -30,7 +30,7 @@ Groups use Figma library/collection or theme scale, with missing endpoints ident
 
 The report can contain internal token names or review reasons. Do not publish it without
 authorization, and remove only the temporary output you created when no longer needed.
-See the [script guide](../../../scripts/README.md#token-relations-report) for details.
+See the [script guide](../../../../scripts/README.md#token-relations-report) for details.
 
 ## Establish review evidence
 

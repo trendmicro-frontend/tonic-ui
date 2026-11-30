@@ -11,8 +11,8 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const linkPattern = /\[[^\]]*\]\(([^\s)]+)\)/g;
 
-/** Contributor skills shipped at the repository root; plugin skills are discovered under plugins/<name>/skills. */
-export const CONTRIBUTOR_SKILLS = ['tonic-ui-patterns', 'tonic-ui-plan', 'tonic-ui-pr', 'tonic-ui-slots', 'tonic-ui-sx', 'tonic-ui-tokens-maintenance', 'tonic-ui-types', 'tonic-ui-version'].sort();
+/** Contributor skills live under internal/skills; plugin skills are discovered under plugins/<name>/skills. */
+export const CONTRIBUTOR_SKILLS = ['tonic-ui-conventions', 'tonic-ui-plan', 'tonic-ui-pr', 'tonic-ui-slots', 'tonic-ui-sx', 'tonic-ui-technical-writing', 'tonic-ui-tokens-maintenance', 'tonic-ui-types', 'tonic-ui-version'].sort();
 
 const isLocalLink = (link) => Boolean(link) && !/^[a-z][a-z0-9+.-]*:/i.test(link) && !link.startsWith('/');
 
@@ -60,19 +60,20 @@ function validateAdapters(root, name, directory) {
   for (const platform of ['.agents', '.claude']) {
     const adapter = join(root, platform, 'skills', name);
     const stats = lstatSync(adapter, { throwIfNoEntry: false });
-    assert(stats?.isSymbolicLink() && readlinkSync(adapter) === `../../skills/${name}`, `Invalid ${platform} adapter: ${name}`);
+    assert(stats?.isSymbolicLink() && readlinkSync(adapter) === `../../internal/skills/${name}`, `Invalid ${platform} adapter: ${name}`);
     assert(existsSync(adapter) && realpathSync(adapter) === realpathSync(directory), `Adapter does not resolve canonical source: ${name}`);
   }
 }
 
 export function validateSkills(root) {
-  const skillsRoot = join(root, 'skills');
+  const skillsRoot = join(root, 'internal/skills');
   const pluginsRoot = join(root, 'plugins');
-  assert(!existsSync(join(skillsRoot, 'internal')) && !existsSync(join(skillsRoot, 'external')), 'Obsolete skill groups remain.');
+  assert(!lstatSync(join(root, 'skills'), { throwIfNoEntry: false }), 'Obsolete root skills directory remains.');
+  assert(lstatSync(skillsRoot, { throwIfNoEntry: false })?.isDirectory(), 'Contributor skills must be a physical directory.');
   const directories = readdirSync(skillsRoot)
     .filter((name) => !name.startsWith('.') && lstatSync(join(skillsRoot, name)).isDirectory())
     .sort();
-  assert(isDeepStrictEqual(directories, CONTRIBUTOR_SKILLS), 'Unexpected physical directories in skills.');
+  assert(isDeepStrictEqual(directories, CONTRIBUTOR_SKILLS), 'Unexpected physical directories in internal/skills.');
   for (const platform of ['.agents', '.claude']) {
     assert(isDeepStrictEqual(readdirSync(join(root, platform, 'skills')).sort(), CONTRIBUTOR_SKILLS), `Native adapters must contain only contributor skills in ${platform}.`);
   }

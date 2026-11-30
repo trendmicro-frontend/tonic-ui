@@ -1,18 +1,19 @@
 # Tonic UI AI skills
 
-Eight contributor skills support work on the Tonic UI library. Three separate
+Contributor skills support work on the Tonic UI library. Three separate
 plugins provide application-facing skills; each can be installed independently.
 
 | Group | Skill | Use it for |
 | --- | --- | --- |
-| plugin | [tonic-ui-tokens](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/SKILL.md) | Matching theme tokens or captured Figma variables, values and CSS variables; evidence-labelled screenshots and unconfirmed handoffs |
-| plugin | [tonic-ui-dev](../plugins/tonic-ui-dev/skills/tonic-ui-dev/SKILL.md) | Understand app context, retrieve official APIs/examples, integrate with existing wrappers/forms/state, and verify the requested behavior; includes optional MCP/local-source access and on-demand compatibility investigation |
-| plugin | [tonic-ui-upgrade](../plugins/tonic-ui-upgrade/skills/tonic-ui-upgrade/SKILL.md) | Upgrading a consuming app's Tonic UI packages; current guidance covers the v2-to-v3 migration |
-| contributor | [tonic-ui-patterns](tonic-ui-patterns/SKILL.md) | Repository component structure, hooks, exports and conventions |
+| plugin | [tonic-ui-dev](../../plugins/tonic-ui-dev/skills/tonic-ui-dev/SKILL.md) | Understand app context, retrieve official APIs/examples, integrate with existing wrappers/forms/state, and verify the requested behavior; includes optional MCP/local-source access and on-demand compatibility investigation |
+| plugin | [tonic-ui-tokens](../../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/SKILL.md) | Matching theme tokens or captured Figma variables, values and CSS variables; evidence-labelled screenshots and unconfirmed handoffs |
+| plugin | [tonic-ui-upgrade](../../plugins/tonic-ui-upgrade/skills/tonic-ui-upgrade/SKILL.md) | Upgrading a consuming app's Tonic UI packages; current guidance covers the v2-to-v3 migration |
+| contributor | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
 | contributor | [tonic-ui-plan](tonic-ui-plan/SKILL.md) | Planning library changes, acceptance tests, PR preparation, and delivery |
 | contributor | [tonic-ui-pr](tonic-ui-pr/SKILL.md) | Library PR descriptions, commit-message drafts and changesets; no publication authorization |
 | contributor | [tonic-ui-slots](tonic-ui-slots/SKILL.md) | `slots`, `slotProps`, `useSlot` and legacy component/props migration |
 | contributor | [tonic-ui-sx](tonic-ui-sx/SKILL.md) | `sx`, `__sx`, `composeSx` and consumer override precedence |
+| contributor | [tonic-ui-technical-writing](tonic-ui-technical-writing/SKILL.md) | English documentation, translation, and review |
 | contributor | [tonic-ui-tokens-maintenance](tonic-ui-tokens-maintenance/SKILL.md) | Token capture, freshness, regeneration, classified relation reports and correspondence review |
 | contributor | [tonic-ui-types](tonic-ui-types/SKILL.md) | React component JSDoc and props types |
 | contributor | [tonic-ui-version](tonic-ui-version/SKILL.md) | This library's version registry, prereleases, docs labels and maintenance branches; never an app dependency bump |
@@ -22,23 +23,23 @@ Resolving a token in an already-v3 app does not require an upgrade. Library repo
 ## Layout
 
 ```text
-skills/tonic-ui-<contributor>/               # eight contributor skills
+internal/skills/<contributor>/              # contributor skills
 plugins/tonic-ui-<plugin>/                  # dev, tokens, or upgrade
 ├── .claude-plugin/plugin.json
 └── skills/tonic-ui-<plugin>/               # one matching application skill
 .agents/skills/ and .claude/skills/         # contributor symlink adapters
 ```
 
-`.agents/skills/<name>` and `.claude/skills/<name>` each contain the same eight relative links to `skills/<name>`. Claude Code keeps its own `.claude/skills/` discovery entry points; Codex and omp use `.agents/skills/`. Neither directory contains instruction copies or plugin skill links. Edit the physical source directory, never an adapter.
+`.agents/skills/<name>` and `.claude/skills/<name>` each contain the same nine relative links to `internal/skills/<name>`. Claude Code keeps its own `.claude/skills/` discovery entry points; Codex and omp use `.agents/skills/`. Neither directory contains instruction copies or plugin skill links. Edit the physical source directory, never an adapter.
 
 ## Use a local checkout without installation
 
 Start the client from the Tonic UI checkout or a subdirectory. Native discovery
-exposes only the eight **contributor skills**:
+exposes only the **contributor skills**:
 
-- **Claude Code:** `.claude/skills/<name>`; for example `/tonic-ui-patterns`.
-- **Codex:** `.agents/skills/<name>`; for example `$tonic-ui-patterns`.
-- **omp:** the native adapters; for example `skill://tonic-ui-patterns`.
+- **Claude Code:** `.claude/skills/<name>`; for example `/tonic-ui-conventions`.
+- **Codex:** `.agents/skills/<name>`; for example `$tonic-ui-conventions`.
+- **omp:** the native adapters; for example `skill://tonic-ui-conventions`.
 
 The three application skills are plugin-only. Install the desired plugins below,
 or use `claude --plugin-dir <repo>/plugins/tonic-ui-dev` for a session-only load
@@ -91,7 +92,7 @@ The bundled Foundations and Semantic variable documents are location-redacted
 snapshots of Tonic One v4 design libraries, not evidence that their variables are
 implemented by Tonic UI v3. Their location fields are null and their fingerprints
 identify the source libraries without exposing file locations. The partial
-[`token-relations.json`](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/token-relations.json)
+[`token-relations.json`](../../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/token-relations.json)
 ledger ships empty: captured variables and theme tokens are unreviewed, not proven
 matches or absences. Captures contain variables, not every prototype or text style.
 
@@ -121,7 +122,7 @@ Malformed selectors fail. There is no free-text or curated alias search.
 From the repository root, run
 `node plugins/tonic-ui-tokens/scripts/report-token-relations.mjs` to write the offline
 classified report to stdout. It is a contributor maintenance tool, not an installed
-consumer-plugin command. See the [token relations report guide](../scripts/README.md#token-relations-report)
+consumer-plugin command. See the [token relations report guide](../../scripts/README.md#token-relations-report)
 for `--help`, redirection, classifications, grouping and privacy.
 
 ## Development evidence resolution
@@ -135,7 +136,7 @@ is conditional on compatibility questions or an explicit update, not every app t
 Reuse available MCP tools or a readable local checkout first. Only suggest setup
 when needed evidence is unavailable: cloning followed by direct local reads is valid
 without installing dependencies or starting MCP. Running MCP from that checkout is
-another optional path. See the skill's [connection methods](../plugins/tonic-ui-dev/skills/tonic-ui-dev/references/mcp-and-local-sources.md).
+another optional path. See the skill's [connection methods](../../plugins/tonic-ui-dev/skills/tonic-ui-dev/references/mcp-and-local-sources.md).
 No clone, installation, service start or client configuration change is automatic.
 Sources must still be relevant to the app's version; missing evidence stays `UNVERIFIED`.
 
@@ -143,11 +144,11 @@ Sources must still be relevant to the app's version; missing evidence stays `UNV
 
 Figma, Confluence and Tonic documentation connectors can refresh evidence when present and separately authorized; they are not prerequisites. Token lookup can use its declared bundled data; development guidance requires retrieved or supplied source evidence, not a release snapshot embedded in the skill. If the client cannot inspect an image, request variable/style labels or a text export and finish the reachable work.
 
-The plugins declare no MCP servers, hooks, provider settings, credentials or automatic setup. Root `.mcp.json` is removed; `packages/mcp`, `tonic-ui-mcp.config.js` and the [manual MCP setup guide](../packages/react-docs/pages/getting-started/mcp/index.page.mdx) remain for explicit setup.
+The plugins declare no MCP servers, hooks, provider settings, credentials or automatic setup. Root `.mcp.json` is removed; `packages/mcp`, `tonic-ui-mcp.config.js` and the [manual MCP setup guide](../../packages/react-docs/pages/getting-started/mcp/index.page.mdx) remain for explicit setup.
 
 ## Maintain and verify
 
-Edit contributor skills in `skills/<name>/` and application skills in `plugins/<name>/skills/<name>/`; keep resources inside the skill directory. Plugin skill-directory symlinks must resolve inside their own plugin. Keep local checkouts symlink-preserving; never replace a link with an edited copy.
+Edit contributor skills in `internal/skills/<name>/` and application skills in `plugins/<name>/skills/<name>/`; keep resources inside the skill directory. Plugin skill-directory symlinks must resolve inside their own plugin. Keep local checkouts symlink-preserving; never replace a link with an edited copy.
 
 ```bash
 yarn test:ai-tooling
@@ -191,4 +192,4 @@ The version helpers need a real Tonic UI checkout: they prefer the active CWD's 
 The sync checker requires all four duplicated-label files and root `README.md`;
 a missing file or missing `(current)` version-table marker fails rather than skips.
 
-Skill-only edits do not bump library packages. Changes to a versioned package follow the repository's separate Changeset policy; when the PR number is unknown, provide a content draft without creating a placeholder file. Plugin metadata has its own initial `1.0.0` version. See [CONTRIBUTING.md](../CONTRIBUTING.md#shared-agent-skills) for authoring rules.
+Skill-only edits do not bump library packages. Changes to a versioned package follow the repository's separate Changeset policy; when the PR number is unknown, provide a content draft without creating a placeholder file. Plugin metadata has its own initial `1.0.0` version. See [CONTRIBUTING.md](../../CONTRIBUTING.md#shared-agent-skills) for authoring rules.

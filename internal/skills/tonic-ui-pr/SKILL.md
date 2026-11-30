@@ -3,7 +3,7 @@ name: tonic-ui-pr
 description: Generate PR descriptions and changeset entries. Use when the user mentions "PR", "pull request", "PR description", "changeset", provides a diff or describes code changes, or asks to draft a merge request. Also trigger for conventional commit message generation.
 ---
 
-# PR Description Generator
+# PR description generator
 
 Generate well-structured PR descriptions following conventional commits and tonic-ui project conventions. Based on analysis of 885 commits and 721 PRs.
 

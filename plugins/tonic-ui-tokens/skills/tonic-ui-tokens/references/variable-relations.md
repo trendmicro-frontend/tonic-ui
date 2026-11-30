@@ -59,5 +59,5 @@ entire captured scope, so new endpoints require review. Neither offline integrit
 capture proves current Figma data or an app's installed theme version.
 
 For checkout-only report generation or an authorized relation review, use the
-[`tonic-ui-tokens-maintenance` relation procedure](https://github.com/trendmicro-frontend/tonic-ui/blob/main/skills/tonic-ui-tokens-maintenance/references/variable-theme-mapping.md).
+[`tonic-ui-tokens-maintenance` relation procedure](https://github.com/trendmicro-frontend/tonic-ui/blob/main/internal/skills/tonic-ui-tokens-maintenance/references/variable-theme-mapping.md).
 It is optional for consumers and does not authorize capture or a review by itself.

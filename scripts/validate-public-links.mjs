@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const requiredDirectories = [
-  'skills',
+  'internal/skills',
   'plugins',
   'scripts/skills',
   'scripts/plugins',

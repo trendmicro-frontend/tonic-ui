@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ function createFixture() {
   const root = mkdtempSync(join(tmpdir(), 'tonic-ai-discovery-'));
   for (const directory of [
     'test/ai-tooling', 'test/__tests__', 'scripts/__tests__', 'scripts/figma-variables/__tests__',
-    'scripts/skills/__tests__', 'scripts/plugins/__tests__', 'skills', 'plugins',
+    'scripts/skills/__tests__', 'scripts/plugins/__tests__', 'internal/skills', 'plugins',
   ]) {
     mkdirSync(join(root, directory), { recursive: true });
   }
@@ -49,7 +49,7 @@ describe('test / AI tooling discovery', () => {
         ['scripts/skills/__tests__/skills.test.mjs', 'skill validator test'],
         ['scripts/plugins/__tests__/plugins.test.mjs', 'plugin validator test'],
         ['test/__tests__/infrastructure.test.mjs', 'infrastructure test'],
-        ['skills/demo/scripts/__tests__/contributor.test.mjs', 'contributor test'],
+        ['internal/skills/demo/scripts/__tests__/contributor.test.mjs', 'contributor test'],
         ['plugins/demo/__tests__/root.test.mjs', 'plugin root test'],
         ['plugins/demo/scripts/__tests__/script.test.mjs', 'plugin script test'],
         ['plugins/demo/skills/demo/scripts/__tests__/lookup.test.mjs', 'plugin lookup test'],
@@ -60,16 +60,16 @@ describe('test / AI tooling discovery', () => {
       add(root, 'plugins/demo/node_modules/pkg/__tests__/ignored.test.mjs', rejected);
       add(root, 'plugins/demo/.hidden/__tests__/ignored.test.mjs', rejected);
       add(root, 'plugins/demo/scripts/ignored.test.mjs', rejected);
-      add(root, 'skills/node_modules/scripts/__tests__/ignored.test.mjs', rejected);
-      add(root, 'skills/.hidden/scripts/__tests__/ignored.test.mjs', rejected);
+      add(root, 'internal/skills/node_modules/scripts/__tests__/ignored.test.mjs', rejected);
+      add(root, 'internal/skills/.hidden/scripts/__tests__/ignored.test.mjs', rejected);
       add(root, 'scripts/__tests__/.hidden.test.mjs', rejected);
       add(root, 'outside/scripts/__tests__/ignored.test.mjs', rejected);
-      mkdirSync(join(root, 'skills/no-scripts'));
-      symlinkSync(join(root, 'outside'), join(root, 'skills/linked'));
-      mkdirSync(join(root, 'skills/script-link'));
-      mkdirSync(join(root, 'skills/tests-link/scripts'), { recursive: true });
-      symlinkSync(join(root, 'outside/scripts'), join(root, 'skills/script-link/scripts'));
-      symlinkSync(join(root, 'outside/scripts/__tests__'), join(root, 'skills/tests-link/scripts/__tests__'));
+      mkdirSync(join(root, 'internal/skills/no-scripts'));
+      symlinkSync(join(root, 'outside'), join(root, 'internal/skills/linked'));
+      mkdirSync(join(root, 'internal/skills/script-link'));
+      mkdirSync(join(root, 'internal/skills/tests-link/scripts'), { recursive: true });
+      symlinkSync(join(root, 'outside/scripts'), join(root, 'internal/skills/script-link/scripts'));
+      symlinkSync(join(root, 'outside/scripts/__tests__'), join(root, 'internal/skills/tests-link/scripts/__tests__'));
       symlinkSync(join(root, 'outside'), join(root, 'plugins/demo/linked'));
       symlinkSync(join(root, 'outside'), join(root, 'scripts/__tests__/directory.test.mjs'));
       symlinkSync(join(root, 'outside'), join(root, 'plugins/demo/scripts/__tests__/directory.test.mjs'));
@@ -88,6 +88,25 @@ describe('test / AI tooling discovery', () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  for (const directory of ['internal', 'internal/skills']) {
+    test(`does not traverse a symlinked ${directory} directory`, () => {
+      const root = createFixture();
+      try {
+        add(root, 'scripts/__tests__/shared.test.mjs', passing('shared test'));
+        add(root, 'internal/skills/demo/scripts/__tests__/ignored.test.mjs', "throw new Error('linked contributor path was traversed');");
+        const source = join(root, directory);
+        const target = join(root, 'outside-contributors');
+        renameSync(source, target);
+        symlinkSync(target, source, 'dir');
+        const result = run(root);
+        assert.equal(result.status, 0, result.stderr + result.stdout);
+        assert.match(result.stdout, /shared test/);
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    });
+  }
 
   test('returns a failing test process status and preserves diagnostics', () => {
     const root = createFixture();

@@ -8,4 +8,4 @@ Follow the [development plugin instructions](figma-plugin/README.md). Pass both 
 
 `variable-inventory.mjs` provides validation, normalization, and alias resolution. Each final snapshot has null location fields and an identity fingerprint. The raw plugin downloads and the converter's `.payloads/` cache can contain private file keys. Keep them in operator-controlled temporary storage, do not publish them, and do not treat the cache as a safe output artifact. The converter creates an ignore rule for the raw cache and reports the capture time and age when reusing a companion capture.
 
-See the [capture and conversion procedure](../../skills/tonic-ui-tokens-maintenance/references/figma-variable-capture.md) for the authorized workflow, output paths, and independent review steps.
+See the [capture and conversion procedure](../../internal/skills/tonic-ui-tokens-maintenance/references/figma-variable-capture.md) for the authorized workflow, output paths, and independent review steps.
