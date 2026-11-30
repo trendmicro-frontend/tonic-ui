@@ -36,10 +36,10 @@ const fixture = (fn) => {
 };
 const repository = (root) => {
   for (const name of expectedContributors) {
-    put(root, `skills/${name}/SKILL.md`, skill(name));
+    put(root, `internal/skills/${name}/SKILL.md`, skill(name));
     for (const platform of ['.agents', '.claude']) {
       mkdirSync(join(root, platform, 'skills'), { recursive: true });
-      symlinkSync(`../../skills/${name}`, join(root, platform, 'skills', name));
+      symlinkSync(`../../internal/skills/${name}`, join(root, platform, 'skills', name));
     }
   }
   for (const name of plugins) {
@@ -65,44 +65,44 @@ describe('scripts/skills / Skill content', () => {
 
   test('rejects missing and invalid frontmatter', () => fixture((root) => {
     repository(root);
-    rmSync(join(root, `skills/${firstSkill}/SKILL.md`));
+    rmSync(join(root, `internal/skills/${firstSkill}/SKILL.md`));
     assert.throws(() => validateSkills(root), /Missing skill entry/);
-    put(root, `skills/${firstSkill}/SKILL.md`, '# no frontmatter\n');
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, '# no frontmatter\n');
     assert.throws(() => validateSkills(root), /Missing skill frontmatter/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}_wrong\ndescription: Fine.\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}_wrong\ndescription: Fine.\n` }));
     assert.throws(() => validateSkills(root), /Invalid skill name/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: [invalid\ndescription: Fine.\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: [invalid\ndescription: Fine.\n` }));
     assert.throws(() => validateSkills(root));
   }));
 
   test('rejects invalid descriptions, oversized bodies and custom metadata', () => fixture((root) => {
     repository(root);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: ''\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: ''\n` }));
     assert.throws(() => validateSkills(root), /Invalid description/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: ${'x'.repeat(1025)}\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: ${'x'.repeat(1025)}\n` }));
     assert.throws(() => validateSkills(root), /Invalid description/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { body: `${'line\n'.repeat(500)}` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { body: `${'line\n'.repeat(500)}` }));
     assert.throws(() => validateSkills(root), /Skill exceeds 500 lines/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: Fine.\nmetadata:\n  owner: 1\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: Fine.\nmetadata:\n  owner: 1\n` }));
     assert.throws(() => validateSkills(root), /Custom metadata must contain strings/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: Fine.\nallowed-tools: Read\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: Fine.\nallowed-tools: Read\n` }));
     assert.throws(() => validateSkills(root), /Host-specific skill controls/);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: Fine.\ndisable-model-invocation: true\n` }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { frontmatter: `name: ${firstSkill}\ndescription: Fine.\ndisable-model-invocation: true\n` }));
     assert.throws(() => validateSkills(root), /Host-specific skill controls/);
   }));
 
   test('rejects broken resource links and symlinks in contributor or plugin skill packages', () => fixture((root) => {
     repository(root);
-    put(root, `skills/${firstSkill}/SKILL.md`, skill(firstSkill, { body: 'See [reference](reference.md#details).\n' }));
+    put(root, `internal/skills/${firstSkill}/SKILL.md`, skill(firstSkill, { body: 'See [reference](reference.md#details).\n' }));
     assert.throws(() => validateSkills(root), /Missing linked skill resource/);
-    put(root, `skills/${firstSkill}/reference.md`, 'ok');
+    put(root, `internal/skills/${firstSkill}/reference.md`, 'ok');
     validateSkills(root);
-    put(root, `skills/${firstSkill}/reference.md`, 'See [nested](other.md).\n');
+    put(root, `internal/skills/${firstSkill}/reference.md`, 'See [nested](other.md).\n');
     assert.throws(() => validateSkills(root), /Missing linked skill resource/);
-    put(root, `skills/${firstSkill}/other.md`, 'ok');
-    symlinkSync('reference.md', join(root, 'skills', firstSkill, 'alias.md'));
+    put(root, `internal/skills/${firstSkill}/other.md`, 'ok');
+    symlinkSync('reference.md', join(root, 'internal/skills', firstSkill, 'alias.md'));
     assert.throws(() => validateSkills(root), /Skill package contains a resource symlink/);
-    rmSync(join(root, 'skills', firstSkill, 'alias.md'));
+    rmSync(join(root, 'internal/skills', firstSkill, 'alias.md'));
     put(root, `${pluginSkill}/SKILL.md`, skill(firstPlugin, { body: 'See [reference](missing.md).\n' }));
     assert.throws(() => validateSkills(root), /Missing linked skill resource: plugins\/tonic-ui-dev\/skills\/tonic-ui-dev\/SKILL.md/);
   }));
@@ -130,26 +130,32 @@ describe('scripts/skills / Skill content', () => {
     mkdirSync(adapter);
     assert.throws(() => validateSkills(root), /Invalid \.agents adapter/);
     rmSync(adapter, { recursive: true });
-    symlinkSync(`../../skills/${firstSkill}`, adapter);
+    symlinkSync(`../../internal/skills/${firstSkill}`, adapter);
     const claudeAdapter = join(root, '.claude/skills', firstSkill);
     rmSync(claudeAdapter);
-    symlinkSync('../../skills/tonic-ui-pr', claudeAdapter);
+    symlinkSync('../../internal/skills/tonic-ui-pr', claudeAdapter);
     assert.throws(() => validateSkills(root), /Invalid \.claude adapter/);
     rmSync(claudeAdapter);
     symlinkSync(`../../skills/${firstSkill}`, claudeAdapter);
-    put(root, 'skills/extra-skill/SKILL.md', skill('extra-skill'));
-    assert.throws(() => validateSkills(root), /Unexpected physical directories in skills/);
+    assert.throws(() => validateSkills(root), /Invalid \.claude adapter/);
+    rmSync(claudeAdapter);
+    symlinkSync(`../../internal/skills/${firstSkill}`, claudeAdapter);
+    put(root, 'internal/skills/extra-skill/SKILL.md', skill('extra-skill'));
+    assert.throws(() => validateSkills(root), /Unexpected physical directories in internal\/skills/);
   }));
 
-  test('rejects extra adapters and obsolete skill groups', () => fixture((root) => {
+  test('rejects extra adapters and an obsolete root skills path', () => fixture((root) => {
     repository(root);
-    symlinkSync(`../../skills/${firstSkill}`, join(root, '.agents/skills', 'extra-skill'));
+    symlinkSync(`../../internal/skills/${firstSkill}`, join(root, '.agents/skills', 'extra-skill'));
     assert.throws(() => validateSkills(root), /Native adapters must contain only contributor skills in \.agents/);
     rmSync(join(root, '.agents/skills', 'extra-skill'));
-    mkdirSync(join(root, 'skills/internal'));
-    assert.throws(() => validateSkills(root), /Obsolete skill groups remain/);
-    rmSync(join(root, 'skills/internal'), { recursive: true });
-    mkdirSync(join(root, 'skills/external'));
-    assert.throws(() => validateSkills(root), /Obsolete skill groups remain/);
+    mkdirSync(join(root, 'skills'));
+    assert.throws(() => validateSkills(root), /Obsolete root skills directory remains/);
+    rmSync(join(root, 'skills'), { recursive: true });
+    symlinkSync('internal/skills', join(root, 'skills'));
+    assert.throws(() => validateSkills(root), /Obsolete root skills directory remains/);
+    rmSync(join(root, 'skills'));
+    symlinkSync('missing', join(root, 'skills'));
+    assert.throws(() => validateSkills(root), /Obsolete root skills directory remains/);
   }));
 });

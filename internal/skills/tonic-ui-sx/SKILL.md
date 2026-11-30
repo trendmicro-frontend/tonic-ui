@@ -82,7 +82,7 @@ Flat style props remain supported in Tonic UI.
 
 For a `Box` theme callback, `theme.breakpoints` is optional even when the `Box` is inside a
 provider; guard it before using a helper. A provider-backed `useTheme()` exposes the helpers.
-See the [responsive values guide](../../packages/react-docs/pages/styled-system/responsive-values/index.page.mdx)
+See the [responsive values guide](../../../packages/react-docs/pages/styled-system/responsive-values/index.page.mdx)
 for migration examples and the breakpoint thresholds.
 
 Breakpoint objects use viewport widths. For container widths, use an explicit `@container`
@@ -243,7 +243,7 @@ pseudo props. They never touch `__sx` (it's internal and off the public type):
 Prefer `sx` for new consumer JSX, including layout primitives. Flat style props still
 work, but `sx` wins when both set the same declaration at equal specificity.
 
-The [`style-props-to-sx` codemod](../../packages/codemod/README.md#style-props-to-sx)
+The [`style-props-to-sx` codemod](../../../packages/codemod/README.md#style-props-to-sx)
 leaves possible responsive props for manual review, even though named breakpoint objects
 also work in `sx`. Replace legacy responsive arrays with named breakpoint objects. Do not
 mechanically move props flagged `needs manual review`, including aliases such as `w` left

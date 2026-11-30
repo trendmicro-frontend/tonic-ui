@@ -24,12 +24,12 @@ v1 | https://trendmicro-frontend.github.io/tonic-ui/react/v1/
 
 ## AI skills marketplace
 
-The [Tonic UI skills catalog](skills/README.md) separates eight repository
-contributor skills in `skills/` from three independently installable application
+The [Tonic UI skills catalog](internal/skills/README.md) separates nine repository
+contributor skills in `internal/skills/` from three independently installable application
 plugins in `plugins/`: `tonic-ui-dev`, `tonic-ui-tokens`, and `tonic-ui-upgrade`.
 The `tonic-ui` marketplace exposes these plugins to Claude Code, Codex, and omp.
 For native repository discovery, `.agents/skills/` and `.claude/skills/` contain
-relative symlink adapters to the contributor skills in `skills/`, not separate
+relative symlink adapters to the contributor skills in `internal/skills/`, not separate
 copies. MCP is optional.
 
 ## Contributing

@@ -2,7 +2,7 @@
 
 Run these commands from the repository root with the existing dependencies installed. The scripts use Node.js and require no additional installation. Skill content rules live in `scripts/skills/`; plugin and catalog rules live in `scripts/plugins/`. Token and documentation checkers stay with their owning plugin or skill. Token plugin `scripts/` are checkout-only maintenance tools; the installed lookup and all its runtime dependencies remain inside the declared skill directory.
 
-The three independent consumer plugins are `tonic-ui-dev`, `tonic-ui-tokens`, and `tonic-ui-upgrade`. Contributor skills live under `skills/` and are linked by the native adapters. `packages/mcp` and `tonic-ui-mcp.config.js` remain available for explicit MCP setup; installing a plugin does not start MCP or modify client settings.
+The three independent consumer plugins are `tonic-ui-dev`, `tonic-ui-tokens`, and `tonic-ui-upgrade`. Contributor skills live under `internal/skills/` and are linked by the native adapters. `packages/mcp` and `tonic-ui-mcp.config.js` remain available for explicit MCP setup; installing a plugin does not start MCP or modify client settings.
 
 ## Composition entry point
 
@@ -10,12 +10,12 @@ The three independent consumer plugins are `tonic-ui-dev`, `tonic-ui-tokens`, an
 
 | Check | Direct command | Responsibility |
 | --- | --- | --- |
-| Skills | `node scripts/skills/validate-skills.mjs` | Contributor and plugin skill frontmatter, names, descriptions, content limits, resource links, contributor adapters, and old skill-group residue. |
+| Skills | `node scripts/skills/validate-skills.mjs` | Contributor and plugin skill frontmatter, names, descriptions, content limits, resource links, contributor adapters, and obsolete root skill paths. |
 | Plugins | `node scripts/plugins/validate-plugins.mjs` | Plugin identities and capabilities, declared versus packaged skills, resource containment, optional MCP retention, and version policy. |
 | Marketplace | `node scripts/plugins/validate-plugin-marketplace.mjs` | Both catalogs, independent entries and sources, and catalog-versus-manifest metadata. |
 | Tokens | `node plugins/tonic-ui-tokens/scripts/validate-tokens.mjs` | Source-derived inventory freshness, captured variable and relation integrity, and standalone lookup isolation. Accepts `--inventory <path>` and `--relations <path>`. |
-| Documentation versions | `node skills/tonic-ui-version/scripts/check-mcp-version.mjs` | Registry-derived version labels, required duplicates, and the README version table's `(current)` marker. Accepts `--label=<label>`. |
-| Documentation index | `node skills/tonic-ui-version/scripts/check-mcp-llms.mjs` | `llms.txt` page coverage and malformed links; `--mcp` additionally requires physical MDX pages. |
+| Documentation versions | `node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs` | Registry-derived version labels, required duplicates, and the README version table's `(current)` marker. Accepts `--label=<label>`. |
+| Documentation index | `node internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs` | `llms.txt` page coverage and malformed links; `--mcp` additionally requires physical MDX pages. |
 | Public locations | `node scripts/validate-public-links.mjs` | Rejects private locations and nonempty snapshot location fields in scoped AI-tooling resources and active documentation. Diagnostics identify the file, line, and kind without printing the location. |
 
 | Environment variable | Meaning |
@@ -35,15 +35,15 @@ PLUGIN_BASE_REF=<pr-base-ref> VALIDATION_BRANCH=<base-branch> VALIDATION_MCP=1 y
 
 # Focused checks.
 node scripts/plugins/validate-plugins.mjs --base <pr-base-ref>
-node skills/tonic-ui-version/scripts/check-mcp-version.mjs --label=v3
-node skills/tonic-ui-version/scripts/check-mcp-llms.mjs --mcp
+node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs --label=v3
+node internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs --mcp
 node scripts/plugins/sync-plugin-marketplace-metadata.mjs
 node scripts/validate-public-links.mjs
 ```
 
 ## Ownership and metadata
 
-Skill compliance and obsolete `skills/internal` or `skills/external` groups belong to the skills checker. Plugin declarations, resource boundaries, old root manifests, duplicate client manifests, and MCP autostart belong to the plugins checker. The marketplace checker owns catalog structure and metadata agreement, not skill content. Privacy validation scans the delivered AI-tooling scope and the active root documents, not unrelated repository areas; it does not follow directory symlinks or inspect ignored raw caches.
+Skill compliance and obsolete root `skills/` paths belong to the skills checker. Plugin declarations, resource boundaries, old root manifests, duplicate client manifests, and MCP autostart belong to the plugins checker. The marketplace checker owns catalog structure and metadata agreement, not skill content. Privacy validation scans the delivered AI-tooling scope and the active root documents, not unrelated repository areas; it does not follow directory symlinks or inspect ignored raw caches.
 
 Plugin manifests own version, description, and author. `node scripts/plugins/sync-plugin-marketplace-metadata.mjs` checks alignment by default; add `--write` only when intentionally synchronizing those fields into the Claude catalog. Invalid input or differing plugin-name sets fail before a write. The second marketplace catalog still has its own schema and is checked by the marketplace validator.
 
@@ -55,7 +55,7 @@ With an explicit baseline, plugin version validation compares delivery changes w
 
 The partial `token-relations.json` ledger is separate reviewed correspondence, not generated theme source. It ships empty, so captured variables and theme tokens are `unreviewed`, not proven matches or absences. The Foundations and Semantic variable snapshots preserve the captured Tonic One v4 names and modes with location fields removed and identity fingerprints retained. Their applicability to Tonic UI v3 is unverified. No correspondence is implied by matching names or values. Regenerating the implementation snapshot does not authorize a relation review.
 
-Figma variable capture tools live in `scripts/figma-variables/`. The development plugin downloads raw JSON for `convert-figma-variables.mjs`. Raw downloads and the ignored `.payloads/` cache may contain private keys and must remain in operator-controlled temporary storage, never published. See the [capture instructions](figma-variables/README.md) and [maintenance references](../skills/tonic-ui-tokens-maintenance/references/) for separate capture, regeneration and relation-review authorizations. Final outputs are checked for private locations before writing; token values are not silently altered to pass privacy validation.
+Figma variable capture tools live in `scripts/figma-variables/`. The development plugin downloads raw JSON for `convert-figma-variables.mjs`. Raw downloads and the ignored `.payloads/` cache may contain private keys and must remain in operator-controlled temporary storage, never published. See the [capture instructions](figma-variables/README.md) and [maintenance references](../internal/skills/tonic-ui-tokens-maintenance/references/) for separate capture, regeneration and relation-review authorizations. Final outputs are checked for private locations before writing; token values are not silently altered to pass privacy validation.
 
 For a source-derived token change that requires regeneration:
 
@@ -124,7 +124,7 @@ A rerun from the same HEAD does not accumulate bumps; interrupted reruns use the
 
 ## Tests
 
-Root `yarn test` runs the AI-tooling phase, prints the workspace package tests heading, then runs the existing workspace test scripts. `yarn test:ai-tooling` discovers `*.test.mjs` under `scripts/__tests__/`, `scripts/figma-variables/__tests__/`, `scripts/skills/__tests__/`, `scripts/plugins/__tests__/`, `test/__tests__/`, `skills/*/scripts/__tests__/`, and recursively under plugin `__tests__/` directories. Hidden entries and `node_modules` are skipped, and directory symlinks are not followed. Place tests with the scripts or skills they exercise.
+Root `yarn test` runs the AI-tooling phase, prints the workspace package tests heading, then runs the existing workspace test scripts. `yarn test:ai-tooling` discovers `*.test.mjs` under `scripts/__tests__/`, `scripts/figma-variables/__tests__/`, `scripts/skills/__tests__/`, `scripts/plugins/__tests__/`, `test/__tests__/`, `internal/skills/*/scripts/__tests__/`, and recursively under plugin `__tests__/` directories. Hidden entries and `node_modules` are skipped, and directory symlinks are not followed. Place tests with the scripts or skills they exercise.
 
 The Node test runner retains scheduling and exit-status control. `test/test-reporter.mjs` groups suite results by scope, shows file names and counts, expands failure diagnostics, and preserves stdout and stderr. Interactive terminals show a clipped progress spinner; CI, redirected output, and dumb terminals use static output. `NO_COLOR` disables colors. For per-case output, use `node --test --test-reporter=spec <test-file>`.
 

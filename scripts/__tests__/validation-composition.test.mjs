@@ -13,8 +13,8 @@ const paths = [
   'scripts/plugins/validate-plugins.mjs',
   'scripts/plugins/validate-plugin-marketplace.mjs',
   'plugins/tonic-ui-tokens/scripts/validate-tokens.mjs',
-  'skills/tonic-ui-version/scripts/check-mcp-version.mjs',
-  'skills/tonic-ui-version/scripts/check-mcp-llms.mjs',
+  'internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs',
+  'internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs',
   'scripts/validate-public-links.mjs',
 ];
 

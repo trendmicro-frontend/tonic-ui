@@ -143,7 +143,7 @@ The changeset file should include the packages being released in the YAML front 
 [AGENTS.md](AGENTS.md) contains the persistent policies and the task-to-skill index.
 Task-specific workflows follow the [Agent Skills standard](https://agentskills.io/specification).
 
-- Edit contributor skills in `skills/<name>/` and application skills in
+- Edit contributor skills in `internal/skills/<name>/` and application skills in
   `plugins/<name>/skills/<name>/`. Native discovery directories are adapters, not copies.
 - Keep supporting files inside the same skill directory: `references/`, `scripts/`,
   `assets/`, or existing `evals/`.
@@ -161,8 +161,8 @@ For a new contributor skill, update the task index and contributor skill validat
 then add matching discovery adapters as relative symlinks from the repository root:
 
 ```bash
-ln -s ../../skills/<name> .claude/skills/<name>
-ln -s ../../skills/<name> .agents/skills/<name>
+ln -s ../../internal/skills/<name> .claude/skills/<name>
+ln -s ../../internal/skills/<name> .agents/skills/<name>
 ```
 
 Application skills are plugin-only: do not add them to either native adapter directory.
@@ -173,7 +173,7 @@ loading after changes. If `skills-ref` is already installed, use
 `skills-ref validate <skill-directory>` without installing new dependencies.
 
 Current installation, native discovery, task boundaries, and verification commands
-are in [the skills catalog](skills/README.md). Both marketplace catalogs point to
+are in [the skills catalog](internal/skills/README.md). Both marketplace catalogs point to
 the three independent directories in `plugins/`; each plugin manifest explicitly
 lists its own skill. Contributor workflows are never bundled for consuming apps.
 

@@ -99,7 +99,7 @@ const withFixture = (t, fn, overrides) => {
   return fn(root);
 };
 
-describe('skills/tonic-ui-version / Version label consistency', () => {
+describe('internal/skills/tonic-ui-version / Version label consistency', () => {
   test('complete checkout-shaped fixture passes', (t) => withFixture(t, (root) => {
     const result = check(root);
     assert.equal(result.status, 0, result.stdout + result.stderr);
@@ -201,7 +201,7 @@ describe('skills/tonic-ui-version / Version label consistency', () => {
       assert.equal(missing.status, 1, missing.stdout + missing.stderr);
       assert.match(missing.stderr, /A Tonic UI checkout is required/);
 
-      const sourceDir = join(other, 'skills/tonic-ui-version/scripts');
+      const sourceDir = join(other, 'internal/skills/tonic-ui-version/scripts');
       mkdirSync(sourceDir, { recursive: true });
       for (const file of ['check-mcp-version.mjs', 'repo-root.mjs']) {
         copyFileSync(join(source, file), join(sourceDir, file));

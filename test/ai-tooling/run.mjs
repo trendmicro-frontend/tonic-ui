@@ -12,10 +12,11 @@ const hasDirectorySymlink = (directory) => {
   }
   return false;
 };
-const contributorDirectories = hasDirectorySymlink('skills') ? [] :
-  readdirSync(join(root, 'skills'), { withFileTypes: true })
+const contributorRoot = 'internal/skills';
+const contributorDirectories = hasDirectorySymlink(contributorRoot) ? [] :
+  readdirSync(join(root, contributorRoot), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules')
-    .map((entry) => `skills/${entry.name}/scripts/__tests__`);
+    .map((entry) => `${contributorRoot}/${entry.name}/scripts/__tests__`);
 const directories = [
   'scripts/__tests__',
   'scripts/figma-variables/__tests__',
@@ -33,7 +34,7 @@ for (const directory of directories) {
     if (hasDirectorySymlink(directory)) continue;
     entries = readdirSync(join(root, directory), { withFileTypes: true });
   } catch (error) {
-    if (error.code === 'ENOENT' && directory.startsWith('skills/')) {
+    if (error.code === 'ENOENT' && directory.startsWith(`${contributorRoot}/`)) {
       continue;
     }
     throw error;
