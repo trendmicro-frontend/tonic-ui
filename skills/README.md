@@ -1,6 +1,6 @@
 # Tonic UI AI skills
 
-Eight contributor skills support work on the Tonic UI library. Three separate
+Contributor skills support work on the Tonic UI library. Three separate
 plugins provide application-facing skills; each can be installed independently.
 
 | Group | Skill | Use it for |
@@ -8,7 +8,8 @@ plugins provide application-facing skills; each can be installed independently.
 | plugin | [tonic-ui-tokens](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/SKILL.md) | Matching theme tokens or captured Figma variables, values and CSS variables; evidence-labelled screenshots and unconfirmed handoffs |
 | plugin | [tonic-ui-dev](../plugins/tonic-ui-dev/skills/tonic-ui-dev/SKILL.md) | Understand app context, retrieve official APIs/examples, integrate with existing wrappers/forms/state, and verify the requested behavior; includes optional MCP/local-source access and on-demand compatibility investigation |
 | plugin | [tonic-ui-upgrade](../plugins/tonic-ui-upgrade/skills/tonic-ui-upgrade/SKILL.md) | Upgrading a consuming app's Tonic UI packages; current guidance covers the v2-to-v3 migration |
-| contributor | [tonic-ui-patterns](tonic-ui-patterns/SKILL.md) | Repository component structure, hooks, exports and conventions |
+| contributor | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
+| contributor | [tonic-ui-technical-writing](tonic-ui-technical-writing/SKILL.md) | English documentation, translation, and review |
 | contributor | [tonic-ui-plan](tonic-ui-plan/SKILL.md) | Planning library changes, acceptance tests, PR preparation, and delivery |
 | contributor | [tonic-ui-pr](tonic-ui-pr/SKILL.md) | Library PR descriptions, commit-message drafts and changesets; no publication authorization |
 | contributor | [tonic-ui-slots](tonic-ui-slots/SKILL.md) | `slots`, `slotProps`, `useSlot` and legacy component/props migration |
@@ -22,7 +23,7 @@ Resolving a token in an already-v3 app does not require an upgrade. Library repo
 ## Layout
 
 ```text
-skills/tonic-ui-<contributor>/               # eight contributor skills
+skills/<contributor>/                        # contributor skills
 plugins/tonic-ui-<plugin>/                  # dev, tokens, or upgrade
 ├── .claude-plugin/plugin.json
 └── skills/tonic-ui-<plugin>/               # one matching application skill
@@ -34,11 +35,11 @@ plugins/tonic-ui-<plugin>/                  # dev, tokens, or upgrade
 ## Use a local checkout without installation
 
 Start the client from the Tonic UI checkout or a subdirectory. Native discovery
-exposes only the eight **contributor skills**:
+exposes only the **contributor skills**:
 
-- **Claude Code:** `.claude/skills/<name>`; for example `/tonic-ui-patterns`.
-- **Codex:** `.agents/skills/<name>`; for example `$tonic-ui-patterns`.
-- **omp:** the native adapters; for example `skill://tonic-ui-patterns`.
+- **Claude Code:** `.claude/skills/<name>`; for example `/tonic-ui-conventions`.
+- **Codex:** `.agents/skills/<name>`; for example `$tonic-ui-conventions`.
+- **omp:** the native adapters; for example `skill://tonic-ui-conventions`.
 
 The three application skills are plugin-only. Install the desired plugins below,
 or use `claude --plugin-dir <repo>/plugins/tonic-ui-dev` for a session-only load
