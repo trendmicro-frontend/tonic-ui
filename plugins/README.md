@@ -39,12 +39,12 @@ MCP is optional. Installing a plugin does not start MCP or change client setting
 ## Upgrade
 
 Refresh the marketplace, then update each installed plugin you use. Replace
-`tonic-ui-dev` with another plugin name from the table.
+`<plugin-name>` with a plugin name from the table.
 
 ```bash
 # Claude Code
 claude plugin marketplace update tonic-ui
-claude plugin update tonic-ui-dev@tonic-ui
+claude plugin update <plugin-name>@tonic-ui
 
 # Codex: refresh the marketplace and check the installed version
 codex plugin marketplace upgrade tonic-ui
@@ -52,12 +52,12 @@ codex plugin list --marketplace tonic-ui --json
 
 # OMP
 omp plugin marketplace update tonic-ui
-omp plugin upgrade tonic-ui-dev@tonic-ui
+omp plugin upgrade <plugin-name>@tonic-ui
 ```
 
 If a Codex plugin remains outdated, remove it with
-`codex plugin remove tonic-ui-dev@tonic-ui` and reinstall it with
-`codex plugin add tonic-ui-dev@tonic-ui`. Removal deletes its local cache;
+`codex plugin remove <plugin-name>@tonic-ui` and reinstall it with
+`codex plugin add <plugin-name>@tonic-ui`. Removal deletes its local cache;
 setup may need to be repeated.
 
 Restart Claude Code after updating. Start a new Codex session to use updated
