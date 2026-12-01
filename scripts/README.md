@@ -41,6 +41,21 @@ node scripts/plugins/sync-plugin-marketplace-metadata.mjs
 node scripts/validate-public-links.mjs
 ```
 
+Run the relevant tooling tests with `yarn test:ai-tooling`. Check a token
+inventory without writing with
+`node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs --check`.
+When the Claude CLI is already available, manifest validation is optional:
+
+```bash
+claude plugin validate .claude-plugin/marketplace.json
+claude plugin validate plugins/tonic-ui-dev/.claude-plugin/plugin.json
+claude plugin validate plugins/tonic-ui-tokens/.claude-plugin/plugin.json
+claude plugin validate plugins/tonic-ui-upgrade/.claude-plugin/plugin.json
+```
+
+Static validation and isolated lookup tests check packaged resources; they do
+not prove client discovery, installation, or visual and interaction behavior.
+
 ## Ownership and metadata
 
 Skill compliance and obsolete root `skills/` paths belong to the skills checker. Plugin declarations, resource boundaries, old root manifests, duplicate client manifests, and MCP autostart belong to the plugins checker. The marketplace checker owns catalog structure and metadata agreement, not skill content. Privacy validation scans the delivered AI-tooling scope and the active root documents, not unrelated repository areas; it does not follow directory symlinks or inspect ignored raw caches.
@@ -49,13 +64,81 @@ Plugin manifests own version, description, and author. `node scripts/plugins/syn
 
 With an explicit baseline, plugin version validation compares delivery changes with the merge base and compares versions against the named base commit. Changed delivered skills, references, assets, and scripts require a version above the base; test paths and plugin-root `README.md`, `CHANGELOG.md`, and `LICENSE` do not trigger a bump. A new plugin needs a valid initial version rather than an additional bump. The checker returns review guidance and candidate versions, but an author must choose patch for compatible fixes, minor for backward-compatible capabilities, or major for incompatible instructions, outputs, or CLI contracts. Plugin versions are independent of library package versions.
 
+Edit contributor skills in `internal/skills/<name>/` and application skills in
+`plugins/<name>/skills/<name>/`. Keep resources inside their skill directory.
+Plugin skill-directory symlinks must resolve inside their own plugin. Use a
+checkout that preserves symlinks; never replace an adapter with an edited copy.
+Claude and omp read `.claude-plugin/marketplace.json`; Codex reads
+`.agents/plugins/marketplace.json`. Both catalogs point to the independent plugin
+directories, and each plugin manifest declares only its own skill.
+
+The version helpers require a Tonic UI checkout. They prefer the active CWD's
+checkout, work from nested folders, and fail when a cache-loaded helper has no
+checkout. The version checker requires all four duplicated-label files and the
+root `README.md`; missing files or a missing `(current)` version-table marker
+fail rather than skip.
+
+Skill-only edits do not bump library packages. Versioned package changes follow
+the repository's separate Changeset policy. When the PR number is unknown, draft
+the content without creating a placeholder file. See the
+[contributor guide](../CONTRIBUTING.md#shared-agent-skills) for authoring rules.
+
+## Development evidence and optional capabilities
+
+`tonic-ui-dev` follows app context, relevant documentation and actual examples,
+integration with existing app conventions, then verification. Its MCP method uses
+`use-docs`, `fetch-pages` and, when needed, `fetch-codes`; there is no separate MCP
+skill or bundled changelog or known-issue snapshot. Investigate changelog or
+source evidence when compatibility is in question or an update is requested,
+not for every app task.
+
+Reuse available MCP tools or a readable local checkout first. Suggest setup only
+when needed evidence is unavailable. A clone followed by local reads does not
+require dependency installation or MCP; running MCP from that checkout is another
+optional path. See [connection methods](../plugins/tonic-ui-dev/skills/tonic-ui-dev/references/mcp-and-local-sources.md).
+No clone, installation, service start or client configuration change is automatic.
+Sources must be relevant to the app's version; missing evidence stays `UNVERIFIED`.
+
+Figma, Confluence and Tonic documentation connectors can refresh evidence when
+available and separately authorized; they are not prerequisites. Token lookup can
+use bundled data, while development guidance requires retrieved or supplied source
+evidence. If a client cannot inspect an image, request variable or style labels or
+a text export and complete the reachable work.
+
+The plugins declare no MCP servers, hooks, provider settings, credentials or
+automatic setup. Root `.mcp.json` is removed. `packages/mcp`,
+`tonic-ui-mcp.config.js` and the [manual MCP setup guide](../packages/react-docs/pages/getting-started/mcp/index.page.mdx)
+remain available for explicit setup.
+
 ## Tokens and Figma captures
 
 `plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs` derives the implementation snapshot from the Tonic UI v3 theme and utilities. Use `--check` to compare without writing, or `--output <path>` for an alternate destination. Unchanged source-derived content preserves `sourceRevision`. The snapshot's theme version must equal the current theme package version; it is not proof of publication.
 
-The partial `token-relations.json` ledger is separate reviewed correspondence, not generated theme source. It ships empty, so captured variables and theme tokens are `unreviewed`, not proven matches or absences. The Foundations and Semantic variable snapshots preserve the captured Tonic One v4 names and modes with location fields removed and identity fingerprints retained. Their applicability to Tonic UI v3 is unverified. No correspondence is implied by matching names or values. Regenerating the implementation snapshot does not authorize a relation review.
+The partial [`token-relations.json`](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/token-relations.json) ledger is separate reviewed correspondence, not generated theme source. It ships empty, so captured variables and theme tokens are `unreviewed`, not proven matches or absences. The Foundations and Semantic variable snapshots preserve the captured Tonic One v4 names and modes with location fields removed and identity fingerprints retained. Their applicability to Tonic UI v3 is unverified. No correspondence is implied by matching names or values. Regenerating the implementation snapshot does not overwrite the ledger or authorize a relation review. Captures contain variables, not every prototype or text style.
 
 Figma variable capture tools live in `scripts/figma-variables/`. The development plugin downloads raw JSON for `convert-figma-variables.mjs`. Raw downloads and the ignored `.payloads/` cache may contain private keys and must remain in operator-controlled temporary storage, never published. See the [capture instructions](figma-variables/README.md) and [maintenance references](../internal/skills/tonic-ui-tokens-maintenance/references/) for separate capture, regeneration and relation-review authorizations. Final outputs are checked for private locations before writing; token values are not silently altered to pass privacy validation.
+
+The generated [`tokens.json`](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/tokens.json)
+uses the v3 theme exports and the existing resolver and CSS-variable utilities.
+Its metadata records the theme version, source revision and fingerprints; its
+values include px/rem units and dark/light modes.
+
+- Public, private, primitive, semantic, retained legacy, state, chart, `main`
+  and decimal-key paths are included. Private tokens are implemented but are
+  not stable public API.
+- Source-resolution status is distinct from design correspondence: `verified`
+  describes a resolved implementation value, not design approval; unresolved
+  source values remain explicit.
+- RGB alone cannot identify the original Figma variable. Report actual role,
+  state and mode candidates with confidence, and confirm identity from labels or
+  an export without inferring a theme counterpart.
+- The snapshot works offline. Compare it against the app's installed package
+  version when available; it does not prove a newer release or an app's custom theme.
+
+Capture, freshness checking, regeneration and correspondence review are separate
+actions; each write or remote capture needs its own authorization. Report
+generation is read-only and authorizes neither capture nor review. Do not
+reconstruct or publish private source links.
 
 For a source-derived token change that requires regeneration:
 
@@ -66,6 +149,31 @@ node scripts/plugins/sync-plugin-marketplace-metadata.mjs --write
 PLUGIN_BASE_REF=<pr-base-ref> VALIDATION_BRANCH=<base-branch> yarn validate-ai-tooling
 yarn test:ai-tooling
 ```
+
+### Read-only token lookup
+
+Resolve the script relative to the **loaded skill directory**, including in a
+plugin cache. It needs no Tonic UI checkout or npm dependency:
+
+```bash
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token '_component.keyboardFocused.outerFocusRing'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders["0.5"]'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.text.*'
+node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'
+node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'Color/text/**'
+```
+
+Supply exactly one selector. JSON output includes inventory records or captured
+variables and their separate correspondence status. Theme results preserve
+values and emitted CSS variables; Figma results retain their library. `*`
+matches within one path segment and `**` matches zero or more complete segments.
+Matching is case-sensitive, and patterns should be shell-quoted. Bare Figma paths
+and exact keys search all libraries; a `semantic:` or `foundations:` prefix
+narrows scope. Wildcards match Figma paths, not keys. Unknown valid selectors
+return `{ meta, results: [] }` with exit 0, not a guessed fallback. Malformed
+selectors fail. There is no free-text or curated alias search. See the
+[token skill](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/SKILL.md) for
+the full lookup and evidence workflow.
 
 ### Token relations report
 

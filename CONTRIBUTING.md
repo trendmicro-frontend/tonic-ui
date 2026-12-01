@@ -172,10 +172,13 @@ edited copies. Verify frontmatter, resource links, symlink targets, and actual s
 loading after changes. If `skills-ref` is already installed, use
 `skills-ref validate <skill-directory>` without installing new dependencies.
 
-Current installation, native discovery, task boundaries, and verification commands
-are in [the skills catalog](internal/skills/README.md). Both marketplace catalogs point to
-the three independent directories in `plugins/`; each plugin manifest explicitly
-lists its own skill. Contributor workflows are never bundled for consuming apps.
+Find contributor workflows and native discovery in the
+[contributor skills catalog](internal/skills/README.md). For application-facing
+plugins and installation, see the [plugin marketplace](plugins/README.md).
+For validation and maintenance, see the [maintenance guide](scripts/README.md).
+Both marketplace catalogs point to the three independent plugin directories;
+each plugin manifest lists its own skill. Contributor workflows are never
+bundled for consuming apps.
 
 Token maintenance and classified relation reports are checkout-only contributor workflows;
 consumer token lookup remains in the independent `tonic-ui-tokens` plugin. See the

@@ -106,5 +106,5 @@ integrity, remote freshness and rendered behavior; only checks actually run are 
 Do not disclose private locations, raw file keys or credentials. Keep temporary exports in
 a unique directory under `$TMPDIR`, and remove only task-owned files when no longer needed.
 
-`scripts/README.md` covers validation, reports and version policy; `internal/skills/README.md`
-summarizes the token assets; `CONTRIBUTING.md` covers contributor skill authoring.
+`scripts/README.md` covers token assets, validation, reports and version policy;
+`CONTRIBUTING.md` covers contributor skill authoring.
