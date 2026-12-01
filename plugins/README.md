@@ -11,26 +11,27 @@ Tonic UI. Install only the plugins you need; none installs another.
 
 ## Installation
 
-Add the marketplace once, then install the plugins you want. These commands
-change your client's marketplace and plugin registry. Replace
-`/absolute/path/to/tonic-ui` with the root of your checkout. For Git-based
-marketplace sources, use the public repository URL
-`https://github.com/trendmicro-frontend/tonic-ui.git`.
+Add the marketplace once, then install the plugins you need. These commands
+change your client's marketplace and plugin registry.
 
 ```bash
 # Claude Code
-claude plugin marketplace add /absolute/path/to/tonic-ui
+claude plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 claude plugin install tonic-ui-dev@tonic-ui
+claude plugin install tonic-ui-tokens@tonic-ui
+claude plugin install tonic-ui-upgrade@tonic-ui
 
 # Codex
-codex plugin marketplace add /absolute/path/to/tonic-ui
+codex plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 codex plugin add tonic-ui-dev@tonic-ui
+codex plugin add tonic-ui-tokens@tonic-ui
+codex plugin add tonic-ui-upgrade@tonic-ui
 
 # omp
-omp plugin marketplace add /absolute/path/to/tonic-ui
+omp plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 omp plugin install tonic-ui-dev@tonic-ui
+omp plugin install tonic-ui-tokens@tonic-ui
+omp plugin install tonic-ui-upgrade@tonic-ui
 ```
-
-Replace `tonic-ui-dev` with another listed plugin name to install it.
 
 MCP is optional. Installing a plugin does not start MCP or change client settings.
