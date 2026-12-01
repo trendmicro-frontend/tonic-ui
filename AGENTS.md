@@ -28,8 +28,9 @@ OMP is the primary agent. `internal/skills/` owns repository contributor skills;
 `plugins/` owns three independently installable application skills.
 `.agents/skills/` and `.claude/skills/` each contain the same direct relative
 discovery links to `internal/skills/<name>/` only. Edit the physical source, never the adapters.
-Application skills are exposed through their individual plugins, not native adapters;
-see [the catalog](internal/skills/README.md).
+Application skills are exposed through their individual plugins, not native adapters.
+See the [plugin marketplace](plugins/README.md) for application skills and
+[contributor skills](internal/skills/README.md) for repository workflows.
 
 Before starting a matching task, load the relevant skill's `SKILL.md`. Use more
 than one skill when the task spans multiple areas, and read its linked references
