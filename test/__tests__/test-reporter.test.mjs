@@ -106,7 +106,8 @@ describe('test             / Test reporter', () => {
           assert.match(result.stdout, /1 files completed/);
           assert.match(result.stdout, /1 skipped/);
           assert.match(result.stdout, /fixture diagnostic/);
-          assert.doesNotMatch(result.stdout, /successful case stays collapsed/);
+          assert.match(result.stdout, /PASS {2}.*fixture\.test\.mjs {2}· {2}successful case stays collapsed {2}· {2}(?:\d+ ms|\d+\.\d{2} s)\n/);
+          assert.match(result.stdout, /SKIP {2}.*fixture\.test\.mjs {2}· {2}skipped case\n/);
           if (scenario === 'fail') {
             assert.match(result.stdout, /assertion case/);
             assert.match(result.stdout, /fixture assertion failure/);

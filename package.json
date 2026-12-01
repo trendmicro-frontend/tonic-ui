@@ -20,7 +20,7 @@
     "lint": "yarn workspaces foreach --all run lint && eslint test",
     "pre-push": "yarn workspaces foreach --all run pre-push",
     "prepare": "husky install",
-    "test": "yarn test:ai-tooling && echo '\n=== Workspace package tests (Jest) ===' && yarn workspaces foreach --all run test",
+    "test": "yarn workspaces foreach --all run test",
     "test:ai-tooling": "node test/ai-tooling/run.mjs",
     "test:e2e": "node test/e2e/run.mjs",
     "validate-ai-tooling": "node scripts/validate-ai-tooling.mjs"

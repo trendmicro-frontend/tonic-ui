@@ -116,6 +116,8 @@ DEBUG=pw:webserver yarn test:e2e docs
 
 Names follow `<artifact>.<variant>.png`: the name describes the picture, not the reason only one picture exists. Use `captureColorModes(page, scenario, case, prepare)` for anything whose appearance changes with the colour mode — `prepare(colorMode)` reloads the fixture with `?colorMode=light|dark` and leaves the page in the state to capture. Use `capture(page, scenario, case, { colorMode, reason })` for a single shot; a case with no variant must pass `reason`, so the manifest says why the colour mode does not change it. Every dimension that changes the pixels — colour mode, document/shadow/iframe host, backdrop — must appear in `<scenario>` or `<case>`, because the file name is the identity of the shot. Development and production runs share one directory, so the last run owns it, like the report directory. Playwright's own failure screenshots stay under `.e2e/test-results/`.
 
-File mode writes `.e2e/playwright-report/` and `.e2e/test-results/` relative to the owning workspace. Traces are retained only for failures. Development and production use the same React report directory; the most recent run owns that report. The runner stops before a failing run can be overwritten by the next mode. No CI job is added.
+File mode writes `.e2e/playwright-report/` and `.e2e/test-results/` relative to the owning workspace. Traces are retained only for failures. Development and production use the same React report directory; the most recent run owns that report. The runner stops before a failing run can be overwritten by the next mode.
+
+Branch, pull request, and tag CI install Chromium and run `yarn test:e2e` in a separate test step.
 
 `--last-failed` has no saved state in either mode. Existing HTML reports are not deleted by changing output mode. Builds still write their own generated application assets. `DEBUG=pw:webserver,pw:api` adds server and browser-action diagnostics without enabling retained artifacts.

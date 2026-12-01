@@ -83,6 +83,12 @@ export default async function* report(source) {
           } else {
             counts.passed += 1;
           }
+          if (process.env.CI) {
+            const label = failed ? 'FAIL' : data.skip ? 'SKIP' : data.todo ? 'TODO' : 'PASS';
+            const location = file ? relative(process.cwd(), file) : 'unknown file';
+            const elapsed = data.skip || data.todo ? '' : `  ·  ${duration(data.details.duration_ms)}`;
+            yield clear() + `  ${label}  ${location}  ·  ${data.name}${elapsed}\n`;
+          }
         }
         if (suite && data.nesting === 0) {
           const label = failed ? 'FAIL' : data.skip ? 'SKIP' : data.todo ? 'TODO' : 'PASS';
