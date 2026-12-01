@@ -27,7 +27,7 @@ codex plugin add tonic-ui-dev@tonic-ui
 codex plugin add tonic-ui-tokens@tonic-ui
 codex plugin add tonic-ui-upgrade@tonic-ui
 
-# omp
+# OMP
 omp plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 omp plugin install tonic-ui-dev@tonic-ui
 omp plugin install tonic-ui-tokens@tonic-ui
@@ -50,7 +50,7 @@ claude plugin update tonic-ui-dev@tonic-ui
 codex plugin marketplace upgrade tonic-ui
 codex plugin list --marketplace tonic-ui --json
 
-# omp
+# OMP
 omp plugin marketplace update tonic-ui
 omp plugin upgrade tonic-ui-dev@tonic-ui
 ```
