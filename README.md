@@ -24,8 +24,13 @@ v1 | https://trendmicro-frontend.github.io/tonic-ui/react/v1/
 
 ## AI-assisted development
 
-- [Plugin marketplace](plugins/README.md): Install and update AI skills for applications that use this library.
-- [Contributor skills](internal/skills/README.md): Use these skills when working on this repository.
+### AI plugin marketplace
+
+Use the [plugin marketplace](plugins/README.md) to install and update AI skills for application development.
+
+### Contributor skills
+
+Use the [contributor skills](internal/skills/README.md) when contributing to this repository.
 
 ## Contributing
 
