@@ -6,18 +6,53 @@ on:
       - opened
       - reopened
       - synchronize
+      - edited
     branches:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  plugin-review:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      review: ${{ steps.plugin_review.outputs.review }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Plugin version review
+        id: plugin_review
+        env:
+          PLUGIN_BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci/render-ci-failure-report.mjs
+
   build:
     runs-on: ubuntu-latest
     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idoutputs
     outputs:
       TONIC_UI_REACT_DOCS_VERSION: ${{ steps.step_setup_env.outputs.TONIC_UI_REACT_DOCS_VERSION }}
+      PREPARE_ARTIFACT_OUTCOME: ${{ steps.record_artifact.outputs.outcome }}
+      LINT_OUTCOME: ${{ steps.lint.outcome }}
+      SCRIPTS_OUTCOME: ${{ steps.test_scripts.outcome }}
+      AI_OUTCOME: ${{ steps.validate_ai.outcome }}
+      BROWSER_SETUP_OUTCOME: ${{ steps.install_browser.outcome }}
+      E2E_OUTCOME: ${{ steps.test_e2e.outcome }}
+      COVERAGE_OUTCOME: ${{ steps.upload_coverage.outcome }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -58,32 +93,47 @@ jobs:
           yarn up
           yarn install
 
-      - name: Build & Test
+      - name: Build
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-          PLUGIN_BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: yarn build
+
+      - name: Lint
+        id: lint
+        continue-on-error: true
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn lint
+
+      - name: Test scripts
+        id: test_scripts
+        continue-on-error: true
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn test:scripts
+
+      - name: Test workspaces
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn test
+
+      - name: Validate AI tooling
+        id: validate_ai
+        continue-on-error: true
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
           VALIDATION_BRANCH: ${{ github.base_ref }}
           VALIDATION_MCP: '1'
-        run: |
-          yarn build
-          yarn lint &
-          lint_pid=$!
-          yarn validate-ai-tooling &
-          validation_pid=$!
-          lint_status=0
-          validation_status=0
-          wait "$lint_pid" || lint_status=$?
-          wait "$validation_pid" || validation_status=$?
-          if [ "$lint_status" -ne 0 ] || [ "$validation_status" -ne 0 ]; then
-            exit 1
-          fi
-          yarn test
+        run: yarn validate-ai-tooling
 
       - name: Upload coverage to Codecov
+        id: upload_coverage
+        continue-on-error: true
         uses: codecov/codecov-action@v4
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:
+          fail_ci_if_error: true
           files: |
             ./packages/changelog-github/coverage/lcov.info
             ./packages/codemod/coverage/lcov.info
@@ -96,12 +146,29 @@ jobs:
             ./packages/theme/coverage/lcov.info
             ./packages/utils/coverage/lcov.info
 
+      - name: Install browser dependencies
+        id: install_browser
+        continue-on-error: true
+        run: yarn playwright install --with-deps chromium
+
+      - name: Test browser integrations
+        id: test_e2e
+        if: ${{ success() && steps.install_browser.outcome == 'success' }}
+        continue-on-error: true
+        run: yarn test:e2e
+
       - name: Prepare artifact
+        id: prepare_artifact
         run: |
+          set -euo pipefail
           mkdir -p ${{ github.workspace }}/artifact
           tar -zcvf ${{ github.workspace }}/artifact/react-docs.tar.gz --dereference --directory packages/react-docs/dist .
           cp -af scripts/github-issue-comment-cli ${{ github.workspace }}/artifact/
-        continue-on-error: true
+
+      - name: Record artifact preparation outcome
+        id: record_artifact
+        if: ${{ always() }}
+        run: echo 'outcome=${{ steps.prepare_artifact.outcome }}' >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -111,6 +178,63 @@ jobs:
             artifact/react-docs.tar.gz
             artifact/github-issue-comment-cli
           if-no-files-found: error
+
+  ci-checks:
+    needs: build
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Evaluate nonblocking checks
+        uses: actions/github-script@v7
+        env:
+          CHECK_OUTCOMES: ${{ toJSON(needs.build.outputs) }}
+        with:
+          script: |
+            const { getCheckFailures } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/ci/check-outcomes.mjs`);
+            const outcomes = JSON.parse(process.env.CHECK_OUTCOMES);
+            if (getCheckFailures(outcomes).length) core.setFailed('CI checks failed. See the PR failure report.');
+
+  ci-report:
+    needs: [build, plugin-review, deploy, ci-checks]
+    if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    # The report executes same-repository PR code with comment permissions; forks are excluded.
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+      issues: write
+    concurrency:
+      group: tonic-ui-ci-report-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Publish CI report
+        uses: actions/github-script@v7
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          PLUGIN_RESULT: ${{ needs.plugin-review.result }}
+          PLUGIN_REVIEW: ${{ needs.plugin-review.outputs.review }}
+          JOB_RESULTS: ${{ toJSON(needs) }}
+          PREPARE_ARTIFACT_OUTCOME: ${{ needs.build.outputs.PREPARE_ARTIFACT_OUTCOME }}
+          CHECK_OUTCOMES: ${{ toJSON(needs.build.outputs) }}
+          DEPLOY_REQUIRED: ${{ github.actor != 'dependabot[bot]' }}
+        with:
+          script: |
+            const { reportCiFailure } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/ci/report-ci-failure.mjs`);
+            context.runAttempt = Number(process.env.GITHUB_RUN_ATTEMPT);
+            if (await reportCiFailure({ github, context })) core.setFailed('CI checks failed. See the PR failure report.');
 
   deploy:
     needs: build

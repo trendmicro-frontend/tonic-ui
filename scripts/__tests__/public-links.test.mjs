@@ -14,7 +14,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const validator = join(repoRoot, 'scripts/validate-public-links.mjs');
 const directories = [
   'internal/skills', 'plugins', 'scripts/skills', 'scripts/plugins', 'scripts/figma-variables',
-  'scripts/__tests__', 'test/ai-tooling', 'test/__tests__',
+  'scripts/__tests__', 'test/scripts', 'test/__tests__',
 ];
 const files = [
   '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json', 'README.md',

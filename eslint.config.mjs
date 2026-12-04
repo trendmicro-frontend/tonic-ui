@@ -16,6 +16,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['examples/cdn-with-local-fallback/test/e2e/**/*.mjs'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
     ignores: [
       '**/.e2e',
       '**/build',

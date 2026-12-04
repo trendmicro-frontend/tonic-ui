@@ -11,7 +11,7 @@ const requiredDirectories = [
   'scripts/plugins',
   'scripts/figma-variables',
   'scripts/__tests__',
-  'test/ai-tooling',
+  'test/scripts',
   'test/__tests__',
 ];
 const requiredFiles = [
