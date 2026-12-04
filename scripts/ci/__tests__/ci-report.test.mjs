@@ -266,6 +266,20 @@ test('combines current failed-job rerun with successful jobs from the prior atte
   assert.deepEqual(github.changes, []);
 });
 
+test('reports an earlier failed changeset step during a partial rerun', async () => {
+  const github = githubFixture();
+  const paginate = github.paginate;
+  github.paginate = async (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
+    ? options.attempt_number === 2
+      ? [{ name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }, { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] }]
+      : [{ name: 'changeset', steps: [{ name: 'Update changeset comment', conclusion: 'failure' }] }]
+    : paginate(method, options);
+  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ changeset: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
+    assert.equal(await reportCiFailure({ github, context: { ...context, runAttempt: 2 } }), true);
+  });
+  assert.match(github.changes[0].body, /changeset: Update changeset comment \| failure/);
+});
+
 test('fails CI for an artifact preparation error even when other jobs succeed', async () => {
   const github = githubFixture({ jobs: [
     { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },

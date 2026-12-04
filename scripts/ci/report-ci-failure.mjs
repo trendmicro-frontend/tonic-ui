@@ -6,9 +6,15 @@ import { parsePluginReview } from './lib/parse-plugin-review.mjs';
 export async function reportCiFailure({ github, context }) {
   if (context.payload.pull_request.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}`) return false;
   const { owner, repo } = context.repo;
+  const results = JSON.parse(process.env.JOB_RESULTS);
   const jobs = [];
   const requiredJobs = ['build', 'plugin-review'];
   if (process.env.DEPLOY_REQUIRED !== 'false') requiredJobs.push('deploy');
+  for (const [name, result] of Object.entries(results)) {
+    if ((result.result === 'failure' || result.result === 'cancelled') && !requiredJobs.includes(name)) {
+      requiredJobs.push(name);
+    }
+  }
   for (let attempt = context.runAttempt; attempt > 0; attempt -= 1) {
     const attemptJobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
       owner, repo, run_id: context.runId, attempt_number: attempt, per_page: 100,
@@ -18,7 +24,6 @@ export async function reportCiFailure({ github, context }) {
     }
     if (requiredJobs.every((name) => jobs.some((job) => job.name === name))) break;
   }
-  const results = JSON.parse(process.env.JOB_RESULTS);
   const build = jobs.find((job) => job.name === 'build');
   const plugin = jobs.find((job) => job.name === 'plugin-review');
   const jobResult = process.env.BUILD_RESULT;

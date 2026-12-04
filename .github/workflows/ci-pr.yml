@@ -14,6 +14,37 @@ permissions:
   contents: read
 
 jobs:
+  changeset:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tonic-ui-changeset-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install changeset parser
+        run: yarn add github-pr-changeset-cli@file:./scripts/github-pr-changeset-cli
+
+      - name: Update changeset comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { updateChangesetComment } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/github-pr-changeset-cli/index.mjs`);
+            await updateChangesetComment({ github, context });
+
   plugin-review:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
@@ -202,7 +233,7 @@ jobs:
             if (getCheckFailures(outcomes).length) core.setFailed('CI checks failed. See the PR failure report.');
 
   ci-report:
-    needs: [build, plugin-review, deploy, ci-checks]
+    needs: [build, plugin-review, deploy, ci-checks, changeset]
     if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The report executes same-repository PR code with comment permissions; forks are excluded.
