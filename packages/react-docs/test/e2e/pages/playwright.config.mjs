@@ -12,7 +12,7 @@ export default createE2EConfig(root, {
   testDir: '.',
   expect: { timeout: 30_000 },
   tests,
-  baseURL: (target) => process.env.E2E_PAGES_URL && new URL(target.path, process.env.E2E_PAGES_URL).href,
+  baseURL: (target) => process.env.E2E_PAGES_URL && new URL(`${(process.env.TONIC_UI_REACT_DOCS_BASE_PATH || '').replace(/\/$/, '')}${target.path}`, process.env.E2E_PAGES_URL).href,
   servers: [
     {
       commands: [
