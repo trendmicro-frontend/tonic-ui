@@ -40,9 +40,12 @@ const run = (root, ...args) => {
 
 const passing = name => `import { it } from 'node:test'; it(${JSON.stringify(name)}, () => {});`;
 
-const recording = (name, log) => `import { appendFileSync } from 'node:fs';
+const recording = `import { appendFileSync } from 'node:fs';
+import { relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { it } from 'node:test';
-it(${JSON.stringify(name)}, () => appendFileSync(${JSON.stringify(log)}, ${JSON.stringify(`${name}\n`)}));`;
+const name = relative(process.cwd(), fileURLToPath(import.meta.url)).split(sep).join('/');
+it(name, () => appendFileSync('node-tests.txt', name + '\\n'));`;
 
 describe('test / script discovery', () => {
   test('discovers each script, contributor, plugin, and test infrastructure file once', () => {
@@ -51,6 +54,7 @@ describe('test / script discovery', () => {
       const log = join(root, 'node-tests.txt');
       const fixtures = [
         'scripts/__tests__/composition.test.mjs',
+        "scripts/__tests__/quote's-\u2028-\u2029.test.mjs",
         'scripts/ci/__tests__/report.test.mjs',
         'scripts/release/__tests__/assets.test.mjs',
         'scripts/new-tool/nested/__tests__/future.test.mjs',
@@ -63,7 +67,7 @@ describe('test / script discovery', () => {
         'plugins/demo/skills/demo/scripts/__tests__/lookup.test.mjs',
       ];
       for (const path of fixtures) {
-        add(root, path, recording(path, log));
+        add(root, path, recording);
       }
       const result = run(root);
       assert.equal(result.status, 0, result.stderr + result.stdout);
@@ -77,7 +81,7 @@ describe('test / script discovery', () => {
     const root = createFixture();
     try {
       const log = join(root, 'node-tests.txt');
-      add(root, 'scripts/ci/__tests__/kept.test.mjs', recording('kept', log));
+      add(root, 'scripts/ci/__tests__/kept.test.mjs', recording);
       const rejected = "throw new Error('excluded path was traversed');";
       for (const path of [
         'scripts/ci/.hidden.test.mjs',
@@ -101,7 +105,7 @@ describe('test / script discovery', () => {
       symlinkSync(join(root, 'outside'), join(root, 'scripts/__tests__/directory.test.mjs'));
       const result = run(root);
       assert.equal(result.status, 0, result.stderr + result.stdout);
-      assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), ['kept']);
+      assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), ['scripts/ci/__tests__/kept.test.mjs']);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

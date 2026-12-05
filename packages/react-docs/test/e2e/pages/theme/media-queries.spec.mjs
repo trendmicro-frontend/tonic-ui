@@ -209,6 +209,37 @@ test.describe('theme breakpoints', { tag: ['@docs', '@media', '@boundary'] }, ()
     expect(githubBox.x + githubBox.width).toBeLessThanOrEqual(1024);
   });
 
+  test('keeps the docs content at full width while resizing to mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('./');
+    await expect(page.locator('#main')).toBeVisible();
+
+    await page.evaluate(() => {
+      window.__mobileLayoutSamples = new Promise(resolve => {
+        window.addEventListener('resize', () => {
+          const samples = [];
+          const sample = () => {
+            const { left, width } = document.querySelector('#main').getBoundingClientRect();
+            samples.push({ left: Math.round(left), width: Math.round(width) });
+            if (samples.length < 3) {
+              requestAnimationFrame(sample);
+            } else {
+              resolve(samples);
+            }
+          };
+          sample();
+        }, { once: true });
+      });
+    });
+    await page.setViewportSize({ width: 320, height: 900 });
+    const samples = await page.evaluate(() => window.__mobileLayoutSamples);
+    expect(samples).toEqual([
+      { left: 0, width: 320 },
+      { left: 0, width: 320 },
+      { left: 0, width: 320 },
+    ]);
+  });
+
   test('records the examples in both color modes', async ({ page }) => {
     await page.goto('./');
 

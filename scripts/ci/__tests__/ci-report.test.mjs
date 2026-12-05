@@ -246,10 +246,12 @@ test('retains build failures when plaintext review output is missing or invalid'
 });
 
 test('does not let plugin paths or step names alter report markup or mention users', () => {
-  const hostile = { versionReviews: [{ plugin: 'demo|@team', baseVersion: '1.0.0', currentVersion: '1.0.0', files: ['plugins/demo/<tag>|@team'], candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: true }], errors: [], violations: ['missing bump'] };
-  const body = renderFailureReport({ steps: [{ label: 'Test | @team\n<script>', outcome: 'failure' }], review: hostile, jobResult: 'failure', pluginResult: 'failure', runUrl });
-  assert.doesNotMatch(body, /@team|<script>|<tag>/);
-  assert.match(body, /&#124;/);
+  const hostile = { versionReviews: [{ plugin: 'demo|@team', baseVersion: '1.0.0', currentVersion: '1.0.0', files: ['plugins/demo/<tag>|@team', 'plugins/demo/<TAG>|@team'], candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: true }], errors: [], violations: ['missing bump'] };
+  const body = renderFailureReport({ steps: [{ label: 'Test | @team\n<script><ScRiPt>', outcome: 'failure' }], review: hostile, jobResult: 'failure', pluginResult: 'failure', runUrl });
+  assert.doesNotMatch(body, /@team|<script>|<tag>/i);
+  for (const escaped of ['&lt;script&gt;', '&lt;ScRiPt&gt;', '&lt;tag&gt;', '&lt;TAG&gt;', '&#64;team', '&#124;']) {
+    assert.ok(body.includes(escaped), `missing escaped ${escaped}`);
+  }
 });
 
 test('combines current failed-job rerun with successful jobs from the prior attempt', async () => {

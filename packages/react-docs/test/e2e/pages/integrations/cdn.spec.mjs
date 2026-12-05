@@ -146,14 +146,11 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
   });
 
   test('the measurement panel lists the six configurations in page order', async ({ page }) => {
-    const body = await page.locator('body').innerText();
-    // Start after the panel heading: the same titles also appear in the overview list.
-    const panelText = body.slice(body.indexOf('Measurement'));
-    const positions = CONFIGURATIONS.map(({ title }) => panelText.indexOf(title));
-    positions.forEach((position, index) => {
-      expect(position, `missing panel row ${CONFIGURATIONS[index].title}`).toBeGreaterThan(-1);
-    });
-    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    const rows = page.getByTestId('measurement-row');
+    await expect(rows).toHaveCount(CONFIGURATIONS.length);
+    for (const [index, { title }] of CONFIGURATIONS.entries()) {
+      await expect(rows.nth(index), `panel row ${index + 1}`).toContainText(title);
+    }
   });
 
   test('each measurement row shows its provider tag and request counts', async ({ page }) => {
@@ -188,6 +185,10 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
   });
 
   test('every linked repository file exists', async ({ page }) => {
+    // The app renders its page content after its initial color mode is known.
+    // Wait for the last section before collecting every repository link.
+    await expect(page.getByRole('heading', { name: 'Troubleshooting', level: 2 })).toBeVisible();
+
     const hrefs = await page
       .locator('a[href^="https://github.com/trendmicro-frontend/tonic-ui/"]')
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
