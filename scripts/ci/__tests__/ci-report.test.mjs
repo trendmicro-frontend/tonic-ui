@@ -71,6 +71,7 @@ test('failure report combines failed and skipped steps with required version rev
     steps: [{ label: 'Prepare artifact', outcome: 'failure', logs: 'secret' }, { label: 'Test workspaces', outcome: 'skipped' }],
     review, jobResult: 'failure', pluginResult: 'failure', runUrl,
   });
+  assert.match(body, /^## CI report$/m);
   assert.match(body, /Prepare artifact \| failure/);
   assert.match(body, /Test workspaces \| skipped/);
   assert.match(body, /\| `demo` \| 1\.0\.0 \| 1\.0\.0 \| 1\.0\.1 \| 1\.1\.0 \| 2\.0\.0 \|/);
@@ -85,6 +86,7 @@ test('does not resolve missing or failed results', () => {
   assert.match(renderFailureReport({ steps: [{ label: 'Build', outcome: 'skipped' }], jobResult: 'success', pluginResult: 'success', runUrl }), /Build \| skipped/);
   assert.equal(renderFailureReport({ steps: [{ label: 'Build', outcome: 'success' }], jobResult: 'success', pluginResult: 'success', runUrl }), '');
   assert.match(renderResolvedReport(runUrl), /build.*plugin.*deploy/i);
+  assert.match(renderResolvedReport(runUrl), /^## CI report$/m);
 });
 
 test('updates only the bot-owned marked report across paginated comments', async () => {
@@ -97,10 +99,7 @@ test('updates only the bot-owned marked report across paginated comments', async
   assert.deepEqual(github.changes, [{ type: 'update', comment_id: 200, body: `${marker}\nnew` }]);
 });
 
-test('updates a legacy bot report and does not create a new resolved report', async () => {
-  const github = githubFixture({ comments: [{ id: 2, body: '## CI failure report\nold', user: { login: 'github-actions[bot]' } }] });
-  await publishReport({ github, context, body: marker, resolved: true });
-  assert.deepEqual(github.changes, [{ type: 'update', comment_id: 2, body: marker }]);
+test('does not create a new resolved report', async () => {
   const clean = githubFixture();
   await publishReport({ github: clean, context, body: marker, resolved: true });
   assert.deepEqual(clean.changes, []);

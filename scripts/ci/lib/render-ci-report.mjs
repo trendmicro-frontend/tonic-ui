@@ -4,7 +4,7 @@ export const marker = '<!-- tonic-ui-ci-build-report -->';
 const escapeText = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('@', '&#64;').replace(/[\r\n]/g, ' ');
 
 export function renderResolvedReport(runUrl) {
-  return [marker, '## CI failure report', '',
+  return [marker, '## CI report', '',
     `The build, plugin version review and any required deploy jobs passed. [View workflow run](${runUrl}).`,
   ].join('\n');
 }
@@ -16,7 +16,7 @@ export function renderFailureReport({ steps, review, jobResult, pluginResult = '
     return '';
   }
   const reported = [...failed, ...incomplete];
-  const lines = [marker, '## CI failure report', '',
+  const lines = [marker, '## CI report', '',
     `Scope: build (result: ${escapeText(jobResult || 'unknown')}), plugin version review (result: ${escapeText(pluginResult || 'unknown')}) and any required deploy. [View workflow run](${runUrl}).`,
   ];
   if (reported.length > 0) {
@@ -30,7 +30,7 @@ export function renderFailureReport({ steps, review, jobResult, pluginResult = '
   if (review?.errors?.length) lines.push('', '### Plugin version review errors', '', ...review.errors.map((error) => `- ${escapeText(error)}`));
   const body = lines.join('\n');
   if (Buffer.byteLength(body) > 60000) {
-    return [marker, '## CI failure report', '', `The report is too large to include here. [View workflow run](${runUrl}) for details.`].join('\n');
+    return [marker, '## CI report', '', `The report is too large to include here. [View workflow run](${runUrl}) for details.`].join('\n');
   }
   return body;
 }

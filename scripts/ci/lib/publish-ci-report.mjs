@@ -17,8 +17,7 @@ export async function publishReport({ github, context, body, resolved }) {
   }
   const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
   const owned = comments.filter((entry) => entry.user?.login === 'github-actions[bot]');
-  const comment = owned.find((entry) => entry.body?.split('\n').includes(marker))
-    ?? owned.find((entry) => entry.body?.startsWith('## CI failure report\n'));
+  const comment = owned.find((entry) => entry.body?.split('\n').includes(marker));
   const latest = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
   if (latest.data.head.sha !== event.head.sha || latest.data.base.sha !== event.base.sha) return;
   if (comment) {
