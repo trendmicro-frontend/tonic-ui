@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test, { describe } from 'node:test';
-import { validatePluginVersions } from '../lib/validate-plugin-versions.mjs';
+import { reviewPluginVersions, validatePluginVersions } from '../lib/validate-plugin-versions.mjs';
 
 const manifest = { name: 'demo', version: '1.0.0', description: 'Demo.', author: { name: 'Team' } };
 const put = (root, path, data) => {
@@ -100,6 +100,33 @@ describe('scripts/plugins / Version policy', () => {
     git(root, 'commit', '-m', 'base bump');
     git(root, 'checkout', 'feature');
     assert.throws(() => validatePluginVersions(root, 'main'), /base 1.0.1, current 1.0.1/);
+  }));
+
+  test('reports all required bumps even when another plugin manifest is invalid', () => fixture((root) => {
+    initialize(root);
+    for (const name of ['other', 'broken']) {
+      put(root, `plugins/${name}/.claude-plugin/plugin.json`, { ...manifest, name });
+      put(root, `plugins/${name}/scripts/tool.mjs`, 'baseline');
+    }
+    git(root, 'add', '.');
+    git(root, 'commit', '-m', 'add plugins');
+    const base = git(root, 'rev-parse', 'HEAD');
+    put(root, 'plugins/demo/SKILL.md', 'changed');
+    put(root, 'plugins/other/scripts/tool.mjs', 'changed');
+    put(root, 'plugins/broken/.claude-plugin/plugin.json', '{bad');
+    const review = reviewPluginVersions(root, base);
+    assert.deepEqual(review.versionReviews.filter((entry) => entry.bumpRequired).map((entry) => entry.plugin).sort(), ['demo', 'other']);
+    assert.match(review.errors.join('\n'), /broken.*JSON/);
+    assert.throws(() => validatePluginVersions(root, base), (error) => /demo/.test(error.message) && /other/.test(error.message) && /broken/.test(error.message));
+  }));
+
+  test('reports a version decrease even without changed delivery files', () => fixture((root) => {
+    const base = initialize(root, '1.2.0');
+    put(root, 'plugins/demo/.claude-plugin/plugin.json', { ...manifest, version: '1.1.0' });
+    const review = reviewPluginVersions(root, base);
+    assert.equal(review.versionReviews[0].bumpRequired, true);
+    assert.deepEqual(review.versionReviews[0].files, ['plugins/demo/.claude-plugin/plugin.json']);
+    assert.match(review.violations.join('\n'), /must not decrease/);
   }));
 
   test('new plugins, malformed baselines, missing refs and unrelated history', () => fixture((root) => {

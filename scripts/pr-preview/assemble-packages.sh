@@ -19,16 +19,14 @@ repo_root="${2:-"$(cd "$script_dir/../.." && pwd)"}"
 rm -rf "$staging_dir"
 mkdir -p "$staging_dir/packages"
 
-cat > "$staging_dir/package.json" <<'JSON'
-{
-  "name": "tonic-ui-preview",
-  "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
-  "packageManager": "yarn@4.17.1"
-}
-JSON
+# Read the pin from the tooling checkout, not the PR's package.json.
+package_manager="$(jq -er '.packageManager' "$script_dir/../../package.json")"
+jq -n --arg packageManager "$package_manager" '{
+  name: "tonic-ui-preview",
+  private: true,
+  workspaces: ["packages/*"],
+  packageManager: $packageManager
+}' > "$staging_dir/package.json"
 
 cat > "$staging_dir/.yarnrc.yml" <<'YAML'
 nodeLinker: node-modules

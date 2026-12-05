@@ -149,7 +149,7 @@ describe('plugins/tonic-ui-tokens / Release snapshot updates', () => {
     const update = () => run('plugins/tonic-ui-tokens/scripts/update-release-token-snapshot.mjs');
     try {
       for (const path of [
-        'plugins', 'scripts/plugins', '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json',
+        'plugins', 'scripts/plugins', 'scripts/skills/lib', '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json',
         'packages/theme/src', 'packages/theme/package.json', 'packages/utils/src',
         'packages/react/src/theme/utils', 'packages/mcp/bin/cli.js', 'tonic-ui-mcp.config.js',
       ]) copy(path);
@@ -158,7 +158,7 @@ describe('plugins/tonic-ui-tokens / Release snapshot updates', () => {
       git('config', 'user.name', 'Fixture');
       git('config', 'user.email', 'fixture@example.invalid');
       git('config', 'commit.gpgsign', 'false');
-      git('add', 'plugins', 'scripts/plugins', '.claude-plugin', '.agents/plugins', 'packages', 'tonic-ui-mcp.config.js');
+      git('add', 'plugins', 'scripts/plugins', 'scripts/skills/lib', '.claude-plugin', '.agents/plugins', 'packages', 'tonic-ui-mcp.config.js');
       git('commit', '-m', 'fixture sources');
       run('plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs');
       git('add', snapshotPath);

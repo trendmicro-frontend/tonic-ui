@@ -7,6 +7,9 @@ trap 'rm -rf "$work"' EXIT
 
 fixture_root="$work/fixture-repo"
 mkdir -p "$fixture_root/packages/foo/dist"
+cat > "$fixture_root/package.json" <<'JSON'
+{ "packageManager": "yarn@1.1.1" }
+JSON
 cat > "$fixture_root/packages/foo/package.json" <<'JSON'
 {
   "name": "@tonic-ui/foo",
@@ -49,6 +52,19 @@ fi
 
 if [ "$(jq -r '.name' "$staging/packages/foo/package.json")" != "@tonic-ui/foo" ]; then
   echo "FAIL: expected name to be preserved"
+  exit 1
+fi
+
+# The tooling checkout controls the package manager, even when the PR differs.
+tooling_root="$work/tooling"
+mkdir -p "$tooling_root/scripts/pr-preview"
+cp scripts/pr-preview/{assemble-packages,list-packages}.sh "$tooling_root/scripts/pr-preview/"
+cat > "$tooling_root/package.json" <<'JSON'
+{ "packageManager": "yarn@8.8.8" }
+JSON
+bash "$tooling_root/scripts/pr-preview/assemble-packages.sh" "$work/tooling-staging" "$fixture_root"
+if ! jq -e '.name == "tonic-ui-preview" and .packageManager == "yarn@8.8.8"' "$work/tooling-staging/package.json" >/dev/null; then
+  echo "FAIL: expected preview name and tooling checkout packageManager"
   exit 1
 fi
 
