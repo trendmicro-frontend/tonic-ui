@@ -93,6 +93,10 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
   });
 
   test('each configuration carries one import map with the library entry', async ({ page }) => {
+    // The app renders its page content after its initial color mode is known, so
+    // wait for the import-map blocks before reading every `pre` in one shot.
+    await expect(page.locator('pre', { hasText: 'importmap' })).toHaveCount(5);
+
     const blocks = await page.locator('pre').evaluateAll(nodes => (
       nodes.map(node => node.innerText)
     ));

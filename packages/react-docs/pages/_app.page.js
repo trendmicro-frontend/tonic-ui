@@ -217,6 +217,11 @@ const DocsPage = (props) => {
         _: '100%',
         lg: `calc(100% - ${sidebarWidth}px)`,
       },
+      willChange: 'width,margin',
+      transition: {
+        _: 'width .3s ease-in-out, margin .3s ease-in-out',
+        lg: 'none',
+      },
     };
   };
 
