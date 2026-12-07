@@ -15,13 +15,13 @@ Use `test/` for package-level test infrastructure and suites. The MCP CLI suite 
 | Reference application loading and CDN fallback | `examples/cdn-with-local-fallback/test/e2e/` | `yarn test:e2e examples` |
 | Documentation demo integrations | [`packages/react-docs/test/e2e/demos/`](../packages/react-docs/test/e2e/README.md) | `yarn test:e2e docs:demos` |
 | Documentation page contracts | [`packages/react-docs/test/e2e/pages/`](../packages/react-docs/test/e2e/README.md) | `yarn test:e2e docs:pages` |
-| Skill/plugin tooling and repository maintenance contracts | Owning `internal/skills/`, `plugins/`, and `scripts/` directories; shared reporter in `test/test-reporter.mjs` with `test/__tests__/` | `yarn test:ai-tooling` |
+| Skill/plugin tooling, repository maintenance, and PR preview scripts | Owning `internal/skills/`, `plugins/`, and `scripts/` directories; shared test infrastructure in `test/__tests__/` | `yarn test:scripts` |
 
-`yarn test` runs skill/plugin tooling tests before workspace test scripts. `yarn test:ai-tooling` uses `test/ai-tooling/run.mjs` and the shared Node test reporter; see [maintenance tooling](../scripts/README.md) for discovery paths and output behavior. `yarn test:e2e` runs all browser suites, including both React development and production modes. Browser prerequisites, filters, reports, and debugging are documented in the [E2E guide](./e2e/README.md).
+`yarn test` runs workspace test scripts only. Run `yarn test:scripts` separately for script and tooling tests, and `yarn validate-ai-tooling` for repository validation. The script runner uses `test/scripts/run.mjs` and the standard Node reporter; see [maintenance tooling](../scripts/README.md) for discovery paths and shell test behavior. `yarn test:e2e` runs all browser suites, including both React development and production modes. Browser prerequisites, filters, reports, and debugging are documented in the [E2E guide](./e2e/README.md).
 
 CSS declarations and browser layout are different contracts. Keep token resolution, generated `padding`/`margin`/size rules, responsive CSS, and style precedence in unit tests. Use real-browser tests for measured insets/gaps, flex or percentage sizing, overflow, scrolling, clipping boundaries, and native observers/media queries. A mocked `getBoundingClientRect`, `offsetHeight`, or observer callback does not verify layout.
 
-`yarn lint` includes the root shared infrastructure and example browser suite using the React package's existing ESLint rules through `test/eslint.config.mjs`. React and docs browser suites use their owning package's lint configuration.
+`yarn lint` includes the root shared infrastructure and example browser suite using the root ESLint configuration. React and docs browser suites use their owning package's lint configuration.
 
 ## Fixtures and browser actions
 

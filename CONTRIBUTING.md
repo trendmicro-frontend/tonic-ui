@@ -16,9 +16,9 @@ git clone https://github.com/<your_github_username>/tonic-ui.git
 cd tonic-ui
 ```
 
-3. Install all dependencies and packages:
+3. With Node.js 24 and a Corepack-backed `yarn` command, install dependencies using the repository's pinned Yarn 4 release:
 ```bash
-yarn
+yarn install --immutable
 ```
 
 4. Build the source code:
@@ -78,6 +78,28 @@ After changing styled-system props or component exports, build the affected
 styled-system dependencies, then run
 `yarn workspace @tonic-ui/eslint-plugin generate:rule-data`. The workspace build
 checks the committed data without rewriting it.
+
+## Tests and validation
+
+Use Node.js 24 and the repository's pinned Yarn release. After building the
+public packages, run:
+
+```bash
+yarn lint
+yarn test
+yarn test:scripts
+yarn validate-ai-tooling
+```
+
+`yarn test` runs workspace tests. `yarn test:scripts` runs script Node.js and
+shell tests. Node.js uses its default test reporter. Pass Node.js test runner
+options after `yarn test:scripts`. Run `yarn test:e2e` for browser integrations.
+
+The root lint configuration checks shared test infrastructure and the example
+browser suite. Workspace tests use their package's lint configuration.
+
+Plugin version review and CI failure comments are available for pull requests
+from the same repository. Fork pull requests do not receive those reports.
 
 ## Submitting Changes
 
@@ -209,7 +231,7 @@ The commit contains the following structural elements:
 1. **fix:** a commit of the type `fix` patches a bug in your codebase (this correlates with `PATCH` in Semantic Versioning).
 2. **feat:** a commit of the type `feat` introduces a new feature to the codebase (this correlates with `MINOR` in Semantic Versioning).
 3. **BREAKING CHANGE:** a commit that has a footer `BREAKING CHANGE:`, or appends a `!` after the type/scope, introduces a breaking API change (correlating with `MAJOR` in Semantic Versioning). A BREAKING CHANGE can be part of commits of any type.
-4. *Types* other than `fix:` and `feat:` are allowed, for example [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional) recommends `build:`, `chore:`, `ci:`, `docs:`, `feat:`, `fix:`, `perf:`, `refactor:`, `revert:`, `style:`, and `test:`.
+4. *Types* other than `fix:` and `feat:` are allowed, for example [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/main/%40commitlint/config-conventional) recommends `build:`, `chore:`, `ci:`, `docs:`, `feat:`, `fix:`, `perf:`, `refactor:`, `revert:`, `style:`, and `test:`.
 5. *Footers* other than `BREAKING CHANGE: <description>` may be provided and follow a convention similar to git trailer format.
 
 Additional types are not mandated by the Conventional Commits specification, and have no implicit effect in Semantic Versioning (unless they include a BREAKING CHANGE). A scope may be provided to a commit’s type, to provide additional contextual information and is contained within parenthesis, e.g., `feat(parser): add ability to parse arrays`.

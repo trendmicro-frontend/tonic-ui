@@ -25,7 +25,7 @@ const marks = page => page.locator('#main mark[data-tonic="Mark"]');
 
 // The landing page has its own header entry point, so every test starts on a
 // documentation page that carries the shared header search.
-const ENTRY_PATH = '/components/link/';
+const ENTRY_PATH = '../components/link/';
 
 const openSearch = async (page) => {
   await page.goto(ENTRY_PATH);
@@ -205,7 +205,7 @@ test.describe('documentation search highlight', { tag: ['@docs', '@search'] }, (
 
     await expect(marks(page).first()).toBeVisible();
 
-    await page.locator('#sidenav a[href="/components/drawer/"]').click();
+    await page.locator('#sidenav [data-path="components/drawer"]').click();
 
     await expect(page).toHaveURL(/\/components\/drawer\/$/);
     await expect(marks(page)).toHaveCount(0);

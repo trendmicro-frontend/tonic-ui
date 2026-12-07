@@ -68,8 +68,7 @@ export default defineConfig(({ command, mode }) => {
     : { [bundle]: resolve(root, `src/${bundle}.jsx`) };
   const external = bundle === 'react'
     ? undefined
-    // React DOM root stays inlined, but `react` remains external so the
-    // inlined code resolves the shared React instance from the combined entry.
+    // Resolve React DOM's React dependency from the import map.
     : bundle === 'react-dom'
       ? id => id === 'react' || id.startsWith('react/')
       : bundle === '@tonic-ui/react'

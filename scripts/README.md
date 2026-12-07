@@ -1,6 +1,6 @@
 # Skills and plugin maintenance scripts
 
-Run these commands from the repository root with the existing dependencies installed. The scripts use Node.js and require no additional installation. Skill content rules live in `scripts/skills/`; plugin and catalog rules live in `scripts/plugins/`. Token and documentation checkers stay with their owning plugin or skill. Token plugin `scripts/` are checkout-only maintenance tools; the installed lookup and all its runtime dependencies remain inside the declared skill directory.
+Run these commands from the repository root with the existing dependencies installed. The maintenance scripts use Node.js and require no additional installation. The script tests also require Node.js 24, Bash, Git, and `jq`. Skill content rules live in `scripts/skills/`; plugin and catalog rules live in `scripts/plugins/`. Token and documentation checkers stay with their owning plugin or skill. Token plugin `scripts/` are checkout-only maintenance tools; the installed lookup and all its runtime dependencies remain inside the declared skill directory.
 
 The three independent consumer plugins are `tonic-ui-dev`, `tonic-ui-tokens`, and `tonic-ui-upgrade`. Contributor skills live under `internal/skills/` and are linked by the native adapters. `packages/mcp` and `tonic-ui-mcp.config.js` remain available for explicit MCP setup; installing a plugin does not start MCP or modify client settings.
 
@@ -41,7 +41,7 @@ node scripts/plugins/sync-plugin-marketplace-metadata.mjs
 node scripts/validate-public-links.mjs
 ```
 
-Run the relevant tooling tests with `yarn test:ai-tooling`. Check a token
+Run the relevant tooling tests with `yarn test:scripts`. Check a token
 inventory without writing with
 `node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs --check`.
 When the Claude CLI is already available, manifest validation is optional:
@@ -147,7 +147,7 @@ node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs
 # Select the affected plugin version in its manifest after reviewing compatibility.
 node scripts/plugins/sync-plugin-marketplace-metadata.mjs --write
 PLUGIN_BASE_REF=<pr-base-ref> VALIDATION_BRANCH=<base-branch> yarn validate-ai-tooling
-yarn test:ai-tooling
+yarn test:scripts
 ```
 
 ### Read-only token lookup
@@ -232,8 +232,8 @@ A rerun from the same HEAD does not accumulate bumps; interrupted reruns use the
 
 ## Tests
 
-Root `yarn test` runs the AI-tooling phase, prints the workspace package tests heading, then runs the existing workspace test scripts. `yarn test:ai-tooling` discovers `*.test.mjs` under `scripts/__tests__/`, `scripts/figma-variables/__tests__/`, `scripts/skills/__tests__/`, `scripts/plugins/__tests__/`, `test/__tests__/`, `internal/skills/*/scripts/__tests__/`, and recursively under plugin `__tests__/` directories. Hidden entries and `node_modules` are skipped, and directory symlinks are not followed. Place tests with the scripts or skills they exercise.
+Root `yarn test` runs workspace test scripts only. Run `yarn test:scripts` separately for repository scripts and tooling. It discovers `*.test.mjs` files in `scripts/**/__tests__/`, `internal/skills/**/scripts/__tests__/`, and `test/__tests__/`, and recursively under plugin `__tests__/` directories. It skips hidden paths and `node_modules`, does not follow directory symlinks, and accepts symlinked test files. Place tests with the scripts or skills they exercise.
 
-The Node test runner retains scheduling and exit-status control. `test/test-reporter.mjs` groups suite results by scope, shows file names and counts, expands failure diagnostics, and preserves stdout and stderr. Interactive terminals show a clipped progress spinner; CI, redirected output, and dumb terminals use static output. `NO_COLOR` disables colors. For per-case output, use `node --test --test-reporter=spec <test-file>`.
+The runner uses the standard Node test reporter and forwards Node test options, for example `yarn test:scripts --test-name-pattern='selected case'`. After the Node tests pass, it runs `scripts/**/__tests__/*.test.sh` in order with Bash. Shell tests are not filtered by Node options. Either a Node or shell failure stops the run and returns a nonzero status. At least one Node test and one shell test are required.
 
-The suites cover shared validators and composition, Figma conversion and export, contributor/version scripts, plugin packaging and metadata, token inventory and provenance, isolation, release snapshot phases, public-link enforcement, discovery, and the reporter. Temporary fixtures remove their own files; fixture Git commits are confined to isolated temporary repositories. These tests verify tooling and data contracts, not AI response quality.
+The suites cover shared validators and composition, Figma conversion and export, contributor/version scripts, plugin packaging and metadata, token inventory and provenance, isolation, release snapshot phases, public-link enforcement, script discovery, and PR preview scripts. Temporary fixtures remove their own files; fixture Git commits are confined to isolated temporary repositories. These tests verify tooling and data contracts, not AI response quality. Run `yarn validate-ai-tooling` separately for repository validation.
