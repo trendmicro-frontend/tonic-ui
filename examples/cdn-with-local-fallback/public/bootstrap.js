@@ -197,6 +197,10 @@
         }
         return response.text();
       })
-      .then(text => start({ manifest: JSON.parse(text) }));
+      .then(text => start({ manifest: JSON.parse(text) }))
+      .catch(error => {
+        logStatus({ type: 'error', message: error.message });
+        reportError('Cannot start the application. Check the browser console.');
+      });
   }
 })();

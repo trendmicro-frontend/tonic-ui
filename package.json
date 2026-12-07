@@ -17,7 +17,7 @@
     "lerna-publish": "yarn build && yarn lint && yarn test && lerna publish --no-private",
     "lerna-publish-from-git": "yarn build && yarn lint && yarn test && lerna publish from-git --no-private",
     "lerna-publish-from-package": "yarn build && yarn lint && yarn test && lerna publish from-package --no-private",
-    "lint": "yarn workspaces foreach --all run lint && eslint test examples/cdn-with-local-fallback/test/e2e",
+    "lint": "yarn workspaces foreach --all run lint && eslint test",
     "pre-push": "yarn workspaces foreach --all run pre-push",
     "prepare": "husky install",
     "test": "yarn workspaces foreach --all run test",
