@@ -397,7 +397,7 @@ const configurations = [
       react: '/cdn/react.js',
       'react/jsx-runtime': '/cdn/react.js',
       'react-dom': '/cdn/react-dom.js',
-      'react-dom/client': '/cdn/react.js',
+      'react-dom/client': '/cdn/react-dom.js',
       '@emotion/react': '/cdn/emotion-react.js',
       '@emotion/react/jsx-runtime': '/cdn/emotion-react.js',
       '@emotion/styled/base': '/cdn/emotion-styled-base.js',

@@ -21,6 +21,7 @@
     "test": "cross-env NODE_ENV=test jest --maxWorkers=2"
   },
   "dependencies": {
+    "@tonic-ui/styled-system": "workspace:^",
     "jscodeshift": "^0.15.2",
     "yargs": "^17.7.2"
   },

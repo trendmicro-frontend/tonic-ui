@@ -89,7 +89,7 @@ supplies the peers.
 <script type="importmap">
 {
   "imports": {
-    "@tonic-ui/react": "https://esm.sh/@tonic-ui/react@3.0.0-alpha.3?standalone&external=react,react-dom",
+    "@tonic-ui/react": "https://esm.sh/@tonic-ui/react@3.0.0-alpha.4?standalone&external=react,react-dom",
     "react": "https://esm.sh/react@19.2.7",
     "react/jsx-runtime": "https://esm.sh/react@19.2.7/jsx-runtime",
     "react-dom": "https://esm.sh/react-dom@19.2.7?external=react",
@@ -99,7 +99,7 @@ supplies the peers.
 </script>
 ```
 
-**Measured:** 46 requests · 286.9 KiB transferred · 748.2 KiB decompressed · one React instance.
+**Measured:** 46 requests · 287.5 KiB transferred · 749.6 KiB decompressed · one React instance.
 
 **Import map:** the `@tonic-ui/react` key is the entry; four React-family keys follow. esm.sh rewrites the bundle's
 Emotion imports to its own URLs, so the map needs no Emotion keys — Emotion still arrives as
@@ -119,7 +119,7 @@ alias map collapses those URLs onto the pinned peers.
 <script type="importmap">
 {
   "imports": {
-    "@tonic-ui/react": "https://cdn.jsdelivr.net/npm/@tonic-ui/react@3.0.0-alpha.3/+esm",
+    "@tonic-ui/react": "https://cdn.jsdelivr.net/npm/@tonic-ui/react@3.0.0-alpha.4/+esm",
     "react": "https://cdn.jsdelivr.net/npm/react@19.2.7/+esm",
     "react/jsx-runtime": "https://cdn.jsdelivr.net/npm/react@19.2.7/jsx-runtime/+esm",
     "react-dom": "https://cdn.jsdelivr.net/npm/react-dom@19.2.7/+esm",
@@ -130,7 +130,7 @@ alias map collapses those URLs onto the pinned peers.
 </script>
 ```
 
-**Measured:** 54 requests · 327.8 KiB transferred · 1,060.4 KiB decompressed · one React instance.
+**Measured:** 54 requests · 298.6 KiB transferred · 1,062.1 KiB decompressed · one React instance.
 
 **Import map:** the entry key, four peer keys, and 17 aliases — 22 entries for this release. The fifth line is one of
 them; the rest pin the other React and `@babel/runtime` versions the graph emits.
@@ -148,7 +148,7 @@ stay external.
 <script type="importmap">
 {
   "imports": {
-    "@tonic-ui/react": "https://raw.esm.sh/@tonic-ui/react@3.0.0-alpha.3/dist/standalone/index.min.js",
+    "@tonic-ui/react": "https://raw.esm.sh/@tonic-ui/react@3.0.0-alpha.4/dist/standalone/index.min.js",
     "react": "https://esm.sh/react@19.2.7",
     "react/jsx-runtime": "https://esm.sh/react@19.2.7/jsx-runtime",
     "react-dom": "https://esm.sh/react-dom@19.2.7?external=react",
@@ -162,11 +162,10 @@ stay external.
 </script>
 ```
 
-**Measured:** 49 requests · 279.7 KiB transferred · 723.4 KiB decompressed · one React instance.
+**Measured:** 49 requests · 280.3 KiB transferred · 724.5 KiB decompressed · one React instance.
 
 **Import map:** the `@tonic-ui/react` key is the artifact; eight peer keys follow — its six bare specifiers and
-`react/jsx-runtime` with `react-dom/client`. The file is fixed: 488,858 bytes, SHA-256
-`1aea08cb…`, identical wherever it is served.
+`react/jsx-runtime` with `react-dom/client`.
 
 **Pick it** to get the artifact without deploying it. **Watch out:** the plain `esm.sh` host
 answers this path with a 478-byte wrapper; only `raw.esm.sh` serves the file.
@@ -179,7 +178,7 @@ The same artifact, with every peer also on jsDelivr.
 <script type="importmap">
 {
   "imports": {
-    "@tonic-ui/react": "https://cdn.jsdelivr.net/npm/@tonic-ui/react@3.0.0-alpha.3/dist/standalone/index.min.js",
+    "@tonic-ui/react": "https://cdn.jsdelivr.net/npm/@tonic-ui/react@3.0.0-alpha.4/dist/standalone/index.min.js",
     "react": "https://cdn.jsdelivr.net/npm/react@19.2.7/+esm",
     "react/jsx-runtime": "https://cdn.jsdelivr.net/npm/react@19.2.7/jsx-runtime/+esm",
     "react-dom": "https://cdn.jsdelivr.net/npm/react-dom@19.2.7/+esm",
@@ -193,7 +192,7 @@ The same artifact, with every peer also on jsDelivr.
 </script>
 ```
 
-**Measured:** 25 requests · 209.7 KiB transferred · 718.1 KiB decompressed · one React instance.
+**Measured:** 25 requests · 187.8 KiB transferred · 719.2 KiB decompressed · one React instance.
 
 **Import map:** the artifact as the entry key, the same eight peer keys on jsDelivr, and 20 aliases that pin
 the peer URLs the graph emits — 29 entries for this release.
@@ -215,7 +214,7 @@ files.
     "react": "https://your-origin.example/react.js",
     "react/jsx-runtime": "https://your-origin.example/react.js",
     "react-dom": "https://your-origin.example/react-dom.js",
-    "react-dom/client": "https://your-origin.example/react.js",
+    "react-dom/client": "https://your-origin.example/react-dom.js",
     "@emotion/react": "https://your-origin.example/emotion-react.js",
     "@emotion/react/jsx-runtime": "https://your-origin.example/emotion-react.js",
     "@emotion/styled/base": "https://your-origin.example/emotion-styled-base.js",
@@ -225,11 +224,11 @@ files.
 </script>
 ```
 
-**Measured:** 7 requests · 172.3 KiB transferred · 705.1 KiB decompressed · one React instance.
+**Measured:** 7 requests · 173.7 KiB transferred · 708.7 KiB decompressed · one React instance.
 
 **Import map:** the artifact as the entry, React and React DOM as two bundles, and four Emotion
-specifiers served by two Emotion bundles (the React family is shared, so `react/jsx-runtime` and
-`react-dom/client` reuse `react.js`).
+specifiers served by two Emotion bundles. `react/jsx-runtime` uses `react.js`, and
+`react-dom/client` uses `react-dom.js`.
 
 **Pick it** when the library should live under your own cache, allow list, and CSP.
 **Watch out:** you build and deploy five files yourself — the artifact, `react.js`,
@@ -245,7 +244,7 @@ resolve at build time, so no import map is involved and no separate CDN runtime 
 <script type="module" src="./assets/app-bundled-B69I4X1_.js"></script>
 ```
 
-**Measured:** 1 request · 83.8 KiB transferred · 345.8 KiB decompressed · one React instance.
+**Measured:** 1 request · 85.6 KiB transferred · 352.1 KiB decompressed · one React instance.
 
 | Bundled dependency | Source |
 | :--- | :--- |
