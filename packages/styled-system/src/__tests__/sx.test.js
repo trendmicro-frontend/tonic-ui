@@ -1,3 +1,4 @@
+import { createBreakpoints, createContainerQueries } from '@tonic-ui/utils/internal';
 import { sx } from '@tonic-ui/styled-system/src';
 
 const defaultTheme = {
@@ -8,13 +9,10 @@ const defaultTheme = {
     4: '.25rem solid',
     5: '.3125rem solid',
   },
-  breakpoints: [
-    '320px',
-    '640px',
-    '1024px',
-    '1280px',
-    '1680px',
-  ],
+  breakpoints: createBreakpoints({
+    values: { sm: 40, md: 48, lg: 64, xl: 80, '2xl': 96 },
+    unit: 'rem',
+  }),
   colors: {
     transparent: 'transparent',
     current: 'currentColor',
@@ -288,16 +286,6 @@ test('should pass', () => {
       '--tonic-borders-3': '.1875rem solid',
       '--tonic-borders-4': '.25rem solid',
       '--tonic-borders-5': '.3125rem solid',
-      '--tonic-breakpoints-0': '320px',
-      '--tonic-breakpoints-1': '640px',
-      '--tonic-breakpoints-2': '1024px',
-      '--tonic-breakpoints-3': '1280px',
-      '--tonic-breakpoints-4': '1680px',
-      '--tonic-breakpoints-sm': '320px',
-      '--tonic-breakpoints-md': '640px',
-      '--tonic-breakpoints-lg': '1024px',
-      '--tonic-breakpoints-xl': '1280px',
-      '--tonic-breakpoints-2xl': '1680px',
       '--tonic-colors-transparent': 'transparent',
       '--tonic-colors-current': 'currentColor',
       '--tonic-colors-red_100': '#6e0002',
@@ -590,7 +578,215 @@ test('should pass', () => {
   });
 });
 
+it('keeps authored container rule order and merges matching rules in sx composition', () => {
+  const wide = '@container sidebar (width >= 48rem)';
+  const narrow = '@container sidebar (width >= 40rem)';
+  const base = { [wide]: { width: '50%', color: 'red' }, [narrow]: { width: '75%' } };
+
+  expect(sx(base)({})).toEqual(base);
+  expect(Object.keys(sx(base)({}))).toEqual([wide, narrow]);
+  expect(sx([base, { [wide]: { width: '25%' } }])({})).toEqual({
+    [wide]: { width: '25%', color: 'red' },
+    [narrow]: { width: '75%' },
+  });
+});
+
+describe('responsive values', () => {
+  const breakpoints = createBreakpoints({
+    values: { sm: 40, md: 48, lg: 64, xl: 80, '2xl': 96 },
+    unit: 'rem',
+  });
+  const theme = { breakpoints };
+
+  it.each([
+    [{ width: [] }, 'width'],
+    [{ width: ['100%', '50%'] }, 'width'],
+    [{ width: () => ['100%', '50%'] }, 'width'],
+    [{ customProperty: ['a', 'b'] }, 'customProperty'],
+    [{ '&:hover': [null, { color: 'red' }] }, '&:hover'],
+    [{ _hover: [null, { color: 'red' }] }, '_hover'],
+    [{ _hover: () => [null, { color: 'red' }] }, '_hover'],
+    [{ '&:hover': { width: ['100%', '50%'] } }, 'width'],
+    [{ _hover: { width: ['100%', '50%'] } }, 'width'],
+    [{ _has: { '.child': ['red', 'blue'] } }, '&:has(.child)'],
+    [{ [breakpoints.gte('sm')]: { width: ['100%', '50%'] } }, 'width'],
+    [[{ color: 'red' }, { width: ['100%', '50%'] }], 'width'],
+  ])('rejects array property values in %p', (value, property) => {
+    const resolve = () => sx(value)({ theme });
+    expect(resolve).toThrow(TypeError);
+    expect(resolve).toThrow(`Array values are not supported for sx property "${property}". Use named breakpoint maps or explicit queries instead.`);
+  });
+
+  it('rejects property arrays even without a theme', () => {
+    expect(() => sx({ width: ['100%', '50%'] })({})).toThrow(TypeError);
+  });
+
+  it('omits nullish declarations while retaining explicit media rules', () => {
+    const query = breakpoints.gte('sm');
+    expect(sx({ color: null, width: undefined, [query]: { color: 'red' } })({ theme })).toEqual({
+      [query]: { color: 'red' },
+    });
+  });
+
+  it('accepts explicit media keys using a custom breakpoint unit', () => {
+    const customBreakpoints = createBreakpoints({
+      values: { sm: 40, md: 52, lg: 64 },
+      unit: 'em',
+    });
+
+    expect(sx({
+      width: '100%',
+      [customBreakpoints.gte('sm')]: { width: '50%' },
+      [customBreakpoints.gte('md')]: { width: '25%' },
+    })({ theme: { breakpoints: customBreakpoints } })).toEqual({
+      width: '100%',
+      '@media (width >= 40em)': { width: '50%' },
+      '@media (width >= 52em)': { width: '25%' },
+    });
+  });
+
+  it('accepts computed nested media keys from every helper', () => {
+    const style = sx({
+      [breakpoints.gte('sm')]: { color: 'red' },
+      [breakpoints.lt('sm')]: { color: 'blue' },
+      [breakpoints.between('sm', 'lg')]: { color: 'green' },
+      [breakpoints.only('md')]: { color: 'black' },
+    })({ theme });
+
+    expect(style).toEqual({
+      '@media (width >= 40rem)': { color: 'red' },
+      '@media (width < 40rem)': { color: 'blue' },
+      '@media (40rem <= width < 64rem)': { color: 'green' },
+      '@media (48rem <= width < 64rem)': { color: 'black' },
+    });
+  });
+
+  it.each([
+    [undefined, '50%', '50%'],
+    ['75%', '75%', '50%'],
+  ])('merges explicit queries in composition order (explicit width: %s)', (explicitWidth, widthFirst, explicitFirst) => {
+    const query = breakpoints.gte('sm');
+    const widthRule = Object.freeze({ width: '50%' });
+    const explicitRule = Object.freeze({
+      color: 'red',
+      ...(explicitWidth === undefined ? {} : { width: explicitWidth }),
+    });
+
+    expect(sx([{ [query]: widthRule }, { [query]: explicitRule }])({ theme })).toEqual({
+      [query]: { width: widthFirst, color: 'red' },
+    });
+    expect(sx([{ [query]: explicitRule }, { [query]: widthRule }])({ theme })).toEqual({
+      [query]: { width: explicitFirst, color: 'red' },
+    });
+    expect(widthRule).toEqual({ width: '50%' });
+    expect(explicitRule).toEqual({
+      color: 'red',
+      ...(explicitWidth === undefined ? {} : { width: explicitWidth }),
+    });
+  });
+
+  it('preserves authored order when declarations use aliases for the same property', () => {
+    const query = breakpoints.gte('sm');
+
+    expect(sx([{ [query]: { width: '50%' } }, { [query]: { w: '75%', width: '80%' } }])({ theme })).toEqual({
+      [query]: { width: '80%' },
+    });
+    expect(sx([{ [query]: { width: '75%', w: '80%' } }, { [query]: { width: '50%' } }])({ theme })).toEqual({
+      [query]: { width: '50%' },
+    });
+  });
+
+  it('merges nested declarations within the same explicit media rule', () => {
+    const query = breakpoints.gte('sm');
+    const hover = { '&:hover': { color: 'green' } };
+    const rule = { '&:hover': { color: 'red', backgroundColor: 'blue' } };
+
+    expect(sx([{ [query]: hover }, { [query]: rule }])({ theme })).toEqual({
+      [query]: { '&:hover': { color: 'red', backgroundColor: 'blue' } },
+    });
+    expect(sx([{ [query]: rule }, { [query]: hover }])({ theme })).toEqual({
+      [query]: { '&:hover': { color: 'green', backgroundColor: 'blue' } },
+    });
+  });
+
+  it('resolves callback-derived nested rules and forwards color mode', () => {
+    const query = breakpoints.gte('sm');
+    const colors = { text: { _light: 'black', _dark: 'white' } };
+    const style = sx({
+      [query]: currentTheme => ({
+        '&:hover': { color: () => 'text', width: currentTheme.breakpoints.values.md },
+      }),
+    })({ theme: { breakpoints, colors }, __colorMode: 'dark' });
+    expect(style).toEqual({ [query]: { '&:hover': { color: 'white', width: 48 } } });
+  });
+
+  it('emits a base declaration and a named media query', () => {
+    expect(sx({ width: { _: '100%', sm: '50%' } })({ theme })).toEqual({
+      width: '100%',
+      [theme.breakpoints.gte('sm')]: { width: '50%' },
+    });
+  });
+});
+
 describe('array composition', () => {
+  const breakpoints = createBreakpoints({ values: { sm: 0, md: 600, lg: 900 }, unit: 'px' });
+  const theme = { breakpoints };
+
+  it('merges explicit rules across composed items in their authored order', () => {
+    const sm = breakpoints.gte('sm');
+    const md = breakpoints.gte('md');
+    const result = sx([
+      { [md]: { color: 'red' } },
+      { [sm]: { width: '50%' }, [md]: { width: '100%' } },
+    ])({ theme });
+
+    expect(Object.keys(result)).toEqual([md, sm]);
+    expect(result[sm]).toEqual({ width: '50%' });
+    expect(result[md]).toEqual({ color: 'red', width: '100%' });
+  });
+
+  it.each([
+    ['@media (width >= 600px)', '@media (width >= 0px)'],
+    ['@container sidebar (width >= 600px)', '@container sidebar (width >= 0px)'],
+  ])('keeps the first position of a repeated query while merging declarations: %s', (wide, narrow) => {
+    const result = sx([
+      { [wide]: { width: '75%', color: 'red' } },
+      { [narrow]: { width: '50%' } },
+      { [wide]: { width: '100%' } },
+    ])({});
+    expect(Object.entries(result)).toEqual([
+      [wide, { width: '100%', color: 'red' }],
+      [narrow, { width: '50%' }],
+    ]);
+  });
+
+  it('keeps explicit media rules in their authored slots', () => {
+    const sm = breakpoints.gte('sm');
+    const md = breakpoints.gte('md');
+    const lg = breakpoints.gte('lg');
+    const result = sx([
+      { [md]: { color: 'red' } },
+      { [lg]: { width: '50%' } },
+      { [sm]: { width: '25%' } },
+    ])({ theme });
+
+    expect(Object.keys(result)).toEqual([md, lg, sm]);
+  });
+
+  it('composes nested arrays and theme functions, including a function returning an array', () => {
+    const colors = { primary: 'red', secondary: 'blue' };
+    const result = sx((currentTheme) => [
+      null,
+      { color: 'primary' },
+      [{ color: 'secondary' }, { [currentTheme.breakpoints.gte('sm')]: { color: 'primary' } }],
+    ])({ theme: { breakpoints, colors } });
+
+    expect(result).toEqual({
+      color: 'blue',
+      [breakpoints.gte('sm')]: { color: 'red' },
+    });
+  });
+
   // A later array item overrides an earlier one's individual declarations,
   // not the whole value at that key. For a flat property this was already
   // correct (a last-write-wins overwrite). For a NESTED rule (a
@@ -646,5 +842,251 @@ describe('array composition', () => {
       { '&:hover': { color: 'red' } },
     ])({});
     expect(scalarThenObject).toEqual({ '&:hover': { color: 'red' } });
+  });
+});
+
+describe('object-form responsive values', () => {
+  const breakpoints = createBreakpoints({
+    values: { sm: 320, md: 744, lg: 1440 },
+    unit: 'px',
+  });
+
+  const theme = {
+    colors: { 'red:50': '#f24c4f', 'blue:50': '#578aef', 'green:50': '#00a94f' },
+    breakpoints,
+  };
+
+  it('resolves a `{ _, sm, md, lg }` object into base value + per-breakpoint media queries', () => {
+    const style = sx({
+      color: { _: 'red:50', sm: 'blue:50', md: 'green:50' },
+    })({ theme });
+
+    expect(style).toEqual({
+      color: '#f24c4f', // red:50
+      '@media (width >= 320px)': { color: '#578aef' }, // blue:50
+      '@media (width >= 744px)': { color: '#00a94f' }, // green:50
+    });
+  });
+
+  it('treats `base` the same as `_` for the unconditional value', () => {
+    const style = sx({
+      color: { base: 'red:50', lg: 'blue:50' },
+    })({ theme });
+
+    expect(style).toEqual({
+      color: '#f24c4f', // red:50
+      '@media (width >= 1440px)': { color: '#578aef' }, // blue:50
+    });
+  });
+
+  it('supports a per-breakpoint value that is itself a function of theme', () => {
+    const style = sx({
+      color: { _: 'red:50', md: (t) => t.colors['blue:50'] },
+    })({ theme });
+
+    expect(style).toEqual({
+      color: '#f24c4f', // red:50
+      '@media (width >= 744px)': { color: '#578aef' }, // blue:50, function already returned the resolved hex
+    });
+  });
+
+  it('does not misidentify a nested-selector style object as a responsive object', () => {
+    // `&:hover`'s inner object has a `color` key -- not a `_`/`base`
+    // sentinel or a named breakpoint alias -- so it must pass through
+    // untouched for the normal nested-selector recursion to handle.
+    const style = sx({
+      '&:hover': { color: 'red:50' },
+    })({ theme });
+
+    expect(style).toEqual({
+      '&:hover': { color: '#f24c4f' }, // red:50, resolved by the nested-selector recursion
+    });
+  });
+
+  it('drops a nullish per-breakpoint value without emitting an empty rule', () => {
+    const style = sx({
+      color: { _: 'red:50', sm: undefined, md: 'green:50' },
+    })({ theme });
+
+    expect(style).toEqual({
+      color: '#f24c4f', // red:50
+      '@media (width >= 744px)': { color: '#00a94f' }, // green:50
+    });
+  });
+
+  it('emits media queries in ascending breakpoint order regardless of authoring key order', () => {
+    // Authored out of order (`lg` before `sm`) -- if emitted in this literal
+    // insertion order, a viewport >= 1440px would match BOTH queries and the
+    // `sm` rule (emitted last) would incorrectly win the cascade over `lg`.
+    const style = sx({
+      color: { lg: 'blue:50', sm: 'red:50' },
+    })({ theme });
+
+    const keys = Object.keys(style);
+    expect(keys).toEqual([
+      '@media (width >= 320px)', // sm
+      '@media (width >= 1440px)', // lg
+    ]);
+    expect(style).toEqual({
+      '@media (width >= 320px)': { color: '#f24c4f' }, // red:50
+      '@media (width >= 1440px)': { color: '#578aef' }, // blue:50
+    });
+  });
+
+  it('orders thresholds numerically across declarations and accepts zero and 2xl', () => {
+    const customTheme = {
+      ...theme,
+      breakpoints: createBreakpoints({
+        values: { sm: 10.125, md: 10.5, lg: 0, '2xl': 20 },
+        unit: 'em',
+      }),
+    };
+    const style = sx({
+      width: { md: '30%', sm: '20%', lg: '0%', xs: '10%', base: '100%' },
+      height: { '2xl': '80%', sm: '40%' },
+    })({ theme: customTheme });
+    expect(Object.keys(style)).toEqual([
+      'width',
+      '@media (width >= 0em)',
+      '@media (width >= 10.125em)',
+      '@media (width >= 10.5em)',
+      '@media (width >= 20em)',
+    ]);
+    expect(style).toEqual({
+      width: '100%',
+      '@media (width >= 0em)': { width: '0%' },
+      '@media (width >= 10.125em)': { width: '20%', height: '40%' },
+      '@media (width >= 10.5em)': { width: '30%' },
+      '@media (width >= 20em)': { height: '80%' },
+    });
+  });
+
+  it('merges breakpoints with equal widths without dropping later queries', () => {
+    const equalTheme = {
+      ...theme,
+      breakpoints: createBreakpoints({ values: { sm: 10, md: 10, lg: 20 }, unit: 'em' }),
+    };
+    const style = sx({ width: { lg: '40%', sm: '20%', md: '30%' } })({ theme: equalTheme });
+    expect(Object.keys(style)).toEqual(['@media (width >= 10em)', '@media (width >= 20em)']);
+    expect(style).toEqual({
+      '@media (width >= 10em)': { width: '30%' },
+      '@media (width >= 20em)': { width: '40%' },
+    });
+  });
+
+  it('ignores obsolete and unconfigured names, including when there is no theme', () => {
+    expect(sx({ width: { xs: '10px' }, height: { _: '20px', lg: '30px' } })({})).toEqual({
+      height: '20px',
+    });
+    const emptyTheme = { ...theme, breakpoints: createBreakpoints({ values: {} }) };
+    expect(sx({ width: { xs: '10px', sm: '20px' } })({ theme: emptyTheme })).toEqual({});
+  });
+
+  it('resolves callbacks in declarations, maps and nested rules without mutating input', () => {
+    const values = Object.freeze({ _: () => 'red:50', sm: t => t.colors['blue:50'] });
+    const input = Object.freeze({
+      color: () => values,
+      '&:hover': Object.freeze({ color: { base: 'green:50', md: () => 'red:50' } }),
+    });
+    expect(sx(input)({ theme })).toEqual({
+      color: '#f24c4f',
+      '@media (width >= 320px)': { color: '#578aef' },
+      '&:hover': {
+        color: '#00a94f',
+        '@media (width >= 744px)': { color: '#f24c4f' },
+      },
+    });
+    expect(input.color()).toBe(values);
+  });
+
+  it('resolves callbacks expanded by functional pseudo selectors', () => {
+    expect(sx({ _has: { '.child': t => ({ color: t.colors['red:50'] }) } })({ theme })).toEqual({
+      '&:has(.child)': { color: '#f24c4f' },
+    });
+  });
+
+  it('preserves explicit rule bodies, selector order and dark token resolution', () => {
+    const modeTheme = { ...theme, colors: { dynamic: { _light: 'black', _dark: 'white' } } };
+    const style = sx({
+      '@container sidebar (width >= 20rem)': { display: 'grid', color: 'dynamic' },
+      '@media (prefers-reduced-motion)': { display: 'block' },
+      '& svg': { color: 'dynamic' },
+      containerType: 'inline-size',
+      containerName: 'sidebar',
+    })({ theme: modeTheme, __colorMode: 'dark' });
+    expect(Object.keys(style)).toEqual([
+      '@container sidebar (width >= 20rem)',
+      '@media (prefers-reduced-motion)',
+      '& svg',
+      'containerType',
+      'containerName',
+    ]);
+    expect(style).toEqual({
+      '@container sidebar (width >= 20rem)': { display: 'grid', color: 'white' },
+      '@media (prefers-reduced-motion)': { display: 'block' },
+      '& svg': { color: 'white' },
+      containerType: 'inline-size',
+      containerName: 'sidebar',
+    });
+  });
+
+  it('resolves container helper keys in whole-style and nested theme callbacks', () => {
+    const queryTheme = { ...theme, containerQueries: createContainerQueries(breakpoints) };
+    const sidebar = queryTheme.containerQueries('sidebar');
+    const style = sx(t => ({
+      containerType: 'inline-size',
+      containerName: 'sidebar',
+      [t.containerQueries('sidebar').gte('18.75px')]: {
+        display: 'grid',
+        '&:hover': { color: 'red:50' },
+      },
+      [sidebar.between('20px', '40px')]: { width: '50%' },
+    }))({ theme: queryTheme });
+    expect(style).toEqual({
+      containerType: 'inline-size',
+      containerName: 'sidebar',
+      '@container sidebar (width >= 18.75px)': {
+        display: 'grid',
+        '&:hover': { color: '#f24c4f' },
+      },
+      '@container sidebar (20px <= width < 40px)': { width: '50%' },
+    });
+  });
+
+  it('retains explicit query order when a query was first generated implicitly', () => {
+    const sm = breakpoints.gte('sm');
+    const md = breakpoints.gte('md');
+    const container = '@container sidebar (width >= 20rem)';
+    const style = sx([
+      { width: { md: '80%', sm: '40%' } },
+      { [container]: { display: 'grid' } },
+      { [sm]: { width: '50%', color: 'red' } },
+    ])({ theme });
+    expect(Object.keys(style)).toEqual([container, sm, md]);
+    expect(style[sm]).toEqual({ width: '50%', color: 'red' });
+    expect(style[md]).toEqual({ width: '80%' });
+  });
+
+  it('merges implicit and explicit rules in either author order, including aliases', () => {
+    const media = breakpoints.gte('sm');
+    const explicit = { [media]: { width: '50%', color: 'red' } };
+    const implicit = { w: { sm: '75%' } };
+    expect(sx([explicit, implicit])({ theme })[media]).toEqual({ width: '75%', color: 'red' });
+    expect(sx([implicit, explicit])({ theme })[media]).toEqual({ width: '50%', color: 'red' });
+  });
+
+  it('rejects property arrays in direct, callback, nested, pseudo and map forms', () => {
+    const invalid = [
+      [{ width: ['100%', '50%'] }, /width/],
+      [{ width: () => ['100%', '50%'] }, /width/],
+      [{ '&:hover': { width: ['100%', '50%'] } }, /width/],
+      [{ _hover: [{ color: 'red' }] }, /_hover/],
+      [{ _has: { '.child': () => [{ color: 'red' }] } }, /has/],
+      [{ width: { sm: ['50%'] } }, /width/],
+      [{ width: { base: () => ['100%'] } }, /width/],
+    ];
+    for (const [input, property] of invalid) {
+      expect(() => sx(input)({ theme })).toThrow(property);
+    }
   });
 });

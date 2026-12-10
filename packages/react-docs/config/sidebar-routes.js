@@ -1,5 +1,4 @@
 import {
-  Tag,
   Text,
   Tooltip,
 } from '@tonic-ui/react';
@@ -54,6 +53,20 @@ export const routes = [
       {
         title: 'Icons',
         path: 'icons',
+        render: () => (
+          <LinkIcon />
+        ),
+      },
+      {
+        title: 'Media queries',
+        path: 'theme/media-queries',
+        render: () => (
+          <LinkIcon />
+        ),
+      },
+      {
+        title: 'Container queries',
+        path: 'theme/container-queries',
         render: () => (
           <LinkIcon />
         ),
@@ -130,29 +143,14 @@ export const routes = [
     icon: (props) => (
       <MigrateSuccessIcon size="4x" {...props} />
     ),
-    render: () => (
-      <Tag variant="outline" borderColor="yellow:50" color="yellow:50" size="sm">
-        NEW
-      </Tag>
-    ),
     routes: [
       {
         title: 'Migrating color tokens from v2 to v3',
         path: 'migrations/migrating-color-tokens-from-v2-to-v3',
-        render: () => (
-          <Tag variant="outline" borderColor="yellow:50" color="yellow:50" size="sm">
-            NEW
-          </Tag>
-        ),
       },
       {
         title: 'Migrating from v2 to v3',
         path: 'migrations/migrating-from-v2-to-v3',
-        render: () => (
-          <Tag variant="outline" borderColor="yellow:50" color="yellow:50" size="sm">
-            NEW
-          </Tag>
-        ),
       },
       { title: 'Migrating from v1 to v2', path: 'migrations/migrating-from-v1-to-v2' },
       { title: 'Migrating from v0 to v1', path: 'migrations/migrating-from-v0-to-v1' },
@@ -411,17 +409,6 @@ export const routes = [
       },
       { title: 'NAVIGATION', heading: true },
       {
-        title: 'Link',
-        path: 'components/link',
-        render: () => {
-          return (
-            <Tooltip label={<Text>tag: a</Text>}>
-              <CodeIcon cursor="default" />
-            </Tooltip>
-          );
-        },
-      },
-      {
         title: 'ButtonLink',
         path: 'components/button-link',
         render: () => {
@@ -432,11 +419,44 @@ export const routes = [
           );
         },
       },
+      {
+        title: 'ExternalLink',
+        path: 'components/external-link',
+        render: () => {
+          return (
+            <Tooltip label={<Text>tag: a</Text>}>
+              <CodeIcon cursor="default" />
+            </Tooltip>
+          );
+        },
+      },
+      {
+        title: 'InternalLink',
+        path: 'components/internal-link',
+        render: () => {
+          return (
+            <Tooltip label={<Text>tag: a</Text>}>
+              <CodeIcon cursor="default" />
+            </Tooltip>
+          );
+        },
+      },
+      {
+        title: 'Link',
+        path: 'components/link',
+        render: () => {
+          return (
+            <Tooltip label={<Text>tag: a</Text>}>
+              <CodeIcon cursor="default" />
+            </Tooltip>
+          );
+        },
+      },
       { title: 'Menu', path: 'components/menu' },
       { title: 'Pagination', path: 'components/pagination' },
-      { title: 'usePagination', path: 'components/pagination/usePagination' },
       { title: 'Tabs', path: 'components/tabs' },
       { title: 'Tree', path: 'components/tree' },
+      { title: 'usePagination', path: 'components/pagination/usePagination' },
 
       { title: 'TRANSITIONS', heading: true },
       { title: 'Transitions', path: 'components/transitions' },
@@ -567,28 +587,25 @@ export const routes = [
     icon: (props) => (
       <ColorIcon size="4x" {...props} />
     ),
-    render: () => (
-      <Tag variant="outline" borderColor="yellow:50" color="yellow:50" size="sm">
-        NEW
-      </Tag>
-    ),
     routes: [
       { title: 'Getting started', path: 'theme' },
+      { title: 'Media queries', path: 'theme/media-queries' },
+      { title: 'Container queries', path: 'theme/container-queries' },
 
       { title: 'DESIGN TOKENS', heading: true },
-      { title: 'borders', path: 'theme/borders' },
-      { title: 'breakpoints', path: 'theme/breakpoints' },
-      { title: 'colors', path: 'theme/colors' },
-      { title: 'fonts', path: 'theme/fonts' },
-      { title: 'fontSizes', path: 'theme/fontSizes' },
-      { title: 'fontWeights', path: 'theme/fontWeights' },
-      { title: 'lineHeights', path: 'theme/lineHeights' },
-      { title: 'outlines', path: 'theme/outlines' },
-      { title: 'radii', path: 'theme/radii' },
-      { title: 'shadows', path: 'theme/shadows' },
-      { title: 'sizes', path: 'theme/sizes' },
-      { title: 'space', path: 'theme/space' },
-      { title: 'zIndices', path: 'theme/zIndices' },
+      { title: 'borders', path: 'theme/design-tokens/borders' },
+      { title: 'breakpoints', path: 'theme/design-tokens/breakpoints' },
+      { title: 'colors', path: 'theme/design-tokens/colors' },
+      { title: 'fonts', path: 'theme/design-tokens/fonts' },
+      { title: 'fontSizes', path: 'theme/design-tokens/fontSizes' },
+      { title: 'fontWeights', path: 'theme/design-tokens/fontWeights' },
+      { title: 'lineHeights', path: 'theme/design-tokens/lineHeights' },
+      { title: 'outlines', path: 'theme/design-tokens/outlines' },
+      { title: 'radii', path: 'theme/design-tokens/radii' },
+      { title: 'shadows', path: 'theme/design-tokens/shadows' },
+      { title: 'sizes', path: 'theme/design-tokens/sizes' },
+      { title: 'space', path: 'theme/design-tokens/space' },
+      { title: 'zIndices', path: 'theme/design-tokens/zIndices' },
     ],
   },
   {

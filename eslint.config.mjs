@@ -16,10 +16,13 @@ export default defineConfig([
     },
   },
   {
+    files: ['examples/cdn-with-local-fallback/test/e2e/**/*.mjs'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
     ignores: [
-      '**/.next',
+      '**/.e2e',
       '**/build',
-      '**/build-*',
       '**/coverage',
       '**/dist',
       '**/node_modules',

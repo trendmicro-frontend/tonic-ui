@@ -62,13 +62,30 @@ jobs:
           yarn up
           yarn install
 
-      - name: Build & Test
+      - name: Build and lint
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run: |
+          set -euo pipefail
           yarn build
           yarn lint
-          yarn test
+
+      - name: Test scripts
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn test:scripts
+
+      - name: Test workspaces
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn test
+
+      - name: Validate AI tooling
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          VALIDATION_BRANCH: ${{ github.ref_name }}
+          VALIDATION_MCP: '1'
+        run: yarn validate-ai-tooling
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4

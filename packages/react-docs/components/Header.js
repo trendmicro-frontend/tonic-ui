@@ -10,12 +10,15 @@ import {
   MenuList,
   MenuItem,
   MenuDivider,
+  SearchInput,
   Space,
   Tag,
   Text,
   useColorMode,
   usePortalManager,
+  useTheme,
 } from '@tonic-ui/react';
+import { useMediaQuery } from '@tonic-ui/react-hooks';
 import {
   MenuIcon,
   MoonIcon,
@@ -29,8 +32,8 @@ import CodeSandboxIcon from '../icons/CodeSandboxIcon';
 import GitHubIcon from '../icons/GitHubIcon';
 import { open as openInCodeSandbox } from '../sandbox/codesandbox';
 import persistColorMode from '../utils/persist-color-mode';
-import SearchButton from './SearchButton';
-import InstantSearchModal from './InstantSearchModal';
+import SearchModal from './SearchModal';
+import { useSearchQuery } from './SearchQueryProvider';
 
 const BASE_PATH = ensureString(process.env.TONIC_UI_REACT_DOCS_BASE_PATH);
 
@@ -69,6 +72,10 @@ const Header = forwardRef((
   const [colorMode, toggleColorMode] = useColorMode();
   const portal = usePortalManager();
   const track = useTrack();
+  const { query: activeSearchQuery, setQuery: setSearchQuery } = useSearchQuery();
+  const theme = useTheme();
+  // The narrow layout only has room for the search icon.
+  const isSearchCompact = useMediaQuery(theme.breakpoints.lt('md').replace(/^@media\s*/, ''));
 
   const version = (() => {
     if (TONIC_UI_REACT_DOCS_VERSION) {
@@ -82,7 +89,7 @@ const Header = forwardRef((
 
   const isPrerelease = TONIC_UI_PRERELEASE_LABELS.includes(version);
 
-  const openInstantSearchModal = useCallback(() => {
+  const openSearchModal = useCallback(() => {
     portal((close) => {
       const onClose = () => {
         track('InstantSearch', 'close_instant_search_modal');
@@ -92,7 +99,7 @@ const Header = forwardRef((
       };
 
       return (
-        <InstantSearchModal onClose={onClose} />
+        <SearchModal onClose={onClose} />
       );
     });
   }, [portal, track]);
@@ -138,7 +145,7 @@ const Header = forwardRef((
         <Box>
           <Box
             display={{
-              sm: 'block',
+              _: 'block',
               lg: 'none',
             }}
           >
@@ -154,7 +161,7 @@ const Header = forwardRef((
           </Box>
           <Box
             display={{
-              sm: 'none',
+              _: 'none',
               lg: 'block',
             }}
           >
@@ -211,12 +218,40 @@ const Header = forwardRef((
           columnGap="4x"
           px="4x"
         >
-          <SearchButton
-            data-track="InstantSearch|open_instant_search_modal"
-            onClick={openInstantSearchModal}
+          <Box
+            flex="none"
+            width={{
+              _: 56,
+              sm: activeSearchQuery ? 96 : 56,
+              md: 200,
+              xl: 240,
+            }}
           >
-            Search...
-          </SearchButton>
+            <SearchInput
+              data-track="Search|open_search_modal"
+              placeholder={isSearchCompact ? '' : 'Search...'}
+              size="md"
+              slotProps={{ input: { minWidth: 0 } }}
+              startAdornment={isSearchCompact && activeSearchQuery ? null : undefined}
+              value={activeSearchQuery}
+              onChange={(event) => {
+                setSearchQuery(event.target.value);
+              }}
+              onClearInput={() => {
+                setSearchQuery('');
+              }}
+              onClick={(event) => {
+                // The built-in clear button handles its own click; it must not
+                // open the dialog. The input stays editable so `isClearable`
+                // can render that button.
+                if (event.target.closest('button')) {
+                  return;
+                }
+
+                openSearchModal();
+              }}
+            />
+          </Box>
           <Box
             display="flex"
             flex="none"

@@ -16,9 +16,9 @@ git clone https://github.com/<your_github_username>/tonic-ui.git
 cd tonic-ui
 ```
 
-3. Install all dependencies and packages:
+3. With Node.js 24 and a Corepack-backed `yarn` command, install dependencies using the repository's pinned Yarn 4 release:
 ```bash
-yarn
+yarn install --immutable
 ```
 
 4. Build the source code:
@@ -42,6 +42,64 @@ yarn build
 ```
 
 This will reload the site with the new changes.
+
+## JSX styling lint
+
+Tonic UI still supports flat style props and named breakpoint maps. The
+`no-flat-style-props` rule is an `sx`-first policy for the React browser
+fixtures, not a ban on the flat style API. It checks bindings to known Tonic
+UI components and statically named keys in literal JSX spreads, not wrappers
+or unknown spread values.
+
+The `runtime-safety` preset checks React source for declaration arrays inside
+`sx`/`__sx` and for `composeSx(...)` spread into JSX props. Use explicit media or
+container queries for responsive declarations. For example, replace
+`sx={{ width: ['100%', '50%'] }}` with an array of whole styles. When the JSX
+spans multiple lines, put each prop and each entry of a multiline style array
+on its own line. Keep short, single-line JSX compact.
+
+```jsx
+<Box
+  sx={[
+    { width: '100%' },
+    { '@media (width >= 40rem)': { width: '50%' } },
+  ]}
+/>
+```
+
+The `sx-formatting` preset warns when a multiline array literal passed directly
+to `sx` or `__sx` on a Tonic UI component does not use this layout. Run
+`eslint --fix` to apply the whitespace changes. Single-line arrays are unchanged.
+
+The `inline-style` and `raw-html` presets are each opt-in and retain their
+existing scope in the browser fixtures.
+
+After changing styled-system props or component exports, build the affected
+styled-system dependencies, then run
+`yarn workspace @tonic-ui/eslint-plugin generate:rule-data`. The workspace build
+checks the committed data without rewriting it.
+
+## Tests and validation
+
+Use Node.js 24 and the repository's pinned Yarn release. After building the
+public packages, run:
+
+```bash
+yarn lint
+yarn test
+yarn test:scripts
+yarn validate-ai-tooling
+```
+
+`yarn test` runs workspace tests. `yarn test:scripts` runs script Node.js and
+shell tests. Node.js uses its default test reporter. Pass Node.js test runner
+options after `yarn test:scripts`. Run `yarn test:e2e` for browser integrations.
+
+The root lint configuration checks shared test infrastructure and the example
+browser suite. Workspace tests use their package's lint configuration.
+
+Plugin version review and CI failure comments are available for pull requests
+from the same repository. Fork pull requests do not receive those reports.
 
 ## Submitting Changes
 
@@ -107,8 +165,8 @@ The changeset file should include the packages being released in the YAML front 
 [AGENTS.md](AGENTS.md) contains the persistent policies and the task-to-skill index.
 Task-specific workflows follow the [Agent Skills standard](https://agentskills.io/specification).
 
-- Edit repository skills in `skills/internal/<name>/` and app-facing skills in
-  `skills/external/<name>/`. Native discovery directories are adapters, not copies.
+- Edit contributor skills in `internal/skills/<name>/` and application skills in
+  `plugins/<name>/skills/<name>/`. Native discovery directories are adapters, not copies.
 - Keep supporting files inside the same skill directory: `references/`, `scripts/`,
   `assets/`, or existing `evals/`.
 - Use standard `name` and `description` frontmatter. Match `name` to the directory,
@@ -121,29 +179,37 @@ Task-specific workflows follow the [Agent Skills standard](https://agentskills.i
 - Keep mandatory policies in the root `AGENTS.md`, not only in optional skills.
   Do not add policy copies in tool-specific context files.
 
-For a new internal skill, create the shared directory and update the task index.
-Add matching discovery adapters as relative symlinks from the repository root:
+For a new contributor skill, update the task index and contributor skill validator,
+then add matching discovery adapters as relative symlinks from the repository root:
 
 ```bash
-ln -s ../../skills/internal/<name> .claude/skills/<name>
-ln -s ../../skills/internal/<name> .agents/skills/<name>
+ln -s ../../internal/skills/<name> .claude/skills/<name>
+ln -s ../../internal/skills/<name> .agents/skills/<name>
 ```
 
-External skills are plugin-only: do not add them to either native adapter directory.
+Application skills are plugin-only: do not add them to either native adapter directory.
 
 Use a checkout that preserves symlinks; do not replace links with independently
 edited copies. Verify frontmatter, resource links, symlink targets, and actual skill
 loading after changes. If `skills-ref` is already installed, use
 `skills-ref validate <skill-directory>` without installing new dependencies.
 
-Current installation, native discovery, task boundaries, and verification commands
-are in [the skills catalog](skills/README.md). The
-[shared agent skills migration plan](docs/plans/2026-10-06-shared-agent-skills-migration.md)
-records the earlier `.agents/skills` migration, not the current physical source.
+Find contributor workflows and native discovery in the
+[contributor skills catalog](internal/skills/README.md). For application-facing
+plugins and installation, see the [plugin marketplace](plugins/README.md).
+For validation and maintenance, see the [maintenance guide](scripts/README.md).
+Both marketplace catalogs point to the three independent plugin directories;
+each plugin manifest lists its own skill. Contributor workflows are never
+bundled for consuming apps.
 
-Marketplace catalogs point only at `skills/external`; its shared
-`.claude-plugin/plugin.json` explicitly lists the three external skill directories.
-Internal workflows are never bundled for consuming apps.
+Token maintenance and classified relation reports are checkout-only contributor workflows;
+consumer token lookup remains in the independent `tonic-ui-tokens` plugin. See the
+[token relations report guide](scripts/README.md#token-relations-report). Report
+generation is read-only and does not authorize capture, review or publication.
+
+Do not add internal repository, intranet, Wiki, Confluence, or private Figma
+locations to AI-tooling resources or active documentation. Use local evidence or
+an operator-supplied authorized source instead; retain public Tonic UI links.
 
 ## Conventional Commits
 
@@ -165,7 +231,7 @@ The commit contains the following structural elements:
 1. **fix:** a commit of the type `fix` patches a bug in your codebase (this correlates with `PATCH` in Semantic Versioning).
 2. **feat:** a commit of the type `feat` introduces a new feature to the codebase (this correlates with `MINOR` in Semantic Versioning).
 3. **BREAKING CHANGE:** a commit that has a footer `BREAKING CHANGE:`, or appends a `!` after the type/scope, introduces a breaking API change (correlating with `MAJOR` in Semantic Versioning). A BREAKING CHANGE can be part of commits of any type.
-4. *Types* other than `fix:` and `feat:` are allowed, for example [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional) recommends `build:`, `chore:`, `ci:`, `docs:`, `feat:`, `fix:`, `perf:`, `refactor:`, `revert:`, `style:`, and `test:`.
+4. *Types* other than `fix:` and `feat:` are allowed, for example [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/main/%40commitlint/config-conventional) recommends `build:`, `chore:`, `ci:`, `docs:`, `feat:`, `fix:`, `perf:`, `refactor:`, `revert:`, `style:`, and `test:`.
 5. *Footers* other than `BREAKING CHANGE: <description>` may be provided and follow a convention similar to git trailer format.
 
 Additional types are not mandated by the Conventional Commits specification, and have no implicit effect in Semantic Versioning (unless they include a BREAKING CHANGE). A scope may be provided to a commit’s type, to provide additional contextual information and is contained within parenthesis, e.g., `feat(parser): add ability to parse arrays`.

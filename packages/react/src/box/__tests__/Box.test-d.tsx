@@ -1,5 +1,48 @@
 import React, { createRef, useRef } from 'react';
-import { Box } from '@tonic-ui/react';
+import { Box, TonicProvider, useTheme } from '@tonic-ui/react';
+
+<Box
+  sx={({ breakpoints }) => {
+    // @ts-expect-error Box may render without a theme provider.
+    breakpoints.gte('sm');
+    if (breakpoints) {
+      // @ts-expect-error A nonzero numeric boundary must include a unit.
+      breakpoints.gte(300);
+      return { [breakpoints.gte('mobile')]: { display: 'block' } };
+    }
+    return { display: 'block' };
+  }}
+/>;
+
+function ContainerExample() {
+  const { containerQueries } = useTheme();
+  return (
+    <Box sx={{ containerType: 'inline-size', containerName: 'sidebar' }}>
+      <Box sx={{ [containerQueries('sidebar').gte('18.75rem')]: { display: 'flex' } }} />
+      <Box
+        sx={[
+          { display: 'block' },
+          (theme) => {
+            // @ts-expect-error JSX cannot infer a theme provider for this callback.
+            theme.containerQueries.gte('sm');
+            // @ts-expect-error The sx theme's optional query binding is readonly.
+            theme.containerQueries = theme.containerQueries; // eslint-disable-line no-self-assign -- Deliberate type-contract negative test.
+            if (theme.containerQueries) {
+              // @ts-expect-error Numeric boundaries need an explicit unit.
+              theme.containerQueries.gte(300);
+              // @ts-expect-error only accepts a name, not a number.
+              theme.containerQueries.only(0);
+              return { [theme.containerQueries.gte('mobile')]: { display: 'flex' } };
+            }
+            return {};
+          },
+        ]}
+      />
+    </Box>
+  );
+}
+
+<TonicProvider><ContainerExample /></TonicProvider>;
 
 // === Box ===
 <Box>Content</Box>;
@@ -29,6 +72,11 @@ import { Box } from '@tonic-ui/react';
 >
   Responsive box
 </Box>;
+
+// @ts-expect-error An sx declaration cannot use a responsive value array.
+<Box sx={{ width: ['100%', '50%'] }} />; // eslint-disable-line @tonic-ui/no-responsive-style-arrays -- Deliberate type-contract negative test.
+
+<Box sx={[{ width: '100%' }, { '@media (width >= 40rem)': { width: '50%' } }]} />;
 
 // Ref
 const boxRef = createRef<HTMLDivElement>();
@@ -175,3 +223,10 @@ function ListItem({ sx, ...rest }: React.ComponentProps<typeof Box>) {
     Footer
   </Box>
 </Box>;
+
+<Box
+  sx={({ breakpoints }) => [
+    { width: { _: '100%', md: '50%' } },
+    breakpoints && { [breakpoints.gte('md')]: { display: 'grid' } },
+  ]}
+/>;

@@ -8,6 +8,28 @@
 import { test, expect } from '@playwright/test';
 import { blockCdn } from './helpers.mjs';
 
+function captureInvalidHookErrors(page) {
+  const errors = [];
+  page.on('console', message => {
+    if (message.type() === 'error' && /invalid hook call/i.test(message.text())) {
+      errors.push(message.text());
+    }
+  });
+  page.on('pageerror', error => {
+    if (/invalid hook call/i.test(error.message)) {
+      errors.push(error.message);
+    }
+  });
+  return errors;
+}
+
+async function expectLocalBundleNotLoaded(page, group) {
+  const manifest = await (await page.request.get('/runtime-manifest.json')).json();
+  const localUrl = new URL(manifest.groups[group].local.imports[group], page.url()).href;
+  const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name));
+  expect(resources).not.toContain(localUrl);
+}
+
 test.describe('cdn-with-local-fallback', { tag: ['@example', '@cdn'] }, () => {
   // The @tonic-ui/react group's source may resolve to its local candidate when
   // the published tarball lacks the standalone artifact: the raw.esm.sh file
@@ -19,6 +41,36 @@ test.describe('cdn-with-local-fallback', { tag: ['@example', '@cdn'] }, () => {
     const manifest = await (await request.get('/runtime-manifest.json')).json();
     const url = manifest.groups['@tonic-ui/react'].cdn.imports['@tonic-ui/react'];
     return (await request.get(url)).ok();
+  }
+
+  test('shows a terminal startup error when the runtime manifest returns 404', async ({ page }) => {
+    let manifestRequests = 0;
+    await page.route('**/runtime-manifest.json', route => {
+      manifestRequests++;
+      return route.fulfill({ status: 404 });
+    });
+    await page.goto('/');
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.locator('#runtime-loading')).toBeHidden();
+    await expect(page.locator('body')).toHaveAttribute('data-stage', 'error');
+    await expect(page).toHaveURL(/\/$/);
+    expect(manifestRequests).toBe(1);
+  });
+
+  for (const [failed, other] of [['react', 'react-dom'], ['react-dom', 'react']]) {
+    test(`keeps CDN ${other} when only ${failed} falls back`, async ({ page }) => {
+      const hookErrors = captureInvalidHookErrors(page);
+      const cdnUrl = new RegExp(`https://(?:raw\\.)?esm\\.sh/${failed}@`);
+      await page.route(cdnUrl, route => route.abort());
+      await page.goto('/?__local=@tonic-ui/react');
+      await page.waitForURL(url => url.searchParams.get('__failed') === failed);
+      await expect(page.locator('body')).toHaveAttribute('data-stage', 'mounted');
+      await expect(page.locator('body')).toHaveAttribute(`data-${failed}`, 'local');
+      await expect(page.locator('body')).toHaveAttribute(`data-${other}`, 'cdn');
+      await expect(page.getByTestId('demo-box')).toHaveCSS('padding-top', '16px');
+      expect(hookErrors).toEqual([]);
+      await expectLocalBundleNotLoaded(page, other);
+    });
   }
 
   test('mounts from the local runtime when forced', async ({ page }) => {

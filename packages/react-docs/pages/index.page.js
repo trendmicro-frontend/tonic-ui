@@ -53,7 +53,7 @@ import {
 import { ensureString } from 'ensure-type';
 import NextLink from 'next/link';
 import { forwardRef, useCallback } from 'react';
-import InstantSearchModal from '../components/InstantSearchModal';
+import SearchModal from '../components/SearchModal';
 import SearchButton from '../components/SearchButton';
 import SkeletonBlock from '../components/SkeletonBlock';
 import useTrack from '../hooks/useTrack';
@@ -86,9 +86,9 @@ const DefaultPage = ({ onColorModeChange, ...props }) => {
       <DefaultPageHeader onColorModeChange={onColorModeChange} />
       <Box
         maxWidth={{
-          lg: '1024px',
-          xl: '1280px',
-          '2xl': '1680px',
+          md: '1024px',
+          lg: '1280px',
+          xl: '1680px',
         }}
         pt="20x"
         px="6x"
@@ -98,7 +98,7 @@ const DefaultPage = ({ onColorModeChange, ...props }) => {
           display="flex"
           flexDirection={{
             _: 'column',
-            xl: 'row', // 1024px
+            xl: 'row', // 80rem
           }}
           gap="8x"
           alignItems="center"
@@ -176,10 +176,8 @@ const DefaultPage = ({ onColorModeChange, ...props }) => {
           >
             <Grid
               templateColumns={{
-                sm: '1fr', // 320px
-                md: '1fr', // 640px
-                lg: '1fr', // 1024px
-                xl: '1fr 1fr', // 1280px
+                _: '1fr',
+                xl: '1fr 1fr', // 80rem
               }}
               gap="6x"
             >
@@ -370,7 +368,7 @@ const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
   }[colorMode];
   const track = useTrack();
 
-  const openInstantSearchModal = useCallback(() => {
+  const openSearchModal = useCallback(() => {
     portal((close) => {
       const onClose = () => {
         track('InstantSearch', 'close_instant_search_modal');
@@ -380,7 +378,7 @@ const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
       };
 
       return (
-        <InstantSearchModal onClose={onClose} />
+        <SearchModal onClose={onClose} />
       );
     });
   }, [portal, track]);
@@ -457,8 +455,8 @@ const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
           px="4x"
         >
           <SearchButton
-            data-track="Header|open_instant_search_modal"
-            onClick={openInstantSearchModal}
+            data-track="Header|open_search_modal"
+            onClick={openSearchModal}
           >
             Search...
           </SearchButton>

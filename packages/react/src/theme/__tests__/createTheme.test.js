@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box } from '@tonic-ui/react/src';
+import { Box, TonicProvider, useTheme } from '@tonic-ui/react/src';
 import { render } from '@tonic-ui/react/test-utils/render';
 import { TONIC_THEME } from '../constants';
 import createTheme from '../createTheme';
@@ -24,6 +24,105 @@ describe('createTheme', () => {
   it('should create a default theme', () => {
     const theme = createTheme();
     defaultThemeScales.forEach(scale => expect(theme).toHaveProperty(scale));
+  });
+
+  it('replaces breakpoint values and rebuilds helpers without mutating the original', () => {
+    const values = { xl: 80, sm: 0, md: 48 };
+    const original = createTheme({ breakpoints: { values, unit: 'em' } });
+    const extended = createTheme(original, { breakpoints: { values: { lg: 64, xl: 80 } } });
+    values.sm = 1;
+
+    expect(original.breakpoints.keys).toEqual(['sm', 'md', 'xl']);
+    expect(original.breakpoints.gte('sm')).toBe('@media (width >= 0em)');
+    expect(original.breakpoints.values.lg).toBeUndefined();
+    expect(extended.breakpoints.lt('lg')).toBe('@media (width < 64px)');
+    expect(extended.breakpoints.values.sm).toBeUndefined();
+  });
+
+  it('uses custom breakpoint names in queries and responsive props', () => {
+    const theme = createTheme({ breakpoints: { values: { desktop: 1200, tablet: 640, mobile: 0 } } });
+    const { breakpoints, containerQueries } = theme.toColorMode('light');
+    expect(breakpoints.keys).toEqual(['mobile', 'tablet', 'desktop']);
+    expect(breakpoints.only('tablet')).toBe('@media (640px <= width < 1200px)');
+    expect(containerQueries('sidebar').gte('tablet')).toBe('@container sidebar (width >= 640px)');
+    expect(() => breakpoints.gte('sm')).toThrow(RangeError);
+    expect(() => containerQueries.only('talbet')).toThrow(RangeError);
+
+    const { container } = render(
+      <TonicProvider theme={theme}>
+        <Box display={{ _: 'block', tablet: 'flex', sm: 'none' }} />
+      </TonicProvider>
+    );
+    expect(container.firstChild).toHaveStyleRule('display', 'block');
+    expect(container.firstChild).toHaveStyleRule('display', 'flex', { media: '(width >= 640px)' });
+    expect(container.firstChild).not.toHaveStyleRule('display', 'none', { media: '(width >= 40rem)' });
+  });
+
+  it('exposes immutable breakpoint widths across the base theme and color modes', () => {
+    const theme = createTheme();
+    for (const variant of [theme, theme.toColorMode('light'), theme.toColorMode('dark')]) {
+      expect(Reflect.set(variant, 'breakpoints', {})).toBe(false);
+      expect(Reflect.set(variant.breakpoints.values, 'md', 1)).toBe(false);
+      expect(Reflect.set(variant.breakpoints.keys, 0, 'xl')).toBe(false);
+      expect(variant.breakpoints.values.md).toBe(48);
+      expect(variant.breakpoints.gte('md')).toBe('@media (width >= 48rem)');
+    }
+    expect(theme.toColorMode('dark').get('breakpoints.values.md')).toBe(48);
+    expect(theme.toColorMode('light').get('breakpoints.values.md')).toBe(48);
+    const custom = createTheme(theme, { breakpoints: { values: { xs: 320, md: 1000 }, unit: 'px' } });
+    expect(custom.breakpoints.gte('md')).toBe('@media (width >= 1000px)');
+    expect(custom.breakpoints.gte('xs')).toBe('@media (width >= 320px)');
+    expect(custom.breakpoints.gte(0)).toBe('@media (width >= 0)');
+    expect(custom.containerQueries('sidebar').between(0, 'xs')).toBe('@container sidebar (0 <= width < 320px)');
+    expect(theme.breakpoints.gte('xs')).toBe('@media (width >= 0rem)');
+    expect(theme.breakpoints.gte('md')).toBe('@media (width >= 48rem)');
+  });
+
+  it('derives container helpers from each immutable breakpoint snapshot', () => {
+    const original = createTheme({ containerQueries: { gte: 'ignored' } });
+    const extended = createTheme(original, { breakpoints: { values: { sm: 30, md: 50 }, unit: 'rem' } });
+    for (const [theme, min, max] of [[original, 40, 48], [extended, 30, 50]]) {
+      for (const variant of [theme, theme.toColorMode('light'), theme.toColorMode('dark')]) {
+        expect(Reflect.set(variant.breakpoints.values, 'sm', 1)).toBe(false);
+        expect(variant.breakpoints.gte('sm')).toBe(`@media (width >= ${min}rem)`);
+        expect(variant.containerQueries.gte('sm')).toBe(`@container (width >= ${min}rem)`);
+        expect(variant.containerQueries('sidebar').gte('sm')).toBe(`@container sidebar (width >= ${min}rem)`);
+        expect(variant.containerQueries('sidebar').only('sm')).toBe(`@container sidebar (${min}rem <= width < ${max}rem)`);
+      }
+      expect(Object.keys(theme.cssVariables).filter(key => /^--tonic-(?:breakpoints|containerQueries)/.test(key))).toEqual([]);
+      expect(theme.cssVariables['--tonic-space-1x']).toBeDefined();
+    }
+
+    const px = createTheme(extended, { breakpoints: { values: { sm: 320 }, unit: 'px' } });
+    expect(px.containerQueries('sidebar').between('300px', 'sm')).toBe('@container sidebar (300px <= width < 320px)');
+  });
+
+  it('keeps empty breakpoint scales, rejects legacy inputs and excludes breakpoint CSS variables', () => {
+    const theme = createTheme({ breakpoints: { values: {} } });
+    expect(theme.breakpoints.keys).toEqual([]);
+    expect(() => createTheme({ breakpoints: [] })).toThrow(TypeError);
+    expect(() => createTheme({}, { breakpoints: null })).toThrow(TypeError);
+    expect(Object.keys(theme.cssVariables).some(key => key.startsWith('--tonic-breakpoints'))).toBe(false);
+    expect(theme.cssVariables['--tonic-space-1x']).toBeDefined();
+  });
+
+  it('uses named responsive props and explicit media rules on a Box', () => {
+    const { container } = render(<Box display={{ _: 'block', sm: 'inline', md: 'flex', lg: 'grid', xl: 'inline-block', '2xl': 'none' }} />);
+    expect(container.firstChild).toHaveStyleRule('display', 'block');
+    const cases = [[40, 'inline'], [48, 'flex'], [64, 'grid'], [80, 'inline-block'], [96, 'none']];
+    for (const [width, display] of cases) {
+      expect(container.firstChild).toHaveStyleRule('display', display, { media: `(width >= ${width}rem)` });
+    }
+
+    function MediaExample() {
+      const { breakpoints } = useTheme();
+      return <Box sx={{ backgroundColor: 'red', [breakpoints.only('md')]: { backgroundColor: 'blue' } }} />;
+    }
+    const example = render(<MediaExample />).container.firstChild;
+    expect(example).toHaveStyleRule('background-color', 'red');
+    expect(example).toHaveStyleRule('background-color', 'blue', {
+      media: '(48rem <= width < 64rem)',
+    });
   });
 
   it('should stamp the TONIC_THEME symbol on the returned theme', () => {
@@ -124,4 +223,21 @@ describe('createTheme', () => {
     const styleElement = document.querySelector('style[data-emotion="css-global"]');
     expect(styleElement).toMatchSnapshot();
   });
+});
+
+it('shares immutable query helpers while allowing a new theme with new widths', () => {
+  const theme = createTheme();
+  const custom = createTheme(theme, { breakpoints: { values: { md: 900 } } });
+  for (const view of [theme, theme.toColorMode('light'), theme.toColorMode('dark')]) {
+    for (const key of ['breakpoints', 'containerQueries']) {
+      expect(Object.getOwnPropertyDescriptor(view, key)).toEqual({
+        value: theme[key], enumerable: true, configurable: false, writable: false,
+      });
+      expect(Reflect.set(view, key, custom[key])).toBe(false);
+    }
+    expect(view.breakpoints.gte('md')).toBe('@media (width >= 48rem)');
+    expect(view.containerQueries.gte('md')).toBe('@container (width >= 48rem)');
+  }
+  expect(custom.breakpoints.gte('md')).toBe('@media (width >= 900px)');
+  expect(custom.containerQueries.gte('md')).toBe('@container (width >= 900px)');
 });

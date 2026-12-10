@@ -1,0 +1,9 @@
+{
+  "name": "github-pr-changeset-cli",
+  "version": "1.0.0",
+  "bin": "./bin/cli.mjs",
+  "private": true,
+  "dependencies": {
+    "@changesets/parse": "^0.4.0"
+  }
+}
