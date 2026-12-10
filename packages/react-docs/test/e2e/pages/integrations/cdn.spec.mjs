@@ -24,10 +24,13 @@ const CONFIGURATIONS = [
 
 test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('./');
+    const response = await page.goto('./');
+    expect(response?.ok(), `CDN docs page returned ${response?.status() ?? 'no response'}`).toBe(true);
   });
 
   test('every overview link resolves to its configuration section', async ({ page }) => {
+    // The docs content renders after the initial color mode is known.
+    await expect(page.locator(`a[href="#${CONFIGURATIONS[0].id}"]`).first()).toBeAttached();
     const hrefs = await page.locator('a[href^="#"]').evaluateAll(nodes => (
       nodes.map(node => node.getAttribute('href')).filter(href => href.length > 1)
     ));
@@ -179,7 +182,9 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
   });
 
   test('the divider and the stat columns line up across measurement rows', async ({ page }) => {
-    const offsets = await page.getByTestId('measurement-row').evaluateAll((rows) => (
+    const measurementRows = page.getByTestId('measurement-row');
+    await expect(measurementRows).toHaveCount(CONFIGURATIONS.length);
+    const offsets = await measurementRows.evaluateAll((rows) => (
       rows.map((row) => {
         const stats = row.lastElementChild;
         return Math.round(stats.getBoundingClientRect().left - row.getBoundingClientRect().left);
