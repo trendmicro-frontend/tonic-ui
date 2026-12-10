@@ -10,4 +10,4 @@ This development plugin exports raw variables from the Tonic One v4 Foundations 
 4. Run **Tonic UI Token Export**. When the export finishes, click **Download JSON**.
 5. Repeat for the other library.
 
-A download is a private raw capture and can contain a file key. Keep it in operator-controlled temporary storage; never publish it or the converter's ignored `.payloads/` cache. The download does not update the repository. See the [capture and conversion procedure](../../../skills/tonic-ui-tokens-maintenance/references/figma-variable-capture.md) for the independently authorized conversion and review steps.
+A download is a private raw capture and can contain a file key. Keep it in operator-controlled temporary storage; never publish it or the converter's ignored `.payloads/` cache. The download does not update the repository. See the [capture and conversion procedure](../../../internal/skills/tonic-ui-tokens-maintenance/references/figma-variable-capture.md) for the independently authorized conversion and review steps.

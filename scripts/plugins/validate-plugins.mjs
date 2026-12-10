@@ -3,11 +3,11 @@ import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { localMarkdownLinks, markdownFiles } from '../skills/lib/markdown-resources.mjs';
 import { validatePluginVersions } from './lib/validate-plugin-versions.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
-const linkPattern = /\[[^\]]*\]\(([^\s)]+)\)/g;
 const json = (root, path) => {
   try {
     return JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -19,33 +19,14 @@ const inside = (root, target) => {
   const path = relative(root, target);
   return path !== '..' && !path.startsWith('../') && !path.startsWith('..\\');
 };
-const isLocalLink = (link) => Boolean(link) && !/^[a-z][a-z0-9+.-]*:/i.test(link) && !link.startsWith('/');
 
 /** Independent plugins; each declares and bundles exactly one skill. */
 export const PLUGIN_NAMES = ['tonic-ui-dev', 'tonic-ui-tokens', 'tonic-ui-upgrade'].sort();
 
-const markdownFiles = (directory) => {
-  const files = [];
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    const child = join(directory, entry.name);
-    assert(!entry.isSymbolicLink(), `Skill package contains a resource symlink: ${child}`);
-    if (entry.isDirectory()) {
-      files.push(...markdownFiles(child));
-    } else if (entry.name.endsWith('.md')) {
-      files.push(child);
-    }
-  }
-  return files;
-};
-
 function validateSkillBoundary(root, name, pluginRoot) {
   const skillRoot = join(pluginRoot, 'skills', name);
   for (const markdownFile of markdownFiles(skillRoot)) {
-    for (const match of readFileSync(markdownFile, 'utf8').matchAll(linkPattern)) {
-      const link = match[1].split('#')[0];
-      if (!isLocalLink(link)) {
-        continue;
-      }
+    for (const link of localMarkdownLinks(markdownFile)) {
       const target = resolve(dirname(markdownFile), link);
       assert(existsSync(target), `Missing linked plugin resource: ${relative(root, markdownFile)} -> ${link}`);
       assert(inside(realpathSync(pluginRoot), realpathSync(target)), `Resource escapes its independent plugin: ${link}`);

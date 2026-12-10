@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const requiredDirectories = [
-  'skills',
+  'internal/skills',
   'plugins',
   'scripts/skills',
   'scripts/plugins',
   'scripts/figma-variables',
   'scripts/__tests__',
-  'test/ai-tooling',
+  'test/scripts',
   'test/__tests__',
 ];
 const requiredFiles = [

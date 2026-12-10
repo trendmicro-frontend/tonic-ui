@@ -68,11 +68,15 @@ describe('scripts/plugins / Plugin marketplace', () => {
     assert.deepEqual(JSON.parse(execution.stdout), result);
   });
 
-  test('skill catalog plugin links resolve from the catalog', () => {
-    const catalogPath = join(repoRoot, 'skills/README.md');
+  test('marketplace README local links resolve from the marketplace', () => {
+    const catalogPath = join(repoRoot, 'plugins/README.md');
     const catalogText = readFileSync(catalogPath, 'utf8');
-    for (const [, destination] of catalogText.matchAll(/\]\(((?:\.\.\/)?plugins\/[^)#]+)(?:#[^)]*)?\)/g)) {
-      assert.ok(existsSync(resolve(dirname(catalogPath), destination)), `Broken plugin link: ${destination}`);
+    const destinations = [...catalogText.matchAll(/\]\(([^\s)]+)\)/g)].map(([, destination]) => destination);
+    for (const name of PLUGIN_NAMES) {
+      assert.ok(destinations.some((destination) => destination.startsWith(`${name}/`)), `Missing plugin link: ${name}`);
+    }
+    for (const destination of destinations.filter((link) => !/^[a-z][a-z0-9+.-]*:/i.test(link))) {
+      assert.ok(existsSync(resolve(dirname(catalogPath), destination.split('#')[0])), `Broken catalog link: ${destination}`);
     }
   });
 

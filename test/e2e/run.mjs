@@ -8,6 +8,8 @@ const cli = require.resolve('@playwright/test/cli');
 const args = process.argv.slice(2);
 const suite = args[0] && !args[0].startsWith('-') ? args.shift() : 'all';
 const modes = process.env.E2E_NODE_ENV ? [process.env.E2E_NODE_ENV] : ['development', 'production'];
+const docsDemos = { name: 'docs demos', config: 'packages/react-docs/test/e2e/demos/playwright.config.mjs' };
+const docsPages = { name: 'docs pages', config: 'packages/react-docs/test/e2e/pages/playwright.config.mjs' };
 const suites = {
   react: modes.map(mode => ({
     name: `react (${mode})`,
@@ -17,14 +19,11 @@ const suites = {
   examples: [{ name: 'examples', config: 'examples/cdn-with-local-fallback/test/e2e/playwright.config.mjs' }],
   // Docs demos and documentation pages have separate configs, so a project name
   // only has to be unique within its kind.
-  'docs:demos': [{ name: 'docs demos', config: 'packages/react-docs/test/e2e/demos/playwright.config.mjs' }],
-  'docs:pages': [{ name: 'docs pages', config: 'packages/react-docs/test/e2e/pages/playwright.config.mjs' }],
-  docs: [
-    { name: 'docs demos', config: 'packages/react-docs/test/e2e/demos/playwright.config.mjs' },
-    { name: 'docs pages', config: 'packages/react-docs/test/e2e/pages/playwright.config.mjs' },
-  ],
+  'docs:demos': [docsDemos],
+  'docs:pages': [docsPages],
+  docs: [docsDemos, docsPages],
 };
-const targets = suite === 'all' ? Object.values(suites).flat() : suites[suite];
+const targets = suite === 'all' ? ['react', 'examples', 'docs'].flatMap(name => suites[name]) : suites[suite];
 if (!targets) {
   throw new Error(`Unknown e2e suite "${suite}". Use all, react, examples, docs, docs:demos, or docs:pages.`);
 }

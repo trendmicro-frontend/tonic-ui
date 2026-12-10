@@ -62,7 +62,7 @@ repository; no sibling helper directory or import-path changes are required.
 The build copies `public/bootstrap.js` into `dist/`. There is one loader
 implementation for both products.
 
-The React family uses one combined local module serving `react`, `react-dom/client`, and the JSX runtimes, plus a second module serving `react-dom`. All consumers resolve React through one import map. The build prefers `dist/standalone/index.min.js` only when the file exists in the installed `@tonic-ui/react` package and its published URL is reachable; otherwise it selects an esm.sh `@tonic-ui/react` build. A locally built artifact does not guarantee that the selected published version contains it. The generated manifest maps the selected CDN source's external Emotion imports. The same-origin `@tonic-ui/react` fallback includes Emotion and ordinary dependencies, with only React external.
+The local React module serves `react` and the JSX runtimes. A separate React DOM module serves `react-dom` and `react-dom/client` and resolves React through the import map. The build prefers `dist/standalone/index.min.js` only when the file exists in the installed `@tonic-ui/react` package and its published URL is reachable; otherwise it selects an esm.sh `@tonic-ui/react` build. A locally built artifact does not guarantee that the selected published version contains it. The generated manifest maps the selected CDN source's external Emotion imports. The same-origin `@tonic-ui/react` fallback includes Emotion and ordinary dependencies, with only React external.
 
 Each family falls back independently. All-local must not request esm.sh modules. Local/app/mount errors remain visible rather than trigger retry loops.
 
@@ -146,7 +146,7 @@ the `data-manifest` attribute). The example build script generates it:
       "cdn": { "imports": { "react": "https://esm.sh/react@19.2.7?target=es2022", "react/jsx-runtime": "https://esm.sh/react@19.2.7/jsx-runtime?target=es2022", "react/jsx-dev-runtime": "https://esm.sh/react@19.2.7/jsx-dev-runtime?target=es2022" }, "probes": ["react", "react/jsx-runtime", "react/jsx-dev-runtime"] }
     },
     "react-dom": {
-      "local": { "imports": { "react-dom": "./assets/npm/react-dom@19.2.7/react-dom-*.js", "react-dom/client": "./assets/npm/react@19.2.7/react-*.js" }, "probes": ["react-dom", "react-dom/client"] },
+      "local": { "imports": { "react-dom": "./assets/npm/react-dom@19.2.7/react-dom-*.js", "react-dom/client": "./assets/npm/react-dom@19.2.7/react-dom-*.js" }, "probes": ["react-dom", "react-dom/client"] },
       "cdn": { "imports": { "react-dom": "https://esm.sh/react-dom@19.2.7?target=es2022&external=react", "react-dom/client": "https://esm.sh/react-dom@19.2.7/client?target=es2022&external=react" }, "probes": ["react-dom", "react-dom/client"] }
     },
     "@tonic-ui/react": {

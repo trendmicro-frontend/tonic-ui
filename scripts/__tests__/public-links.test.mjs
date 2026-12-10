@@ -13,8 +13,8 @@ import { findPrivateLocations, validatePublicLinks } from '../validate-public-li
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const validator = join(repoRoot, 'scripts/validate-public-links.mjs');
 const directories = [
-  'skills', 'plugins', 'scripts/skills', 'scripts/plugins', 'scripts/figma-variables',
-  'scripts/__tests__', 'test/ai-tooling', 'test/__tests__',
+  'internal/skills', 'plugins', 'scripts/skills', 'scripts/plugins', 'scripts/figma-variables',
+  'scripts/__tests__', 'test/scripts', 'test/__tests__',
 ];
 const files = [
   '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json', 'README.md',
@@ -136,7 +136,7 @@ describe('public-link repository validation', () => {
 
   test('finds private locations in nested markdown, JSON and scripts', () => fixture((root) => {
     const targets = [
-      ['skills/a/deep/reference.md', denied[1]],
+      ['internal/skills/a/deep/reference.md', denied[1]],
       ['plugins/a/.claude-plugin/plugin.json', denied[2]],
       ['scripts/plugins/nested/example.mjs', denied[8]],
     ];
@@ -163,32 +163,32 @@ describe('public-link repository validation', () => {
   test('ignores hidden raw caches, generated directories, binary files and directory symlinks', () => fixture((root) => {
     const value = denied[0].value;
     for (const path of [
-      'scripts/figma-variables/.payloads/capture.json', 'skills/.cache/value.txt',
+      'scripts/figma-variables/.payloads/capture.json', 'internal/skills/.cache/value.txt',
       'plugins/component/dist/output.js', 'plugins/node_modules/package/readme.md',
     ]) put(root, path, value);
     put(root, 'private/linked/resource.md', value);
-    symlinkSync(join(root, 'private/linked'), join(root, 'skills/linked-directory'), 'dir');
-    put(root, 'skills/image.bin', Buffer.from([0, 255, 1]));
+    symlinkSync(join(root, 'private/linked'), join(root, 'internal/skills/linked-directory'), 'dir');
+    put(root, 'internal/skills/image.bin', Buffer.from([0, 255, 1]));
     assert.deepEqual(validatePublicLinks(root), { filesChecked: files.length });
   }));
 
   test('checks linked files without following linked directories', () => fixture((root) => {
     const value = denied[3].value;
-    put(root, 'skills/resource.md', value);
-    symlinkSync(join(root, 'skills/resource.md'), join(root, 'skills/linked-file.md'));
+    put(root, 'internal/skills/resource.md', value);
+    symlinkSync(join(root, 'internal/skills/resource.md'), join(root, 'internal/skills/linked-file.md'));
     const message = failure(() => validatePublicLinks(root));
-    assert.ok(message.includes('skills/linked-file.md:1: trendmicro'));
+    assert.ok(message.includes('internal/skills/linked-file.md:1: trendmicro'));
     assert.ok(!message.includes(value), 'diagnostics must not include private locations');
   }));
 
   test('does not read linked files outside the required scope or inside raw caches', () => fixture((root) => {
     put(root, 'private/resource.md', 'outside scope');
-    symlinkSync(join(root, 'private/resource.md'), join(root, 'skills/linked-file.md'));
-    assert.match(failure(() => validatePublicLinks(root)), /Linked file escapes scan scope: skills\/linked-file\.md/);
-    rmSync(join(root, 'skills/linked-file.md'));
+    symlinkSync(join(root, 'private/resource.md'), join(root, 'internal/skills/linked-file.md'));
+    assert.match(failure(() => validatePublicLinks(root)), /Linked file escapes scan scope: internal\/skills\/linked-file\.md/);
+    rmSync(join(root, 'internal/skills/linked-file.md'));
     put(root, 'scripts/figma-variables/.payloads/capture.json', 'private input');
-    symlinkSync(join(root, 'scripts/figma-variables/.payloads/capture.json'), join(root, 'skills/linked-file.md'));
-    assert.match(failure(() => validatePublicLinks(root)), /Linked file escapes scan scope: skills\/linked-file\.md/);
+    symlinkSync(join(root, 'scripts/figma-variables/.payloads/capture.json'), join(root, 'internal/skills/linked-file.md'));
+    assert.match(failure(() => validatePublicLinks(root)), /Linked file escapes scan scope: internal\/skills\/linked-file\.md/);
   }));
 
   test('fails for missing required roots and unreadable entries', () => fixture((root) => {
@@ -199,8 +199,8 @@ describe('public-link repository validation', () => {
     rmSync(join(root, 'AGENTS.md'));
     assert.match(failure(() => validatePublicLinks(root)), /required file: AGENTS\.md/);
     put(root, 'AGENTS.md', 'fixture\n');
-    symlinkSync('missing-target', join(root, 'skills/unreadable.md'));
-    assert.match(failure(() => validatePublicLinks(root)), /Cannot read entry: skills\/unreadable\.md/);
+    symlinkSync('missing-target', join(root, 'internal/skills/unreadable.md'));
+    assert.match(failure(() => validatePublicLinks(root)), /Cannot read entry: internal\/skills\/unreadable\.md/);
   }));
 
   test('fails when a required file cannot be read', (t) => fixture((root) => {

@@ -80,6 +80,13 @@ for (const bundle of ['react', 'react-dom', '@tonic-ui/react', 'app', ...(inspec
     // The shell bundles its own runtime; every other build must resolve each
     // remaining import through the import map.
     for (const chunk of chunks) {
+      if (bundle !== 'react') {
+        for (const id of chunk.moduleIds) {
+          if (/(?:^|[\\/])node_modules[\\/]react[\\/]/.test(id)) {
+            throw new Error(`${bundle} bundles a second React module: ${id}`);
+          }
+        }
+      }
       for (const id of [...chunk.imports, ...chunk.dynamicImports]) {
         if (bundle === '@tonic-ui/react' && isTonicUI(id)) {
           throw new Error(`Local @tonic-ui/react build still imports ${id}`);
@@ -119,9 +126,6 @@ for (const bundle of ['react', 'react-dom', '@tonic-ui/react', 'app', ...(inspec
   if (bundle === 'app') {
     apps.app = descriptor('app');
   } else if (bundle === 'react') {
-    // The combined entry serves every React package specifier, plus
-    // `react-dom/client`; one module can expose only one `default`, so
-    // `react-dom` builds as its own bundle.
     const combined = descriptor('react').entry;
     groups.react.local = {
       imports: {
@@ -132,12 +136,11 @@ for (const bundle of ['react', 'react-dom', '@tonic-ui/react', 'app', ...(inspec
       probes: [...specifiersMap.react],
     };
   } else if (bundle === 'react-dom') {
-    // The import map is a flat specifier table, so one group may span two
-    // local files: `react-dom/client` is served by the combined entry.
+    const combined = descriptor('react-dom').entry;
     groups['react-dom'].local = {
       imports: {
-        'react-dom': descriptor('react-dom').entry,
-        'react-dom/client': groups.react.local.imports.react,
+        'react-dom': combined,
+        'react-dom/client': combined,
       },
       probes: [...specifiersMap['react-dom']],
     };
