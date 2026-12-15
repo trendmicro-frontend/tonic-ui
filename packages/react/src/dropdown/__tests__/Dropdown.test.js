@@ -7,7 +7,7 @@ import { Box, Dropdown } from '@tonic-ui/react/src';
 import DropdownButton from '../DropdownButton';
 import DropdownChip from '../DropdownChip';
 import DropdownToggle from '../DropdownToggle';
-import React from 'react';
+import React, { createRef } from 'react';
 
 const items = [
   { value: 'apple', label: 'Apple' },
@@ -141,6 +141,23 @@ describe('Dropdown', () => {
       );
       await user.click(screen.getByTestId('toggle'));
       expect(await screen.findByRole('menu')).toBeInTheDocument();
+    });
+
+    it('preserves the DropdownButton caller ref and the menu anchor ref', async () => {
+      const user = userEvent.setup();
+      const toggleRef = createRef();
+      render(
+        <Dropdown
+          items={items}
+          renderToggle={() => <DropdownButton ref={toggleRef}>Select</DropdownButton>}
+        />
+      );
+      const toggle = screen.getByRole('button', { name: 'Select' });
+      expect(toggleRef.current).toBe(toggle);
+      Object.defineProperty(toggle, 'offsetWidth', { configurable: true, value: 237 });
+      const menu = await openMenu(user);
+      expect(menu).toHaveAttribute('aria-labelledby', toggle.id);
+      expect(menu).toHaveStyleRule('min-width', '237px');
     });
   });
 

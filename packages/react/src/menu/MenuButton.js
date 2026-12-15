@@ -32,6 +32,7 @@ const MenuButton = forwardRef((inProps, ref) => {
 
   return (
     <MenuToggle
+      ref={ref}
       disabled={disabled}
       onClick={onClick}
       onKeyDown={onKeyDown}
@@ -39,7 +40,6 @@ const MenuButton = forwardRef((inProps, ref) => {
       {({ getMenuToggleProps }) => {
         return (
           <Button
-            ref={ref}
             variant={variant}
             {...getMenuToggleProps()}
             {...rest}
