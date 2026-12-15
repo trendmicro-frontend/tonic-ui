@@ -236,7 +236,7 @@ const NavigationBar = (props) => {
               as={Box}
               aria-selected={isNotificationCenterOpen}
             >
-              <Badge badgeContent={unreadCount}>
+              <Badge content={unreadCount}>
                 <AlertIcon />
               </Badge>
             </NavItem>

@@ -18,7 +18,7 @@ const App = () => {
       templateColumns="repeat(auto-fill, minmax(40px, 1fr))"
     >
       {Object.entries(colors).map(([backgroundColor, color]) => (
-        <Badge key={backgroundColor} color={color} backgroundColor={backgroundColor} badgeContent={5}>
+        <Badge key={backgroundColor} color={color} backgroundColor={backgroundColor} content={5}>
           <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
         </Badge>
       ))}

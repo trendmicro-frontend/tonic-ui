@@ -101,7 +101,7 @@ const App = () => {
                   */}
                   <Badge
                     variant="solid"
-                    badgeContent={action.count}
+                    content={action.count}
                     backgroundColor={action.badgeColor}
                     color={action.badgeColor === 'yellow:50' ? 'black:primary' : undefined}
                   />

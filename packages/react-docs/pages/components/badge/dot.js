@@ -3,9 +3,7 @@ import { AlertIcon } from '@tonic-ui/react-icons';
 
 const App = () => (
   <Stack mt="2x" direction="row" spacing="8x" shouldWrapChildren>
-    <Badge variant="dot" isInvisible>
-      <AlertIcon />
-    </Badge>
+    <AlertIcon />
     <Badge variant="dot">
       <AlertIcon />
     </Badge>

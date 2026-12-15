@@ -4,10 +4,10 @@ import { VirusIcon } from '@tonic-ui/react-icons';
 const App = () => (
   <Stack direction="row" spacing="8x" alignItems="center">
     <Badge variant="dot" />
-    <Badge variant="solid" badgeContent={0} />
-    <Badge variant="solid" badgeContent={5} />
-    <Badge variant="solid" badgeContent="99+" />
-    <Badge variant="solid" badgeContent={<VirusIcon size="4x" />} height="6x" />
+    <Badge variant="solid" content={0} />
+    <Badge variant="solid" content={5} />
+    <Badge variant="solid" content="99+" />
+    <Badge variant="solid" content={<VirusIcon size="4x" />} height="6x" />
   </Stack>
 );
 

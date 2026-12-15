@@ -9,16 +9,16 @@ const App = () => (
     templateColumns="1fr 1fr"
     width="min-content"
   >
-    <Badge placement="top-left" badgeContent={1}>
+    <Badge placement="top-left" content={1}>
       <AlertIcon />
     </Badge>
-    <Badge placement="top-right" badgeContent={1}>
+    <Badge placement="top-right" content={1}>
       <AlertIcon />
     </Badge>
-    <Badge placement="bottom-left" badgeContent={1}>
+    <Badge placement="bottom-left" content={1}>
       <AlertIcon />
     </Badge>
-    <Badge placement="bottom-right" badgeContent={1}>
+    <Badge placement="bottom-right" content={1}>
       <AlertIcon />
     </Badge>
   </Grid>

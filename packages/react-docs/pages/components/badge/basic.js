@@ -13,34 +13,34 @@ const App = () => (
     <Badge>
       <AlertIcon />
     </Badge>
-    <Badge badgeContent={0}>
+    <Badge content={0}>
       <AlertIcon />
     </Badge>
-    <Badge badgeContent={5}>
+    <Badge content={5}>
       <AlertIcon />
     </Badge>
-    <Badge badgeContent="99+">
+    <Badge content="99+">
       <AlertIcon />
     </Badge>
     <Badge
-      badgeContent={<Text fontFamily="mono" fontSize="xs">!</Text>}
+      content={<Text fontFamily="mono" fontSize="xs">!</Text>}
     >
       <AlertIcon />
     </Badge>
     <Badge>
       <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
     </Badge>
-    <Badge badgeContent={0}>
+    <Badge content={0}>
       <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
     </Badge>
-    <Badge badgeContent={5}>
+    <Badge content={5}>
       <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
     </Badge>
-    <Badge badgeContent="99+">
+    <Badge content="99+">
       <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
     </Badge>
     <Badge
-      badgeContent={<Text fontFamily="mono" fontSize="xs">!</Text>}
+      content={<Text fontFamily="mono" fontSize="xs">!</Text>}
     >
       <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
     </Badge>
