@@ -1,5 +1,11 @@
 # @tonic-ui/react
 
+## 3.0.0-alpha.5
+
+### Patch Changes
+
+- fix(react/menu): forward `MenuButton` ref to the button element by [@cheton](https://github.com/cheton) in [#1273](https://github.com/trendmicro-frontend/tonic-ui/pull/1273)
+
 ## 3.0.0-alpha.4
 
 ### Minor Changes
