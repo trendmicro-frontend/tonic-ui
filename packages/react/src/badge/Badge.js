@@ -1,3 +1,6 @@
+import { useOnceWhen } from '@tonic-ui/react-hooks';
+import { isNullish, warnDeprecatedProps } from '@tonic-ui/utils';
+import { composeSx } from '@tonic-ui/utils/internal';
 import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
@@ -9,9 +12,10 @@ import {
 
 /**
  * @typedef {Object} BadgeProps
- * @property {React.ReactNode} [children] -
- * @property {React.ReactNode | number | string} [badgeContent] - The badge content.
- * @property {boolean} [isInvisible] - Whether the badge is invisible.
+ * @property {React.ReactNode} [badgeContent] - **Deprecated.** Use `content` instead.
+ * @property {boolean} [isInvisible] - **Deprecated.** Set `content` to `null` or hide the dot with `sx`.
+ * @property {React.ReactNode} [children] - The element the badge is attached to.
+ * @property {React.ReactNode} [content] - The content shown inside a solid badge.
  * @property {'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'} [placement='top-right'] - The placement of the badge.
  * @property {'solid' | 'dot'} [variant='solid'] -
  */
@@ -21,47 +25,64 @@ import {
  */
 const Badge = forwardRef((inProps, ref) => {
   const {
-    badgeContent: badgeContentProp,
+    __sx: __sxProp,
+    badgeContent, // deprecated
     children,
-    isInvisible: isInvisibleProp,
+    content: contentProp = badgeContent,
+    isInvisible, // deprecated
     placement = 'top-right', // One of: 'top-left', 'top-right', 'bottom-left', 'bottom-right'
     variant = 'solid',
     ...rest
   } = useDefaultProps({ props: inProps, name: 'Badge' });
-  const badgeContent = (variant === 'dot') ? null : badgeContentProp;
-  const isInvisible = isInvisibleProp ?? (() => {
-    return (badgeContent === null || badgeContent === undefined) && (variant !== 'dot');
-  })();
 
+  { // deprecation warning
+    const prefix = `${Badge.displayName}:`;
+    useOnceWhen(() => {
+      warnDeprecatedProps('badgeContent', {
+        prefix,
+        alternative: 'content',
+        willRemove: true,
+      });
+    }, badgeContent !== undefined);
+    useOnceWhen(() => {
+      warnDeprecatedProps('isInvisible', {
+        prefix,
+        message: "Set content to null for a solid badge or use sx={{ display: 'none' }} for a dot.",
+        willRemove: true,
+      });
+    }, isInvisible !== undefined);
+  }
+
+  const content = variant === 'dot' ? null : contentProp;
+  const hidden = isInvisible ?? (variant !== 'dot' && isNullish(content));
   const badgeStyle = useBadgeStyle();
   const badgeContentStyle = useBadgeContentStyle({ variant });
   const badgeContentPlacementStyle = useBadgeContentPlacementStyle({ placement });
 
-  if (!children && !isInvisible) {
+  if (isNullish(children) && !hidden) {
     return (
       <Box
         ref={ref}
-        {...badgeContentStyle}
         {...rest}
+        __sx={composeSx(badgeContentStyle, __sxProp)}
       >
-        {badgeContent}
+        {content}
       </Box>
     );
   }
 
   return (
     <Box
-      {...badgeStyle}
+      __sx={badgeStyle}
     >
       {children}
-      {!isInvisible && (
+      {!hidden && (
         <Box
           ref={ref}
-          {...badgeContentStyle}
-          {...badgeContentPlacementStyle}
           {...rest}
+          __sx={composeSx(badgeContentStyle, badgeContentPlacementStyle, __sxProp)}
         >
-          {badgeContent}
+          {content}
         </Box>
       )}
     </Box>

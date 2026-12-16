@@ -15,13 +15,13 @@ import { useState } from 'react';
 
 const App = () => {
   const [count, setCount] = useState(1);
-  const [isInvisible, setIsInvisible] = useState(false);
+  const [showDot, setShowDot] = useState(true);
 
   return (
     <Stack mt="1x" direction="column" spacing="8x">
       <Flex alignItems="center">
         <Box mr="8x">
-          <Badge badgeContent={count} isInvisible={!(count > 0)}>
+          <Badge content={count > 0 ? count : null}>
             <AlertIcon />
           </Badge>
         </Box>
@@ -57,7 +57,7 @@ const App = () => {
         <Box mr="8x">
           <Badge
             variant="dot"
-            isInvisible={isInvisible}
+            sx={{ display: showDot ? 'inline-flex' : 'none' }}
           >
             <AlertIcon />
           </Badge>
@@ -66,9 +66,9 @@ const App = () => {
           <Flex alignItems="center">
             <Switch
               size="md"
-              checked={!isInvisible}
+              checked={showDot}
               onChange={() => {
-                setIsInvisible(!isInvisible);
+                setShowDot(!showDot);
               }}
             />
             <Space width="2x" />

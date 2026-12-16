@@ -33,14 +33,14 @@ const App = () => {
       templateColumns="repeat(3,1fr)"
       width="min-content"
     >
-      <OutlineBadge badgeContent={0}>
+      <OutlineBadge content={0}>
         <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
       </OutlineBadge>
-      <OutlineBadge badgeContent="99+">
+      <OutlineBadge content="99+">
         <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
       </OutlineBadge>
       <OutlineBadge
-        badgeContent={<Text fontFamily="mono" fontSize="xs">!</Text>}
+        content={<Text fontFamily="mono" fontSize="xs">!</Text>}
       >
         <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
       </OutlineBadge>

@@ -1,6 +1,6 @@
 # Badge
 
-Badges are used to highlight an item's status for quick recognition.
+Use `Badge` to show a count, a short label, or a notification dot on or near another element.
 
 ## Import
 
@@ -12,13 +12,13 @@ import { Badge } from '@tonic-ui/react';
 
 ### Basic badge
 
-To display the badge on the top-right corner of the wrapped component, specify the `badgeContent` prop with the desired content.
+Pass a number, string, or JSX element to `content`. The badge appears at the top-right corner of its child by default. A solid badge displays `0` and is hidden by default when `content` is omitted.
 
 {render('./basic')}
 
 ### Dot badge
 
-Use `variant="dot"` to change a badge into a small dot. This can be used as a notification that something has changed without giving a count.
+Use `variant="dot"` to indicate an update without displaying content.
 
 {render('./dot')}
 
@@ -36,7 +36,9 @@ You can use the `placement` prop to move the badge to any corner of the wrapped 
 
 ### Badge visibility
 
-The badge visibility can be controlled using the `isInvisible` prop.
+Set `content` to `null` to hide a solid badge. The first example hides the badge when the count reaches zero. Pass `0` directly to display it.
+
+Use `sx={{ display: 'none' }}` to hide a dot without hiding its child.
 
 {render('./badge-visibility')}
 
@@ -54,7 +56,7 @@ The size of the badge can be changed by passing the `height` and `minWidth` prop
 
 ### Customization
 
-You can customize the badge style by passing style props. See the following example to learn how to create a outline badge.
+You can customize the badge style by passing style props. See the following example to learn how to create an outline badge.
 
 {render('./customization')}
 
@@ -64,8 +66,9 @@ You can customize the badge style by passing style props. See the following exam
 
 | Name | Type | Default | Description |
 | :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| badgeContent | ReactNode \| number \| string | | The badge content. |
-| isInvisible | boolean | | Whether the badge is invisible. |
+| children | ReactNode | | The element the badge is attached to. Omit it for a standalone badge. |
+| content | ReactNode | | Content shown inside a solid badge. |
 | placement | string | 'top-right' | The placement of the badge. One of: 'top-left', 'top-right', 'bottom-left', 'bottom-right'. |
 | variant | string | 'solid' | One of: 'solid', 'dot' |
+| badgeContent | ReactNode | | **Deprecated.** Use `content` instead. If you pass both, `content` takes precedence unless it is `undefined`. |
+| isInvisible | boolean | | **Deprecated.** Set `content` to `null` for a solid badge or use `sx` to hide a dot. See [Badge visibility](#badge-visibility). |

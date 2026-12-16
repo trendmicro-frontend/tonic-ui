@@ -272,7 +272,7 @@ const NavigationBar = (props) => {
         </NavItem>
         <NavItemDivider />
         <NavItem as={Box}>
-          <Badge badgeContent={null}>
+          <Badge content={null}>
             <AlertIcon />
           </Badge>
         </NavItem>

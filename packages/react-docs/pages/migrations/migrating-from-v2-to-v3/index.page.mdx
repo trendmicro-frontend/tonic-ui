@@ -286,6 +286,35 @@ The deprecated props still work and emit a dev-only warning:
 
 See [Overriding component structure](../../customization/overriding-component-structure) for the slots API.
 
+### `Badge`
+
+Replace `badgeContent` with `content`. Both `badgeContent` and `isInvisible` still work, but each logs a warning in development. Both props will be removed in the next major release.
+
+```diff
+- <Badge badgeContent={count}><AlertIcon /></Badge>
++ <Badge content={count}><AlertIcon /></Badge>
+```
+
+If you pass both props for the badge content, `content` takes precedence unless it is `undefined`.
+
+A solid badge displays `0`. To hide the badge when the count is zero, pass `null` instead of `0`.
+
+```diff
+- <Badge badgeContent={count} isInvisible={count === 0}>
++ <Badge content={count === 0 ? null : count}>
+    <AlertIcon />
+  </Badge>
+```
+
+A dot ignores `content`. Use `sx` to hide the dot without hiding the icon.
+
+```diff
+- <Badge variant="dot" isInvisible={hidden}>
++ <Badge variant="dot" sx={{ display: hidden ? 'none' : 'inline-flex' }}>
+    <AlertIcon />
+  </Badge>
+```
+
 ### `Menu`
 
 Replace `closeOnBlur` with `closeOnInteractOutside` on `Menu`. The new prop defaults to `true`:
@@ -421,6 +450,7 @@ See [Theme](../../theme) for the full token list.
 - [ ] Replace `transformOrigin` / placement logic that relied on the preferred placement with `computedPlacement` where applicable.
 
 ### Component upgrades
+- [ ] Replace `badgeContent` and `isInvisible` on [Badge](../../components/badge).
 
 - [ ] Migrate `AutocompleteList` from `PopperComponent` / `PopperProps` / `TransitionComponent` / `TransitionProps` to `slots` / `slotProps`.
 

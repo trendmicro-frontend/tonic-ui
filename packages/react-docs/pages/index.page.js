@@ -191,28 +191,26 @@ const DefaultPage = ({ onColorModeChange, ...props }) => {
                   alignItems="center"
                   columnGap="6x"
                 >
-                  <Badge variant="dot" isInvisible>
-                    <AlertIcon />
-                  </Badge>
+                  <AlertIcon />
                   <Badge variant="dot">
                     <AlertIcon />
                   </Badge>
                   <Badge variant="dot" width="3x" height="3x">
                     <AlertIcon />
                   </Badge>
-                  <Badge badgeContent="99+">
+                  <Badge content="99+">
                     <AlertIcon />
                   </Badge>
                   <Badge
-                    badgeContent={<Text fontFamily="mono" fontSize="xs">!</Text>}
+                    content={<Text fontFamily="mono" fontSize="xs">!</Text>}
                   >
                     <AlertIcon />
                   </Badge>
-                  <Badge badgeContent="99+">
+                  <Badge content="99+">
                     <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
                   </Badge>
                   <Badge
-                    badgeContent={<Text fontFamily="mono" fontSize="xs">!</Text>}
+                    content={<Text fontFamily="mono" fontSize="xs">!</Text>}
                   >
                     <Skeleton variant="rectangle" borderRadius="sm" width="8x" height="8x" />
                   </Badge>

@@ -14,7 +14,11 @@ import { Badge, Icon } from '@tonic-ui/react';
 <Badge placement="bottom-left">Bottom Left</Badge>;
 <Badge placement="bottom-right">Bottom Right</Badge>;
 
-// With badgeContent
+<Badge content={0} />;
+<Badge content={null} />;
+<Badge content={<span>New</span>} />;
+
+// Deprecated props
 <Badge badgeContent={5}>Content</Badge>;
 <Badge badgeContent="99+">Content</Badge>;
 <Badge badgeContent={<span>New</span>}>Content</Badge>;
@@ -25,7 +29,7 @@ import { Badge, Icon } from '@tonic-ui/react';
 <Badge isInvisible={false}>Visible</Badge>;
 
 // Combined props
-<Badge variant="solid" placement="top-right" badgeContent={10}>
+<Badge variant="solid" placement="top-right" content={10}>
   <Icon icon="bell" />
 </Badge>;
 
