@@ -23,7 +23,7 @@
     "types:clear": "del build coverage @types/"
   },
   "dependencies": {
-    "@tonic-ui/utils": "^3.0.0-alpha.1"
+    "@tonic-ui/utils": "workspace:^"
   },
   "devDependencies": {
     "@babel/cli": "^7.0.0",
