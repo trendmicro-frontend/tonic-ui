@@ -10,12 +10,13 @@ on:
     branches:
       - main
 
-defaults:
-  run:
-    shell: bash
-
 permissions:
   contents: read
+
+defaults:
+  run:
+    # Explicit bash enables errexit and pipefail for commands piped to tee.
+    shell: bash
 
 jobs:
   changeset:
@@ -78,16 +79,18 @@ jobs:
 
   pr-build:
     runs-on: ubuntu-latest
-    # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idoutputs
     outputs:
       TONIC_UI_REACT_DOCS_VERSION: ${{ steps.step_setup_env.outputs.TONIC_UI_REACT_DOCS_VERSION }}
       PREPARE_ARTIFACT_OUTCOME: ${{ steps.record_artifact.outputs.outcome }}
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           # Fetch the entire Git history to access the latest tag release
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -118,8 +121,12 @@ jobs:
           echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> $GITHUB_OUTPUT
 
       - name: Install packages
-        run: yarn install --immutable
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
 
+      # Keep the token-bearing build output in the masked Actions log only.
       - name: Build
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
@@ -130,13 +137,14 @@ jobs:
           for template in packages/react-docs/pages/*/*/index.page.mdx.template; do
             test -s "${template%.template}" || { echo "::error::Missing ${template%.template}"; exit 1; }
           done
-          tar -czf test-inputs.tar.gz packages/*/dist packages/react-icons/@types \
+          tar -czf "$RUNNER_TEMP/test-inputs.tar.gz" packages/*/dist packages/react-icons/@types \
             packages/react-docs/pages packages/react-docs/public
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload test inputs
+        uses: actions/upload-artifact@v4
         with:
           name: test-inputs
-          path: test-inputs.tar.gz
+          path: ${{ runner.temp }}/test-inputs.tar.gz
           compression-level: 0
           overwrite: true
           if-no-files-found: error
@@ -164,32 +172,34 @@ jobs:
             artifact/github-issue-comment-cli
           if-no-files-found: error
 
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          check-latest: true
-      - name: Install packages
-        run: yarn install --immutable
-      - name: Lint
-        run: yarn lint
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
 
-  # A skipped required job can satisfy branch protection. Run the dependent
-  # checks even after prerequisite failures and fail explicitly instead.
   workspaces:
     needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       coverage: ${{ steps.coverage.outcome }}
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
     steps:
       - name: Require successful build
-        run: test '${{ needs['pr-build'].result }}' = success
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -198,14 +208,19 @@ jobs:
           node-version: 24
           check-latest: true
       - name: Install packages
-        run: yarn install --immutable
-      - uses: actions/download-artifact@v4
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
         with:
           name: test-inputs
+          path: ${{ runner.temp }}
       - name: Restore test inputs
-        run: tar -xzf test-inputs.tar.gz
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
       - name: Test workspaces
-        run: yarn test
+        run: yarn test 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"
       # Transfer errors fail coverage, not the preview gate.
       - uses: actions/upload-artifact@v4
         id: coverage
@@ -215,14 +230,66 @@ jobs:
           path: packages/*/coverage/lcov.info
           if-no-files-found: error
           overwrite: true
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  lint:
+    runs-on: ubuntu-latest
+    outputs:
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Lint
+        run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
 
   tooling:
     needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+      SCRIPTS_OUTCOME: ${{ steps.test_scripts.outcome }}
+      AI_OUTCOME: ${{ steps.validate_ai.outcome }}
     steps:
       - name: Require successful build
-        run: test '${{ needs['pr-build'].result }}' = success
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -231,29 +298,56 @@ jobs:
           node-version: 24
           check-latest: true
       - name: Install packages
-        run: yarn install --immutable
-      - uses: actions/download-artifact@v4
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
         with:
           name: test-inputs
+          path: ${{ runner.temp }}
       - name: Restore test inputs
-        id: restore
-        run: tar -xzf test-inputs.tar.gz
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
       - name: Test scripts
-        run: yarn test:scripts
+        id: test_scripts
+        run: yarn test:scripts 2>&1 | tee "$CI_LOG_DIR/test-scripts.log"
       - name: Validate AI tooling
-        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        id: validate_ai
+        if: ${{ !cancelled() && (steps.test_scripts.outcome == 'success' || steps.test_scripts.outcome == 'failure') }}
         env:
           VALIDATION_BRANCH: ${{ github.base_ref }}
           VALIDATION_MCP: '1'
-        run: yarn validate-ai-tooling
+        run: yarn validate-ai-tooling 2>&1 | tee "$CI_LOG_DIR/validate.log"
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
 
   e2e:
     needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    outputs:
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+      BROWSER_SETUP_OUTCOME: ${{ steps.install_browser.outcome }}
+      E2E_OUTCOME: ${{ steps.test_e2e.outcome }}
     steps:
       - name: Require successful build
-        run: test '${{ needs['pr-build'].result }}' = success
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -262,16 +356,33 @@ jobs:
           node-version: 24
           check-latest: true
       - name: Install packages
-        run: yarn install --immutable
-      - uses: actions/download-artifact@v4
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
         with:
           name: test-inputs
+          path: ${{ runner.temp }}
       - name: Restore test inputs
-        run: tar -xzf test-inputs.tar.gz
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
       - name: Install browser dependencies
-        run: yarn playwright install --with-deps chromium
+        id: install_browser
+        run: yarn playwright install --with-deps chromium 2>&1 | tee "$CI_LOG_DIR/install-browser.log"
       - name: Test browser integrations
-        run: yarn test:e2e
+        id: test_e2e
+        run: yarn test:e2e 2>&1 | tee "$CI_LOG_DIR/test-e2e.log"
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
 
   coverage:
     needs: workspaces
@@ -318,7 +429,7 @@ jobs:
           files: ${{ steps.reports.outputs.files }}
 
   ci-report:
-    needs: [pr-build, workspaces, tooling, e2e, lint, coverage, plugin-review, deploy, changeset]
+    needs: [changeset, pr-build, workspaces, lint, tooling, e2e, coverage, plugin-review, deploy]
     if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The report executes same-repository PR code with comment permissions; forks are excluded.
@@ -339,11 +450,8 @@ jobs:
       - name: Publish CI report
         uses: actions/github-script@v7
         env:
-          BUILD_RESULT: ${{ needs['pr-build'].result }}
-          PLUGIN_RESULT: ${{ needs.plugin-review.result }}
           PLUGIN_REVIEW: ${{ needs.plugin-review.outputs.review }}
           JOB_RESULTS: ${{ toJSON(needs) }}
-          PREPARE_ARTIFACT_OUTCOME: ${{ needs['pr-build'].outputs.PREPARE_ARTIFACT_OUTCOME }}
           DEPLOY_REQUIRED: ${{ github.actor != 'dependabot[bot]' }}
         with:
           script: |

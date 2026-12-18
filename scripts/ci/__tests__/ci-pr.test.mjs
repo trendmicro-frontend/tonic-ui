@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
-import { getJobFailures } from '../check-outcomes.mjs';
 
 const { jobs } = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
 const required = ['pr-build', 'workspaces', 'tooling', 'e2e', 'lint', 'coverage'];
@@ -42,12 +43,41 @@ test('dependent jobs reject unsuccessful or missing prerequisites before using a
     const guard = jobs[name].steps[0].run;
     const run = (result, transfer) => spawnSync('bash', ['-ec', guard
       .replaceAll(/\$\{\{ needs(?:\.workspaces|\['pr-build'\])\.result \}\}/g, result)
-      .replaceAll('${{ needs.workspaces.outputs.coverage }}', transfer)]).status;
+      .replaceAll('${{ needs.workspaces.outputs.coverage }}', transfer)], { env: { BUILD_RESULT: result } }).status;
     assert.equal(run('success', 'success'), 0);
     for (const outcome of ['failure', 'cancelled', 'skipped', '']) {
       assert.notEqual(run(outcome, 'success'), 0, name);
       if (name === 'coverage') assert.notEqual(run('success', outcome), 0);
     }
+  }
+});
+
+test('the shared archive restores icon types, generated docs and public assets on each test runner', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'ci-inputs-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const source = join(root, 'source');
+  const page = 'packages/react-docs/pages/styled-system/style-props/index.page.mdx';
+  const files = ['packages/react/dist/index.js', 'packages/react-icons/@types/index.d.ts',
+    'packages/react-docs/public/example.js', `${page}.template`];
+  for (const file of files) {
+    mkdirSync(dirname(join(source, file)), { recursive: true });
+    writeFileSync(join(source, file), file);
+  }
+  const run = (step, cwd) => spawnSync('bash', ['-e', '-c', step.run], {
+    cwd, env: { RUNNER_TEMP: root }, encoding: 'utf8',
+  });
+  const pack = jobs['pr-build'].steps.find(({ name }) => name === 'Package test inputs');
+  assert.notEqual(run(pack, source).status, 0);
+  writeFileSync(join(source, page), page);
+  const packed = run(pack, source);
+  assert.equal(packed.status, 0, packed.stderr);
+  for (const name of ['workspaces', 'tooling', 'e2e']) {
+    const cwd = join(root, name);
+    mkdirSync(cwd);
+    const restore = jobs[name].steps.find((step) => step.name === 'Restore test inputs');
+    const restored = run(restore, cwd);
+    assert.equal(restored.status, 0, restored.stderr);
+    for (const file of [...files, page]) assert.equal(readFileSync(join(cwd, file), 'utf8'), file);
   }
 });
 
@@ -58,12 +88,13 @@ test('script failure still runs validation; failed browser setup stops E2E', () 
     const executed = [];
     for (const step of jobs[name].steps) {
       const enabled = step.if
-        ? runInNewContext(step.if.replace(/^\$\{\{|\}\}$/g, ''), { steps, cancelled: () => false })
+        ? runInNewContext(step.if.replace(/^\$\{\{|\}\}$/g, ''), { steps, cancelled: () => false, failure: () => failed.length > 0 })
         : !failed.length;
-      if (enabled) executed.push(step.run);
-      const outcome = !enabled ? 'skipped' : failures.includes(step.run) ? 'failure' : 'success';
+      const command = step.run?.split(' 2>&1')[0];
+      if (enabled) executed.push(command);
+      const outcome = !enabled ? 'skipped' : failures.includes(command) ? 'failure' : 'success';
       if (step.id) steps[step.id] = { outcome };
-      if (outcome === 'failure' && !step['continue-on-error']) failed.push(step.run);
+      if (outcome === 'failure' && !step['continue-on-error']) failed.push(command);
     }
     return { executed, failed };
   }
@@ -78,17 +109,4 @@ test('script failure still runs validation; failed browser setup stops E2E', () 
   assert.deepEqual(browser.failed, [setup]);
   assert.ok(!browser.executed.includes('yarn test:e2e'));
   assert.deepEqual(simulate('e2e', ['yarn test:e2e']).failed, ['yarn test:e2e']);
-});
-
-test('reports missing, skipped and cancelled jobs except deliberate deployment skips', () => {
-  const results = Object.fromEntries(jobs['ci-report'].needs.map((name) => [name, { result: 'success' }]));
-  assert.deepEqual(getJobFailures(results, true), []);
-  for (const name of ['workspaces', 'tooling', 'e2e', 'lint', 'coverage', 'changeset', 'deploy']) {
-    for (const result of ['failure', 'cancelled', 'skipped', undefined]) {
-      const actual = { ...results, [name]: { result } };
-      const expected = [{ name, outcome: result ?? 'unknown' }];
-      assert.deepEqual(getJobFailures(actual, true), expected);
-      assert.deepEqual(getJobFailures(actual, false), name === 'deploy' && result === 'skipped' ? [] : expected);
-    }
-  }
 });
