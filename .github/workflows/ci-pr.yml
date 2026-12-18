@@ -78,12 +78,6 @@ jobs:
     outputs:
       TONIC_UI_REACT_DOCS_VERSION: ${{ steps.step_setup_env.outputs.TONIC_UI_REACT_DOCS_VERSION }}
       PREPARE_ARTIFACT_OUTCOME: ${{ steps.record_artifact.outputs.outcome }}
-      LINT_OUTCOME: ${{ steps.lint.outcome }}
-      SCRIPTS_OUTCOME: ${{ steps.test_scripts.outcome }}
-      AI_OUTCOME: ${{ steps.validate_ai.outcome }}
-      BROWSER_SETUP_OUTCOME: ${{ steps.install_browser.outcome }}
-      E2E_OUTCOME: ${{ steps.test_e2e.outcome }}
-      COVERAGE_OUTCOME: ${{ steps.upload_coverage.outcome }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -119,74 +113,30 @@ jobs:
           # $GITHUB_OUTPUT is shared between all steps in a job
           echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> $GITHUB_OUTPUT
 
-      - name: Install packages
-        run: |
-          yarn up
-          yarn install
+      - &install
+        name: Install packages
+        run: yarn install --immutable
 
       - name: Build
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run: yarn build
 
-      - name: Lint
-        id: lint
-        continue-on-error: true
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: yarn lint
+      - name: Package test inputs
+        run: |
+          for template in packages/react-docs/pages/*/*/index.page.mdx.template; do
+            test -s "${template%.template}" || { echo "::error::Missing ${template%.template}"; exit 1; }
+          done
+          tar -czf test-inputs.tar.gz packages/*/dist packages/react-icons/@types \
+            packages/react-docs/pages packages/react-docs/public
 
-      - name: Test scripts
-        id: test_scripts
-        continue-on-error: true
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: yarn test:scripts
-
-      - name: Test workspaces
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: yarn test
-
-      - name: Validate AI tooling
-        id: validate_ai
-        continue-on-error: true
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-          VALIDATION_BRANCH: ${{ github.base_ref }}
-          VALIDATION_MCP: '1'
-        run: yarn validate-ai-tooling
-
-      - name: Upload coverage to Codecov
-        id: upload_coverage
-        continue-on-error: true
-        uses: codecov/codecov-action@v4
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      - uses: actions/upload-artifact@v4
         with:
-          fail_ci_if_error: true
-          files: |
-            ./packages/changelog-github/coverage/lcov.info
-            ./packages/codemod/coverage/lcov.info
-            ./packages/mcp/coverage/lcov.info
-            ./packages/react/coverage/lcov.info
-            ./packages/react-base/coverage/lcov.info
-            ./packages/react-hooks/coverage/lcov.info
-            ./packages/react-icons/coverage/lcov.info
-            ./packages/styled-system/coverage/lcov.info
-            ./packages/theme/coverage/lcov.info
-            ./packages/utils/coverage/lcov.info
-
-      - name: Install browser dependencies
-        id: install_browser
-        continue-on-error: true
-        run: yarn playwright install --with-deps chromium
-
-      - name: Test browser integrations
-        id: test_e2e
-        if: ${{ success() && steps.install_browser.outcome == 'success' }}
-        continue-on-error: true
-        run: yarn test:e2e
+          name: test-inputs
+          path: test-inputs.tar.gz
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
 
       - name: Prepare artifact
         id: prepare_artifact
@@ -205,35 +155,143 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ci-artifact
+          overwrite: true
           path: |
             artifact/react-docs.tar.gz
             artifact/github-issue-comment-cli
           if-no-files-found: error
 
-  ci-checks:
-    needs: build
-    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
+  lint:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
-      - name: Checkout code
+      - &checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Evaluate nonblocking checks
-        uses: actions/github-script@v7
-        env:
-          CHECK_OUTCOMES: ${{ toJSON(needs.build.outputs) }}
+      - &node
+        uses: actions/setup-node@v4
         with:
-          script: |
-            const { getCheckFailures } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/ci/check-outcomes.mjs`);
-            const outcomes = JSON.parse(process.env.CHECK_OUTCOMES);
-            if (getCheckFailures(outcomes).length) core.setFailed('CI checks failed. See the PR failure report.');
+          node-version: 24
+          check-latest: true
+      - *install
+      - name: Lint
+        run: yarn lint
+
+  # A skipped required job can satisfy branch protection. Run the dependent
+  # checks even after prerequisite failures and fail explicitly instead.
+  workspace:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      coverage: ${{ steps.coverage.outcome }}
+    steps:
+      - &require-build
+        name: Require successful build
+        run: test '${{ needs.build.result }}' = success
+      - *checkout
+      - *node
+      - *install
+      - &download
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+      - &restore
+        name: Restore test inputs
+        id: restore
+        run: tar -xzf test-inputs.tar.gz
+      - name: Test workspaces
+        run: yarn test
+      # Transfer errors fail coverage, not the preview gate.
+      - uses: actions/upload-artifact@v4
+        id: coverage
+        continue-on-error: true
+        with:
+          name: workspace-coverage
+          path: packages/*/coverage/lcov.info
+          if-no-files-found: error
+          overwrite: true
+
+  tooling:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - *require-build
+      - *checkout
+      - *node
+      - *install
+      - *download
+      - *restore
+      - name: Test scripts
+        run: yarn test:scripts
+      - name: Validate AI tooling
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          VALIDATION_BRANCH: ${{ github.base_ref }}
+          VALIDATION_MCP: '1'
+        run: yarn validate-ai-tooling
+
+  browser:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - *require-build
+      - *checkout
+      - *node
+      - *install
+      - *download
+      - *restore
+      - name: Install browser dependencies
+        run: yarn playwright install --with-deps chromium
+      - name: Test browser integrations
+        run: yarn test:e2e
+
+  coverage:
+    needs: workspace
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      REPORTS: |
+        ./packages/changelog-github/coverage/lcov.info
+        ./packages/codemod/coverage/lcov.info
+        ./packages/mcp/coverage/lcov.info
+        ./packages/react/coverage/lcov.info
+        ./packages/react-base/coverage/lcov.info
+        ./packages/react-hooks/coverage/lcov.info
+        ./packages/react-icons/coverage/lcov.info
+        ./packages/styled-system/coverage/lcov.info
+        ./packages/theme/coverage/lcov.info
+        ./packages/utils/coverage/lcov.info
+    steps:
+      - name: Require workspace tests and coverage transfer
+        run: |
+          test '${{ needs.workspace.result }}' = success
+          test '${{ needs.workspace.outputs.coverage }}' = success
+      - *checkout
+      - uses: actions/download-artifact@v4
+        with:
+          name: workspace-coverage
+          path: packages
+      - name: Verify coverage files
+        run: |
+          for report in $REPORTS; do
+            test -f "$report" || { echo "::error::Missing $report"; exit 1; }
+          done
+          echo "files=$(printf '%s' "$REPORTS" | paste -sd, -)" >> "$GITHUB_OUTPUT"
+        id: reports
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        with:
+          fail_ci_if_error: true
+          disable_search: true
+          files: ${{ steps.reports.outputs.files }}
 
   ci-report:
-    needs: [build, plugin-review, deploy, ci-checks, changeset]
+    needs: [build, workspace, tooling, browser, lint, coverage, plugin-review, deploy, changeset]
     if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The report executes same-repository PR code with comment permissions; forks are excluded.
@@ -259,18 +317,17 @@ jobs:
           PLUGIN_REVIEW: ${{ needs.plugin-review.outputs.review }}
           JOB_RESULTS: ${{ toJSON(needs) }}
           PREPARE_ARTIFACT_OUTCOME: ${{ needs.build.outputs.PREPARE_ARTIFACT_OUTCOME }}
-          CHECK_OUTCOMES: ${{ toJSON(needs.build.outputs) }}
           DEPLOY_REQUIRED: ${{ github.actor != 'dependabot[bot]' }}
         with:
           script: |
             const { reportCiFailure } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/ci/report-ci-failure.mjs`);
             context.runAttempt = Number(process.env.GITHUB_RUN_ATTEMPT);
-            if (await reportCiFailure({ github, context })) core.setFailed('CI checks failed. See the PR failure report.');
+            await reportCiFailure({ github, context });
 
   deploy:
-    needs: build
+    needs: [build, workspace]
     runs-on: ubuntu-latest
-    if: github.actor != 'dependabot[bot]'
+    if: ${{ success() && github.actor != 'dependabot[bot]' }}
     concurrency:
       group: deploy-tonic-ui-previews
       cancel-in-progress: false

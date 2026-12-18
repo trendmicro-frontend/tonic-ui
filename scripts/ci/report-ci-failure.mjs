@@ -1,6 +1,6 @@
 import { renderFailureReport, renderResolvedReport } from './lib/render-ci-report.mjs';
 import { publishReport } from './lib/publish-ci-report.mjs';
-import { getCheckFailures } from './check-outcomes.mjs';
+import { getJobFailures } from './check-outcomes.mjs';
 import { parsePluginReview } from './lib/parse-plugin-review.mjs';
 
 export async function reportCiFailure({ github, context }) {
@@ -8,13 +8,8 @@ export async function reportCiFailure({ github, context }) {
   const { owner, repo } = context.repo;
   const results = JSON.parse(process.env.JOB_RESULTS);
   const jobs = [];
-  const requiredJobs = ['build', 'plugin-review'];
-  if (process.env.DEPLOY_REQUIRED !== 'false') requiredJobs.push('deploy');
-  for (const [name, result] of Object.entries(results)) {
-    if ((result.result === 'failure' || result.result === 'cancelled') && !requiredJobs.includes(name)) {
-      requiredJobs.push(name);
-    }
-  }
+  const failures = getJobFailures(results, process.env.DEPLOY_REQUIRED !== 'false');
+  const requiredJobs = ['build', 'plugin-review', ...failures.map(({ name }) => name)];
   for (let attempt = context.runAttempt; attempt > 0; attempt -= 1) {
     const attemptJobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
       owner, repo, run_id: context.runId, attempt_number: attempt, per_page: 100,
@@ -28,17 +23,6 @@ export async function reportCiFailure({ github, context }) {
   const plugin = jobs.find((job) => job.name === 'plugin-review');
   const jobResult = process.env.BUILD_RESULT;
   const steps = build?.steps?.map((step) => ({ label: step.name, outcome: step.conclusion ?? step.status })) ?? [];
-  const outcomes = JSON.parse(process.env.CHECK_OUTCOMES || '{}');
-  if (jobResult !== 'success') {
-    for (const key of ['LINT_OUTCOME', 'SCRIPTS_OUTCOME', 'AI_OUTCOME', 'BROWSER_SETUP_OUTCOME', 'E2E_OUTCOME', 'COVERAGE_OUTCOME']) {
-      if (outcomes[key] === undefined || outcomes[key] === '') outcomes[key] = 'not-applicable';
-    }
-  }
-  for (const failure of getCheckFailures(outcomes)) {
-    const step = steps.find((entry) => entry.label === failure.label);
-    if (step) step.outcome = failure.outcome;
-    else steps.push(failure);
-  }
   const artifact = steps.find((step) => step.label === 'Prepare artifact');
   if (artifact && process.env.PREPARE_ARTIFACT_OUTCOME) artifact.outcome = process.env.PREPARE_ARTIFACT_OUTCOME;
   if (!artifact && process.env.PREPARE_ARTIFACT_OUTCOME === 'failure') steps.push({ label: 'Prepare artifact', outcome: 'failure' });
@@ -46,15 +30,13 @@ export async function reportCiFailure({ github, context }) {
     steps.push(...(plugin?.steps ?? []).filter((step) => step.conclusion === 'failure' || step.conclusion === 'cancelled')
       .map((step) => ({ label: `Plugin review: ${step.name}`, outcome: step.conclusion })));
   }
-  for (const [name, result] of Object.entries(results)) {
-    if (name === 'build' || name === 'plugin-review') continue;
-    if (name === 'ci-checks' && result.result === 'skipped' && jobResult !== 'success') continue;
-    if (name === 'deploy' && result.result === 'skipped' && process.env.DEPLOY_REQUIRED === 'false' && jobResult === 'success') continue;
+  for (const { name, outcome } of failures) {
+    steps.push({ label: `${name} job`, outcome });
     const job = jobs.find((entry) => entry.name === name);
-    const failedSteps = job?.steps?.filter((step) => step.conclusion === 'failure' || step.conclusion === 'cancelled') ?? [];
-    if (result.result !== 'success') {
-      steps.push({ label: `${name} job`, outcome: result.result });
-      steps.push(...failedSteps.map((step) => ({ label: `${name}: ${step.name}`, outcome: step.conclusion })));
+    for (const step of job?.steps ?? []) {
+      if (step.conclusion !== 'success') {
+        steps.push({ label: `${name}: ${step.name}`, outcome: step.conclusion ?? step.status });
+      }
     }
   }
   if (jobResult === 'success' && !build?.steps?.length) steps.push({ label: 'Build step results', outcome: 'unknown' });

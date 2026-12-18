@@ -1,20 +1,12 @@
-const checks = [
-  ['LINT_OUTCOME', 'Lint'],
-  ['SCRIPTS_OUTCOME', 'Test scripts'],
-  ['AI_OUTCOME', 'Validate AI tooling'],
-  ['BROWSER_SETUP_OUTCOME', 'Install browser dependencies'],
-  ['E2E_OUTCOME', 'Test browser integrations'],
-  ['COVERAGE_OUTCOME', 'Upload coverage to Codecov'],
-];
+// Build and plugin review have dedicated sections in the report.
+const checks = ['workspace', 'tooling', 'browser', 'lint', 'coverage', 'changeset', 'deploy'];
 
-export function getCheckFailures(outcomes) {
+export function getJobFailures(results, deployRequired) {
   const failures = [];
-  for (const [key, label] of checks) {
-    const outcome = outcomes[key];
-    if (outcome === 'success' || outcome === 'not-applicable') {
-      continue;
-    }
-    failures.push({ label, outcome: ['failure', 'cancelled', 'skipped'].includes(outcome) ? outcome : 'unknown' });
+  for (const name of checks) {
+    const outcome = results[name]?.result;
+    if (outcome === 'success' || (name === 'deploy' && !deployRequired && outcome === 'skipped')) continue;
+    failures.push({ name, outcome: outcome || 'unknown' });
   }
   return failures;
 }

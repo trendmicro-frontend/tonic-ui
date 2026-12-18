@@ -5,7 +5,7 @@ const escapeText = (value) => String(value).replaceAll('&', '&amp;').replaceAll(
 
 export function renderResolvedReport(runUrl) {
   return [marker, '## CI report', '',
-    `The build, plugin version review and any required deploy jobs passed. [View workflow run](${runUrl}).`,
+    `The build, tests, lint, coverage, tooling, changeset, plugin version review and any required deploy passed. [View workflow run](${runUrl}).`,
   ].join('\n');
 }
 
@@ -17,7 +17,7 @@ export function renderFailureReport({ steps, review, jobResult, pluginResult = '
   }
   const reported = [...failed, ...incomplete];
   const lines = [marker, '## CI report', '',
-    `Scope: build (result: ${escapeText(jobResult || 'unknown')}), plugin version review (result: ${escapeText(pluginResult || 'unknown')}) and any required deploy. [View workflow run](${runUrl}).`,
+    `PR checks: build (result: ${escapeText(jobResult || 'unknown')}), plugin version review (result: ${escapeText(pluginResult || 'unknown')}). [View workflow run](${runUrl}).`,
   ];
   if (reported.length > 0) {
     lines.push('', '| Step | Result |', '| --- | --- |',
