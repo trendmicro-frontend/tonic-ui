@@ -17,7 +17,7 @@ export function renderFailureReport({ steps, review, jobResult, pluginResult = '
   }
   const reported = [...failed, ...incomplete];
   const lines = [marker, '## CI report', '',
-    `PR checks: build (result: ${escapeText(jobResult || 'unknown')}), plugin version review (result: ${escapeText(pluginResult || 'unknown')}). [View workflow run](${runUrl}).`,
+    `PR checks: pr-build (result: ${escapeText(jobResult || 'unknown')}), plugin version review (result: ${escapeText(pluginResult || 'unknown')}). [View workflow run](${runUrl}).`,
   ];
   if (reported.length > 0) {
     lines.push('', '| Step | Result |', '| --- | --- |',

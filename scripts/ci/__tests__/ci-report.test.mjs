@@ -21,7 +21,7 @@ const review = {
   violations: ['Plugin demo needs a bump.', 'Plugin broken: Invalid JSON'],
 };
 const passingJobs = Object.fromEntries(
-  ['workspace', 'tooling', 'browser', 'lint', 'coverage', 'changeset', 'deploy'].map((name) => [name, { result: 'success' }]),
+  ['workspaces', 'tooling', 'e2e', 'lint', 'coverage', 'changeset', 'deploy'].map((name) => [name, { result: 'success' }]),
 );
 const cleanReview = JSON.stringify({ versionReviews: [], errors: [], violations: [] });
 const context = { repo: { owner: 'acme', repo: 'repo' }, runId: 123, runNumber: 4, runAttempt: 1, serverUrl: 'https://github.com',
@@ -134,11 +134,11 @@ test('does not publish reports for fork PRs', async () => {
 
 test('reports tolerated artifact and plugin failures with a failed deployment in one comment', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
     { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'failure' }] },
   ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'failure', PREPARE_ARTIFACT_OUTCOME: 'failure', PLUGIN_REVIEW: JSON.stringify(review), JOB_RESULTS: JSON.stringify({ build: { result: 'success' }, 'plugin-review': { result: 'failure' }, deploy: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
+  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'failure', PREPARE_ARTIFACT_OUTCOME: 'failure', PLUGIN_REVIEW: JSON.stringify(review), JOB_RESULTS: JSON.stringify({ 'pr-build': { result: 'success' }, 'plugin-review': { result: 'failure' }, deploy: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
     assert.equal(await reportCiFailure({ github, context }), true);
   });
   assert.equal(github.changes.length, 1);
@@ -150,7 +150,7 @@ test('reports tolerated artifact and plugin failures with a failed deployment in
 
 test('does not treat the deliberate Dependabot deployment skip as a failure', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
   ] });
   await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'skipped' } }), DEPLOY_REQUIRED: 'false' }, async () => {
@@ -161,7 +161,7 @@ test('does not treat the deliberate Dependabot deployment skip as a failure', as
 
 test('cannot resolve a report when a successful build did not record artifact preparation', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
   ] });
   await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'true' }, async () => {
@@ -172,7 +172,7 @@ test('cannot resolve a report when a successful build did not record artifact pr
 
 test('publishes other failure details when review data is malformed', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Test scripts', conclusion: 'failure' }] },
+    { name: 'pr-build', steps: [{ name: 'Test scripts', conclusion: 'failure' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
   ] });
   await withResults({ BUILD_RESULT: 'failure', PLUGIN_RESULT: 'failure', PLUGIN_REVIEW: JSON.stringify({ versionReviews: [{}], errors: [], violations: [] }), JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'true' }, async () => {
@@ -208,7 +208,7 @@ test('writer emits a single plaintext JSON review output', () => {
 
 test('accepts plaintext review output for new plugins', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
   ] });
   const newPlugin = { plugin: 'new', baseVersion: null, currentVersion: '1.0.0', files: ['plugins/new/SKILL.md'], candidates: null, bumpRequired: false };
@@ -229,7 +229,7 @@ test('retains build failures when plaintext review output is missing or invalid'
     [JSON.stringify({ versionReviews: [{ ...entry, baseVersion: null, candidates: null }], errors: [], violations: [] }), /review output could not be read/],
   ];
   for (const [output, message] of cases) {
-    const github = githubFixture({ jobs: [{ name: 'build', steps: [{ name: 'Test scripts', conclusion: 'failure' }] }] });
+    const github = githubFixture({ jobs: [{ name: 'pr-build', steps: [{ name: 'Test scripts', conclusion: 'failure' }] }] });
     const values = { BUILD_RESULT: 'failure', PLUGIN_RESULT: 'failure', JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'false' };
     if (output !== undefined) values.PLUGIN_REVIEW = output;
     await withResults(values, async () => {
@@ -255,7 +255,7 @@ test('combines current failed-job rerun with successful jobs from the prior atte
   github.paginate = async (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
     ? options.attempt_number === 2
       ? [{ name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] }]
-      : [{ name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }]
+      : [{ name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }]
     : paginate(method, options);
   await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true' }, async () => {
     assert.equal(await reportCiFailure({ github, context: { ...context, runAttempt: 2 } }), false);
@@ -268,7 +268,7 @@ test('reports an earlier failed changeset step during a partial rerun', async ()
   const paginate = github.paginate;
   github.paginate = async (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
     ? options.attempt_number === 2
-      ? [{ name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }, { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] }]
+      ? [{ name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }, { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] }]
       : [{ name: 'changeset', steps: [{ name: 'Update changeset comment', conclusion: 'failure' }] }]
     : paginate(method, options);
   await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ changeset: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
@@ -279,7 +279,7 @@ test('reports an earlier failed changeset step during a partial rerun', async ()
 
 test('reports an artifact preparation error even when other jobs succeed', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
     { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
   ] });
@@ -291,7 +291,7 @@ test('reports an artifact preparation error even when other jobs succeed', async
 
 test('reports deploy errors even when build and plugin review pass', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
     { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'failure' }] },
   ] });
@@ -303,7 +303,7 @@ test('reports deploy errors even when build and plugin review pass', async () =>
 
 test('reports an unbumped plugin after successful build and deployment', async () => {
   const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+    { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
     { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
     { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
   ] });
@@ -319,7 +319,7 @@ const passingResults = {
   PLUGIN_REVIEW: cleanReview, DEPLOY_REQUIRED: 'true', JOB_RESULTS: '{}',
 };
 const successfulBuild = [
-  { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
+  { name: 'pr-build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
   { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
 ];
 
@@ -327,17 +327,17 @@ test('reports both tooling failures and distinguishes browser setup from skipped
   const github = githubFixture({ jobs: [
     ...successfulBuild,
     { name: 'tooling', steps: [{ name: 'Test scripts', conclusion: 'failure' }, { name: 'Validate AI tooling', conclusion: 'failure' }] },
-    { name: 'browser', steps: [{ name: 'Install browser dependencies', conclusion: 'failure' }, { name: 'Test browser integrations', conclusion: 'skipped' }] },
+    { name: 'e2e', steps: [{ name: 'Install browser dependencies', conclusion: 'failure' }, { name: 'Test browser integrations', conclusion: 'skipped' }] },
   ] });
   const JOB_RESULTS = JSON.stringify({
-    tooling: { result: 'failure' }, browser: { result: 'failure' }, coverage: { result: 'cancelled' }, lint: { result: 'skipped' },
+    tooling: { result: 'failure' }, e2e: { result: 'failure' }, coverage: { result: 'cancelled' }, lint: { result: 'skipped' },
   });
   await withResults({ ...passingResults, JOB_RESULTS }, () => reportCiFailure({ github, context }));
   const [{ body }] = github.changes;
   assert.match(body, /tooling: Test scripts \| failure/);
   assert.match(body, /tooling: Validate AI tooling \| failure/);
-  assert.match(body, /browser: Install browser dependencies \| failure/);
-  assert.match(body, /browser: Test browser integrations \| skipped/);
+  assert.match(body, /e2e: Install browser dependencies \| failure/);
+  assert.match(body, /e2e: Test browser integrations \| skipped/);
   assert.match(body, /coverage job \| cancelled/);
   assert.match(body, /lint job \| skipped/);
 });
@@ -347,15 +347,15 @@ test('a partial rerun replaces old failures but keeps details of checks not reru
   const paginate = github.paginate;
   github.paginate = (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
     ? options.attempt_number === 2
-      ? [{ name: 'browser', steps: [{ name: 'Test browser integrations', conclusion: 'success' }] }]
-      : [...successfulBuild, { name: 'browser', steps: [{ name: 'Test browser integrations', conclusion: 'failure' }] },
+      ? [{ name: 'e2e', steps: [{ name: 'Test browser integrations', conclusion: 'success' }] }]
+      : [...successfulBuild, { name: 'e2e', steps: [{ name: 'Test browser integrations', conclusion: 'failure' }] },
         { name: 'lint', steps: [{ name: 'Lint', conclusion: 'failure' }] }]
     : paginate(method, options);
   const rerun = { ...context, runAttempt: 2 };
   await withResults({ ...passingResults, JOB_RESULTS: JSON.stringify({ lint: { result: 'failure' } }) },
     () => reportCiFailure({ github, context: rerun }));
   assert.match(github.changes[0].body, /lint: Lint \| failure/);
-  assert.doesNotMatch(github.changes[0].body, /browser/);
+  assert.doesNotMatch(github.changes[0].body, /e2e/);
   await withResults(passingResults, () => reportCiFailure({ github, context: rerun }));
   assert.equal(github.changes[1].comment_id, 42);
   assert.match(github.changes[1].body, /passed/);
@@ -371,9 +371,9 @@ test('the report step publishes failed checks without failing itself, but propag
   const run = () => publish(github, { ...context }, {
     env: { GITHUB_WORKSPACE: fileURLToPath(root), GITHUB_RUN_ATTEMPT: '1' },
   }, { setFailed: assert.fail });
-  await withResults({ ...passingResults, JOB_RESULTS: JSON.stringify({ workspace: { result: 'failure' } }) }, async () => {
+  await withResults({ ...passingResults, JOB_RESULTS: JSON.stringify({ workspaces: { result: 'failure' } }) }, async () => {
     await run();
-    assert.match(github.changes[0].body, /workspace job \| failure/);
+    assert.match(github.changes[0].body, /workspaces job \| failure/);
     github.rest.issues.createComment = async () => { throw new Error('Publication failed'); };
     await assert.rejects(run(), /Publication failed/);
   });

@@ -1,5 +1,5 @@
 // Build and plugin review have dedicated sections in the report.
-const checks = ['workspace', 'tooling', 'browser', 'lint', 'coverage', 'changeset', 'deploy'];
+const checks = ['workspaces', 'tooling', 'e2e', 'lint', 'coverage', 'changeset', 'deploy'];
 
 export function getJobFailures(results, deployRequired) {
   const failures = [];

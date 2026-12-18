@@ -76,7 +76,7 @@ jobs:
           PLUGIN_BASE_REF: ${{ github.event.pull_request.base.sha }}
         run: node scripts/ci/render-ci-failure-report.mjs
 
-  build:
+  pr-build:
     runs-on: ubuntu-latest
     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idoutputs
     outputs:
@@ -181,15 +181,15 @@ jobs:
 
   # A skipped required job can satisfy branch protection. Run the dependent
   # checks even after prerequisite failures and fail explicitly instead.
-  workspace:
-    needs: build
+  workspaces:
+    needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       coverage: ${{ steps.coverage.outcome }}
     steps:
       - name: Require successful build
-        run: test '${{ needs.build.result }}' = success
+        run: test '${{ needs['pr-build'].result }}' = success
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -217,12 +217,12 @@ jobs:
           overwrite: true
 
   tooling:
-    needs: build
+    needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require successful build
-        run: test '${{ needs.build.result }}' = success
+        run: test '${{ needs['pr-build'].result }}' = success
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -247,13 +247,13 @@ jobs:
           VALIDATION_MCP: '1'
         run: yarn validate-ai-tooling
 
-  browser:
-    needs: build
+  e2e:
+    needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Require successful build
-        run: test '${{ needs.build.result }}' = success
+        run: test '${{ needs['pr-build'].result }}' = success
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -274,7 +274,7 @@ jobs:
         run: yarn test:e2e
 
   coverage:
-    needs: workspace
+    needs: workspaces
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env:
@@ -292,8 +292,8 @@ jobs:
     steps:
       - name: Require workspace tests and coverage transfer
         run: |
-          test '${{ needs.workspace.result }}' = success
-          test '${{ needs.workspace.outputs.coverage }}' = success
+          test '${{ needs.workspaces.result }}' = success
+          test '${{ needs.workspaces.outputs.coverage }}' = success
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -318,7 +318,7 @@ jobs:
           files: ${{ steps.reports.outputs.files }}
 
   ci-report:
-    needs: [build, workspace, tooling, browser, lint, coverage, plugin-review, deploy, changeset]
+    needs: [pr-build, workspaces, tooling, e2e, lint, coverage, plugin-review, deploy, changeset]
     if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The report executes same-repository PR code with comment permissions; forks are excluded.
@@ -339,11 +339,11 @@ jobs:
       - name: Publish CI report
         uses: actions/github-script@v7
         env:
-          BUILD_RESULT: ${{ needs.build.result }}
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
           PLUGIN_RESULT: ${{ needs.plugin-review.result }}
           PLUGIN_REVIEW: ${{ needs.plugin-review.outputs.review }}
           JOB_RESULTS: ${{ toJSON(needs) }}
-          PREPARE_ARTIFACT_OUTCOME: ${{ needs.build.outputs.PREPARE_ARTIFACT_OUTCOME }}
+          PREPARE_ARTIFACT_OUTCOME: ${{ needs['pr-build'].outputs.PREPARE_ARTIFACT_OUTCOME }}
           DEPLOY_REQUIRED: ${{ github.actor != 'dependabot[bot]' }}
         with:
           script: |
@@ -352,7 +352,7 @@ jobs:
             await reportCiFailure({ github, context });
 
   deploy:
-    needs: [build, workspace]
+    needs: [pr-build, workspaces]
     runs-on: ubuntu-latest
     if: ${{ success() && github.actor != 'dependabot[bot]' }}
     concurrency:
@@ -376,7 +376,7 @@ jobs:
 
       - name: Configure environment variables
         env:
-          TONIC_UI_REACT_DOCS_VERSION: ${{ needs.build.outputs.TONIC_UI_REACT_DOCS_VERSION }}
+          TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
         run: |
           echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> $GITHUB_ENV
           echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> $GITHUB_ENV

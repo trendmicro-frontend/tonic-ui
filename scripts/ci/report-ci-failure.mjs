@@ -9,7 +9,7 @@ export async function reportCiFailure({ github, context }) {
   const results = JSON.parse(process.env.JOB_RESULTS);
   const jobs = [];
   const failures = getJobFailures(results, process.env.DEPLOY_REQUIRED !== 'false');
-  const requiredJobs = ['build', 'plugin-review', ...failures.map(({ name }) => name)];
+  const requiredJobs = ['pr-build', 'plugin-review', ...failures.map(({ name }) => name)];
   for (let attempt = context.runAttempt; attempt > 0; attempt -= 1) {
     const attemptJobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
       owner, repo, run_id: context.runId, attempt_number: attempt, per_page: 100,
@@ -19,7 +19,7 @@ export async function reportCiFailure({ github, context }) {
     }
     if (requiredJobs.every((name) => jobs.some((job) => job.name === name))) break;
   }
-  const build = jobs.find((job) => job.name === 'build');
+  const build = jobs.find((job) => job.name === 'pr-build');
   const plugin = jobs.find((job) => job.name === 'plugin-review');
   const jobResult = process.env.BUILD_RESULT;
   const steps = build?.steps?.map((step) => ({ label: step.name, outcome: step.conclusion ?? step.status })) ?? [];
