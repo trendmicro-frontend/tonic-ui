@@ -10,6 +10,10 @@ on:
     branches:
       - main
 
+defaults:
+  run:
+    shell: bash
+
 permissions:
   contents: read
 
@@ -113,8 +117,7 @@ jobs:
           # $GITHUB_OUTPUT is shared between all steps in a job
           echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> $GITHUB_OUTPUT
 
-      - &install
-        name: Install packages
+      - name: Install packages
         run: yarn install --immutable
 
       - name: Build
@@ -164,16 +167,15 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - &checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - &node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           check-latest: true
-      - *install
+      - name: Install packages
+        run: yarn install --immutable
       - name: Lint
         run: yarn lint
 
@@ -186,19 +188,21 @@ jobs:
     outputs:
       coverage: ${{ steps.coverage.outcome }}
     steps:
-      - &require-build
-        name: Require successful build
+      - name: Require successful build
         run: test '${{ needs.build.result }}' = success
-      - *checkout
-      - *node
-      - *install
-      - &download
-        uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: yarn install --immutable
+      - uses: actions/download-artifact@v4
         with:
           name: test-inputs
-      - &restore
-        name: Restore test inputs
-        id: restore
+      - name: Restore test inputs
         run: tar -xzf test-inputs.tar.gz
       - name: Test workspaces
         run: yarn test
@@ -217,12 +221,23 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - *require-build
-      - *checkout
-      - *node
-      - *install
-      - *download
-      - *restore
+      - name: Require successful build
+        run: test '${{ needs.build.result }}' = success
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: yarn install --immutable
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+      - name: Restore test inputs
+        id: restore
+        run: tar -xzf test-inputs.tar.gz
       - name: Test scripts
         run: yarn test:scripts
       - name: Validate AI tooling
@@ -237,12 +252,22 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - *require-build
-      - *checkout
-      - *node
-      - *install
-      - *download
-      - *restore
+      - name: Require successful build
+        run: test '${{ needs.build.result }}' = success
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: yarn install --immutable
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+      - name: Restore test inputs
+        run: tar -xzf test-inputs.tar.gz
       - name: Install browser dependencies
         run: yarn playwright install --with-deps chromium
       - name: Test browser integrations
@@ -269,7 +294,9 @@ jobs:
         run: |
           test '${{ needs.workspace.result }}' = success
           test '${{ needs.workspace.outputs.coverage }}' = success
-      - *checkout
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: workspace-coverage
