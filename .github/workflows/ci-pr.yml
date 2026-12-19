@@ -392,6 +392,8 @@ jobs:
       - name: Test browser integrations
         id: test_e2e
         env:
+          CI_COMMIT: ${{ github.event.pull_request.head.sha }}
+          CI_PULL_REQUEST_NUMBER: ${{ github.event.number }}
           TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
           TONIC_UI_REACT_DOCS_BASE_PATH: /tonic-ui-previews/${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
         run: yarn test:e2e 2>&1 | tee "$CI_LOG_DIR/test-e2e.log"

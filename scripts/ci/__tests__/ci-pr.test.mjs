@@ -129,7 +129,10 @@ test('browser integrations use the preview path and version produced by the buil
   const step = job.steps.find(({ run }) => run?.startsWith('yarn test:e2e'));
   const env = { ...job.env, ...step.env };
   const needs = { 'pr-build': { outputs: { TONIC_UI_REACT_DOCS_VERSION: 'pr-42' } } };
-  const resolve = (value) => value.replace(/\$\{\{(.+?)\}\}/g, (_, expression) => runInNewContext(expression, { needs }));
+  const github = { sha: 'merge-sha', event: { number: 42, pull_request: { head: { sha: 'abcdef0123456789' } } } };
+  const resolve = (value) => value.replace(/\$\{\{(.+?)\}\}/g, (_, expression) => runInNewContext(expression, { needs, github }));
+  assert.equal(resolve(env.CI_COMMIT), 'abcdef0123456789');
+  assert.equal(resolve(env.CI_PULL_REQUEST_NUMBER), '42');
   assert.equal(resolve(env.TONIC_UI_REACT_DOCS_VERSION), 'pr-42');
   assert.equal(resolve(env.TONIC_UI_REACT_DOCS_BASE_PATH), '/tonic-ui-previews/pr-42');
 });
