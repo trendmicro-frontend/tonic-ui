@@ -17,14 +17,16 @@ function content(inventory) {
   return { ...inventory, meta };
 }
 
-function sameInventory(snapshot, current) {
+function sameInventory(snapshot, current, standalone) {
   if (!snapshot?.meta || !isDeepStrictEqual(content(snapshot), content(current))) return false;
   const previous = provenance(snapshot.meta);
   const latest = provenance(current.meta);
   // Alternate outputs can be generated at a different Git revision.
   if (typeof previous.sourceRevision === 'string') previous.sourceRevision = latest.sourceRevision;
+  if (standalone && typeof previous.reactVersion === 'string') previous.reactVersion = latest.reactVersion;
   if (isDeepStrictEqual(previous, latest)) return true;
-  return readRecord()?.delivered === digest(provenance(snapshot.meta));
+  // Only the installed snapshot can rely on the repository's delivery record.
+  return !standalone && readRecord()?.delivered === digest(provenance(snapshot.meta));
 }
 
 function readRecord() {
@@ -53,12 +55,12 @@ function recordFreshness(snapshot, current) {
 }
 
 export function isFresh(snapshot, current, standalone = false) {
-  if (!sameInventory(snapshot, current)) return false;
+  if (!sameInventory(snapshot, current, standalone)) return false;
   return standalone || isDeepStrictEqual(readRecord(), freshness(snapshot, current));
 }
 
 export function updateSnapshot(output, inventoryPath, snapshot, current) {
-  const unchanged = sameInventory(snapshot, current);
+  const unchanged = sameInventory(snapshot, current, output !== inventoryPath);
   if (!unchanged) {
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, JSON.stringify(current, null, 2) + '\n');

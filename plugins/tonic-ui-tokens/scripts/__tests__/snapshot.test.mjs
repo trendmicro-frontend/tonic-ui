@@ -26,6 +26,17 @@ test('package releases and source-only edits preserve delivered bytes but token 
   assert.equal(isFresh(delivered, current), true);
   updateSnapshot(file, file, delivered, current);
   assert.equal(readFileSync(record, 'utf8'), initial);
+  assert.equal(isFresh(delivered, current, true), true);
+  const external = join(root, 'copy.json');
+  copyFileSync(file, external);
+  current.meta.sourceHashes.theme = 'source-only';
+  assert.equal(isFresh(delivered, current, true), false);
+  updateSnapshot(external, file, delivered, current);
+  const refreshed = JSON.parse(readFileSync(external, 'utf8'));
+  assert.deepEqual(refreshed, current);
+  assert.equal(isFresh(refreshed, current, true), true);
+  assert.equal(readFileSync(record, 'utf8'), initial);
+  assert.equal(readFileSync(file, 'utf8'), bytes);
   current.meta.themeVersion = '1.0.1';
   current.meta.sourceHashes.theme = 'def';
   assert.equal(isFresh(delivered, current), false);
