@@ -1,0 +1,47 @@
+{
+  "skill_name": "tonic-ui-conventions",
+  "evals": [
+    {
+      "id": 0,
+      "name": "js-first",
+      "prompt": "A React component in packages/react/src has no public types. Should we rename its .js file to .tsx and maintain dist declarations by hand?",
+      "expected_output": "Keeps JavaScript, adds JSDoc, and uses .d.ts files for type definitions instead of converting the source or hand-writing declarations.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "changeset-timing",
+      "prompt": "A pull request fixes a rendering bug in @tonic-ui/react. The pull request number is not known yet. Should I create the changeset file now?",
+      "expected_output": "Provides a content draft only. Creates .changeset/tonic-ui-pr-{PR_NUMBER}.md only after the pull request exists and its number is known, and only when requested. No placeholder file and no pull request opened to obtain a number.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "e2e-screenshots",
+      "prompt": "Add browser E2E coverage for a new Modal focus behavior. Where do the fixture and spec go, and how are screenshots generated?",
+      "expected_output": "Small real-component fixture under packages/react/test/e2e/fixtures/components/. Opt-in E2E_SCREENSHOTS=1 through test/e2e/screenshots.mjs; never calls page.screenshot directly. Color-mode pairs use captureColorModes; a single shot uses capture with colorMode null and a required reason.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "generated-input-guard",
+      "prompt": "A package commits a generated input such as src/generated/rule-data.mjs. Should I add a separate script that regenerates it before each test?",
+      "expected_output": "No. The generator supports a --check mode that exits non-zero when the committed file is stale. Tests the guard with execFileSync and --check so it runs in pre-push and CI, and no step regenerates the file before the check.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "minimal-diff",
+      "prompt": "While implementing the requested fix, I notice an unrelated helper that could be refactored. Should I include it?",
+      "expected_output": "Makes the smallest change that meets the requirements. Preserves existing structure, updates affected callers and tests, and leaves unrelated refactoring out of the diff.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "barrel-cochange",
+      "prompt": "I added a new public component export to packages/react. Besides the component files, which files must change together?",
+      "expected_output": "Updates the packages/react/src/index.js barrel with the named export and the packages/react/__tests__/index.test.js export test together.",
+      "files": []
+    }
+  ]
+}

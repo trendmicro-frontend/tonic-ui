@@ -1,0 +1,40 @@
+{
+  "skill_name": "tonic-ui-tokens-maintenance",
+  "evals": [
+    {
+      "id": 0,
+      "name": "read-only-stale",
+      "prompt": "The bundled inventory may be stale. I only want to check it, not fix it. What commands should run and what if they fail?",
+      "expected_output": "Runs node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs --check and validate-tokens.mjs from the repository root. Reports affected tokens and command results without regenerating; a stale result is a finding, not permission.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "stale-not-regenerate",
+      "prompt": "The freshness check fails with a stale inventory and a stale review. May I regenerate the inventory and repin the review now so the check passes?",
+      "expected_output": "No. Freshness checks, theme regeneration and relation review are separate authorizations. A stale result is a finding; report it without regenerating or repinning.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "regeneration-order",
+      "prompt": "A theme change requires an authorized inventory rewrite. Give the ordered generation and verification steps.",
+      "expected_output": "Inspects the source change and explains what will differ, regenerates from the repository root, runs validate-tokens.mjs and the affected token suites, and follows the manual delivery policy. Does not rewrite token-relations.json or authorize review.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "unsupported-mapping",
+      "prompt": "A screenshot has a matching token name. Should I insert a confirmed mapping into token-relations.json so the validator accepts it?",
+      "expected_output": "Keeps correspondence unconfirmed. No fabricated capture or review, and no inference that a missing relation disproves a match. An absent relation is unreviewed, not a reviewed absence.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "version-boundary",
+      "prompt": "A library patch shipped. Must the token plugin use that same version? What authorizes a plugin version change?",
+      "expected_output": "Plugin version is independent and no route alone authorizes a version bump. The release updater raises the plugin patch once from fixed HEAD and synchronizes catalog metadata; it is not a read-only checker or routine snapshot route.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "skill_name": "tonic-ui-version",
+  "evals": [
+    {
+      "id": 0,
+      "name": "registry-first",
+      "prompt": "We are cutting the next major version. Where do I start, and which files must I never hand-edit?",
+      "expected_output": "Edits tonic-ui-version.config.js first. The registry has no current flag: keep main's entry first because ci-branch.yml falls back to versions[0]. The schema can differ on older maintenance branches, so read the file and identify main's entry by branch === 'main'. Docs deploy paths and derived files come from the registry and must never be hand-edited.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "duplicated-labels",
+      "prompt": "The MCP config still shows the old version label but the server starts fine. Which files hold the duplicated label and how is the drift caught?",
+      "expected_output": "Four duplicated-label files: tonic-ui-mcp.config.js version, the llms.txt heading, the getting-started/mcp page sample config and packages/mcp/README.md sample. The checker requires all four plus README.md and its (current) marker. The last two are prose copies, so nothing breaks when they go stale.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "branch-cut-order",
+      "prompt": "Main graduates from prerelease to stable and the next major begins. In what order do the maintenance branch and main's labels move?",
+      "expected_output": "Cuts the maintenance branch first, verifies it resolves its own label, then bumps main's registry and works through the duplicated labels. Never carries a main-only label bump onto a maintenance branch.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "prerelease-enter-exit",
+      "prompt": "We are entering alpha for the next version. Should I hand-edit .changeset/pre.json to set the mode and initial versions?",
+      "expected_output": "No. The changesets CLI owns prerelease state: yarn changeset pre enter, then pre exit to graduate. Hand-editing desynchronizes initialVersions from package.json files.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "checker-first",
+      "prompt": "Before editing any version files, what should I run, and how do I report the verification afterward?",
+      "expected_output": "Runs node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs first to see what is out of sync, reruns it after editing, and reports honestly which checks were actually run.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "ambiguous-line",
+      "prompt": "HEAD descends from two release lines and the checker reports ambiguity resolving the label. CI needs a definite line. How is the expected label resolved?",
+      "expected_output": "The checker reports ambiguity when older release branches are also ancestors and requires --label=<vN>. CI and the composed validation entry can name the line with VALIDATION_BRANCH=<branch>.",
+      "files": []
+    }
+  ]
+}

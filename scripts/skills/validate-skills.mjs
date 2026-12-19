@@ -14,6 +14,52 @@ const assert = (condition, message) => { if (!condition) throw new Error(message
 /** Contributor skills live under internal/skills; plugin skills are discovered under plugins/<name>/skills. */
 export const CONTRIBUTOR_SKILLS = ['tonic-ui-conventions', 'tonic-ui-icon-design', 'tonic-ui-plan', 'tonic-ui-pr', 'tonic-ui-slots', 'tonic-ui-sx', 'tonic-ui-technical-writing', 'tonic-ui-tokens-maintenance', 'tonic-ui-types', 'tonic-ui-version'].sort();
 
+function validateEvals(directory, name, errors) {
+  const path = join(directory, 'evals/evals.json');
+  if (!existsSync(path)) return;
+  let data;
+  try {
+    data = JSON.parse(readFileSync(path, 'utf8'));
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('expected a JSON object');
+  } catch (error) {
+    errors.push(`Invalid or missing JSON ${path}: ${error.message}`);
+    return;
+  }
+  if (data.skill_name !== name) errors.push(`${path}: wrong skill_name`);
+  if (!Array.isArray(data.evals) || !data.evals.length) {
+    errors.push(`${path}: evals must be a nonempty array`);
+    return;
+  }
+  const ids = new Set();
+  const names = new Set();
+  for (const [index, item] of data.evals.entries()) {
+    const label = `${path}: evals[${index}]`;
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      errors.push(`${label} must be an object`);
+      continue;
+    }
+    if (!Number.isInteger(item.id) || item.id < 0) {
+      errors.push(`${label}.id must be a nonnegative integer`);
+    } else if (ids.has(item.id)) {
+      errors.push(`${label}: duplicate id ${item.id}`);
+    } else {
+      ids.add(item.id);
+    }
+    for (const field of ['name', 'prompt', 'expected_output']) {
+      if (typeof item[field] !== 'string' || !item[field].trim()) {
+        errors.push(`${label}.${field} must be a nonempty string`);
+      }
+    }
+    if (typeof item.name === 'string') {
+      if (names.has(item.name)) errors.push(`${label}: duplicate name ${item.name}`);
+      names.add(item.name);
+    }
+    if (!Array.isArray(item.files) || item.files.some(file => typeof file !== 'string')) {
+      errors.push(`${label}.files must be an array of strings`);
+    }
+  }
+}
+
 function validateSkill(root, name, directory) {
   const skillPath = join(directory, 'SKILL.md');
   assert(existsSync(skillPath), `Missing skill entry: ${relative(root, skillPath)}`);
@@ -34,6 +80,9 @@ function validateSkill(root, name, directory) {
       assert(existsSync(target), `Missing linked skill resource: ${relative(root, markdownFile)} -> ${link}`);
     }
   }
+  const evalErrors = [];
+  validateEvals(directory, name, evalErrors);
+  assert(evalErrors.length === 0, evalErrors.join('\n'));
 }
 
 function validateAdapters(root, name, directory) {

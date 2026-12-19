@@ -1,0 +1,47 @@
+{
+  "skill_name": "tonic-ui-types",
+  "evals": [
+    {
+      "id": 0,
+      "name": "precise-svg-ref",
+      "prompt": "Icon.js forwards its ref to Box as svg and accepts IconProps. Give the component annotation and two ref type tests.",
+      "expected_output": "Uses ForwardRefComponent<'svg', IconProps, SVGSVGElement>; the third argument is required because SVGSVGElement is not an HTMLElement. Accepts an svg ref and rejects an incompatible ref with @ts-expect-error.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "plain-function",
+      "prompt": "A styled Tooltip function takes TooltipProps and never forwards a ref. Which annotation avoids advertising a ref?",
+      "expected_output": "Uses StyledFC<TooltipProps> rather than a forward-ref utility.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "generic-inference",
+      "prompt": "A generic picker infers the onPick argument from items. StyledFC erases this relationship. How should the signature and type fixture preserve it?",
+      "expected_output": "Defines the type inline with a generic signature linking items and callback, as the Tabs example does. Lets the fixture infer the callback parameter and checks an invalid access without casts.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "source-default",
+      "prompt": "The guide says size defaults to lg. Source resolves size to sm and accepts only sm and lg. Write the JSDoc property and explain the mismatch.",
+      "expected_output": "Uses a literal union and [size=sm]. Flags the guide discrepancy rather than copying it.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "negative-fixture",
+      "prompt": "The type fixture checks a callback by annotating its parameter as any. How should I test inference and a rejected prop against the public package?",
+      "expected_output": "Imports the public entry, removes manual parameter typing, checks inferred use and an invalid prop with @ts-expect-error.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "stale-bundle",
+      "prompt": "I changed JSDoc and ran only yarn test:types. Old signatures still pass. What validation sequence is required?",
+      "expected_output": "Runs yarn build before yarn test:types in packages/react to refresh the declarations. Does not weaken negative assertions.",
+      "files": []
+    }
+  ]
+}

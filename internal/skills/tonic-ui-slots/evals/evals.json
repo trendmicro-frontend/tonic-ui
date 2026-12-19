@@ -1,0 +1,61 @@
+{
+  "skill_name": "tonic-ui-slots",
+  "evals": [
+    {
+      "id": 0,
+      "name": "element-priority",
+      "prompt": "Tooltip has TransitionComponent=Fade and slots.transition=Zoom. The fallback is Grow. Which element renders as overrides are removed?",
+      "expected_output": "Zoom then Fade then Grow. Uses nullish fallback for elements, not prop bags.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "merge-bags",
+      "prompt": "TransitionProps contains timeout:300 and appear:true. slotProps.transition sets appear:false. Show the effective props and merge expression.",
+      "expected_output": "Merges legacy first and modern second. Keeps timeout 300 and explicit false. Does not select only one bag.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "ref-composition",
+      "prompt": "An input slot needs the internal measurement ref and a consumer callback ref. How should useSlot receive and forward them?",
+      "expected_output": "Supplies internal ref in props and consumer ref via slot props, forwards merged ref once. Checks both refs rather than overwriting either.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "cancelable-handler",
+      "prompt": "Consumer onClick may call preventDefault to veto an internal opener. Where and how do we compose these handlers?",
+      "expected_output": "Chains consumer before opener with cancellation support after the spread. An unconditional callAll is insufficient.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "exit-cleanup",
+      "prompt": "Both safeToRemove and the consumer transition onExited must run even if an event was canceled. Show the JSX ordering.",
+      "expected_output": "Uses unconditional chaining such as callAll after merged props; preserves cleanup and consumer callback.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "owned-state",
+      "prompt": "The menu is closed, but slotProps.transition supplies in:true. How do we keep the transition synchronized without losing other props?",
+      "expected_output": "Spreads merged props first, then assigns the component-owned in state from the menu.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "modifier-list",
+      "prompt": "Our popper requires an offset modifier. A user adds a flip modifier via slotProps. Does ordinary merging suffice?",
+      "expected_output": "Explicitly combines both modifier arrays and preserves unrelated merged props. Checks offset and flip together.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "optional-slot",
+      "prompt": "No slotProps were supplied to a default button slot. Should we warn? Contrast with resolving no element at all.",
+      "expected_output": "Absent optional slot props are valid. A missing resolved element warrants a development warning.",
+      "files": []
+    }
+  ]
+}

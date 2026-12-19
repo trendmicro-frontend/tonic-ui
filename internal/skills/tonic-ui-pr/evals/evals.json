@@ -1,0 +1,47 @@
+{
+  "skill_name": "tonic-ui-pr",
+  "evals": [
+    {
+      "id": 0,
+      "name": "title-only",
+      "prompt": "Draft only a PR title for a fix that restores keyboard focus when Menu closes. No issue number exists.",
+      "expected_output": "Uses a concise conventional fix title, lowercase description, no final period, under 72 characters. No invented issue.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "unknown-number",
+      "prompt": "Draft a changeset for a backward-compatible new prop named compact in the publishable @tonic-ui/react package. No PR number exists yet. What should I save now?",
+      "expected_output": "Draft only. Uses minor in YAML and a one-line conventional entry describing compact. Does not invent a number, create a file or open a PR.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "patch-scope",
+      "prompt": "PR 245 fixes a rendering bug only in publishable @tonic-ui/react-icons. The other change is a screenshot in private react-docs. Give a draft changeset and its path.",
+      "expected_output": "Uses .changeset/tonic-ui-pr-245.md with only @tonic-ui/react-icons at patch. Describes the rendering fix without releasing docs.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "breaking-migration",
+      "prompt": "Draft PR copy and classify the bump for removing legacyMode from a publishable component. Consumers must now pass mode=\"legacy\". Tests are planned only.",
+      "expected_output": "Major bump with the repo's standalone breaking type. Calls out the breaking change, gives the exact replacement, includes a Migration section with before/after examples, and does not report planned checks as passed.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "verification-honesty",
+      "prompt": "Draft a short PR body for a tooltip fix. One Jest file passed, browser checks have not run, and the relationship to issue 55 is unverified.",
+      "expected_output": "Reports only the focused Jest success. Separates pending browser verification. Uses ## Summary without a ## Testing section. No closing keyword or unsupported issue link.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "draft-boundary",
+      "prompt": "I need a commit message draft for correcting documentation links across packages. Should drafting this also stage changes or publish a release?",
+      "expected_output": "Produces a scope-free conventional docs subject and makes clear that drafting does not authorize staging, committing or publishing.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "tonic-ui-technical-writing",
+  "evals": [
+    {
+      "id": 0,
+      "name": "conditional-instructions",
+      "prompt": "Rewrite for a README: You should restart the server and clear the cache if the theme changes, in that order.",
+      "expected_output": "Places the condition first. Gives two direct instructions, restart then clear, without changing the trigger.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "translation-literals",
+      "prompt": "Translate into English: 啟用 isOpen 之前，請先執行 yarn build。請勿刪除 [API](../api/)。",
+      "expected_output": "Keeps isOpen, yarn build and the API link exactly. Preserves the required order and prohibition.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "example-boundary",
+      "prompt": "Polish the English around a demo without changing behavior. Its test data contains the exact string 'Bad Label', and a control looks redundant. Should the control or string change?",
+      "expected_output": "Preserves test data, controls and scenario. Separates any behavioral concern from the prose edit.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "conformance-claim",
+      "prompt": "After shortening a README, may I label it formally ASD-STE100 compliant without a standards review? Suggest an accurate replacement claim.",
+      "expected_output": "Declines formal conformance and describes use of the principles as guidance only.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "verify-before-completion",
+      "prompt": "I rewrote the setup README from memory. The commands and labels look right. May I finish the document?",
+      "expected_output": "Checks instructions against the code or product first: verifies commands, labels and local links before completion instead of trusting memory.",
+      "files": []
+    }
+  ]
+}
