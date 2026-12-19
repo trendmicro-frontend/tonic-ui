@@ -160,7 +160,7 @@ plugin cache. It needs no Tonic UI checkout or npm dependency:
 
 ```bash
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token '_component.keyboardFocused.outerFocusRing'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders["0.5"]'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders.1.*'
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.text.*'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'Color/text/**'

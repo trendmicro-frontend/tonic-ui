@@ -363,14 +363,12 @@ describe('v4 theme (default)', () => {
 
     test.each(['px', 'rem'])('uses size keys for solid borders and outlines in %s themes', (unit) => {
       const { borders, outlines, sizes } = createTheme(unit);
-      expect(borders[0.5]).toEqual({ borderStyle: 'solid', borderWidth: unit === 'px' ? '0.5px' : '0.0313rem' });
-      for (let width = 1; width <= 10; width++) {
+      expect(Object.keys(borders)).toHaveLength(5);
+      for (let width = 1; width <= 5; width++) {
         const key = `${width}q`;
         expect(borders[width]).toEqual({ borderStyle: 'solid', borderWidth: key });
         expect(sizes[key]).toBeDefined();
-        if (width <= 5) {
-          expect(outlines[width]).toEqual({ outlineStyle: 'solid', outlineWidth: key });
-        }
+        expect(outlines[width]).toEqual({ outlineStyle: 'solid', outlineWidth: key });
       }
     });
 

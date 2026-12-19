@@ -244,12 +244,12 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     assert.equal(token.figmaVariables[0].path, 'Color/text/primary');
   });
 
-  test('legacy CSS variables and decimal border keys preserve source values', () => {
+  test('legacy CSS variables and composite border keys preserve source values', () => {
     const [legacy] = result(['--theme-token', 'blue:60']);
     assert.equal(legacy.kind, 'legacy');
     assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
     const borders = result(['--theme-token', 'borders.*.borderWidth']);
-    assert.equal(borders.find((entry) => entry.path === 'borders["0.5"].borderWidth').values.dark, '0.5px');
+    assert.equal(borders.find((entry) => entry.path === 'borders.1.borderWidth').values.dark, '1q');
   });
 
   test('generated inventory round-trips breakpoint values through JSON checks', () => {
@@ -297,17 +297,17 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     }
   });
 
-  test('generation keeps decimal-key tokens addressable with their actual unit values', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'tonic-decimal-token-'));
+  test('generation keeps composite widths as size keys in both units', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'tonic-border-token-'));
     try {
       const file = join(directory, 'tokens.json');
       const execution = run(generator, ['--output', file]);
       assert.equal(execution.status, 0, execution.stderr);
       const inventory = JSON.parse(readFileSync(file, 'utf8'));
-      const token = inventory.tokens.find((entry) => entry.path === 'borders["0.5"].borderWidth');
-      assert.equal(token.values.dark, '0.5px');
-      assert.equal(token.unitValues.rem.dark, '0.0313rem');
-      assert.equal(token.cssVariable, '--tonic-borders-0-5-borderWidth');
+      const token = inventory.tokens.find((entry) => entry.path === 'borders.1.borderWidth');
+      assert.equal(token.values.dark, '1q');
+      assert.equal(token.values.light, '1q');
+      assert.equal(token.cssVariable, '--tonic-borders-1-borderWidth');
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
