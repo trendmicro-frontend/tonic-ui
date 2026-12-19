@@ -112,7 +112,7 @@ remain available for explicit setup.
 
 ## Tokens and Figma captures
 
-`plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs` derives the implementation snapshot from the Tonic UI v3 theme and utilities. Use `--check` to compare without writing, or `--output <path>` for an alternate destination. Unchanged source-derived content preserves `sourceRevision`. The snapshot's theme version must equal the current theme package version; it is not proof of publication.
+`plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs` derives the implementation snapshot from the Tonic UI v3 theme and utilities. Use `--check` to compare without writing, or `--output <path>` for an alternate destination. The token snapshot records the versions and source fingerprints at the last token change. The generator compares all token data and lookup settings. If only the theme version or source fingerprints change, it updates `scripts/inventory-freshness.json` in the token plugin, not the installed `tokens.json`. A React package version change alone updates neither file. Run the generator after a source change and commit any changed freshness record. A record-only change does not require a plugin version bump.
 
 The partial [`token-relations.json`](../plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/token-relations.json) ledger is separate reviewed correspondence, not generated theme source. It ships empty, so captured variables and theme tokens are `unreviewed`, not proven matches or absences. The Foundations and Semantic variable snapshots preserve the captured Tonic One v4 names and modes with location fields removed and identity fingerprints retained. Their applicability to Tonic UI v3 is unverified. No correspondence is implied by matching names or values. Regenerating the implementation snapshot does not overwrite the ledger or authorize a relation review. Captures contain variables, not every prototype or text style.
 
@@ -139,6 +139,9 @@ Capture, freshness checking, regeneration and correspondence review are separate
 actions; each write or remote capture needs its own authorization. Report
 generation is read-only and authorizes neither capture nor review. Do not
 reconstruct or publish private source links.
+
+Changes under `plugins/tonic-ui-tokens/scripts/` affect maintenance only.
+Changes to the installed lookup scripts under `skills/tonic-ui-tokens/` still require a plugin version bump.
 
 For a source-derived token change that requires regeneration:
 

@@ -127,7 +127,7 @@ describe('plugins/tonic-ui-tokens / Release snapshot updates', () => {
       }
     });
   }
-  test('real release stages regenerate and synchronize a changed theme version once per HEAD', { timeout: 120000 }, () => {
+  test('real release stages ignore version-only changes and bump once for new token values', { timeout: 120000 }, () => {
     const root = mkdtempSync(join(tmpdir(), 'tonic-release-integration-'));
     const copy = (path) => {
       const target = join(root, path);
@@ -176,6 +176,19 @@ describe('plugins/tonic-ui-tokens / Release snapshot updates', () => {
       const theme = json(themePath);
       theme.version = '9.9.9-fixture';
       writeFileSync(join(root, themePath), `${JSON.stringify(theme, null, 2)}\n`);
+      update();
+      assert.equal(json(manifestPath).version, initialVersion);
+      assert.equal(read(snapshotPath), initialSnapshot);
+      assert.equal(read('.claude-plugin/marketplace.json'), initialCatalog);
+
+      const breakpoints = 'packages/theme/src/v3/primitive/breakpoints.js';
+      const source = read(breakpoints);
+      writeFileSync(join(root, breakpoints), source + '\n// No change to breakpoints.\n');
+      update();
+      assert.equal(read(snapshotPath), initialSnapshot);
+      assert.equal(json(manifestPath).version, initialVersion);
+
+      writeFileSync(join(root, breakpoints), source.replace(/sm: \d+/, 'sm: 41'));
       update();
       const [major, minor, patch] = initialVersion.split('.');
       const nextVersion = `${major}.${minor}.${BigInt(patch) + 1n}`;
