@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-import { isDeepStrictEqual } from 'node:util';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { isFresh, updateSnapshot } from './lib/snapshot.mjs';
 import { buildTokenInventory } from './lib/source-theme.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -28,25 +28,20 @@ const readSnapshot = (file) => {
 
 try {
   const { values } = parseArgs({ options: { output: { type: 'string' }, check: { type: 'boolean' } } });
-  const output = values.output ? resolve(values.output) : resolve(repoRoot, 'plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/tokens.json');
+  const inventoryPath = resolve(repoRoot, 'plugins/tonic-ui-tokens/skills/tonic-ui-tokens/assets/tokens.json');
+  const output = values.output ? resolve(values.output) : inventoryPath;
   const inventory = buildTokenInventory(repoRoot);
   const existing = readSnapshot(output);
-  // Preserve provenance when implementation and metadata are unchanged, so a
-  // scheduled run does not create a PR merely because HEAD moved.
-  const comparable = existing.snapshot
-    ? { ...inventory, meta: { ...inventory.meta, sourceRevision: existing.snapshot.meta.sourceRevision } }
-    : inventory;
-  const unchanged = !existing.problem && isDeepStrictEqual(existing.snapshot, comparable);
+  const snapshot = existing.snapshot;
   if (values.check) {
     if (existing.problem) {
       throw new Error(`${existing.problem}; regenerate it.`);
     }
-    if (!unchanged) {
+    if (!isFresh(snapshot, inventory, output !== inventoryPath)) {
       throw new Error('Token snapshot differs from the current source; regenerate it.');
     }
-  } else if (!unchanged) {
-    mkdirSync(dirname(output), { recursive: true });
-    writeFileSync(output, `${JSON.stringify(inventory, null, 2)}\n`);
+  } else {
+    updateSnapshot(output, inventoryPath, snapshot, inventory);
   }
   console.log(JSON.stringify({ action: values.check ? 'checked' : 'generated', output, ...inventory.meta.counts }));
 } catch (error) {

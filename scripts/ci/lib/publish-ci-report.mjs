@@ -1,28 +1,38 @@
-import { marker } from './render-ci-report.mjs';
+import { marker } from './report-config.mjs';
+
+export async function isCurrentPull(github, context) {
+  const { owner, repo } = context.repo;
+  const event = context.payload.pull_request;
+  const { data: pull } = await github.rest.pulls.get({ owner, repo, pull_number: event.number });
+  return pull.state === 'open' && pull.head.sha === event.head.sha && pull.base.sha === event.base.sha;
+}
 
 export async function publishReport({ github, context, body, resolved }) {
   const { owner, repo } = context.repo;
-  const event = context.payload.pull_request;
-  const issue_number = event.number;
-  const current = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
-  if (current.data.head.sha !== event.head.sha || current.data.base.sha !== event.base.sha) return;
+  const { head, number: issue_number } = context.payload.pull_request;
   const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
-    owner, repo, workflow_id: 'ci-pr.yml', event: 'pull_request', head_sha: event.head.sha, per_page: 100,
+    owner, repo, workflow_id: 'ci-pr.yml', branch: head.ref, event: 'pull_request', per_page: 100,
   });
-  if (runs.some((run) => (run.id === context.runId && run.run_attempt > context.runAttempt)
-      || (run.run_number > context.runNumber && (run.pull_requests?.length
-        ? run.pull_requests.some((pr) => pr.number === issue_number)
-        : run.head_sha === event.head.sha)))) {
-    return;
-  }
+  const superseded = runs.some((run) => {
+    if (run.id === context.runId) return run.run_attempt > context.runAttempt;
+    if (run.run_number <= context.runNumber) return false;
+    // An explicit PR association takes precedence over another PR sharing the same head.
+    return run.pull_requests?.length
+      ? run.pull_requests.some((pr) => pr.number === issue_number)
+      : run.head_sha === head.sha && run.head_branch === head.ref;
+  });
+  if (superseded) return 'stale';
+
   const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
-  const owned = comments.filter((entry) => entry.user?.login === 'github-actions[bot]');
-  const comment = owned.find((entry) => entry.body?.split('\n').includes(marker));
-  const latest = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
-  if (latest.data.head.sha !== event.head.sha || latest.data.base.sha !== event.base.sha) return;
-  if (comment) {
-    await github.rest.issues.updateComment({ owner, repo, comment_id: comment.id, body });
-  } else if (!resolved) {
-    await github.rest.issues.createComment({ owner, repo, issue_number, body });
+  const existing = comments.find((comment) => comment.user?.login === 'github-actions[bot]'
+    && comment.body?.split('\n').includes(marker));
+  // The PR may have changed while collecting jobs, runs and comments.
+  if (!await isCurrentPull(github, context)) return 'stale';
+  if (existing) {
+    await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+    return 'updated';
   }
+  if (resolved) return 'unchanged';
+  await github.rest.issues.createComment({ owner, repo, issue_number, body });
+  return 'created';
 }

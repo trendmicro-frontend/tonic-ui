@@ -1,71 +1,71 @@
-import { renderFailureReport, renderResolvedReport } from './lib/render-ci-report.mjs';
-import { publishReport } from './lib/publish-ci-report.mjs';
-import { getCheckFailures } from './check-outcomes.mjs';
+import { collectJobs, getLogArtifact } from './lib/job-attempts.mjs';
 import { parsePluginReview } from './lib/parse-plugin-review.mjs';
+import { isCurrentPull, publishReport } from './lib/publish-ci-report.mjs';
+import { renderReport } from './lib/render-ci-report.mjs';
+import { requiredSteps } from './lib/report-config.mjs';
 
-export async function reportCiFailure({ github, context }) {
-  if (context.payload.pull_request.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}`) return false;
-  const { owner, repo } = context.repo;
-  const results = JSON.parse(process.env.JOB_RESULTS);
-  const jobs = [];
-  const requiredJobs = ['build', 'plugin-review'];
-  if (process.env.DEPLOY_REQUIRED !== 'false') requiredJobs.push('deploy');
-  for (const [name, result] of Object.entries(results)) {
-    if ((result.result === 'failure' || result.result === 'cancelled') && !requiredJobs.includes(name)) {
-      requiredJobs.push(name);
+const failures = ['failure', 'cancelled', 'timed_out', 'action_required'];
+
+function stepOutcome(result, conclusion, outputKey, outputs) {
+  const raw = outputKey && outputs[outputKey];
+  // A tolerated failure can have a successful API conclusion. Never discard a known failure.
+  if (failures.includes(raw)) return raw;
+  if (failures.includes(conclusion)) return conclusion;
+  if (raw === 'skipped' || conclusion === 'skipped') return 'skipped';
+  if (result === 'success' && (conclusion !== 'success' || (outputKey && raw !== 'success'))) {
+    return 'unknown';
+  }
+  // A failed prerequisite can prevent the step from running at all.
+  if (raw === 'success' || conclusion === 'success') return 'success';
+}
+
+function describeJob(name, checks, needs, job, reviewFailed) {
+  const { result = 'unknown', outputs = {} } = needs[name] ?? {};
+  const steps = [];
+  if (result === 'skipped' || result === 'unknown') {
+    const blockedBy = name === 'pr-deploy' && result === 'skipped'
+      ? ['pr-build', 'pr-workspaces'].filter((id) => needs[id] && needs[id].result !== 'success')
+      : [];
+    return { name, result, steps, blockedBy };
+  }
+
+  const apiSteps = job?.steps ?? [];
+  for (const step of apiSteps) {
+    if (failures.includes(step.conclusion) && !checks.some(([label]) => label === step.name)) {
+      steps.push({ label: step.name, outcome: step.conclusion });
     }
   }
-  for (let attempt = context.runAttempt; attempt > 0; attempt -= 1) {
-    const attemptJobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
-      owner, repo, run_id: context.runId, attempt_number: attempt, per_page: 100,
-    });
-    for (const job of attemptJobs) {
-      if (!jobs.some((entry) => entry.name === job.name)) jobs.push(job);
-    }
-    if (requiredJobs.every((name) => jobs.some((job) => job.name === name))) break;
-  }
-  const build = jobs.find((job) => job.name === 'build');
-  const plugin = jobs.find((job) => job.name === 'plugin-review');
-  const jobResult = process.env.BUILD_RESULT;
-  const steps = build?.steps?.map((step) => ({ label: step.name, outcome: step.conclusion ?? step.status })) ?? [];
-  const outcomes = JSON.parse(process.env.CHECK_OUTCOMES || '{}');
-  if (jobResult !== 'success') {
-    for (const key of ['LINT_OUTCOME', 'SCRIPTS_OUTCOME', 'AI_OUTCOME', 'BROWSER_SETUP_OUTCOME', 'E2E_OUTCOME', 'COVERAGE_OUTCOME']) {
-      if (outcomes[key] === undefined || outcomes[key] === '') outcomes[key] = 'not-applicable';
+  for (const [label, outputKey] of checks) {
+    const step = apiSteps.find((entry) => entry.name === label);
+    const outcome = stepOutcome(result, step?.conclusion, outputKey, outputs);
+    // Show both sides of paired checks, even when only one failed.
+    if (outcome && (outcome !== 'success' || name === 'pr-tooling' || name === 'pr-e2e')) {
+      steps.push({ label, outcome });
     }
   }
-  for (const failure of getCheckFailures(outcomes)) {
-    const step = steps.find((entry) => entry.label === failure.label);
-    if (step) step.outcome = failure.outcome;
-    else steps.push(failure);
-  }
-  const artifact = steps.find((step) => step.label === 'Prepare artifact');
-  if (artifact && process.env.PREPARE_ARTIFACT_OUTCOME) artifact.outcome = process.env.PREPARE_ARTIFACT_OUTCOME;
-  if (!artifact && process.env.PREPARE_ARTIFACT_OUTCOME === 'failure') steps.push({ label: 'Prepare artifact', outcome: 'failure' });
-  if (process.env.PLUGIN_RESULT !== 'success') {
-    steps.push(...(plugin?.steps ?? []).filter((step) => step.conclusion === 'failure' || step.conclusion === 'cancelled')
-      .map((step) => ({ label: `Plugin review: ${step.name}`, outcome: step.conclusion })));
-  }
-  for (const [name, result] of Object.entries(results)) {
-    if (name === 'build' || name === 'plugin-review') continue;
-    if (name === 'ci-checks' && result.result === 'skipped' && jobResult !== 'success') continue;
-    if (name === 'deploy' && result.result === 'skipped' && process.env.DEPLOY_REQUIRED === 'false' && jobResult === 'success') continue;
-    const job = jobs.find((entry) => entry.name === name);
-    const failedSteps = job?.steps?.filter((step) => step.conclusion === 'failure' || step.conclusion === 'cancelled') ?? [];
-    if (result.result !== 'success') {
-      steps.push({ label: `${name} job`, outcome: result.result });
-      steps.push(...failedSteps.map((step) => ({ label: `${name}: ${step.name}`, outcome: step.conclusion })));
-    }
-  }
-  if (jobResult === 'success' && !build?.steps?.length) steps.push({ label: 'Build step results', outcome: 'unknown' });
-  if (process.env.PLUGIN_RESULT === 'success' && !plugin?.steps?.length) steps.push({ label: 'Plugin review step results', outcome: 'unknown' });
-  const review = parsePluginReview(process.env.PLUGIN_REVIEW);
-  if (process.env.PLUGIN_RESULT === 'success' && (review.errors.length || review.violations.length || review.versionReviews.some((entry) => entry.bumpRequired))) {
+  if (name === 'pr-plugin-review' && result === 'success' && reviewFailed) {
     steps.push({ label: 'Plugin review output', outcome: 'unknown' });
   }
-  if (jobResult === 'success' && (!artifact || !process.env.PREPARE_ARTIFACT_OUTCOME)) steps.push({ label: 'Artifact preparation outcome', outcome: 'unknown' });
+  return { name, result, steps, logs: getLogArtifact(name, outputs) };
+}
+
+export async function reportCiFailure({ github, context, env = process.env }) {
+  const { owner, repo } = context.repo;
+  const { head } = context.payload.pull_request;
+  if (head.repo?.full_name !== `${owner}/${repo}`) return 'skipped';
+  if (!await isCurrentPull(github, context)) return 'stale';
+
+  const needs = JSON.parse(env.JOB_RESULTS);
+  const collected = await collectJobs(github, context, needs);
+  const review = parsePluginReview(env.PLUGIN_REVIEW);
+  const bumpRequired = review.versionReviews.some((entry) => entry.bumpRequired);
+  // The writers already describe bump violations in the version table.
+  const reviewErrors = bumpRequired || !review.violations.length
+    ? review.errors : [...new Set([...review.errors, ...review.violations])];
+  const jobs = Object.entries(requiredSteps)
+    .filter(([name]) => !(name === 'pr-deploy' && env.DEPLOY_REQUIRED === 'false' && needs['pr-deploy']?.result === 'skipped'))
+    .map(([name, checks]) => describeJob(name, checks, needs, collected.get(name), bumpRequired || reviewErrors.length > 0));
   const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}/attempts/${context.runAttempt}`;
-  const failure = renderFailureReport({ steps, review, jobResult, pluginResult: process.env.PLUGIN_RESULT, runUrl });
-  await publishReport({ github, context, body: failure || renderResolvedReport(runUrl), resolved: !failure });
-  return Boolean(failure);
+  const { body, resolved } = renderReport({ jobs, review, reviewErrors, runUrl, headSha: head.sha });
+  return publishReport({ github, context, body, resolved });
 }

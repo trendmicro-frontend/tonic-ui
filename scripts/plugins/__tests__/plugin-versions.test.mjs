@@ -52,6 +52,20 @@ describe('scripts/plugins / Version policy', () => {
     }));
   }
 
+  test('token maintenance does not require a bump, but delivered lookup changes do', () => fixture((root) => {
+    initialize(root);
+    const name = 'tonic-ui-tokens';
+    const plugin = `plugins/${name}`;
+    put(root, `${plugin}/.claude-plugin/plugin.json`, { ...manifest, name, skills: [`./skills/${name}`] });
+    git(root, 'add', '.');
+    git(root, 'commit', '-m', 'token plugin baseline');
+    put(root, `${plugin}/scripts/inventory-freshness.json`, '{}');
+    put(root, `${plugin}/scripts/generate-token-inventory.mjs`, 'maintenance');
+    assert.deepEqual(validatePluginVersions(root, 'HEAD').changedPlugins, []);
+    put(root, `${plugin}/skills/${name}/scripts/token-matcher.mjs`, 'lookup');
+    assert.throws(() => validatePluginVersions(root, 'HEAD'), /token-matcher\.mjs/);
+  }));
+
   test('deletion, rename and untracked assets are delivery changes; tests and root prose are not', () => fixture((root) => {
     const base = initialize(root);
     for (const path of ['tests/a.mjs', '__tests__/b.mjs', 'a.test.mjs', 'a.spec.js', 'README.md', 'CHANGELOG.md', 'LICENSE']) {

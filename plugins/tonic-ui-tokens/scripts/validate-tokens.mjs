@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { isFresh } from './lib/snapshot.mjs';
 import { buildTokenInventory } from './lib/source-theme.mjs';
 import { validatePluginIsolation } from './lib/validate-plugin-isolation.mjs';
 import { validateVariableRelations } from '../skills/tonic-ui-tokens/scripts/variable-relations.mjs';
@@ -16,7 +17,7 @@ const assert = (condition, message) => {
     throw new Error(message);
   }
 };
-const inventoryRepair = 'Run node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs, then bump the plugin version and sync catalog metadata.';
+const inventoryRepair = 'Run node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs, then bump the plugin version and sync catalog metadata only if tokens.json changed.';
 try {
   const { values } = parseArgs({ options: { inventory: { type: 'string' }, relations: { type: 'string' } } });
   const inventory = json(values.inventory ? resolve(values.inventory) : join(tokenRoot, 'assets/tokens.json'));
@@ -31,8 +32,7 @@ try {
   for (const path of actualPaths.keys()) {
     assert(expectedPaths.has(path), `Unknown source token: ${path}. ${inventoryRepair}`);
   }
-  const comparable = { ...expected, meta: { ...expected.meta, sourceRevision: inventory.meta.sourceRevision } };
-  assert(isDeepStrictEqual(inventory, comparable), `Token inventory metadata or source fingerprints differ. ${inventoryRepair}`);
+  assert(isFresh(inventory, expected, Boolean(values.inventory && resolve(values.inventory) !== join(tokenRoot, 'assets/tokens.json'))), `Token inventory metadata or source fingerprints differ. ${inventoryRepair}`);
 
   const relations = json(values.relations ? resolve(values.relations) : join(tokenRoot, 'assets/token-relations.json'));
 

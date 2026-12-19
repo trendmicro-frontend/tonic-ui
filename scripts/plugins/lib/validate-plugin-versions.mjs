@@ -55,6 +55,10 @@ export function reviewPluginVersions(repoRoot, baseRef) {
           return false;
         }
         const local = path.slice(prefix.length);
+        // Token generation and CI fingerprints live outside the installed skill.
+        if (name === 'tonic-ui-tokens' && local.startsWith('scripts/')) {
+          return false;
+        }
         const parts = local.split('/');
         if (parts.some((part) => part === 'tests' || part === '__tests__')
             || /\.(test|spec)\./.test(parts.at(-1))

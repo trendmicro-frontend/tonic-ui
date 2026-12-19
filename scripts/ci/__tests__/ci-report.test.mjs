@@ -1,471 +1,566 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { renderFailureReport, renderResolvedReport } from '../lib/render-ci-report.mjs';
-import { publishReport } from '../lib/publish-ci-report.mjs';
+import { parse } from 'yaml';
 import { reportCiFailure } from '../report-ci-failure.mjs';
 
 const marker = '<!-- tonic-ui-ci-build-report -->';
+const deployStep = 'Deploy to tonic-ui-previews';
+const context = {
+  repo: { owner: 'acme', repo: 'repo' },
+  payload: { pull_request: {
+    number: 7, head: { sha: 'head', ref: 'feature', repo: { full_name: 'acme/repo' } }, base: { sha: 'base' },
+  } },
+  runId: 123, runNumber: 4, runAttempt: 1, serverUrl: 'https://github.com',
+};
 const runUrl = 'https://github.com/acme/repo/actions/runs/123';
+const cleanReview = { versionReviews: [], errors: [], violations: [] };
+const plugin = {
+  plugin: 'demo', baseVersion: '1.0.0', currentVersion: '1.0.0', files: ['plugins/demo/skills/demo/SKILL.md'],
+  candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: true,
+};
 const review = {
-  versionReviews: [
-    { plugin: 'demo', baseVersion: '1.0.0', currentVersion: '1.0.0', files: ['plugins/demo/scripts/tool.mjs'], candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: true },
-    { plugin: 'bumped', baseVersion: '1.0.0', currentVersion: '1.0.1', files: ['plugins/bumped/SKILL.md'], candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: false },
-  ],
+  versionReviews: [plugin, { ...plugin, plugin: 'bumped', currentVersion: '1.0.1', bumpRequired: false }],
   errors: ['Plugin broken: Invalid JSON'],
   violations: ['Plugin demo needs a bump.', 'Plugin broken: Invalid JSON'],
 };
-const successfulCheckOutcomes = {
-  LINT_OUTCOME: 'success',
-  SCRIPTS_OUTCOME: 'success',
-  AI_OUTCOME: 'success',
-  BROWSER_SETUP_OUTCOME: 'success',
-  E2E_OUTCOME: 'success',
-  COVERAGE_OUTCOME: 'success',
-};
-const cleanReview = JSON.stringify({ versionReviews: [], errors: [], violations: [] });
-const context = { repo: { owner: 'acme', repo: 'repo' }, runId: 123, runNumber: 4, runAttempt: 1, serverUrl: 'https://github.com',
-  payload: { pull_request: { number: 7, head: { sha: 'head', repo: { full_name: 'acme/repo' } }, base: { sha: 'base' } } } };
+const tooling = { SCRIPTS_OUTCOME: 'success', AI_OUTCOME: 'success' };
+const browser = { BROWSER_SETUP_OUTCOME: 'success', E2E_OUTCOME: 'success' };
+const bot = { login: 'github-actions[bot]' };
 
-function githubFixture({ comments = [], head = 'head', base = 'base', runs = [{ id: 123, run_number: 4, run_attempt: 1, pull_requests: [{ number: 7 }] }], jobs = [] } = {}) {
-  const changes = [];
-  const listComments = () => {};
-  const listWorkflowRuns = () => {};
-  const listJobsForWorkflowRunAttempt = () => {};
-  return {
-    changes,
-    rest: {
-      pulls: { get: async () => ({ data: { head: { sha: head }, base: { sha: base } } }) },
-      issues: {
-        listComments,
-        createComment: async ({ body }) => changes.push({ type: 'create', body }),
-        updateComment: async ({ comment_id, body }) => changes.push({ type: 'update', comment_id, body }),
-      },
-      actions: { listWorkflowRuns, listJobsForWorkflowRunAttempt },
-    },
-    paginate: async (method) => method === listComments ? comments : method === listWorkflowRuns ? runs : jobs,
-  };
+function job(name, steps) {
+  return { name, steps: Object.entries(steps).map(([name, conclusion]) => ({ name, conclusion })) };
 }
 
-async function withResults(values, fn) {
-  const keys = ['BUILD_RESULT', 'PLUGIN_RESULT', 'PREPARE_ARTIFACT_OUTCOME', 'PLUGIN_REVIEW', 'JOB_RESULTS', 'DEPLOY_REQUIRED', 'CHECK_OUTCOMES'];
-  const saved = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
-  try {
-    for (const key of keys) delete process.env[key];
-    if (values.BUILD_RESULT === 'success') process.env.CHECK_OUTCOMES = JSON.stringify(successfulCheckOutcomes);
-    Object.assign(process.env, values);
-    return await fn();
-  } finally {
-    for (const key of keys) {
-      if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key];
+const successJobs = [
+  job('pr-changeset', { 'Update changeset comment': 'success' }),
+  job('pr-build', { Build: 'success', 'Prepare artifact': 'success' }),
+  job('pr-workspaces', { 'Test workspaces': 'success' }),
+  job('pr-lint', { Lint: 'success' }),
+  job('pr-tooling', { 'Test scripts': 'success', 'Validate AI tooling': 'success' }),
+  job('pr-e2e', { 'Install browser dependencies': 'success', 'Test browser integrations': 'success' }),
+  job('pr-coverage', { 'Upload coverage to Codecov': 'success' }),
+  job('pr-plugin-review', { 'Plugin version review': 'success' }),
+  job('pr-deploy', { [deployStep]: 'success' }),
+];
+
+function jobsWith(...replacements) {
+  return successJobs.map((original) => replacements.find(({ name }) => name === original.name) ?? original);
+}
+
+function fixture({ comments = [], runs = [], jobs = successJobs, attempts = {}, pull = {}, afterList = {} } = {}) {
+  const current = { state: 'open', ...context.payload.pull_request, ...pull };
+  const github = {
+    rest: {
+      pulls: { get: async () => ({ data: current }) },
+      actions: {
+        listWorkflowRuns: async () => runs,
+        listJobsForWorkflowRunAttempt: async ({ attempt_number }) => attempts[attempt_number] ?? jobs,
+      },
+      issues: {
+        listComments: async () => {
+          Object.assign(current, afterList);
+          return comments;
+        },
+        createComment: async ({ body }) => comments.push({ id: comments.length + 1, user: bot, body }),
+        updateComment: async ({ comment_id, body }) => {
+          comments.find((comment) => comment.id === comment_id).body = body;
+        },
+      },
+    },
+    paginate: (method, options) => method(options),
+  };
+
+  function report({ results = {}, outputs = {}, env = {}, attempt = 1 } = {}) {
+    const defaults = { 'pr-build': { PREPARE_ARTIFACT_OUTCOME: 'success' }, 'pr-tooling': tooling, 'pr-e2e': browser };
+    const needs = {};
+    for (const { name } of successJobs) {
+      const result = Object.hasOwn(results, name) ? results[name] : 'success';
+      if (result !== undefined) needs[name] = { result, outputs: outputs[name] ?? defaults[name] };
+    }
+    return reportCiFailure({
+      github, context: { ...context, runAttempt: attempt },
+      env: { JOB_RESULTS: JSON.stringify(needs), PLUGIN_REVIEW: JSON.stringify(cleanReview), ...env },
+    });
+  }
+  return { github, report, comments };
+}
+
+test('ignores fork PRs before reading job results or contacting GitHub', async () => {
+  const payload = { pull_request: { head: { repo: { full_name: 'outsider/repo' } } } };
+  assert.equal(await reportCiFailure({ context: { ...context, payload }, env: {} }), 'skipped');
+});
+
+test('does not create a success comment and updates only the exact bot marker, even on later pages', async () => {
+  const { report, comments } = fixture();
+  assert.equal(await report(), 'unchanged');
+  assert.deepEqual(comments, []);
+  comments.push(
+    { id: 1, user: { login: 'someone' }, body: marker },
+    { id: 2, user: bot, body: `example: ${marker}` },
+    ...Array.from({ length: 100 }, (_, index) => ({ id: 3 + index, body: 'other', user: bot })),
+    { id: 200, user: bot, body: `${marker}\nold` },
+  );
+  assert.equal(await report({ results: { 'pr-lint': 'failure', 'pr-plugin-review': 'failure' },
+    env: { PLUGIN_REVIEW: JSON.stringify(review) } }), 'updated');
+  assert.equal(comments.length, 103);
+  assert.equal(comments[0].body, marker);
+  assert.equal(comments[1].body, `example: ${marker}`);
+  const updated = comments.at(-1);
+  assert.equal(updated.id, 200);
+  assert.match(updated.body, /\*\*pr-lint\*\*: failure/);
+  assert.match(updated.body, /plugins\/demo\/skills\/demo\/SKILL\.md/);
+  assert.doesNotMatch(updated.body, /\*\*pr-deploy\*\*/);
+  assert.equal(await report(), 'updated');
+  assert.match(updated.body, /^## CI report$/m);
+  assert.match(updated.body, /All CI jobs passed: pr-changeset, pr-build, pr-workspaces, pr-lint, pr-tooling, pr-e2e, pr-coverage, pr-plugin-review, pr-deploy/);
+  assert.doesNotMatch(updated.body, /all CI checks|Plugin version review|\*\*pr-lint\*\*/);
+});
+
+test('ignores closed PRs and changed heads or bases, including changes just before publishing', async () => {
+  for (const change of [{ state: 'closed' }, { head: { sha: 'new' } }, { base: { sha: 'new' } }]) {
+    for (const options of [{ pull: change }, { afterList: change }]) {
+      const { report, comments } = fixture({ ...options, comments: [{ id: 9, user: bot, body: marker }] });
+      assert.equal(await report({ results: { 'pr-lint': 'failure' } }), 'stale');
+      assert.deepEqual(comments, [{ id: 9, user: bot, body: marker }]);
     }
   }
+});
+
+test('ignores superseded runs and attempts, preferring PR association over head matching', async () => {
+  const newer = { id: 124, run_number: 5, head_sha: 'head', head_branch: 'feature', pull_requests: [] };
+  for (const [run, status] of [
+    [{ id: 123, run_number: 4, run_attempt: 2, pull_requests: [] }, 'stale'],
+    [{ ...newer, pull_requests: [{ number: 7 }] }, 'stale'],
+    [newer, 'stale'],
+    [{ ...newer, pull_requests: [{ number: 8 }] }, 'created'],
+    [{ ...newer, head_branch: 'different' }, 'created'],
+    [{ ...newer, head_sha: 'different' }, 'created'],
+  ]) {
+    const { report, comments } = fixture({ runs: [run] });
+    assert.equal(await report({ results: { 'pr-build': 'failure' } }), status);
+    assert.equal(comments.length, status === 'created' ? 1 : 0);
+  }
+});
+
+test('includes artifact, lint, plugin and deployment failures together without repeating bump errors', async () => {
+  const { report, comments } = fixture({ jobs: jobsWith(
+    job('pr-build', { Build: 'success', 'Prepare artifact': 'failure' }),
+    job('pr-lint', { Lint: 'failure' }),
+    job('pr-plugin-review', { 'Plugin version review': 'failure' }),
+    job('pr-deploy', { [deployStep]: 'failure' }),
+  ) });
+  assert.equal(await report({
+    results: { 'pr-build': 'failure', 'pr-lint': 'failure', 'pr-plugin-review': 'failure', 'pr-deploy': 'failure' },
+    outputs: { 'pr-build': { PREPARE_ARTIFACT_OUTCOME: 'failure' } },
+    env: { PLUGIN_REVIEW: JSON.stringify(review) },
+  }), 'created');
+  assert.equal(comments.length, 1);
+  const { body } = comments[0];
+  assert.ok(body.startsWith(`${marker}\n## CI report\n`));
+  assert.match(body, /\*\*pr-build\*\*: failure\n  - Prepare artifact \(failure\)/);
+  assert.match(body, /\*\*pr-lint\*\*: failure\n  - Lint \(failure\)/);
+  assert.match(body, /\*\*pr-plugin-review\*\*: failure\n  - Plugin version review \(failure\)/);
+  assert.ok(body.includes(`**pr-deploy**: failure\n  - ${deployStep} (failure)`));
+  assert.match(body, /\| `demo` \| 1\.0\.0 \| 1\.0\.0 \| 1\.0\.1 \| 1\.1\.0 \| 2\.0\.0 \|/);
+  assert.match(body, /plugins\/demo\/skills\/demo\/SKILL\.md/);
+  assert.equal(body.match(/Plugin broken: Invalid JSON/g).length, 1);
+  assert.doesNotMatch(body, /`bumped`|Plugin demo needs a bump/);
+});
+
+test('reports failed setup and upload steps, escaping untrusted names and excluding log text', async () => {
+  const build = job('pr-build', { 'Checkout code': 'failure', 'Upload artifact': 'failure', '<tag>|@user': 'failure' });
+  build.steps[0].logs = [{ text: 'secret output' }];
+  const { report, comments } = fixture({ jobs: jobsWith(build) });
+  await report({ results: { 'pr-build': 'failure' } });
+  const { body } = comments[0];
+  assert.match(body, /Checkout code \(failure\)/);
+  assert.match(body, /Upload artifact \(failure\)/);
+  assert.match(body, /&lt;tag&gt;&#124;&#64;user/);
+  assert.doesNotMatch(body, /secret output/);
+  assert.ok(body.includes(`[View CI run](${runUrl}/attempts/1)`));
+});
+
+test('falls back to the attempt link for oversized reports', async () => {
+  const { report, comments } = fixture({ jobs: jobsWith(job('pr-build', { ['x'.repeat(61000)]: 'failure' })) });
+  await report({ results: { 'pr-build': 'failure' } });
+  const { body } = comments[0];
+  assert.ok(body.startsWith(`${marker}\n## CI report\n`));
+  assert.match(body, /report is too large/);
+  assert.ok(body.includes(`${runUrl}/attempts/1`));
+  assert.ok(Buffer.byteLength(body) < 1000);
+});
+
+test('does not resolve when successful jobs have missing, skipped or cancelled required steps', async () => {
+  const jobs = jobsWith(
+    job('pr-build', {}),
+    job('pr-workspaces', { 'Test workspaces': 'cancelled' }),
+    job('pr-lint', { Lint: 'skipped' }),
+    job('pr-tooling', { 'Test scripts': 'success' }),
+    job('pr-e2e', { 'Install browser dependencies': 'success', 'Test browser integrations': null }),
+    job('pr-deploy', { 'Extract artifact': 'success' }),
+  ).filter(({ name }) => name !== 'pr-plugin-review');
+  const { report, comments } = fixture({ jobs, comments: [{ id: 9, body: marker, user: bot }] });
+  assert.equal(await report(), 'updated');
+  const { body } = comments[0];
+  assert.match(body, /Build \(unknown\)/);
+  assert.match(body, /Prepare artifact \(unknown\)/);
+  assert.match(body, /Test workspaces \(cancelled\)/);
+  assert.match(body, /Lint \(skipped\)/);
+  assert.match(body, /Validate AI tooling \(unknown\)/);
+  assert.match(body, /Test browser integrations \(unknown\)/);
+  assert.match(body, /Plugin version review \(unknown\)/);
+  assert.ok(body.includes(`${deployStep} (unknown)`));
+  assert.doesNotMatch(body, /jobs passed/);
+});
+
+test('does not trust successful API conclusions without complete workflow outcomes', async () => {
+  const { report, comments } = fixture();
+  await report({
+    outputs: {
+      'pr-build': { PREPARE_ARTIFACT_OUTCOME: '' },
+      'pr-tooling': { SCRIPTS_OUTCOME: '', AI_OUTCOME: 'cancelled' },
+      'pr-e2e': { BROWSER_SETUP_OUTCOME: 'success', E2E_OUTCOME: 'skipped' },
+    },
+    env: { PLUGIN_REVIEW: '{}' },
+  });
+  const { body } = comments[0];
+  assert.match(body, /Prepare artifact \(unknown\)/);
+  assert.match(body, /Plugin review output \(unknown\)/);
+  assert.match(body, /review output could not be read/);
+  assert.match(body, /Test scripts \(unknown\)/);
+  assert.match(body, /Validate AI tooling \(cancelled\)/);
+  assert.match(body, /Test browser integrations \(skipped\)/);
+  assert.doesNotMatch(body, /jobs passed/);
+});
+
+test('keeps API failures with missing outputs and recorded failures with missing API steps', async () => {
+  const { report, comments } = fixture({ jobs: jobsWith(
+    job('pr-build', { Build: 'success', 'Prepare artifact': 'timed_out' }),
+    job('pr-tooling', { 'Test scripts': 'failure' }),
+  ) });
+  await report({ results: { 'pr-tooling': 'failure' }, outputs: { 'pr-tooling': {}, 'pr-build': {} } });
+  assert.match(comments[0].body, /Prepare artifact \(timed_out\)/);
+  assert.match(comments[0].body, /Test scripts \(failure\)/);
+  assert.doesNotMatch(comments[0].body, /unknown/);
+  const missing = fixture({ jobs: jobsWith(job('pr-build', { Build: 'success' })) });
+  await missing.report({
+    results: { 'pr-build': 'failure', 'pr-deploy': 'skipped' },
+    outputs: { 'pr-build': { PREPARE_ARTIFACT_OUTCOME: 'failure' } },
+  });
+  assert.match(missing.comments[0].body, /Prepare artifact \(failure\)/);
+  assert.doesNotMatch(missing.comments[0].body, /jobs passed/);
+});
+
+for (const [scripts, ai] of [['failure', 'failure'], ['failure', 'success'], ['success', 'failure']]) {
+  test(`reports both tooling outcomes with scripts=${scripts}, AI=${ai} despite tolerated steps`, async () => {
+    const { report, comments } = fixture();
+    await report({ results: { 'pr-tooling': 'failure' }, outputs: { 'pr-tooling': { SCRIPTS_OUTCOME: scripts, AI_OUTCOME: ai } } });
+    assert.ok(comments[0].body.includes(`**pr-tooling**: failure\n  - Test scripts (${scripts})\n  - Validate AI tooling (${ai})`));
+    assert.doesNotMatch(comments[0].body, /\*\*pr-deploy\*\*/);
+  });
 }
 
-test('failure report combines failed and skipped steps with required version reviews without leaking logs', () => {
-  const body = renderFailureReport({
-    steps: [{ label: 'Prepare artifact', outcome: 'failure', logs: 'secret' }, { label: 'Test workspaces', outcome: 'skipped' }],
-    review, jobResult: 'failure', pluginResult: 'failure', runUrl,
+test('combines plugin, lint, tooling and browser setup failures then resolves the same comment', async () => {
+  const { report, comments } = fixture({ attempts: { 1: jobsWith(
+    job('pr-lint', { Lint: 'failure' }),
+    job('pr-plugin-review', { 'Plugin version review': 'failure' }),
+    job('pr-e2e', { 'Install browser dependencies': 'failure', 'Test browser integrations': 'skipped' }),
+  ) } });
+  await report({
+    results: { 'pr-lint': 'failure', 'pr-tooling': 'failure', 'pr-e2e': 'failure', 'pr-plugin-review': 'failure' },
+    outputs: {
+      'pr-tooling': { SCRIPTS_OUTCOME: 'failure', AI_OUTCOME: 'failure' },
+      'pr-e2e': { BROWSER_SETUP_OUTCOME: 'failure', E2E_OUTCOME: 'skipped' },
+    },
+    env: { PLUGIN_REVIEW: JSON.stringify(review) },
   });
-  assert.match(body, /^## CI report$/m);
-  assert.match(body, /Prepare artifact \| failure/);
-  assert.match(body, /Test workspaces \| skipped/);
-  assert.match(body, /\| `demo` \| 1\.0\.0 \| 1\.0\.0 \| 1\.0\.1 \| 1\.1\.0 \| 2\.0\.0 \|/);
-  assert.match(body, /plugins\/demo\/scripts\/tool\.mjs/);
-  assert.match(body, /Plugin broken: Invalid JSON/);
-  assert.doesNotMatch(body, /`bumped`|secret/);
-  assert.match(body, /actions\/runs\/123/);
+  const { body } = comments[0];
+  assert.match(body, /\*\*pr-lint\*\*: failure\n  - Lint/);
+  assert.match(body, /Test scripts \(failure\)\n  - Validate AI tooling \(failure\)/);
+  assert.match(body, /Install browser dependencies \(failure\)\n  - Test browser integrations \(skipped\)/);
+  assert.equal(body.match(/Install browser dependencies/g).length, 1);
+  assert.match(body, /plugins\/demo\/skills\/demo\/SKILL\.md/);
+  assert.doesNotMatch(body, /Test browser integrations \(failure\)|\*\*pr-build\*\*|\*\*pr-deploy\*\*/);
+  assert.equal(await report({ attempt: 2 }), 'updated');
+  assert.equal(comments.length, 1);
+  assert.match(comments[0].body, /jobs passed/);
+  assert.doesNotMatch(comments[0].body, /Lint|Plugin version review|Test browser integrations/);
 });
 
-test('does not resolve missing or failed results', () => {
-  assert.match(renderFailureReport({ steps: [], jobResult: 'failure', pluginResult: 'success', runUrl }), /build \(result: failure\)/i);
-  assert.match(renderFailureReport({ steps: [{ label: 'Build', outcome: 'skipped' }], jobResult: 'success', pluginResult: 'success', runUrl }), /Build \| skipped/);
-  assert.equal(renderFailureReport({ steps: [{ label: 'Build', outcome: 'success' }], jobResult: 'success', pluginResult: 'success', runUrl }), '');
-  assert.match(renderResolvedReport(runUrl), /build.*plugin.*deploy/i);
-  assert.match(renderResolvedReport(runUrl), /^## CI report$/m);
+test('reports a failed build prerequisite without inventing test outcomes or missing log links', async () => {
+  const { report, comments } = fixture({ jobs: jobsWith(
+    job('pr-build', { Build: 'failure' }),
+    job('pr-tooling', { 'Require successful build': 'failure' }),
+    job('pr-e2e', {}),
+  ) });
+  await report({
+    results: { 'pr-build': 'failure', 'pr-deploy': 'skipped', 'pr-tooling': 'failure', 'pr-e2e': 'failure' },
+    outputs: {
+      'pr-build': { PREPARE_ARTIFACT_OUTCOME: 'skipped', LOG_ATTEMPT: '1', LOG_URL: `${runUrl}/artifacts/10` },
+      'pr-tooling': { LOG_ATTEMPT: '1', LOG_URL: '' }, 'pr-e2e': { LOG_ATTEMPT: '1' },
+    },
+  });
+  const { body } = comments[0];
+  assert.match(body, /\*\*pr-build\*\*: failure\n  - Build \(failure\)/);
+  assert.match(body, /ci-logs-pr-build-1/);
+  assert.match(body, /\*\*pr-tooling\*\*: failure\n  - Require successful build \(failure\)/);
+  assert.match(body, /pr-deploy \| skipped \(blocked by pr-build\)/);
+  assert.doesNotMatch(body, /Test scripts|Validate AI tooling|Test browser integrations|unknown|ci-logs-pr-(tooling|e2e)|\*\*pr-deploy\*\*/);
 });
 
-test('updates only the bot-owned marked report across paginated comments', async () => {
-  const github = githubFixture({ comments: [
-    { id: 1, body: marker, user: { login: 'someone' } },
-    ...Array.from({ length: 100 }, (_, id) => ({ id: id + 2, body: 'other', user: { login: 'other' } })),
-    { id: 200, body: `${marker}\nold`, user: { login: 'github-actions[bot]' } },
-  ] });
-  await publishReport({ github, context, body: `${marker}\nnew`, resolved: false });
-  assert.deepEqual(github.changes, [{ type: 'update', comment_id: 200, body: `${marker}\nnew` }]);
+test('explains blocked deployment without treating skipped workspace tests or deploy as failed', async () => {
+  const { report, comments } = fixture({ jobs: jobsWith(job('pr-workspaces', {
+    'Download test inputs': 'failure', 'Test workspaces': 'skipped',
+  })) });
+  await report({ results: { 'pr-workspaces': 'failure', 'pr-deploy': 'skipped' } });
+  const { body } = comments[0];
+  assert.match(body, /\*\*pr-workspaces\*\*: failure\n  - Download test inputs \(failure\)/);
+  assert.match(body, /Test workspaces \(skipped\)/);
+  assert.match(body, /pr-deploy \| skipped \(blocked by pr-workspaces\)/);
+  assert.doesNotMatch(body, /Test workspaces \(failure\)|\*\*pr-deploy\*\*/);
 });
 
-test('does not create a new resolved report', async () => {
-  const clean = githubFixture();
-  await publishReport({ github: clean, context, body: marker, resolved: true });
-  assert.deepEqual(clean.changes, []);
+test('reports missing, skipped, cancelled and failed jobs even without step details', async () => {
+  const { report, comments } = fixture({ jobs: successJobs.filter(({ name }) =>
+    !['pr-workspaces', 'pr-lint', 'pr-tooling', 'pr-e2e', 'pr-deploy'].includes(name)) });
+  await report({
+    results: { 'pr-workspaces': 'failure', 'pr-lint': undefined, 'pr-tooling': 'cancelled', 'pr-e2e': 'skipped', 'pr-deploy': 'skipped' },
+    outputs: { 'pr-tooling': {} },
+  });
+  const { body } = comments[0];
+  assert.match(body, /\*\*pr-workspaces\*\*: failure/);
+  assert.match(body, /\*\*pr-lint\*\*: unknown/);
+  assert.match(body, /\*\*pr-tooling\*\*: cancelled/);
+  assert.match(body, /\*\*pr-e2e\*\*: skipped/);
+  assert.match(body, /pr-deploy \| skipped \(blocked by pr-workspaces\)/);
+  assert.doesNotMatch(body, /Install browser dependencies|Test scripts|Test workspaces|jobs passed/);
 });
 
-test('does not overwrite a newer head, base, run or attempt', async () => {
-  for (const options of [
-    { head: 'new-head' }, { base: 'new-base' },
-    { runs: [{ id: 124, run_number: 5, pull_requests: [{ number: 7 }] }] },
-    { runs: [{ id: 123, run_number: 4, run_attempt: 2, pull_requests: [] }] },
+test('treats unexplained skips and cancellations as incomplete, including skipped build and deploy', async () => {
+  const { report, comments } = fixture();
+  await report({ results: { 'pr-build': 'skipped' } });
+  assert.match(comments[0].body, /\*\*pr-build\*\*: skipped/);
+  assert.doesNotMatch(comments[0].body, /jobs passed/);
+  await report({ results: { 'pr-lint': 'cancelled', 'pr-tooling': 'skipped', 'pr-e2e': 'cancelled', 'pr-deploy': 'skipped' } });
+  const { body } = comments[0];
+  assert.match(body, /\*\*pr-lint\*\*: cancelled/);
+  assert.match(body, /\*\*pr-tooling\*\*: skipped/);
+  assert.match(body, /\*\*pr-e2e\*\*: cancelled/);
+  assert.match(body, /\*\*pr-deploy\*\*: skipped/);
+  assert.doesNotMatch(body, /blocked by|jobs passed/);
+});
+
+test('replaces an earlier workspace failure with the cancellation from its partial rerun', async () => {
+  const { report, comments } = fixture({ attempts: {
+    1: jobsWith(job('pr-workspaces', { 'Test workspaces': 'failure' })),
+    2: [job('pr-workspaces', { 'Test workspaces': 'cancelled' }), job('pr-deploy', {})],
+  } });
+  await report({ results: { 'pr-workspaces': 'failure', 'pr-deploy': 'skipped' } });
+  assert.match(comments[0].body, /\*\*pr-workspaces\*\*: failure\n  - Test workspaces \(failure\)/);
+  assert.match(comments[0].body, /pr-deploy \| skipped \(blocked by pr-workspaces\)/);
+  assert.doesNotMatch(comments[0].body, /\*\*pr-deploy\*\*/);
+  await report({ results: { 'pr-workspaces': 'cancelled', 'pr-deploy': 'skipped' }, attempt: 2 });
+  const { body } = comments[0];
+  assert.match(body, /\*\*pr-workspaces\*\*: cancelled\n  - Test workspaces \(cancelled\)/);
+  assert.match(body, /pr-deploy \| skipped \(blocked by pr-workspaces\)/);
+  assert.doesNotMatch(body, /Test workspaces \(failure\)/);
+});
+
+test('keeps the latest steps and the actual uploaded log for each job across partial reruns', async () => {
+  const { report, comments } = fixture({ attempts: {
+    1: jobsWith(
+      job('pr-changeset', { 'Update changeset comment': 'failure' }),
+      job('pr-build', { Build: 'failure' }),
+      job('pr-lint', { Lint: 'failure' }),
+      job('pr-tooling', { 'Test scripts': 'failure', 'Validate AI tooling': 'success' }),
+      job('pr-plugin-review', { 'Plugin version review': 'failure' }),
+      job('pr-e2e', { 'Earlier setup failure': 'failure', 'Install browser dependencies': 'failure', 'Test browser integrations': 'skipped' }),
+      job('pr-deploy', { 'Earlier deploy failure': 'failure' }),
+    ),
+    2: [
+      job('pr-build', { Build: 'success', 'Prepare artifact': 'success' }),
+      job('pr-e2e', { 'Install browser dependencies': 'success', 'Test browser integrations': 'failure' }),
+    ],
+    3: [job('pr-deploy', { 'Extract artifact': 'failure', [deployStep]: 'failure' }), job('pr-lint', { 'Wrong attempt': 'failure' })],
+  } });
+  const lintUrl = `${runUrl}/artifacts/18`;
+  const e2eUrl = `${runUrl}/artifacts/29`;
+  await report({
+    results: {
+      'pr-changeset': 'failure', 'pr-lint': 'failure', 'pr-tooling': 'failure',
+      'pr-e2e': 'failure', 'pr-plugin-review': 'failure', 'pr-deploy': 'failure',
+    },
+    outputs: {
+      'pr-lint': { LOG_ATTEMPT: '1', LOG_URL: lintUrl },
+      'pr-tooling': {},
+      'pr-e2e': { ...browser, E2E_OUTCOME: 'failure', LOG_ATTEMPT: '2', LOG_URL: e2eUrl },
+    },
+    attempt: 3,
+  });
+  const { body } = comments[0];
+  assert.ok(body.includes(`[View CI run](${runUrl}/attempts/3)`));
+  assert.match(body, /Update changeset comment \(failure\)/);
+  assert.match(body, /Test scripts \(failure\)\n  - Validate AI tooling \(success\)/);
+  assert.match(body, /Plugin version review \(failure\)/);
+  assert.match(body, /Extract artifact \(failure\)/);
+  assert.ok(body.includes(`${deployStep} (failure)`));
+  assert.ok(body.includes(`Lint (failure)\n  - Log artifact: [\`ci-logs-pr-lint-1\`](${lintUrl})`));
+  assert.ok(body.includes(`Test browser integrations (failure)\n  - Log artifact: [\`ci-logs-pr-e2e-2\`](${e2eUrl})`));
+  assert.doesNotMatch(body, /Earlier|Wrong attempt|unknown|\*\*pr-build\*\*|Install browser dependencies \(failure\)|Test browser integrations \(skipped\)/);
+});
+
+test('a clean partial rerun removes old failures and their links from the same comment', async () => {
+  const { report, comments } = fixture({ attempts: {
+    1: jobsWith(
+      job('pr-lint', { Lint: 'failure' }),
+      job('pr-e2e', { 'Install browser dependencies': 'success', 'Test browser integrations': 'failure' }),
+    ),
+    2: [
+      job('pr-lint', { Lint: 'success', 'Post Checkout code': 'skipped' }),
+      job('pr-e2e', { 'Install browser dependencies': 'success', 'Test browser integrations': 'success' }),
+    ],
+  } });
+  await report({
+    results: { 'pr-lint': 'failure', 'pr-e2e': 'failure' },
+    outputs: { 'pr-e2e': { ...browser, E2E_OUTCOME: 'failure', LOG_ATTEMPT: '1', LOG_URL: `${runUrl}/artifacts/20` } },
+  });
+  assert.match(comments[0].body, /ci-logs-pr-e2e-1/);
+  assert.equal(await report({ attempt: 2 }), 'updated');
+  assert.equal(comments.length, 1);
+  assert.match(comments[0].body, /jobs passed/);
+  assert.ok(comments[0].body.includes(`${runUrl}/attempts/2`));
+  assert.doesNotMatch(comments[0].body, /ci-logs|Test browser integrations|Lint/);
+});
+
+const newPlugin = { ...plugin, plugin: 'new', baseVersion: null, candidates: null, bumpRequired: false };
+
+test('accepts a new plugin without a base version, but never resolves an unreported bump or violation', async () => {
+  const { report, comments } = fixture();
+  const valid = { ...cleanReview, versionReviews: [newPlugin] };
+  assert.equal(await report({ env: { PLUGIN_REVIEW: JSON.stringify(valid) } }), 'unchanged');
+  assert.deepEqual(comments, []);
+  await report({ env: { PLUGIN_REVIEW: JSON.stringify({ ...cleanReview, versionReviews: [plugin] }) } });
+  assert.match(comments[0].body, /demo.*1\.0\.1.*1\.1\.0.*2\.0\.0/);
+  await report({ env: { PLUGIN_REVIEW: JSON.stringify({ ...cleanReview, violations: ['Version decreased'] }) } });
+  assert.match(comments[0].body, /Version decreased/);
+  assert.doesNotMatch(comments[0].body, /jobs passed/);
+});
+
+test('keeps build and lint failures visible alongside missing, malformed or failing plugin output', async () => {
+  const unreadable = /review output could not be read/;
+  for (const [output, expected] of [
+    [undefined, /review output was unavailable/],
+    ['{', unreadable],
+    [JSON.stringify({ ...cleanReview, errors: [42] }), unreadable],
+    [JSON.stringify({ ...cleanReview, versionReviews: [{ ...plugin, files: [1] }] }), unreadable],
+    [JSON.stringify({ ...cleanReview, versionReviews: [{ ...plugin, baseVersion: null, candidates: null }] }), unreadable],
+    [JSON.stringify({ ...cleanReview, violations: [42] }), unreadable],
+    [JSON.stringify({ ...cleanReview, versionReviews: [{ plugin: 'broken' }] }), unreadable],
+    [JSON.stringify({ ...cleanReview, versionReviews: [{ ...plugin, candidates: null }] }), unreadable],
+    [JSON.stringify({ ...cleanReview, versionReviews: [{ ...plugin, candidates: { ...plugin.candidates, patch: 1 } }] }), unreadable],
+    [JSON.stringify({ ...cleanReview, versionReviews: [newPlugin], errors: ['another review error'] }), /another review error/],
+    [JSON.stringify(review), /Plugin broken: Invalid JSON/],
   ]) {
-    const github = githubFixture(options);
-    await publishReport({ github, context, body: marker, resolved: false });
-    assert.deepEqual(github.changes, []);
+    const { report, comments } = fixture({ jobs: jobsWith(
+      job('pr-build', { Build: 'failure', 'Prepare artifact': 'skipped' }),
+      job('pr-lint', { Lint: 'failure' }),
+      job('pr-plugin-review', { 'Plugin version review': 'failure' }),
+    ) });
+    await report({
+      results: { 'pr-build': 'failure', 'pr-lint': 'failure', 'pr-plugin-review': 'failure' },
+      outputs: { 'pr-build': { PREPARE_ARTIFACT_OUTCOME: 'skipped' } },
+      env: { PLUGIN_REVIEW: output },
+    });
+    const { body } = comments[0];
+    assert.match(body, expected);
+    assert.match(body, /\*\*pr-build\*\*: failure\n  - Build \(failure\)/);
+    assert.match(body, /\*\*pr-lint\*\*: failure\n  - Lint \(failure\)/);
   }
 });
 
-test('uses the matching head only when a newer run has no PR association', async () => {
-  for (const [pull_requests, expected] of [
-    [[{ number: 8 }], [{ type: 'create', body: marker }]],
-    [[], []],
-  ]) {
-    const github = githubFixture({ runs: [{ id: 124, run_number: 5, head_sha: 'head', pull_requests }] });
-    await publishReport({ github, context, body: marker, resolved: false });
-    assert.deepEqual(github.changes, expected);
-  }
-});
-
-test('does not publish reports for fork PRs', async () => {
-  const github = githubFixture();
-  const fork = { ...context, payload: { pull_request: { ...context.payload.pull_request, head: { sha: 'head', repo: { full_name: 'outside/repo' } } } } };
-  await reportCiFailure({ github, context: fork });
-  assert.deepEqual(github.changes, []);
-});
-
-
-test('reports tolerated artifact and plugin failures with a failed deployment in one comment', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'failure' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'failure', PREPARE_ARTIFACT_OUTCOME: 'failure', PLUGIN_REVIEW: JSON.stringify(review), JOB_RESULTS: JSON.stringify({ build: { result: 'success' }, 'plugin-review': { result: 'failure' }, deploy: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.equal(github.changes.length, 1);
-  assert.match(github.changes[0].body, /Prepare artifact \| failure/);
-  assert.match(github.changes[0].body, /`demo`/);
-  assert.match(github.changes[0].body, /Plugin broken: Invalid JSON/);
-  assert.match(github.changes[0].body, /deploy: Deploy previews/);
-});
-
-test('does not treat the deliberate Dependabot deployment skip as a failure', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'skipped' } }), DEPLOY_REQUIRED: 'false' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), false);
-  });
-  assert.deepEqual(github.changes, []);
-});
-
-test('cannot resolve a report when a successful build did not record artifact preparation', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.match(github.changes[0].body, /Artifact preparation outcome \| unknown/);
-});
-
-test('publishes other failure details when review data is malformed', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Test scripts', conclusion: 'failure' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'failure', PLUGIN_RESULT: 'failure', PLUGIN_REVIEW: JSON.stringify({ versionReviews: [{}], errors: [], violations: [] }), JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.match(github.changes[0].body, /Test scripts \| failure/);
-  assert.match(github.changes[0].body, /review output could not be read/);
-});
-
-test('writer emits a single plaintext JSON review output', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'plugin-review-'));
-  const output = join(directory, 'output');
+test('writer emits only the review fields as one plain JSON line even when review fails', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'plugin-review-'));
+  const output = join(cwd, 'github-output');
   try {
     const writer = fileURLToPath(new URL('../render-ci-failure-report.mjs', import.meta.url));
     const result = spawnSync(process.execPath, [writer], {
-      env: { ...process.env, GITHUB_OUTPUT: output, PLUGIN_BASE_REF: 'nonexistent-plugin-review-test-ref' },
-      encoding: 'utf8',
+      cwd, env: { ...process.env, GITHUB_OUTPUT: output, PLUGIN_BASE_REF: 'invalid\nbase' }, encoding: 'utf8',
     });
-    assert.equal(result.error, undefined);
-    const lines = readFileSync(output, 'utf8').split('\n');
-    assert.equal(lines.length, 2);
-    assert.equal(lines[1], '');
-    assert.ok(lines[0].startsWith('review='));
-    const payload = JSON.parse(lines[0].slice('review='.length));
-    assert.deepEqual(Object.keys(payload).sort(), ['errors', 'versionReviews', 'violations']);
-    assert.ok(Array.isArray(payload.versionReviews));
-    assert.ok(Array.isArray(payload.errors));
-    assert.ok(Array.isArray(payload.violations));
+    assert.equal(result.status, 1, result.stderr);
+    const raw = readFileSync(output, 'utf8');
+    assert.match(raw, /^review=\{[^\r\n]+\}\n$/);
+    const value = JSON.parse(raw.slice('review='.length));
+    assert.deepEqual(Object.keys(value).sort(), ['errors', 'versionReviews', 'violations']);
+    assert.deepEqual(value.versionReviews, []);
+    assert.ok(Array.isArray(value.errors));
+    assert.ok(Array.isArray(value.violations));
+    assert.deepEqual(value.violations, value.errors);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    rmSync(cwd, { recursive: true, force: true });
   }
 });
 
-test('accepts plaintext review output for new plugins', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-  ] });
-  const newPlugin = { plugin: 'new', baseVersion: null, currentVersion: '1.0.0', files: ['plugins/new/SKILL.md'], candidates: null, bumpRequired: false };
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success',
-    PLUGIN_REVIEW: JSON.stringify({ versionReviews: [newPlugin], errors: [], violations: [] }), JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'false' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), false);
-  });
-  assert.deepEqual(github.changes, []);
-});
-
-test('retains build failures when plaintext review output is missing or invalid', async () => {
-  const entry = { plugin: 'demo', baseVersion: '1.0.0', currentVersion: '1.0.0', files: ['file'], candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: true };
-  const cases = [
-    [undefined, /review output was unavailable/],
-    ['{', /review output could not be read/],
-    [JSON.stringify({ versionReviews: [{ ...entry, candidates: { ...entry.candidates, patch: 1 } }], errors: [], violations: [] }), /review output could not be read/],
-    [JSON.stringify({ versionReviews: [{ ...entry, files: [1] }], errors: [], violations: [] }), /review output could not be read/],
-    [JSON.stringify({ versionReviews: [{ ...entry, baseVersion: null, candidates: null }], errors: [], violations: [] }), /review output could not be read/],
-  ];
-  for (const [output, message] of cases) {
-    const github = githubFixture({ jobs: [{ name: 'build', steps: [{ name: 'Test scripts', conclusion: 'failure' }] }] });
-    const values = { BUILD_RESULT: 'failure', PLUGIN_RESULT: 'failure', JOB_RESULTS: '{}', DEPLOY_REQUIRED: 'false' };
-    if (output !== undefined) values.PLUGIN_REVIEW = output;
-    await withResults(values, async () => {
-      assert.equal(await reportCiFailure({ github, context }), true);
-    });
-    assert.match(github.changes[0].body, /Test scripts \| failure/);
-    assert.match(github.changes[0].body, message);
+test('only a deliberate Dependabot preview skip is exempt from required job reporting', async () => {
+  for (const name of ['pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-lint', 'pr-coverage', 'pr-changeset', 'pr-deploy']) {
+    for (const result of ['failure', 'cancelled', 'skipped', undefined]) {
+      for (const required of [true, false]) {
+        const { report, comments } = fixture();
+        await report({ results: { [name]: result }, env: { DEPLOY_REQUIRED: String(required) } });
+        if (!required && name === 'pr-deploy' && result === 'skipped') {
+          assert.deepEqual(comments, []);
+        } else {
+          assert.ok(comments[0].body.includes(`**${name}**: ${result ?? 'unknown'}`));
+        }
+      }
+    }
   }
 });
 
-test('does not let plugin paths or step names alter report markup or mention users', () => {
-  const hostile = { versionReviews: [{ plugin: 'demo|@team', baseVersion: '1.0.0', currentVersion: '1.0.0', files: ['plugins/demo/<tag>|@team', 'plugins/demo/<TAG>|@team'], candidates: { patch: '1.0.1', minor: '1.1.0', major: '2.0.0' }, bumpRequired: true }], errors: [], violations: ['missing bump'] };
-  const body = renderFailureReport({ steps: [{ label: 'Test | @team\n<script><ScRiPt>', outcome: 'failure' }], review: hostile, jobResult: 'failure', pluginResult: 'failure', runUrl });
+test('coverage failures do not hide tooling outcomes or a successful preview', async () => {
+  const { report, comments } = fixture({ jobs: jobsWith(
+    job('pr-coverage', { 'Upload coverage to Codecov': 'failure' }),
+    job('pr-tooling', { 'Test scripts': 'failure', 'Validate AI tooling': 'success' }),
+  ) });
+  await report({ results: { 'pr-coverage': 'failure', 'pr-tooling': 'failure' },
+    outputs: { 'pr-tooling': { ...tooling, SCRIPTS_OUTCOME: 'failure' } } });
+  const { body } = comments[0];
+  assert.match(body, /Upload coverage to Codecov \(failure\)/);
+  assert.match(body, /Validate AI tooling \(success\)/);
+  assert.match(body, /pr-deploy \| success/);
+});
+
+test('plugin paths and step names cannot alter report markup or mention users', async () => {
+  const hostile = { ...plugin, plugin: 'demo|@team', files: ['plugins/demo/<tag>|@team', 'plugins/demo/<TAG>|@team'] };
+  const { report, comments } = fixture({ jobs: jobsWith(job('pr-lint', { 'Test | @team\n<script><ScRiPt>': 'failure' })) });
+  await report({ results: { 'pr-lint': 'failure', 'pr-plugin-review': 'failure' },
+    env: { PLUGIN_REVIEW: JSON.stringify({ ...review, versionReviews: [hostile] }) } });
+  const { body } = comments[0];
   assert.doesNotMatch(body, /@team|<script>|<tag>/i);
   for (const escaped of ['&lt;script&gt;', '&lt;ScRiPt&gt;', '&lt;tag&gt;', '&lt;TAG&gt;', '&#64;team', '&#124;']) {
     assert.ok(body.includes(escaped), `missing escaped ${escaped}`);
   }
 });
 
-test('combines current failed-job rerun with successful jobs from the prior attempt', async () => {
-  const github = githubFixture();
-  const paginate = github.paginate;
-  github.paginate = async (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
-    ? options.attempt_number === 2
-      ? [{ name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] }]
-      : [{ name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }]
-    : paginate(method, options);
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context: { ...context, runAttempt: 2 } }), false);
-  });
-  assert.deepEqual(github.changes, []);
-});
-
-test('reports an earlier failed changeset step during a partial rerun', async () => {
-  const github = githubFixture();
-  const paginate = github.paginate;
-  github.paginate = async (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
-    ? options.attempt_number === 2
-      ? [{ name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }, { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] }]
-      : [{ name: 'changeset', steps: [{ name: 'Update changeset comment', conclusion: 'failure' }] }]
-    : paginate(method, options);
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ changeset: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context: { ...context, runAttempt: 2 } }), true);
-  });
-  assert.match(github.changes[0].body, /changeset: Update changeset comment \| failure/);
-});
-
-test('fails CI for an artifact preparation error even when other jobs succeed', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'failure', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.match(github.changes[0].body, /Prepare artifact \| failure/);
-});
-
-test('fails CI on deploy error even when build and plugin review pass', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'failure' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'failure' } }), DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.match(github.changes[0].body, /deploy: Deploy previews \| failure/);
-});
-
-test('fails CI for an unbumped plugin after successful build and deployment', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'failure', PREPARE_ARTIFACT_OUTCOME: 'success', PLUGIN_REVIEW: JSON.stringify(review), JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true' }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.match(github.changes[0].body, /`demo`/);
-  assert.match(github.changes[0].body, /Plugin review: Plugin version review \| failure/);
-});
-
-test('reports raw check failures in place of tolerated API conclusions and resolves the existing comment', async () => {
-  const cases = [
-    ['LINT_OUTCOME', 'Lint'],
-    ['SCRIPTS_OUTCOME', 'Test scripts'],
-    ['AI_OUTCOME', 'Validate AI tooling'],
-    ['BROWSER_SETUP_OUTCOME', 'Install browser dependencies'],
-    ['E2E_OUTCOME', 'Test browser integrations'],
-    ['COVERAGE_OUTCOME', 'Upload coverage to Codecov'],
-  ];
-  const jobs = [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }, ...cases.map(([, name]) => ({ name, conclusion: 'success' }))] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
-  ];
-  const results = { BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success',
-    PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ 'ci-checks': { result: 'failure' }, deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true' };
-  for (const [key, label] of cases) {
-    const github = githubFixture({ jobs, comments: [{ id: 42, body: marker, user: { login: 'github-actions[bot]' } }] });
-    await withResults({ ...results, CHECK_OUTCOMES: JSON.stringify({ ...successfulCheckOutcomes, [key]: 'failure' }) }, async () => {
-      assert.equal(await reportCiFailure({ github, context }), true);
-    });
-    assert.equal(github.changes.length, 1);
-    assert.equal(github.changes[0].type, 'update');
-    assert.equal(github.changes[0].comment_id, 42);
-    assert.equal(github.changes[0].body.split(`${label} | failure`).length - 1, 1);
-  }
-  const github = githubFixture({ jobs, comments: [{ id: 42, body: `${marker}\nprevious failure`, user: { login: 'github-actions[bot]' } }] });
-  await withResults({ ...results, JOB_RESULTS: JSON.stringify({ 'ci-checks': { result: 'success' }, deploy: { result: 'success' } }) }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), false);
-  });
-  assert.equal(github.changes.length, 1);
-  assert.equal(github.changes[0].type, 'update');
-  assert.equal(github.changes[0].comment_id, 42);
-  assert.match(github.changes[0].body, /passed/i);
-});
-
-test('reports incomplete raw outcomes even when their API steps are absent', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success',
-    PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true',
-    CHECK_OUTCOMES: JSON.stringify({ ...successfulCheckOutcomes, LINT_OUTCOME: '', SCRIPTS_OUTCOME: 'cancelled', AI_OUTCOME: 'skipped',
-      BROWSER_SETUP_OUTCOME: 'failure', E2E_OUTCOME: 'skipped' }) }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.match(github.changes[0].body, /Lint \| unknown/);
-  assert.match(github.changes[0].body, /Test scripts \| cancelled/);
-  assert.match(github.changes[0].body, /Validate AI tooling \| skipped/);
-  assert.match(github.changes[0].body, /Install browser dependencies \| failure/);
-  assert.match(github.changes[0].body, /Test browser integrations \| skipped/);
-});
-
-test('failed builds retain reported outcomes without inventing failures for absent checks', async () => {
-  const jobs = [
-    { name: 'build', steps: [{ name: 'Build', conclusion: 'failure' }, { name: 'Lint', conclusion: 'success' }, { name: 'Upload artifact', conclusion: 'skipped' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-  ];
-  const results = { BUILD_RESULT: 'failure', PLUGIN_RESULT: 'success', PLUGIN_REVIEW: cleanReview, DEPLOY_REQUIRED: 'true',
-    JOB_RESULTS: JSON.stringify({ 'ci-checks': { result: 'skipped' } }) };
-  const github = githubFixture({ jobs });
-  await withResults({ ...results, CHECK_OUTCOMES: JSON.stringify({ LINT_OUTCOME: 'failure', SCRIPTS_OUTCOME: '', AI_OUTCOME: 'skipped',
-    BROWSER_SETUP_OUTCOME: '', E2E_OUTCOME: '', COVERAGE_OUTCOME: '' }) }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  const body = github.changes[0].body;
-  assert.match(body, /Build \| failure/);
-  assert.match(body, /Lint \| failure/);
-  assert.match(body, /Validate AI tooling \| skipped/);
-  assert.match(body, /Upload artifact \| skipped/);
-  assert.doesNotMatch(body, /Test scripts|Upload coverage|unknown|ci-checks/);
-
-  const missing = githubFixture({ jobs });
-  await withResults(results, async () => assert.equal(await reportCiFailure({ github: missing, context }), true));
-  assert.doesNotMatch(missing.changes[0].body, /Validate AI tooling|Test scripts|Upload coverage|unknown|ci-checks/);
-});
-
-test('combines plugin version review and raw lint failures in one existing report', async () => {
-  const github = githubFixture({ comments: [{ id: 42, body: marker, user: { login: 'github-actions[bot]' } }], jobs: [
-    { name: 'build', steps: [{ name: 'Lint', conclusion: 'success' }, { name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'failure' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'failure', PREPARE_ARTIFACT_OUTCOME: 'success',
-    PLUGIN_REVIEW: JSON.stringify(review), DEPLOY_REQUIRED: 'true',
-    JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' }, 'ci-checks': { result: 'failure' } }),
-    CHECK_OUTCOMES: JSON.stringify({ ...successfulCheckOutcomes, LINT_OUTCOME: 'failure' }) }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.equal(github.changes.length, 1);
-  assert.equal(github.changes[0].type, 'update');
-  assert.match(github.changes[0].body, /Lint \| failure/);
-  assert.match(github.changes[0].body, /`demo`/);
-  assert.match(github.changes[0].body, /plugins\/demo\/scripts\/tool\.mjs/);
-});
-
-test('preserves current deploy failure with earlier-attempt build and plugin results', async () => {
-  const github = githubFixture();
-  const paginate = github.paginate;
-  github.paginate = async (method, options) => method === github.rest.actions.listJobsForWorkflowRunAttempt
-    ? options.attempt_number === 2
-      ? [{ name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'failure' }] }]
-      : [{ name: 'build', steps: [{ name: 'Lint', conclusion: 'success' }, { name: 'Prepare artifact', conclusion: 'success' }] }, { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] }]
-    : paginate(method, options);
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success',
-    PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'failure' } }), DEPLOY_REQUIRED: 'true',
-    CHECK_OUTCOMES: JSON.stringify({ ...successfulCheckOutcomes, LINT_OUTCOME: 'failure' }) }, async () => {
-    assert.equal(await reportCiFailure({ github, context: { ...context, runAttempt: 2 } }), true);
-  });
-  assert.match(github.changes[0].body, /Lint \| failure/);
-  assert.match(github.changes[0].body, /deploy: Deploy previews \| failure/);
-});
-
-test('does not publish raw check failures for stale head, base, run or attempt', async () => {
-  const jobs = [
-    { name: 'build', steps: [{ name: 'Lint', conclusion: 'success' }, { name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-    { name: 'deploy', steps: [{ name: 'Deploy previews', conclusion: 'success' }] },
-  ];
-  for (const options of [
-    { head: 'new-head' }, { base: 'new-base' },
-    { runs: [{ id: 124, run_number: 5, pull_requests: [{ number: 7 }] }] },
-    { runs: [{ id: 123, run_number: 4, run_attempt: 2, pull_requests: [] }] },
-  ]) {
-    const github = githubFixture({ jobs, ...options });
-    await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success',
-      PLUGIN_REVIEW: cleanReview, JOB_RESULTS: JSON.stringify({ deploy: { result: 'success' } }), DEPLOY_REQUIRED: 'true',
-      CHECK_OUTCOMES: JSON.stringify({ ...successfulCheckOutcomes, LINT_OUTCOME: 'failure' }) }, async () => {
-      assert.equal(await reportCiFailure({ github, context }), true);
-    });
-    assert.deepEqual(github.changes, []);
-  }
-});
-
-test('reports lint failure without treating the Dependabot deploy skip as a failure', async () => {
-  const github = githubFixture({ jobs: [
-    { name: 'build', steps: [{ name: 'Lint', conclusion: 'success' }, { name: 'Prepare artifact', conclusion: 'success' }] },
-    { name: 'plugin-review', steps: [{ name: 'Plugin version review', conclusion: 'success' }] },
-  ] });
-  await withResults({ BUILD_RESULT: 'success', PLUGIN_RESULT: 'success', PREPARE_ARTIFACT_OUTCOME: 'success',
-    PLUGIN_REVIEW: cleanReview, DEPLOY_REQUIRED: 'false',
-    JOB_RESULTS: JSON.stringify({ 'ci-checks': { result: 'failure' }, deploy: { result: 'skipped' } }),
-    CHECK_OUTCOMES: JSON.stringify({ ...successfulCheckOutcomes, LINT_OUTCOME: 'failure' }) }, async () => {
-    assert.equal(await reportCiFailure({ github, context }), true);
-  });
-  assert.equal(github.changes.length, 1);
-  assert.match(github.changes[0].body, /Lint \| failure/);
-  assert.doesNotMatch(github.changes[0].body, /deploy job \| skipped/);
+test('the report step publishes failed checks but propagates publication errors', async (t) => {
+  const root = new URL('../../../', import.meta.url);
+  const { jobs } = parse(readFileSync(new URL('.github/workflows/ci-pr.yml', root), 'utf8'));
+  const { script } = jobs['pr-report'].steps.find((step) => step.with?.script).with;
+  const AsyncFunction = (async () => {}).constructor;
+  const publish = new AsyncFunction('github', 'context', 'process', 'core', script);
+  const { github, comments } = fixture();
+  const run = () => publish(github, { ...context }, {
+    env: { GITHUB_WORKSPACE: fileURLToPath(root), GITHUB_RUN_ATTEMPT: '1' },
+  }, { setFailed: assert.fail });
+  const saved = process.env;
+  t.after(() => { process.env = saved; });
+  process.env = { ...saved, PLUGIN_REVIEW: JSON.stringify(cleanReview), JOB_RESULTS: JSON.stringify({ 'pr-workspaces': { result: 'failure' } }) };
+  await run();
+  assert.match(comments[0].body, /\*\*pr-workspaces\*\*: failure/);
+  github.rest.issues.updateComment = async () => { throw new Error('Publication failed'); };
+  await assert.rejects(run(), /Publication failed/);
 });

@@ -45,7 +45,8 @@
     "eslint": "^9.26.0",
     "globals": "^15.0.0",
     "husky": "8.x",
-    "lerna": "9.x"
+    "lerna": "9.x",
+    "yaml": "2.9.0"
   },
   "packageManager": "yarn@4.18.1"
 }
