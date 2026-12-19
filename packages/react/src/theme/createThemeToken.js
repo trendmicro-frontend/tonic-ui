@@ -10,7 +10,7 @@ import { getModeBindings } from './utils/css-vars';
  * @property {(key: string | undefined, defaultValue?: string) => { css(): string | undefined }} color
  */
 
-const percentage = /^\s*[+-]?(?:\d*\.?\d+)(?:e[+-]?\d+)?%\s*$/i;
+const percentage = /^\s*[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%\s*$/i;
 const length = (value) => {
   if (Number.isFinite(value)) {
     return pixelize(value);
