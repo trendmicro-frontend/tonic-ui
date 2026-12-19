@@ -12,7 +12,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
 /** Contributor skills live under internal/skills; plugin skills are discovered under plugins/<name>/skills. */
-export const CONTRIBUTOR_SKILLS = ['tonic-ui-conventions', 'tonic-ui-plan', 'tonic-ui-pr', 'tonic-ui-slots', 'tonic-ui-sx', 'tonic-ui-technical-writing', 'tonic-ui-tokens-maintenance', 'tonic-ui-types', 'tonic-ui-version'].sort();
+export const CONTRIBUTOR_SKILLS = ['tonic-ui-conventions', 'tonic-ui-icon-design', 'tonic-ui-plan', 'tonic-ui-pr', 'tonic-ui-slots', 'tonic-ui-sx', 'tonic-ui-technical-writing', 'tonic-ui-tokens-maintenance', 'tonic-ui-types', 'tonic-ui-version'].sort();
 
 function validateSkill(root, name, directory) {
   const skillPath = join(directory, 'SKILL.md');

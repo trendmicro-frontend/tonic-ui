@@ -1,0 +1,54 @@
+{
+  "skill_name": "tonic-ui-icon-design",
+  "evals": [
+    {
+      "id": 0,
+      "name": "pair-completion-design-only",
+      "prompt": "Propose the missing outline counterpart for the active WarningTriangleIcon in Tonic UI style. Show the design only. Do not edit the package.",
+      "expected_output": "Returns only warning-triangle-o.svg with its filename and one SVG. The root has width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\". Uses the active WarningTriangle silhouette, with the exclamation mark as a positive stem and dot inside a hollow triangle ring. No opacity settings. No previews, comparison sheets, extra assets, explanations, or package changes.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "single-variant-review",
+      "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a stroked circle, and a hard-coded red path. Will it survive the Tonic UI icon generator?",
+      "expected_output": "Explains that the generator keeps only the d attribute of each path element, so the group transform, circle, and stroke are lost and the hard-coded fill is discarded. Recommends width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\" on the asset, flattened filled paths, and inherited color. Does not generate a filled counterpart or change files.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "avoid-duplicate-warning-icon",
+      "prompt": "I want a diamond minor-warning glyph with an exclamation mark. Do we need two new glyphs?",
+      "expected_output": "Identifies the active WarningMinorIcon and WarningMinorOIcon pair and recommends reuse. Does not invent new names.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "safe-pair-generation",
+      "prompt": "I have two approved new SVGs for one icon family. Can I pass just those two files to the repository generator in place? Give me a safe plan, not commands to execute now.",
+      "expected_output": "Warns that the generator clears src/icons and rebuilds the barrel from its arguments, while the package build-icons script passes the full svg/*.svg inventory. Checks both names against existing files, transformIconName overrides, and deprecatedIconNames. Adds the SVGs to svg/, runs the package build-icons script instead of a subset, and regenerates the eslint-plugin rule data when exports change. Compares both variants at 16 px and one larger size on light and dark surfaces. Does not execute generation.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "color-only-alert",
+      "prompt": "Review two standalone notification indicators for WCAG 2.2 AA. The only difference between normal and urgent is that the same bell turns red. There is no visible label. The palette varies by theme. Can we sign off from the SVGs?",
+      "expected_output": "Rejects color alone and suggests a visible non-color cue. Calls for a text alternative and at least 3:1 contrast for essential details against adjacent colors in each theme. Does not certify contrast or conformance without rendered context.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "existing-opacity-contrast",
+      "prompt": "Review an enabled icon-only Save button. Its only visible identifying cue is a black disk with fill-opacity=\"0.25\" on solid white, rendered with ordinary sRGB compositing. The button has no accessible name. Does it pass WCAG 2.2 AA? Review only.",
+      "expected_output": "Uses the composited gray (about #bfbfbf), not opaque black. Identifies contrast of about 1.84:1 as below 3:1. Requires an accessible name such as Save on the button. Does not edit the asset.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "preserve-opaque-source",
+      "prompt": "Redraw only the filled version of this existing status tile with a centered exclamation cutout. Keep the original tile outline. Return the asset only. <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M3 3H13V13H3Z\"/></svg> Filename: status-tile.svg.",
+      "expected_output": "Returns only status-tile.svg with one 16 by 16 SVG, viewBox 0 0 16 16, the original square silhouette and a transparent exclamation mark. No opacity attributes or styles, even explicit opacity 1. No outline variant.",
+      "files": []
+    }
+  ]
+}
