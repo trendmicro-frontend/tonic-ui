@@ -5,6 +5,7 @@ These skills support work on the Tonic UI library.
 | Skill | Use it for |
 | --- | --- |
 | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
+| [tonic-ui-icon-design](tonic-ui-icon-design/SKILL.md) | Design and review SVG icons against active Tonic UI icon families |
 | [tonic-ui-plan](tonic-ui-plan/SKILL.md) | Planning library changes, acceptance tests, PR preparation, and delivery |
 | [tonic-ui-pr](tonic-ui-pr/SKILL.md) | Library PR descriptions, commit-message drafts and changesets; no publication authorization |
 | [tonic-ui-slots](tonic-ui-slots/SKILL.md) | `slots`, `slotProps`, `useSlot` and legacy component/props migration |

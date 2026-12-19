@@ -42,6 +42,7 @@ when instructed. The paths below are relative to the repository root, not the CW
 | Application frontend development highlights and optional release checks | [tonic-ui-dev](plugins/tonic-ui-dev/skills/tonic-ui-dev/SKILL.md) |
 | Consuming application upgrades; current v2-to-v3 migration guidance | [tonic-ui-upgrade](plugins/tonic-ui-upgrade/skills/tonic-ui-upgrade/SKILL.md) |
 | Library component structure, hooks, exports, browser E2E fixtures, and repository conventions | [tonic-ui-conventions](internal/skills/tonic-ui-conventions/SKILL.md) |
+| Design, redraw, or review Tonic UI SVG icons | [tonic-ui-icon-design](internal/skills/tonic-ui-icon-design/SKILL.md) |
 | Write, translate, or review documentation | [tonic-ui-technical-writing](internal/skills/tonic-ui-technical-writing/SKILL.md) |
 | Library change plans, acceptance tests, PR preparation, and delivery | [tonic-ui-plan](internal/skills/tonic-ui-plan/SKILL.md) |
 | Library PR descriptions, commit message drafts, and changesets | [tonic-ui-pr](internal/skills/tonic-ui-pr/SKILL.md) |
