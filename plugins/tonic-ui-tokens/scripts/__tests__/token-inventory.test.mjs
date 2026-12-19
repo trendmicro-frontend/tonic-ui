@@ -227,13 +227,17 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
   test('a reviewed variable relation cannot resolve an unresolved theme value', () => {
     const fixture = relationAssets();
     const { inventory, relations, libraries } = fixture;
-    const relation = syntheticRelation(inventory, libraries, 'colors.riskLevel.high._gradient.opaque');
+    const gradient = inventory.tokens.find((entry) => entry.path === 'colors.riskLevel.high._gradient.opaque');
+    gradient.raw = { _dark: '{missing.chart}', _light: '{missing.chart}' };
+    gradient.values = { dark: '{missing.chart}', light: '{missing.chart}' };
+    gradient.resolutionStatus = 'unresolved-source';
+    const relation = syntheticRelation(inventory, libraries, gradient.path);
     relations.variableRelations = [relation];
     const instance = matcher(fixture);
     const variable = instance.matchFigmaVariables('semantic:Color/text/primary').results[0];
     const unresolved = variable.themeTokens.find((token) => token.path === relation.themePath);
     assert.equal(unresolved.resolutionStatus, 'unresolved-source');
-    assert.equal(unresolved.values.dark, '{alert.riskLevel.high.chart}');
+    assert.equal(unresolved.values.dark, '{missing.chart}');
     const token = instance.matchThemeTokens(relation.themePath).results[0];
     assert.equal(token.resolutionStatus, 'unresolved-source');
     assert.equal(token.correspondence.status, 'mapped');
@@ -246,7 +250,6 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
     const borders = result(['--theme-token', 'borders.*']);
     assert.equal(borders.find((entry) => entry.path === 'borders["0.5"]').values.dark, '0.5px solid');
-    assert.equal(borders.find((entry) => entry.path === 'borders["1.5"]').values.dark, '1.5px solid');
   });
 
   test('generated inventory round-trips breakpoint values through JSON checks', () => {

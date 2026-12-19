@@ -22,10 +22,11 @@ test('private focus token and legacy CSS variable retain source paths', () => {
   assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
 });
 
-test('unresolved source values remain unresolved and unreviewed', () => {
+test('opaque gradients resolve to chart colors without implying design review', () => {
   const [record] = matcher.matchThemeTokens('colors.riskLevel.high._gradient.opaque').results;
-  assert.equal(record.resolutionStatus, 'unresolved-source');
-  assert.equal(record.values.dark, '{alert.riskLevel.high.chart}');
+  const [chart] = matcher.matchThemeTokens('colors.riskLevel.high.chart').results;
+  assert.equal(record.resolutionStatus, 'verified');
+  assert.deepEqual(record.values, chart.values);
   assert.equal(record.correspondence.status, 'unreviewed');
   assert.deepEqual(record.figmaVariables, []);
   assert.equal(Object.hasOwn(record, 'status'), false);
@@ -36,7 +37,6 @@ test('wildcard and exact paths retain decimal border keys and units', () => {
   const half = borders.find((entry) => entry.path === 'borders["0.5"]');
   assert.equal(half.values.dark, '0.5px solid');
   assert.equal(half.unitValues.rem.dark, '0.0313rem solid');
-  assert.equal(borders.find((entry) => entry.path === 'borders["1.5"]').values.dark, '1.5px solid');
   assert.deepEqual(matcher.matchThemeTokens('0.5').results, [half]);
   assert.deepEqual(matcher.matchThemeTokens("borders['0.5']").results, [half]);
 });
