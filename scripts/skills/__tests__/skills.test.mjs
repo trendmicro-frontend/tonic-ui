@@ -160,3 +160,65 @@ describe('scripts/skills / Skill content', () => {
     assert.throws(() => validateSkills(root), /Obsolete root skills directory remains/);
   }));
 });
+
+describe('scripts/skills / Skill evals', () => {
+  const example = { id: 0, name: 'review', prompt: 'Review the change.', expected_output: 'Report defects.', files: [] };
+
+  test('accepts sparse IDs and scopes eval uniqueness to each skill', () => fixture((root) => {
+    repository(root);
+    for (const name of [firstSkill, expectedContributors[1]]) {
+      put(root, `internal/skills/${name}/evals/evals.json`, {
+        skill_name: name,
+        evals: [example, { ...example, id: 7, name: 'verify', files: ['sample.js'] }],
+      });
+    }
+    validateSkills(root);
+  }));
+
+  test('reports duplicate eval IDs and names independently', () => fixture((root) => {
+    repository(root);
+    put(root, `internal/skills/${firstSkill}/evals/evals.json`, {
+      skill_name: firstSkill,
+      evals: [example, { ...example, name: 'verify' }, { ...example, id: 3 }],
+    });
+    assert.throws(() => validateSkills(root), /duplicate id 0/);
+    assert.throws(() => validateSkills(root), /duplicate name review/);
+  }));
+
+  test('rejects malformed eval collections and cases', () => fixture((root) => {
+    repository(root);
+    const path = `internal/skills/${firstSkill}/evals/evals.json`;
+    for (const evals of [undefined, {}, []]) {
+      put(root, path, { skill_name: firstSkill, evals });
+      assert.throws(() => validateSkills(root), /evals must be a nonempty array/);
+    }
+    put(root, path, { skill_name: 'wrong', evals: [null, []] });
+    assert.throws(() => validateSkills(root), /wrong skill_name/);
+    assert.throws(() => validateSkills(root), /evals\[0\] must be an object/);
+    assert.throws(() => validateSkills(root), /evals\[1\] must be an object/);
+  }));
+
+  test('identifies invalid eval fields by case index', () => fixture((root) => {
+    repository(root);
+    for (const [field, values] of Object.entries({
+      id: [-1, 1.5, '0'],
+      name: [' ', null],
+      prompt: ['\t', 1],
+      expected_output: ['', '  '],
+      files: [undefined, 'file.js', [false]],
+    })) {
+      for (const value of values) {
+        put(root, `internal/skills/${firstSkill}/evals/evals.json`, {
+          skill_name: firstSkill, evals: [{ ...example, [field]: value }],
+        });
+        assert.throws(() => validateSkills(root), new RegExp(`evals\\[0\\]\\.${field}`));
+      }
+    }
+  }));
+
+  test('rejects empty eval collections in bundled plugin skills', () => fixture((root) => {
+    repository(root);
+    put(root, `plugins/${firstPlugin}/skills/${firstPlugin}/evals/evals.json`, { skill_name: firstPlugin, evals: [] });
+    assert.throws(() => validateSkills(root), /evals must be a nonempty array/);
+  }));
+});

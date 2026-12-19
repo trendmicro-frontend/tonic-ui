@@ -1,0 +1,40 @@
+{
+  "skill_name": "tonic-ui-plan",
+  "evals": [
+    {
+      "id": 0,
+      "name": "revise-existing",
+      "prompt": "A reviewed plan already covers the requested Menu fix. We changed the acceptance criteria. What should the planning handoff contain, and do we start implementation?",
+      "expected_output": "Revises the existing docs/plans/YYYY-MM-DD-<slug>.md plan for the same work instead of creating a new one, maps new requirements to observable criteria and verification, reviews it again and does not treat planning as implementation approval.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "read-only-mode",
+      "prompt": "We are in read-only planning mode. I want a plan, not a repository change. How should we deliver and label validation work?",
+      "expected_output": "Uses the permitted draft workflow without writing repository files. Distinguishes proposed checks from executed results.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "enforceable-rule",
+      "prompt": "Plan a lint change for Box: reject flat width but allow width inside sx. The existing checker is packages/eslint-plugin/src/rules/no-flat-style-props.mjs. The package runs its rule fixtures with yarn test. Is a paragraph in CONTRIBUTING enough? Include the verification step.",
+      "expected_output": "Plans to reuse the checker with owner, scope, verification command, failing violation and passing exception rather than prose alone.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "visual-evidence",
+      "prompt": "A plan changes both the open and closed states of a drawer. How should the plan cover browser evidence without adding a new screenshot pipeline?",
+      "expected_output": "Maps both states to browser scenarios and visible assertions. Uses the shared screenshot helper and E2E_SCREENSHOTS=1 in the same scenario.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "cross-cutting-review",
+      "prompt": "A plan relocates API pages and changes generated links. A read-only independent reviewer is available. What do we check before handing it off?",
+      "expected_output": "Checks direct and generated references and acceptance criteria. Gives the reviewer request, draft and source paths. Requires evidence-backed findings and resolves them before handoff.",
+      "files": []
+    }
+  ]
+}
