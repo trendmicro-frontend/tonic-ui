@@ -79,15 +79,45 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
     assert.equal(validate.env.VALIDATION_MCP, '1');
     assert.equal(validate.env.VALIDATION_BRANCH, type === 'branch' ? '${{ github.ref_name }}' : undefined);
   });
+}
 
-  test(type + ': Codecov uses the transferred workspace reports without the PR failure policy', () => {
-    const coverage = job('coverage');
+for (const [type, prefix] of [['pr', 'pr'], ['branch', 'ci'], ['tag', 'tag']]) {
+  test(type + ': Codecov receives every transferred workspace LCOV report', t => {
+    const { jobs } = workflow(type);
+    const coverage = jobs[prefix + '-coverage'];
     assert.equal(coverage.needs, prefix + '-workspaces');
-    const upload = job('workspaces').steps.find(item => item.with?.name === 'workspace-coverage');
+    const upload = jobs[coverage.needs].steps.find(item => item.with?.name === 'workspace-coverage');
     const download = coverage.steps.find(item => item.with?.name === upload.with.name);
+    assert.equal(upload.with.path, 'packages/*/coverage/lcov.info');
     assert.equal(download.with.path, 'packages');
-    const codecov = step('coverage', 'Upload coverage to Codecov');
-    assert.ok(!codecov.with.fail_ci_if_error);
-    assert.match(codecov.with.files, /packages\/react\/coverage\/lcov.info/);
+    const reports = coverage.steps.find(item => item.id === 'reports');
+    const codecov = coverage.steps.find(item => item.name === 'Upload coverage to Codecov');
+    assert.equal(codecov.with.fail_ci_if_error ?? false, type === 'pr');
+    assert.equal(codecov.with.disable_search, true);
+    assert.equal(codecov.with.files, '${{ steps.reports.outputs.files }}');
+
+    const root = mkdtempSync(join(tmpdir(), 'coverage-ci-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const env = { ...coverage.env, GITHUB_OUTPUT: join(root, 'output') };
+    assert.notEqual(run(reports.run, root, env).status, 0);
+    const workspaces = [
+      'changelog-github', 'codemod', 'eslint-plugin', 'mcp', 'react', 'react-base', 'react-docs',
+      'react-hooks', 'react-icons', 'styled-system', 'theme', 'utils', 'new-workspace',
+    ];
+    const paths = workspaces.map(name => `./packages/${name}/coverage/lcov.info`);
+    for (const file of [...paths, './coverage/lcov.info']) {
+      mkdirSync(dirname(join(root, file)), { recursive: true });
+      writeFileSync(join(root, file), 'TN:\n');
+    }
+    const result = run(reports.run, root, env);
+    assert.equal(result.status, 0, result.stderr);
+    const output = readFileSync(env.GITHUB_OUTPUT, 'utf8').trim();
+    assert.match(output, /^files=/);
+    assert.deepEqual(output.slice('files='.length).split(',').sort(), paths.sort());
+
+    if (type === 'pr') {
+      rmSync(join(root, 'packages/react/coverage/lcov.info'));
+      assert.notEqual(run(reports.run, root, env).status, 0);
+    }
   });
 }
