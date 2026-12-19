@@ -18,7 +18,7 @@ const useSearchInputClearButtonStyle = ({ variant, size }) => {
   const activeColor = color;
   const borderColor = 'transparent';
   const borderStyle = 'solid';
-  const borderWidth = 1;
+  const borderWidth = '1q';
   const borderRadius = 'sm';
   const hoverColor = 'text.accent';
   const hoverBackgroundColor = '_foreground.subtle.hovered';

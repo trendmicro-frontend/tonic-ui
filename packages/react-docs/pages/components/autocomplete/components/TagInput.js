@@ -62,7 +62,8 @@ const TagInput = forwardRef((props, ref) => {
         // Reserve room on the right for the absolutely-positioned clear button
         // so chips/input never underlap it.
         pr={showClearButton ? '8x' : '3x'}
-        border={1}
+        borderStyle="solid"
+        borderWidth="1q"
         borderColor="border._primary.enabled"
         borderRadius="sm"
         fontSize="sm"

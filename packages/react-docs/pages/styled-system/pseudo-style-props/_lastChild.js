@@ -5,13 +5,14 @@ const App = () => {
   const borderColor = colorMode === 'dark' ? 'gray:70' : 'gray:20';
 
   return (
-    <Box border={1} borderColor={borderColor} borderRadius="sm">
+    <Box borderStyle="solid" borderWidth="1q" borderColor={borderColor} borderRadius="sm">
       {['One', 'Two', 'Three'].map(item => (
         <Box
           key={item}
           py="2x"
           px="3x"
-          borderBottom={1}
+          borderBottomStyle="solid"
+          borderBottomWidth="1q"
           borderBottomColor={borderColor}
           _lastChild={{
             borderBottomWidth: 0,

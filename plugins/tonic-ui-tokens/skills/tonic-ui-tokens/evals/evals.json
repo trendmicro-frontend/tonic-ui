@@ -75,7 +75,7 @@
       "id": 10,
       "name": "legacy-name-and-decimal-key-resolution",
       "prompt": "What is the CSS variable for the old blue:60 token, and how do I address the border token at 0.5 pixels?",
-      "expected_output": "Gives colors.blue:60 as a legacy token with --tonic-colors-blue_60. Gives borders[\"0.5\"] with px value 0.5px solid, rem value 0.0313rem solid and CSS variable --tonic-borders-0-5. Explains that exact short 0.5 and the pattern borders.* find the decimal key as one segment. Does not invent a variable name.",
+      "expected_output": "Gives colors.blue:60 as a legacy token with --tonic-colors-blue_60. Gives borders[\"0.5\"].borderWidth with px value 0.5px, rem value 0.0313rem and CSS variable --tonic-borders-0-5-borderWidth. Explains that borders[\"0.5\"].* finds both the width and the solid borderStyle, treating the decimal key as one segment. Does not invent a shorthand variable.",
       "files": []
     },
     {

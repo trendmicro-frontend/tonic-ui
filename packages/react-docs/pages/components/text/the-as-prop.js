@@ -4,7 +4,7 @@ const TextBlock = (props) => {
   const borderColor = 'border.secondary';
 
   return (
-    <Box px="3x" py="2x" border={1} borderColor={borderColor}>
+    <Box px="3x" py="2x" borderStyle="solid" borderWidth="1q" borderColor={borderColor}>
       <Text {...props} />
     </Box>
   );

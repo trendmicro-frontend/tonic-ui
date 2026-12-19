@@ -27,6 +27,7 @@ const _border = {
   border: {
     property: 'border',
     scale: 'borders',
+    composite: true,
   },
   borderColor: {
     property: 'borderColor',
@@ -48,6 +49,7 @@ const _borderTop = {
   borderTop: {
     property: 'borderTop',
     scale: 'borders',
+    composite: true,
   },
   borderTopColor: {
     property: 'borderTopColor',
@@ -69,6 +71,7 @@ const _borderRight = {
   borderRight: {
     property: 'borderRight',
     scale: 'borders',
+    composite: true,
   },
   borderRightColor: {
     property: 'borderRightColor',
@@ -90,6 +93,7 @@ const _borderBottom = {
   borderBottom: {
     property: 'borderBottom',
     scale: 'borders',
+    composite: true,
   },
   borderBottomColor: {
     property: 'borderBottomColor',
@@ -111,6 +115,7 @@ const _borderLeft = {
   borderLeft: {
     property: 'borderLeft',
     scale: 'borders',
+    composite: true,
   },
   borderLeftColor: {
     property: 'borderLeftColor',
@@ -174,6 +179,7 @@ const _borderBlock = {
   borderBlock: {
     property: 'borderBlock',
     scale: 'borders',
+    composite: true,
   },
   borderBlockColor: {
     property: 'borderBlockColor',
@@ -188,6 +194,7 @@ const _borderBlock = {
   borderBlockEnd: {
     property: 'borderBlockEnd',
     scale: 'borders',
+    composite: true,
   },
   borderBlockEndColor: {
     property: 'borderBlockEndColor',
@@ -202,6 +209,7 @@ const _borderBlock = {
   borderBlockStart: {
     property: 'borderBlockStart',
     scale: 'borders',
+    composite: true,
   },
   borderBlockStartColor: {
     property: 'borderBlockStartColor',
@@ -245,6 +253,7 @@ const _borderInline = {
   borderInline: {
     property: 'borderInline',
     scale: 'borders',
+    composite: true,
   },
   borderInlineColor: {
     property: 'borderInlineColor',
@@ -259,6 +268,7 @@ const _borderInline = {
   borderInlineEnd: {
     property: 'borderInlineEnd',
     scale: 'borders',
+    composite: true,
   },
   borderInlineEndColor: {
     property: 'borderInlineEndColor',
@@ -273,6 +283,7 @@ const _borderInline = {
   borderInlineStart: {
     property: 'borderInlineStart',
     scale: 'borders',
+    composite: true,
   },
   borderInlineStartColor: {
     property: 'borderInlineStartColor',
@@ -307,10 +318,12 @@ const config = {
   borderX: {
     properties: ['borderLeft', 'borderRight'],
     scale: 'borders',
+    composite: true,
   },
   borderY: {
     properties: ['borderTop', 'borderBottom'],
     scale: 'borders',
+    composite: true,
   },
 };
 

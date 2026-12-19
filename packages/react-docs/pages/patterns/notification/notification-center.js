@@ -477,7 +477,8 @@ const NotificationCenterItem = (props) => {
   }[colorMode];
   const styleProps = {
     backgroundColor: colorStyle.background.tertiary,
-    borderBottom: 1,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: '1q',
     borderBottomColor: borderColor,
     px: '4x',
     py: '4x',

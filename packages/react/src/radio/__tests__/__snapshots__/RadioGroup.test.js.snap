@@ -46,7 +46,8 @@ exports[`RadioGroup should render correctly 1`] = `
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-radius: 50%;
   width: var(--tonic-sizes-4x);
   height: var(--tonic-sizes-4x);

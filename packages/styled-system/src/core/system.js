@@ -2,6 +2,7 @@ import { isNullish } from '@tonic-ui/utils';
 import { ensureArray } from 'ensure-type';
 import getterTransform from '../transforms/getter';
 import parser from './parser';
+import { compositeStyle } from './composite';
 
 const system = (config, options) => {
   const group = options?.group;
@@ -26,6 +27,9 @@ const system = (config, options) => {
       group,
       ...value,
     });
+    if (value.composite) {
+      acc[key] = compositeStyle(acc[key], acc);
+    }
     return acc;
   }, {});
 

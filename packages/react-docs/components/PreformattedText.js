@@ -9,7 +9,8 @@ const PreformattedText = (props) => {
   return (
     <Text
       backgroundColor={colorStyle.background.secondary}
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderColor={colorStyle.divider}
       fontFamily="mono"
       py="3x"

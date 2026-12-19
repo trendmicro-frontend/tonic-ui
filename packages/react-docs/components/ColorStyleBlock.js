@@ -60,7 +60,8 @@ const ColorStyleBlock = ({
 
     style.backgroundColor = colorValues[0];
     if (containerBackgroundColor === colorTokens[0]) {
-      style.border = 1;
+      style.borderStyle = 'solid';
+      style.borderWidth = '1q';
       style.borderColor = borderColor;
     }
 

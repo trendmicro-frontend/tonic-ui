@@ -81,7 +81,7 @@ exports[`Popover should render correctly 1`] = `
   background-color: var(--tonic-colors-background-highest);
   color: var(--tonic-colors-text-primary);
   box-shadow: var(--tonic-shadows-high);
-  border-width: 1px;
+  border-width: var(--tonic-sizes-1q);
   font-size: var(--tonic-fontSizes-sm);
   line-height: var(--tonic-lineHeights-sm);
   padding: var(--tonic-space-3x);

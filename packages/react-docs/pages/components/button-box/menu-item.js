@@ -63,7 +63,8 @@ const App = () => {
 
   return (
     <Flex
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderColor={colorStyle.divider}
       borderRadius="sm"
       height={200}

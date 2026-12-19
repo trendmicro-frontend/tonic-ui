@@ -30,7 +30,8 @@ const CustomTabList = (props) => {
       ...styleProps,
       __after: {
         content: '""',
-        borderBottom: 1,
+        borderBottomStyle: 'solid',
+        borderBottomWidth: '1q',
         borderBottomColor: 'border.tertiary',
         position: 'absolute',
         bottom: 0,
@@ -75,7 +76,8 @@ const CustomTab = ({ children, ...rest }) => {
   if (orientation === 'horizontal') {
     const styleProps = {
       ...baseStyle,
-      border: 1,
+      borderStyle: 'solid',
+      borderWidth: '1q',
       borderColor: 'border.tertiary',
       _notLastOfType: {
         borderRight: 'none',
@@ -108,7 +110,8 @@ const CustomTab = ({ children, ...rest }) => {
   if (orientation === 'vertical') {
     const styleProps = {
       ...baseStyle,
-      borderBottom: 1,
+      borderBottomStyle: 'solid',
+      borderBottomWidth: '1q',
       borderBottomColor: 'border.tertiary',
       textAlign: 'left',
       width: '100%',

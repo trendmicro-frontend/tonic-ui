@@ -1,5 +1,11 @@
 # Theme tokens
 
+## Border and outline tokens
+
+`border` and `outline` read composite tokens from `theme.borders` and `theme.outlines`. Key `1` sets the style to `solid` and the width to `1q`. For one edge, `borderTop` sets `borderTopStyle` and `borderTopWidth`. Explicit longhands take precedence in the same style layer and breakpoint, regardless of property order.
+
+Use a width key for length calculations. The composite token is an object, not a CSS length.
+
 ## Choosing between `token.space()` and `token.size()`
 
 If you only need a token, pass its key directly to the style prop. For example, `<Box p="2x" m="1x" width="6x" />` reads padding and margin from `theme.space` and width from `theme.sizes`.

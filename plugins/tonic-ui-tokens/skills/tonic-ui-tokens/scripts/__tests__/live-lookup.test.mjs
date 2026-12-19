@@ -33,12 +33,14 @@ test('opaque gradients resolve to chart colors without implying design review', 
 });
 
 test('wildcard and exact paths retain decimal border keys and units', () => {
-  const borders = matcher.matchThemeTokens('borders.*').results;
-  const half = borders.find((entry) => entry.path === 'borders["0.5"]');
-  assert.equal(half.values.dark, '0.5px solid');
-  assert.equal(half.unitValues.rem.dark, '0.0313rem solid');
-  assert.deepEqual(matcher.matchThemeTokens('0.5').results, [half]);
-  assert.deepEqual(matcher.matchThemeTokens("borders['0.5']").results, [half]);
+  const [style, width] = matcher.matchThemeTokens('borders["0.5"].*').results;
+  assert.equal(style.path, 'borders["0.5"].borderStyle');
+  assert.equal(style.values.dark, 'solid');
+  assert.equal(width.path, 'borders["0.5"].borderWidth');
+  assert.equal(width.values.dark, '0.5px');
+  assert.equal(width.unitValues.rem.dark, '0.0313rem');
+  assert.deepEqual(matcher.matchThemeTokens('0.5.borderWidth').results, [width]);
+  assert.deepEqual(matcher.matchThemeTokens("borders['0.5'].borderWidth").results, [width]);
 });
 
 test('unknown tokens and variables return empty envelopes without fabricating values', () => {

@@ -53,7 +53,7 @@ Resolve the command relative to **this skill's directory**, including in a plugi
 ```bash
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'text.primary'
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token '_component.keyboardFocused.outerFocusRing'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders["0.5"]'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders["0.5"].*'
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.text.*'
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.**.disabled'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'

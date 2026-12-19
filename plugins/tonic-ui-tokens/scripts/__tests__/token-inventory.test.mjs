@@ -248,8 +248,8 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     const [legacy] = result(['--theme-token', 'blue:60']);
     assert.equal(legacy.kind, 'legacy');
     assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
-    const borders = result(['--theme-token', 'borders.*']);
-    assert.equal(borders.find((entry) => entry.path === 'borders["0.5"]').values.dark, '0.5px solid');
+    const borders = result(['--theme-token', 'borders.*.borderWidth']);
+    assert.equal(borders.find((entry) => entry.path === 'borders["0.5"].borderWidth').values.dark, '0.5px');
   });
 
   test('generated inventory round-trips breakpoint values through JSON checks', () => {
@@ -304,10 +304,10 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
       const execution = run(generator, ['--output', file]);
       assert.equal(execution.status, 0, execution.stderr);
       const inventory = JSON.parse(readFileSync(file, 'utf8'));
-      const token = inventory.tokens.find((entry) => entry.path === 'borders["0.5"]');
-      assert.equal(token.values.dark, '0.5px solid');
-      assert.equal(token.unitValues.rem.dark, '0.0313rem solid');
-      assert.equal(token.cssVariable, '--tonic-borders-0-5');
+      const token = inventory.tokens.find((entry) => entry.path === 'borders["0.5"].borderWidth');
+      assert.equal(token.values.dark, '0.5px');
+      assert.equal(token.unitValues.rem.dark, '0.0313rem');
+      assert.equal(token.cssVariable, '--tonic-borders-0-5-borderWidth');
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

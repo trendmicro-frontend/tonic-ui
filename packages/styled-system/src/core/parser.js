@@ -3,7 +3,7 @@ import { createBreakpoints } from '@tonic-ui/utils/internal';
 
 const defaultBreakpoints = createBreakpoints();
 
-const parseResponsiveObject = (breakpoints, sx, scale, raw, props, propName) => {
+const parseResponsiveObject = (breakpoints, sx, scale, raw, props, propName, current) => {
   const styles = {};
 
   for (const key in raw) {
@@ -19,11 +19,11 @@ const parseResponsiveObject = (breakpoints, sx, scale, raw, props, propName) => 
       throw new TypeError(`Responsive array values are not supported for style prop "${propName}". Use a breakpoint object with scalar values instead.`);
     }
     if (key === '_') {
-      Object.assign(styles, sx(scale, value, props));
+      Object.assign(styles, sx(scale, value, props, current));
     } else if (Object.prototype.hasOwnProperty.call(breakpoints.values, key)) {
       const media = breakpoints.gte(key);
       Object.assign(styles, {
-        [media]: Object.assign({}, styles[media], sx(scale, value, props)),
+        [media]: Object.assign({}, styles[media], sx(scale, value, props, current[media])),
       });
     }
   }
@@ -47,7 +47,6 @@ const parser = config => {
       const sx = config[key];
       const raw = props[key];
       const scale = get(props.theme, sx.scale, sx.defaultScale);
-
       if (Array.isArray(raw)) {
         throw new TypeError(`Responsive array values are not supported for style prop "${key}". Use a breakpoint object with scalar values instead.`);
       }
@@ -66,7 +65,7 @@ const parser = config => {
           }
         }
 
-        const responsiveStyles = parseResponsiveObject(breakpoints, sx, scale, raw, props, key);
+        const responsiveStyles = parseResponsiveObject(breakpoints, sx, scale, raw, props, key, styles);
         styles = merge(styles, responsiveStyles);
         continue;
       }
@@ -75,7 +74,7 @@ const parser = config => {
         continue;
       }
 
-      Object.assign(styles, sx(scale, raw, props));
+      Object.assign(styles, sx(scale, raw, props, styles));
     }
 
     if (mediaQueries) {

@@ -22,9 +22,9 @@ const App = () => {
     dark: 'gray:60',
     light: 'gray:30',
   }[colorMode];
-  const borderWidths = [1, 2, 3, 4, 5];
-  const [borderWidth, setBorderWidth] = useState(borderWidths[0]);
-  const borderValue = theme.get('borders.' + borderWidth) || borderWidth;
+  const borderKeys = [1, 2, 3, 4, 5];
+  const [borderKey, setBorderKey] = useState(borderKeys[0]);
+  const borderValue = theme.get('borders.' + borderKey);
   const borderColorValue = theme.get('colors.' + borderColor) || borderColor;
 
   return (
@@ -33,11 +33,11 @@ const App = () => {
         <TextLabel>border =</TextLabel>
         <Space width="2x" />
         <Stack direction="row" spacing="2x">
-          {borderWidths.map((width) => (
+          {borderKeys.map((width) => (
             <Button
               key={width}
-              onClick={() => setBorderWidth(width)}
-              variant={width === borderWidth ? 'primary' : 'secondary'}
+              onClick={() => setBorderKey(width)}
+              variant={width === borderKey ? 'primary' : 'secondary'}
             >
               <Text fontFamily="mono">{width}</Text>
             </Button>
@@ -50,38 +50,38 @@ const App = () => {
         rowGap="6x"
       >
         <Block
-          border={borderWidth}
+          border={borderKey}
           borderColor={borderColor}
         >
-          <Text>border={borderValue}</Text>
+          <Text>border={JSON.stringify(borderValue)}</Text>
           <Text>borderColor={borderColorValue}</Text>
         </Block>
         <Block
-          borderTop={borderWidth}
+          borderTop={borderKey}
           borderTopColor={borderColor}
         >
-          <Text>borderTop={borderValue}</Text>
+          <Text>borderTop={JSON.stringify(borderValue)}</Text>
           <Text>borderTopColor={borderColorValue}</Text>
         </Block>
         <Block
-          borderRight={borderWidth}
+          borderRight={borderKey}
           borderRightColor={borderColor}
         >
-          <Text>borderRight={borderValue}</Text>
+          <Text>borderRight={JSON.stringify(borderValue)}</Text>
           <Text>borderRightColor={borderColorValue}</Text>
         </Block>
         <Block
-          borderBottom={borderWidth}
+          borderBottom={borderKey}
           borderBottomColor={borderColor}
         >
-          <Text>borderBottom={borderValue}</Text>
+          <Text>borderBottom={JSON.stringify(borderValue)}</Text>
           <Text>borderBottomColor={borderColorValue}</Text>
         </Block>
         <Block
-          borderLeft={borderWidth}
+          borderLeft={borderKey}
           borderLeftColor={borderColor}
         >
-          <Text>borderLeft={borderValue}</Text>
+          <Text>borderLeft={JSON.stringify(borderValue)}</Text>
           <Text>borderLeftColor={borderColorValue}</Text>
         </Block>
       </Grid>

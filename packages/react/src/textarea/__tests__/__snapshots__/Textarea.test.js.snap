@@ -32,7 +32,8 @@ exports[`Textarea should render correctly 1`] = `
   padding-bottom: calc(.625rem - .0625rem);
   width: 100%;
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   color: var(--tonic-colors-text-primary);
 }

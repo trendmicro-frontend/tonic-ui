@@ -93,7 +93,8 @@ exports[`Modal should render correctly 1`] = `
   padding-right: var(--tonic-space-6x);
   padding-top: var(--tonic-space-4x);
   padding-bottom: var(--tonic-space-4x);
-  border-top: var(--tonic-borders-1);
+  border-top-style: solid;
+  border-top-width: var(--tonic-sizes-1q);
   border-top-color: var(--tonic-colors-border-subtle);
 }
 

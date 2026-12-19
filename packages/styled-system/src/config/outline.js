@@ -6,6 +6,7 @@ const config = {
   outline: {
     property: 'outline',
     scale: 'outlines',
+    composite: true,
   },
   outlineColor: {
     property: 'outlineColor',

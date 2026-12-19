@@ -6,7 +6,8 @@ const ColorPreview = ({ value, ...rest }) => (
     width="4x"
     height="4x"
     flexShrink={0}
-    border={1}
+    borderStyle="solid"
+    borderWidth="1q"
     borderColor="border.tertiary"
     backgroundColor={value}
     verticalAlign="middle"

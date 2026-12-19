@@ -25,13 +25,12 @@ const App = () => {
   const outlineStyle = 'solid';
   const outlineWidths = ['thin', 'medium', 'thick'];
   const [outlineWidth, setOutlineWidth] = useState(outlineWidths[0]);
-  const outlineValue = theme.get('outlines.' + outlineWidth) || outlineWidth;
   const outlineColorValue = theme.get('colors.' + outlineColor) || outlineColor;
 
   return (
     <>
       <Flex alignItems="center" mb="5x">
-        <TextLabel>outline =</TextLabel>
+        <TextLabel>outlineWidth =</TextLabel>
         <Space width="2x" />
         <Stack direction="row" spacing="2x">
           {outlineWidths.map((width) => (
@@ -47,11 +46,11 @@ const App = () => {
       </Flex>
       <Flex>
         <Block
-          outline={outlineWidth}
+          outlineWidth={outlineWidth}
           outlineColor={outlineColor}
           outlineStyle={outlineStyle}
         >
-          <Text>outline="{outlineValue}"</Text>
+          <Text>outlineWidth="{outlineWidth}"</Text>
           <Text>outlineColor="{outlineColorValue}"</Text>
           <Text>outlineStyle="{outlineStyle}"</Text>
         </Block>

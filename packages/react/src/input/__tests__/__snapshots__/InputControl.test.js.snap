@@ -402,7 +402,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-sm);
   height: var(--tonic-sizes-6x);
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border-bottom: var(--tonic-borders-1);
+  border-bottom-style: solid;
+  border-bottom-width: var(--tonic-sizes-1q);
   border-bottom-color: var(--tonic-colors-border-_primary-enabled);
   color: var(--tonic-colors-text-primary);
 }
@@ -985,7 +986,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-sm);
   height: var(--tonic-sizes-8x);
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border-bottom: var(--tonic-borders-1);
+  border-bottom-style: solid;
+  border-bottom-width: var(--tonic-sizes-1q);
   border-bottom-color: var(--tonic-colors-border-_primary-enabled);
   color: var(--tonic-colors-text-primary);
 }
@@ -1550,7 +1552,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-md);
   height: var(--tonic-sizes-10x);
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border-bottom: var(--tonic-borders-1);
+  border-bottom-style: solid;
+  border-bottom-width: var(--tonic-sizes-1q);
   border-bottom-color: var(--tonic-colors-border-_primary-enabled);
   color: var(--tonic-colors-text-primary);
 }

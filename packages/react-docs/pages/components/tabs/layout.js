@@ -13,7 +13,8 @@ const MyTabGroup = (props) => {
       position="relative"
       __after={{
         content: '""',
-        borderBottom: 1,
+        borderBottomStyle: 'solid',
+        borderBottomWidth: '1q',
         borderBottomColor: 'border.tertiary',
         position: 'absolute',
         bottom: 0,

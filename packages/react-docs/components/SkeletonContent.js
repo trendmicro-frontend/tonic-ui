@@ -11,7 +11,7 @@ const SkeletonContent = (props) => {
     light: {
       color: 'black:primary',
       bg: 'white',
-      borderWidth: 1,
+      borderWidth: '1q',
       borderStyle: 'solid',
       borderColor: 'gray:20',
       boxShadow: colorStyle?.shadow?.thick,
@@ -19,7 +19,7 @@ const SkeletonContent = (props) => {
     dark: {
       color: 'white:primary',
       bg: 'gray:90',
-      borderWidth: 1,
+      borderWidth: '1q',
       borderStyle: 'solid',
       borderColor: 'gray:80',
       boxShadow: colorStyle?.shadow?.thick,

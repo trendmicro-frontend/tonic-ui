@@ -62,7 +62,8 @@ const App = () => {
                   key={`${tab.id}-${colorMode}`}
                   src={activeSrc}
                   title={tab.title}
-                  border={1}
+                  borderStyle="solid"
+                  borderWidth="1q"
                   borderColor="border.secondary"
                   sx={{
                     width: '100%',

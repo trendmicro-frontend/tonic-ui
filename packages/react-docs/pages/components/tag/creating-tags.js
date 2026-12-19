@@ -42,7 +42,8 @@ const useInputTagStyle = ({
 
   return {
     backgroundColor,
-    border: 1,
+    borderStyle: 'solid',
+    borderWidth: '1q',
     borderColor: isFocused ? focusBorderColor : borderColor,
     borderRadius: 'sm',
     fontSize: 'sm',

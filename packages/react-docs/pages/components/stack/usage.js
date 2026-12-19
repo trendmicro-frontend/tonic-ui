@@ -21,7 +21,8 @@ const Item = (props) => {
   return (
     <Flex
       boxShadow={boxShadow}
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderColor={borderColor}
       alignItems="center"
       justifyContent="center"

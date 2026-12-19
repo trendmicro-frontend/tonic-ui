@@ -123,24 +123,6 @@ describe('v4 theme (default)', () => {
       });
     });
 
-    test('should include v2 borders', () => {
-      const { borders } = createTheme('rem');
-
-      expect(borders).toEqual({
-        '0.5': '0.0313rem solid',
-        1: '0.0625rem solid',
-        2: '0.125rem solid',
-        3: '0.1875rem solid',
-        4: '0.25rem solid',
-        5: '0.3125rem solid',
-        6: '0.375rem solid',
-        7: '0.4375rem solid',
-        8: '0.5rem solid',
-        9: '0.5625rem solid',
-        10: '0.625rem solid',
-      });
-    });
-
     test('should include v2 typography tokens', () => {
       const { fonts, fontSizes, fontWeights, lineHeights } = createTheme('px');
 
@@ -187,15 +169,7 @@ describe('v4 theme (default)', () => {
     });
 
     test('should include v2 other tokens', () => {
-      const { outlines, zIndices, breakpoints } = createTheme('px');
-
-      expect(outlines).toEqual({
-        1: '1px solid',
-        2: '2px solid',
-        3: '3px solid',
-        4: '4px solid',
-        5: '5px solid',
-      });
+      const { zIndices, breakpoints } = createTheme('px');
 
       expect(zIndices).toEqual({
         hide: -1,
@@ -387,34 +361,17 @@ describe('v4 theme (default)', () => {
       });
     });
 
-    test('should include primitive borders - all widths', () => {
-      const { borders } = createTheme('px');
-
-      expect(borders).toEqual({
-        '0.5': '0.5px solid',
-        1: '1px solid',
-        2: '2px solid',
-        3: '3px solid',
-        4: '4px solid',
-        5: '5px solid',
-        6: '6px solid',
-        7: '7px solid',
-        8: '8px solid',
-        9: '9px solid',
-        10: '10px solid'
-      });
-    });
-
-    test('should include primitive outlines - all widths', () => {
-      const { outlines } = createTheme('rem');
-
-      expect(outlines).toEqual({
-        1: '0.0625rem solid',
-        2: '0.125rem solid',
-        3: '0.1875rem solid',
-        4: '0.25rem solid',
-        5: '0.3125rem solid'
-      });
+    test.each(['px', 'rem'])('uses size keys for solid borders and outlines in %s themes', (unit) => {
+      const { borders, outlines, sizes } = createTheme(unit);
+      expect(borders[0.5]).toEqual({ borderStyle: 'solid', borderWidth: unit === 'px' ? '0.5px' : '0.0313rem' });
+      for (let width = 1; width <= 10; width++) {
+        const key = `${width}q`;
+        expect(borders[width]).toEqual({ borderStyle: 'solid', borderWidth: key });
+        expect(sizes[key]).toBeDefined();
+        if (width <= 5) {
+          expect(outlines[width]).toEqual({ outlineStyle: 'solid', outlineWidth: key });
+        }
+      }
     });
 
     test.each(['px', 'rem'])('keeps viewport widths in rem with %s tokens and freezes the snapshot', (unit) => {
@@ -565,7 +522,7 @@ describe('v4 theme (default)', () => {
     test('should not include semantic borders (not merged in current implementation)', () => {
       const { borders } = createTheme('px');
 
-      // Only v2 borders (semantic borders not merged)
+      // Only primitive borders (semantic borders not merged)
       expect(borders).toHaveProperty('1');
 
       // Should NOT have semantic border names

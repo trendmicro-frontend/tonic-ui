@@ -111,7 +111,8 @@ const App = () => {
       >
         <Flex
           sx={{
-            border: 1,
+            borderStyle: 'solid',
+            borderWidth: '1q',
             backgroundColor: 'background.high',
             borderColor: 'border.secondary',
             width: 240,

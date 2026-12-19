@@ -40,7 +40,8 @@ const App = () => {
         height={180}
         width={180}
         overflowY="visible"
-        border={1}
+        borderStyle="solid"
+        borderWidth="1q"
       >
         <Flex
           alignItems="center"

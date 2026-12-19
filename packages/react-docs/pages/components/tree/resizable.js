@@ -201,7 +201,8 @@ const App = () => {
             left: 0,
             top: 0,
             bottom: 0,
-            borderLeft: 1,
+            borderLeftStyle: 'solid',
+            borderLeftWidth: '1q',
             borderLeftColor: isResizing ? highlightedDividerColor : dividerColor,
             _hover: {
               borderLeftColor: highlightedDividerColor,

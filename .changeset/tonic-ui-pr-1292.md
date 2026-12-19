@@ -1,8 +1,12 @@
 ---
 "@tonic-ui/react": minor
-"@tonic-ui/styled-system": patch
+"@tonic-ui/styled-system": minor
 "@tonic-ui/utils": patch
 "@tonic-ui/theme": major
 ---
 
 feat(react): add `theme.token` and `theme.withColorMode()`, account for borders in spacing, and remove the default `borders["1.5"]` token
+
+BREAKING CHANGE: Default `borders` and `outlines` entries are now objects instead of CSS strings. Pass the key to the style prop instead of reading the old shorthand CSS variable. Custom string tokens still work.
+
+feat(styled-system): expand border and outline tokens into longhands. Explicit longhands take precedence in the same style layer and breakpoint.

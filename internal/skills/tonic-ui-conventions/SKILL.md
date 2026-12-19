@@ -63,6 +63,8 @@ Use the same naming pattern for `p`, `m`, `mx`, and `my` and their expressions `
 
 Pass `borderWidth` directly to `borderBottomWidth` because it reads `sizes`. Use `token.size(borderWidth)` in calculations. A bare `.sub('1q')` uses the CSS quarter-millimeter unit.
 
+`border` and `outline` read composite tokens from `theme.borders` and `theme.outlines`. Key `1` sets the style to `solid` and the width to `1q`. For one edge, `borderTop` sets `borderTopStyle` and `borderTopWidth`. Explicit longhands take precedence in the same style layer and breakpoint, regardless of property order. Keep explicit style and width props when calculating with the width. Preserve custom CSS string tokens, raw CSS, and resets such as `0` and `'none'`.
+
 ## Commit Conventions
 
 This project uses **conventional commits** with scope:

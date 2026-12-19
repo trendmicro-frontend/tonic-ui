@@ -1,28 +1,18 @@
+const createBorders = (halfPixel) => ({
+  '0.5': { borderStyle: 'solid', borderWidth: halfPixel },
+  1: { borderStyle: 'solid', borderWidth: '1q' },
+  2: { borderStyle: 'solid', borderWidth: '2q' },
+  3: { borderStyle: 'solid', borderWidth: '3q' },
+  4: { borderStyle: 'solid', borderWidth: '4q' },
+  5: { borderStyle: 'solid', borderWidth: '5q' },
+  6: { borderStyle: 'solid', borderWidth: '6q' },
+  7: { borderStyle: 'solid', borderWidth: '7q' },
+  8: { borderStyle: 'solid', borderWidth: '8q' },
+  9: { borderStyle: 'solid', borderWidth: '9q' },
+  10: { borderStyle: 'solid', borderWidth: '10q' },
+});
+
 export const borders = {
-  rem: {
-    '0.5': '0.0313rem solid',
-    1: '0.0625rem solid',
-    2: '0.125rem solid',
-    3: '0.1875rem solid',
-    4: '0.25rem solid',
-    5: '0.3125rem solid',
-    6: '0.375rem solid',
-    7: '0.4375rem solid',
-    8: '0.5rem solid',
-    9: '0.5625rem solid',
-    10: '0.625rem solid',
-  },
-  px: {
-    '0.5': '0.5px solid',
-    1: '1px solid',
-    2: '2px solid',
-    3: '3px solid',
-    4: '4px solid',
-    5: '5px solid',
-    6: '6px solid',
-    7: '7px solid',
-    8: '8px solid',
-    9: '9px solid',
-    10: '10px solid',
-  }
+  rem: createBorders('0.0313rem'),
+  px: createBorders('0.5px'),
 };
