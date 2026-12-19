@@ -4,7 +4,7 @@ import { AddIcon, AngleRightIcon, SettingsIcon } from '@tonic-ui/react-icons';
 const App = () => (
   <Flex direction="column" rowGap="4x">
     <Flex columnGap="4x">
-      <Button variant="primary" width="8x" height="8x" borderRadius="circle">
+      <Button variant="primary" width="8x" height="8x" borderRadius="circular">
         <AddIcon />
       </Button>
       <Button variant="primary" width="8x" height="8x">
@@ -28,7 +28,7 @@ const App = () => (
       </Button>
     </Flex>
     <Flex columnGap="4x">
-      <Button width="8x" height="8x" borderRadius="circle">
+      <Button width="8x" height="8x" borderRadius="circular">
         <AddIcon />
       </Button>
       <Button width="8x" height="8x">
@@ -52,7 +52,7 @@ const App = () => (
       </Button>
     </Flex>
     <Flex columnGap="4x">
-      <Button variant="secondary" width="8x" height="8x" borderRadius="circle">
+      <Button variant="secondary" width="8x" height="8x" borderRadius="circular">
         <AddIcon />
       </Button>
       <Button variant="secondary" width="8x" height="8x">
@@ -76,7 +76,7 @@ const App = () => (
       </Button>
     </Flex>
     <Flex columnGap="4x">
-      <Button variant="ghost" width="8x" height="8x" borderRadius="circle">
+      <Button variant="ghost" width="8x" height="8x" borderRadius="circular">
         <AddIcon />
       </Button>
       <Button variant="ghost" width="8x" height="8x">

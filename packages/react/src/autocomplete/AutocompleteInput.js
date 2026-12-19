@@ -44,12 +44,12 @@ const AutocompleteInput = forwardRef((inProps, ref) => {
 
   const [colorMode] = useColorMode();
   const clearButtonColor = {
-    dark: 'white:tertiary',
-    light: 'black:tertiary',
+    dark: 'rgba(255, 255, 255, .47)',
+    light: 'rgba(0, 0, 0, .54)',
   }[colorMode];
   const clearButtonHoverColor = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
 
   const value = inputProps?.value ?? '';

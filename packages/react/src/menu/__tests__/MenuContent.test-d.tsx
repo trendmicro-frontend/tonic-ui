@@ -13,6 +13,6 @@ import { MenuContent, MenuItem } from '@tonic-ui/react';
 </MenuContent>;
 
 // StyleProps
-<MenuContent padding="3x" backgroundColor="gray:10">
+<MenuContent padding="3x" backgroundColor="white.300">
   <MenuItem>Item</MenuItem>
 </MenuContent>;

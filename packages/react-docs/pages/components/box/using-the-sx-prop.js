@@ -3,18 +3,18 @@ import { Button } from '@tonic-ui/react';
 const App = () => (
   <Button
     sx={{
-      backgroundColor: 'red:60',
-      color: 'white:primary',
+      backgroundColor: '#e52630',
+      color: 'rgba(255, 255, 255, .92)',
       _focus: {
         ':not(:active)': { // or '&:focus:not(:active)'
-          backgroundColor: 'red:60',
+          backgroundColor: '#e52630',
         },
       },
       _hover: { // or '&:hover'
-        backgroundColor: 'red:50',
+        backgroundColor: '#f24c4f',
       },
       _active: { // or '&:active'
-        backgroundColor: 'red:70',
+        backgroundColor: '#d71920',
       },
     }}
   >

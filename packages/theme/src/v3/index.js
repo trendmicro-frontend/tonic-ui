@@ -1,79 +1,48 @@
-import { createBreakpoints, createContainerQueries } from '@tonic-ui/utils/internal';
-import createV2Theme from '../v2';
+import { attachDeprecatedThemeKeys, createBreakpoints, createContainerQueries } from '@tonic-ui/utils/internal';
 import { createPrimitiveTokens } from './primitive';
 import { createSemanticTokens } from './semantic';
 
 /**
- * Create v3 theme combining v2, primitives and semantic tokens
+ * Create a v3 theme. Semantic colors take precedence over primitives.
  *
  * @param {'px'|'rem'} [unit='rem'] - Unit type for dimension tokens.
  */
-const createTheme = (unit = 'rem') => {
-  const deprecatedTheme = createV2Theme(unit);
+const createPreset = (unit = 'rem') => {
   const primitiveTokens = createPrimitiveTokens(unit);
   const semanticTokens = createSemanticTokens(unit);
   const breakpoints = createBreakpoints({ values: primitiveTokens.breakpoints, unit: 'rem' });
 
-  // Merge strategy: deprecated provides base, primitive overrides conflicts
-  // This way primitive tokens naturally override deprecated tokens with same names
-  const theme = {
-    colors: {
-      ...deprecatedTheme.colors,
-      ...primitiveTokens.colors,
-      ...semanticTokens.colors,
-    },
-    borders: {
-      ...deprecatedTheme.borders,
-      ...primitiveTokens.borders,
-    },
-    fonts: {
-      ...deprecatedTheme.fonts,
-      ...primitiveTokens.fonts,
-    },
-    fontSizes: {
-      ...deprecatedTheme.fontSizes,
-      ...primitiveTokens.fontSizes,
-    },
-    fontWeights: {
-      ...deprecatedTheme.fontWeights,
-      ...primitiveTokens.fontWeights,
-    },
-    radii: {
-      ...deprecatedTheme.radii,
-      ...primitiveTokens.radii,
-    },
+  return {
+    color: { ...primitiveTokens.color, ...semanticTokens.color },
+    border: { ...primitiveTokens.border },
+    fontFamily: { ...primitiveTokens.fontFamily },
+    fontSize: { ...primitiveTokens.fontSize },
+    fontWeight: { ...primitiveTokens.fontWeight },
+    radius: { ...primitiveTokens.radius },
     breakpoints,
     containerQueries: createContainerQueries(breakpoints),
-    lineHeights: {
-      ...deprecatedTheme.lineHeights,
-      ...primitiveTokens.lineHeights,
-    },
-    outlines: {
-      ...deprecatedTheme.outlines,
-      ...primitiveTokens.outlines,
-    },
-    space: {
-      ...deprecatedTheme.space,
-      ...primitiveTokens.space,
-    },
-    sizes: {
-      ...deprecatedTheme.sizes,
-      ...primitiveTokens.sizes,
-    },
-    zIndices: {
-      ...deprecatedTheme.zIndices,
-      ...primitiveTokens.zIndices,
-    },
-    shadows: {
-      ...deprecatedTheme.shadows,
-      ...semanticTokens.shadows,
-    },
+    lineHeight: { ...primitiveTokens.lineHeight },
+    outline: { ...primitiveTokens.outline },
+    space: { ...primitiveTokens.space },
+    size: { ...primitiveTokens.size },
+    zIndex: { ...primitiveTokens.zIndex },
+    shadow: { ...semanticTokens.shadow },
   };
+};
+
+/** @typedef {ReturnType<typeof createPreset>} Preset */
+/** @typedef {'breakpoints' | 'containerQueries'} QueryKeys */
+/**
+ * @param {'px'|'rem'} [unit='rem']
+ * @returns {Omit<Preset, QueryKeys> & Readonly<Pick<Preset, QueryKeys>> & import('@tonic-ui/utils/internal').DeprecatedThemeKeys<Preset>}
+ */
+const createTheme = (unit = 'rem') => {
+  const theme = createPreset(unit);
   Object.defineProperties(theme, {
     breakpoints: { writable: false, configurable: false },
     containerQueries: { writable: false, configurable: false },
   });
-  return /** @type {Omit<typeof theme, 'breakpoints' | 'containerQueries'> & Readonly<Pick<typeof theme, 'breakpoints' | 'containerQueries'>>} */ (theme);
+  return attachDeprecatedThemeKeys(theme);
 };
 
 export default createTheme;

@@ -44,16 +44,16 @@ const processColorModeTokens = (obj, path, context) => {
       } else if (Object.prototype.hasOwnProperty.call(value, 'main')) {
         // Primitive color object with a `main` default and lighten/darken variants.
         // Example input:  red.600 = { main: '#dd1128', lighten: { 80: '#e02439', ... }, darken: { 80: '#cf1025', ... } }
-        // Generated vars: --tonic-colors-red-600-main:       #dd1128
-        //                 --tonic-colors-red-600-lighten-80:  #e02439
-        //                 --tonic-colors-red-600-darken-80:   #cf1025
-        //                 --tonic-colors-red-600:             var(--tonic-colors-red-600-main)  ← alias
+        // Generated vars: --tonic-color-red-600-main:       #dd1128
+        //                 --tonic-color-red-600-lighten-80:  #e02439
+        //                 --tonic-color-red-600-darken-80:   #cf1025
+        //                 --tonic-color-red-600:             var(--tonic-color-red-600-main)  ← alias
         const nestedResults = processColorModeTokens(value, currentPath, context);
         Object.assign(result, nestedResults);
         if (nestedResults[`${currentPath}.main`] === undefined) {
           continue;
         }
-        const mainVarName = toCSSVariable(`${currentPath}.main`, { prefix }); // --tonic-colors-red-600: var(--tonic-colors-red-600-main)
+        const mainVarName = toCSSVariable(`${currentPath}.main`, { prefix }); // --tonic-color-red-600: var(--tonic-color-red-600-main)
         result[currentPath] = `var(${mainVarName})`;
       } else {
         // Recursively process nested objects (not a complete _dark/_light structure)
@@ -79,13 +79,13 @@ const processColorModeTokens = (obj, path, context) => {
  * @example
  * ```js
  * const theme = {
- *   colors: {
+ *   color: {
  *     'blue:50': '#578aef',
  *   },
  * };
  * mapThemeToCSSVariables(theme, { prefix: 'tonic' });
  * // => {
- * //   '--tonic-colors-blue-50': '#578aef'
+ * //   '--tonic-color-blue_50': '#578aef'
  * // }
  * ```
  */

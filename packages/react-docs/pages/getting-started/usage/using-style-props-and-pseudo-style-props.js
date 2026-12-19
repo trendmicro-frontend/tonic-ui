@@ -5,10 +5,10 @@ const App = () => (
     as="button"
 
     // style props
-    backgroundColor="blue:60"
+    backgroundColor="#1e5ede"
     border="none"
     borderRadius="sm"
-    color="white:primary"
+    color="rgba(255, 255, 255, .92)"
     cursor="pointer"
     display="inline-flex"
     px="3x"
@@ -17,14 +17,14 @@ const App = () => (
     // pseudo style props
     _focus={{
       ':not(:active)': {
-        backgroundColor: 'blue:60',
+        backgroundColor: '#1e5ede',
       },
     }}
     _hover={{
-      backgroundColor: 'blue:50',
+      backgroundColor: '#578aef',
     }}
     _active={{
-      backgroundColor: 'blue:70',
+      backgroundColor: '#0547cd',
     }}
   >
     Primary Button

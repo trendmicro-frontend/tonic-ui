@@ -218,9 +218,9 @@ const App = () => {
 
     const gutterWidth = 12 + 12; // 12px padding on each side of the cell
     const tableHeaderCellFont = [
-      theme.fontWeights.semibold,
-      theme.fontSizes.sm,
-      theme.fonts.base,
+      theme.fontWeight.semibold,
+      theme.fontSize.sm,
+      theme.fontFamily.base,
     ].join(' '); // => '600 14px 'Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif'
 
     // Fixed columns are columns with a fixed size (e.g. 100 or '10%')

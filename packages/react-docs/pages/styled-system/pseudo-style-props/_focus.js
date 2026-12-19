@@ -6,14 +6,14 @@ const App = () => (
     placeholder="Click Me"
     py="2x"
     px="3x"
-    bg="gray:20"
+    bg="#e0e0e0"
     borderStyle="solid"
     borderWidth="1q"
     borderColor="transparent"
     borderRadius="sm"
     outline="none"
     _focus={{
-      bg: 'white:primary',
+      bg: 'rgba(255, 255, 255, .92)',
       boxShadow: '0 0 0 .2rem rgba(111, 155, 244, .5)',
     }}
   />

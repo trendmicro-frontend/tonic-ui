@@ -12,7 +12,7 @@ import { Spinner } from '@tonic-ui/react';
 <Spinner size="xl" />;
 
 // StyleProps
-<Spinner color="blue:50" />;
+<Spinner color="blue.500" />;
 
 // Ref
 const spinnerRef = createRef<HTMLDivElement>();

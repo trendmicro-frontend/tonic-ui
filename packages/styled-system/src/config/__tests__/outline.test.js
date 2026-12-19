@@ -11,12 +11,12 @@ test('returns outline styles', () => {
   const style = outline({
     theme: {
       ...defaultTheme,
-      sizes: {
-        ...defaultTheme?.sizes,
+      size: {
+        ...defaultTheme?.size,
         thin: 1,
         thick: 4,
       },
-      colors: {
+      color: {
         primary: 'red',
       },
     },

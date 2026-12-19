@@ -23,7 +23,7 @@ const TreeItemContent = forwardRef((inProps, ref) => {
     style: styleProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TreeItemContent' });
-  const { sizes } = useTheme();
+  const { size: sizes } = useTheme();
   const {
     multiSelect,
   } = useTree();

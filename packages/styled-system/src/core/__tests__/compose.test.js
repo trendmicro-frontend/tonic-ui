@@ -11,7 +11,7 @@ const color = system({
 const fontSize = system({
   fontSize: {
     property: 'fontSize',
-    scale: 'fontSizes',
+    scale: 'fontSize',
   },
 });
 

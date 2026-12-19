@@ -6,8 +6,8 @@ exports[`Badge should render correctly 1`] = `
   display: -webkit-flex;
   display: -ms-flexbox;
   display: flex;
-  -webkit-column-gap: var(--tonic-sizes-4x);
-  column-gap: var(--tonic-sizes-4x);
+  -webkit-column-gap: var(--tonic-size-4x);
+  column-gap: var(--tonic-size-4x);
 }
 
 .emotion-2 {
@@ -23,10 +23,10 @@ exports[`Badge should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: 50%;
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-accent);
+  color: var(--tonic-color-text-accent);
   height: .5rem;
   width: .5rem;
 }
@@ -44,11 +44,11 @@ exports[`Badge should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;
@@ -75,8 +75,8 @@ exports[`Badge should render correctly 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -93,10 +93,10 @@ exports[`Badge should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: 50%;
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-accent);
+  color: var(--tonic-color-text-accent);
   height: .5rem;
   width: .5rem;
   position: absolute;
@@ -121,11 +121,11 @@ exports[`Badge should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;
@@ -244,8 +244,8 @@ exports[`Badge variants should render dot variant 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -262,10 +262,10 @@ exports[`Badge variants should render dot variant 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: 50%;
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-accent);
+  color: var(--tonic-color-text-accent);
   height: .5rem;
   width: .5rem;
   position: absolute;
@@ -321,8 +321,8 @@ exports[`Badge variants should render solid variant 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -339,11 +339,11 @@ exports[`Badge variants should render solid variant 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;
@@ -404,8 +404,8 @@ exports[`Badge variants should render with bottom-left placement 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -422,11 +422,11 @@ exports[`Badge variants should render with bottom-left placement 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;
@@ -487,8 +487,8 @@ exports[`Badge variants should render with bottom-right placement 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -505,11 +505,11 @@ exports[`Badge variants should render with bottom-right placement 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;
@@ -570,8 +570,8 @@ exports[`Badge variants should render with top-left placement 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -588,11 +588,11 @@ exports[`Badge variants should render with top-left placement 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;
@@ -653,8 +653,8 @@ exports[`Badge variants should render with top-right placement 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -671,11 +671,11 @@ exports[`Badge variants should render with top-right placement 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  background-color: var(--tonic-colors-error-icon);
+  background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  font-size: var(--tonic-fontSizes-xs);
+  color: var(--tonic-color-text-_fixed-dark-accent);
+  font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
   min-width: 1rem;

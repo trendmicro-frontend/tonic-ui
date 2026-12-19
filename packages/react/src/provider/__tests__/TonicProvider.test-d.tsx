@@ -17,7 +17,7 @@ const customTheme = createTheme({});
 <TonicProvider theme={{ breakpoints: ['600px'] }} />;
 
 // With inline theme object
-<TonicProvider theme={{ colors: { primary: 'blue' } }}>
+<TonicProvider theme={{ color: { primary: 'blue' } }}>
   <div>Inline theme</div>
 </TonicProvider>;
 

@@ -20,14 +20,14 @@ import React, { useCallback } from 'react';
 
 describe('DatePicker', () => {
   it.each([true, false])('scales the calendar day border with CSS variables enabled: %s', (useCSSVariables) => {
-    const theme = createTheme({ sizes: { '1q': '2px' } });
+    const theme = createTheme({ size: { '1q': '2px' } });
     const { container } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
         <DateCalendar defaultValue={new Date(2024, 7, 15)} />
       </TonicProvider>
     );
     const day = container.querySelector('[data-date="2024-08-15"]');
-    const size = useCSSVariables ? 'var(--tonic-sizes-1q)' : '2px';
+    const size = useCSSVariables ? 'var(--tonic-size-1q)' : '2px';
     expect(day).toHaveStyleRule('border-style', 'solid');
     expect(day).toHaveStyleRule('border-width', `calc(${size} * 1.5)`);
   });
@@ -61,7 +61,7 @@ describe('DatePicker', () => {
             placeholder={inputFormat}
             error={inputError}
           />
-          {inputError ? (<Text mt="1x" color="red:50">Invalid date</Text>) : null}
+          {inputError ? (<Text mt="1x" color="red.500">Invalid date</Text>) : null}
         </Box>
       );
     }, [colorStyle, inputError, inputFormat]);

@@ -15,19 +15,19 @@ import { useContext } from 'react';
  * Components using this hook will receive a theme where all _dark and _light properties are
  * resolved to their appropriate values based on the active color mode.
  *
- * @template {string} [Name=typeof import('@tonic-ui/theme').default.breakpoints.keys[number]]
- * @param {useThemeOptions} [options] - Optional configuration for the hook.
- * @returns {import('./breakpoint-types').ThemeView<Name>} The resolved theme object.
+ * Pass the provider theme type as `useTheme<typeof theme>()` for custom tokens and breakpoint names.
+ *
+ * @type {import('./breakpoint-types').UseTheme}
  *
  * @example
  * // Using current color mode from context
  * const theme = useTheme();
- * console.log(theme.get('colors.text.primary')); // Resolved color token for current mode
+ * console.log(theme.get('color.text.primary')); // Resolved color token for current mode
  *
  * @example
  * // Specifying a color mode
  * const theme = useTheme({ colorMode: 'dark' });
- * console.log(theme.get('colors.text.primary')); // Always uses _dark value
+ * console.log(theme.get('color.text.primary')); // Always uses _dark value
  */
 const useTheme = (options) => {
   const theme = useEmotionTheme();

@@ -4,7 +4,7 @@ const group = 'color';
 const config = {
   color: {
     property: 'color',
-    scale: 'colors',
+    scale: 'color',
   },
   colorScheme: true,
 };

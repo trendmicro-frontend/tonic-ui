@@ -5,8 +5,8 @@ function UseColorModeExample() {
 
   // colorMode is 'dark' | 'light', can be used as index key
   const focusColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
+    dark: 'blue.600',
+    light: 'blue.600',
   }[colorMode];
 
   // setColorMode with value

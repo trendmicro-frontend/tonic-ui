@@ -8,8 +8,8 @@ exports[`Skeleton should render correctly 1`] = `
 
 .emotion-2 {
   display: block;
-  background-color: var(--tonic-colors-_overlay-thinner);
-  height: var(--tonic-sizes-3x);
+  background-color: var(--tonic-color-_overlay-thinner);
+  height: var(--tonic-size-3x);
   width: 120px;
 }
 
@@ -19,14 +19,14 @@ exports[`Skeleton should render correctly 1`] = `
 
 .emotion-4 {
   display: block;
-  background-color: var(--tonic-colors-_overlay-thinner);
+  background-color: var(--tonic-color-_overlay-thinner);
   width: 120px;
   height: 40px;
 }
 
 .emotion-6 {
   display: block;
-  background-color: var(--tonic-colors-_overlay-thinner);
+  background-color: var(--tonic-color-_overlay-thinner);
   border-radius: 50%;
   width: 40px;
   height: 40px;

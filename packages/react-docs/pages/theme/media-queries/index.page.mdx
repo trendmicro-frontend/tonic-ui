@@ -195,8 +195,8 @@ When width and text color change together, put both declarations in the same med
 | Viewport width | Styles |
 | :--- | :--- |
 | **Below `sm`**<br /><Box sx={{ display: 'inline' }}>{`< ${exampleSmPx}`}</Box> | `color: inherit;`<br />`width: 100%;` |
-| **From `sm` to below `md`**<br /><Box sx={{ display: 'inline' }}>{`${exampleSmPx} to under ${exampleMdPx}`}</Box> | `color: var(--tonic-colors-text-secondary);`<br />`width: 50%;` |
-| **`md` and above**<br /><Box sx={{ display: 'inline' }}>{`≥ ${exampleMdPx}`}</Box> | `color: var(--tonic-colors-text-primary);`<br />`width: 100%;` |
+| **From `sm` to below `md`**<br /><Box sx={{ display: 'inline' }}>{`${exampleSmPx} to under ${exampleMdPx}`}</Box> | `color: var(--tonic-color-text-secondary);`<br />`width: 50%;` |
+| **`md` and above**<br /><Box sx={{ display: 'inline' }}>{`≥ ${exampleMdPx}`}</Box> | `color: var(--tonic-color-text-primary);`<br />`width: 100%;` |
 
 <Box id="compose-rules-for-the-same-query" />
 
@@ -231,8 +231,8 @@ Use an `sx` array to compose separate style objects. This example puts the base 
 | Viewport width | Styles |
 | :--- | :--- |
 | **Below `sm`**<br /><Box sx={{ display: 'inline' }}>{`< ${exampleSmPx}`}</Box> | `color: inherit;`<br />`width: 100%;` |
-| **From `sm` to below `md`**<br /><Box sx={{ display: 'inline' }}>{`${exampleSmPx} to under ${exampleMdPx}`}</Box> | `color: var(--tonic-colors-text-secondary);`<br />`width: 50%;` |
-| **`md` and above**<br /><Box sx={{ display: 'inline' }}>{`≥ ${exampleMdPx}`}</Box> | `color: var(--tonic-colors-text-primary);`<br />`width: 100%;` |
+| **From `sm` to below `md`**<br /><Box sx={{ display: 'inline' }}>{`${exampleSmPx} to under ${exampleMdPx}`}</Box> | `color: var(--tonic-color-text-secondary);`<br />`width: 50%;` |
+| **`md` and above**<br /><Box sx={{ display: 'inline' }}>{`≥ ${exampleMdPx}`}</Box> | `color: var(--tonic-color-text-primary);`<br />`width: 100%;` |
 
 ### Override width without changing color
 
@@ -260,8 +260,8 @@ Use `&&` to give just the width declaration higher selector specificity. Leave c
 | Viewport width | Styles |
 | :--- | :--- |
 | **Below `sm`**<br /><Box sx={{ display: 'inline' }}>{`< ${exampleSmPx}`}</Box> | `color: inherit;`<br />`width: 50%;` |
-| **From `sm` to below `md`**<br /><Box sx={{ display: 'inline' }}>{`${exampleSmPx} to under ${exampleMdPx}`}</Box> | `color: var(--tonic-colors-text-secondary);`<br />`width: 50%;` |
-| **`md` and above**<br /><Box sx={{ display: 'inline' }}>{`≥ ${exampleMdPx}`}</Box> | `color: var(--tonic-colors-text-primary);`<br />`width: 50%;` |
+| **From `sm` to below `md`**<br /><Box sx={{ display: 'inline' }}>{`${exampleSmPx} to under ${exampleMdPx}`}</Box> | `color: var(--tonic-color-text-secondary);`<br />`width: 50%;` |
+| **`md` and above**<br /><Box sx={{ display: 'inline' }}>{`≥ ${exampleMdPx}`}</Box> | `color: var(--tonic-color-text-primary);`<br />`width: 50%;` |
 
 ## API
 

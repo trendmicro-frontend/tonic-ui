@@ -16,8 +16,8 @@ export const border = {
     _light: '{gray.250}'
   },
   subtle: {
-    _dark: 'color-mix(in srgb, {colors.gray.100} 12%, transparent)',
-    _light: 'color-mix(in srgb, {colors.gray.1000} 12%, transparent)'
+    _dark: 'color-mix(in srgb, {color.gray.100} 12%, transparent)',
+    _light: 'color-mix(in srgb, {color.gray.1000} 12%, transparent)'
   },
   _primary: {
     enabled: {
@@ -109,7 +109,7 @@ export const border = {
       },
       subtle: {
         _dark: '{border.subtle}',
-        _light: 'color-mix(in srgb, {colors.gray.100} 12%, transparent)'
+        _light: 'color-mix(in srgb, {color.gray.100} 12%, transparent)'
       }
     },
     light: {
@@ -130,7 +130,7 @@ export const border = {
         _light: '{border.tertiary}'
       },
       subtle: {
-        _dark: 'color-mix(in srgb, {colors.gray.1000} 12%, transparent)',
+        _dark: 'color-mix(in srgb, {color.gray.1000} 12%, transparent)',
         _light: '{border.subtle}'
       }
     }

@@ -94,7 +94,7 @@ const SwitchControlBox = forwardRef((inProps, ref) => {
   const getSwitchCheckSelector = (pseudos) => {
     return getSwitchControlBoxSelector(pseudos) + '> [data-switch] > [data-switch-thumb-group] > [data-switch-check]';
   };
-  const toColor = token => theme.get(`colors.${token}`) ?? token;
+  const toColor = token => theme.get(`color.${token}`) ?? token;
   const sx = {
     width: viewBoxWidth,
     height: viewBoxHeight,

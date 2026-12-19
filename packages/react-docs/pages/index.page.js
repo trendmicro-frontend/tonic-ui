@@ -522,8 +522,8 @@ DefaultPageHeader.displayName = 'DefaultPageHeader';
 const Round = (props) => {
   const [colorMode] = useColorMode();
   const borderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
 
   return (

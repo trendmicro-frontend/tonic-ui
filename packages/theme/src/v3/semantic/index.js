@@ -1,8 +1,8 @@
-import { colors } from './colors';
-import { shadows } from './shadows';
+import { color } from './colors';
+import { shadow } from './shadows';
 
 // Export aggregated tokens
-export { colors, shadows };
+export { color, shadow };
 
 // Semantic tokens provide contextual meaning to primitive tokens
 // They support light/dark mode switching and are organized by usage context
@@ -12,12 +12,11 @@ export { colors, shadows };
  * Organize all semantic tokens by styled-system property categories
  *
  * @param {string} unit - Unit type (px, rem, em, etc.)
- * @returns {Object} Semantic theme object organized by styled-system properties
  */
 export const createSemanticTokens = (unit) => {
   // Organize into styled-system property structure
   return {
-    colors,
-    shadows,
+    color,
+    shadow,
   };
 };

@@ -10,32 +10,19 @@ const getOutlinedStyle = ({
     light: 'white',
   }[colorMode];
   const color = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
   const borderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
-  const hoverBorderColor = {
-    dark: 'blue:50',
-    light: 'blue:50',
-  }[colorMode];
-  const focusBorderColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
-  }[colorMode];
-  const disabledBorderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
-  }[colorMode];
-  const invalidBorderColor = {
-    dark: 'red:50',
-    light: 'red:50',
-  }[colorMode];
+  const hoverBorderColor = '#578aef';
+  const focusBorderColor = '#1e5ede';
+  const invalidBorderColor = '#f24c4f';
   const placeholderColor = {
-    dark: 'white:tertiary',
-    light: 'black:tertiary',
+    dark: 'rgba(255, 255, 255, .47)',
+    light: 'rgba(0, 0, 0, .54)',
   }[colorMode];
 
   return {
@@ -51,7 +38,7 @@ const getOutlinedStyle = ({
       borderColor: focusBorderColor,
     },
     _disabled: {
-      borderColor: disabledBorderColor,
+      borderColor,
       cursor: 'not-allowed',
       opacity: '.28',
     },
@@ -79,12 +66,12 @@ const getFilledStyle = ({
   colorMode,
 }) => {
   const backgroundColor = {
-    dark: 'gray:80',
-    light: 'gray:10',
+    dark: 'gray.800.darken.160',
+    light: 'white.300',
   }[colorMode];
   const color = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
 
   return {
@@ -102,8 +89,8 @@ const getUnstyledStyle = ({
     light: 'white',
   }[colorMode];
   const color = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
 
   return {
@@ -198,12 +185,12 @@ const useSelectStyle = ({
 const useOptionStyle = () => {
   const [colorMode] = useColorMode();
   const backgroundColor = {
-    dark: 'gray:80',
+    dark: 'gray.800.darken.160',
     light: 'white',
   }[colorMode];
   const color = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
 
   return {
@@ -215,12 +202,12 @@ const useOptionStyle = () => {
 const useOptionGroupStyle = () => {
   const [colorMode] = useColorMode();
   const backgroundColor = {
-    dark: 'gray:80',
+    dark: 'gray.800.darken.160',
     light: 'white',
   }[colorMode];
   const color = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
 
   return {

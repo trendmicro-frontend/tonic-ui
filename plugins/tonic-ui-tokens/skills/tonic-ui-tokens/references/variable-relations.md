@@ -12,7 +12,7 @@ Run one selector relative to this skill directory:
 ```bash
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'Color/text/**'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.text.accent'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'color.text.accent'
 ```
 
 An exact captured path or stable key can be scoped with `semantic:` or `foundations:`.

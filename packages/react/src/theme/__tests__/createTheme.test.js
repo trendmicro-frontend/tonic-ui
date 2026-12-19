@@ -6,19 +6,19 @@ import createTheme from '../createTheme';
 
 describe('createTheme', () => {
   const defaultThemeScales = [
-    'borders',
+    'border',
     'breakpoints',
-    'colors',
-    'fonts',
-    'fontSizes',
-    'fontWeights',
-    'lineHeights',
-    'outlines',
-    'radii',
-    'shadows',
-    'sizes',
+    'color',
+    'fontFamily',
+    'fontSize',
+    'fontWeight',
+    'lineHeight',
+    'outline',
+    'radius',
+    'shadow',
+    'size',
     'space',
-    'zIndices',
+    'zIndex',
   ];
 
   it('should create a default theme', () => {
@@ -44,7 +44,7 @@ describe('createTheme', () => {
     check(theme, 'theme');
     expect(invalid).toStrictEqual({});
     for (const level of ['high', 'medium', 'low']) {
-      const { chart, _gradient } = theme.colors.riskLevel[level];
+      const { chart, _gradient } = theme.color.riskLevel[level];
       expect(_gradient.opaque).toEqual(chart);
     }
   });
@@ -156,15 +156,15 @@ describe('createTheme', () => {
   it('should merge custom theme options', () => {
     const theme = createTheme();
     const customTheme = createTheme(theme, {
-      colors: {
+      color: {
         'black:emphasis': 'rgb(0, 0, 0)',
         'white:emphasis': 'rgb(255, 255, 255)',
       },
     });
-    expect(theme.colors['black:emphasis']).toBe('rgba(0, 0, 0, 1.0)');
-    expect(theme.colors['white:emphasis']).toBe('rgba(255, 255, 255, 1.0)');
-    expect(customTheme.colors['black:emphasis']).toBe('rgb(0, 0, 0)');
-    expect(customTheme.colors['white:emphasis']).toBe('rgb(255, 255, 255)');
+    expect(theme.color['black:emphasis']).toBeUndefined();
+    expect(theme.color['white:emphasis']).toBeUndefined();
+    expect(customTheme.color['black:emphasis']).toBe('rgb(0, 0, 0)');
+    expect(customTheme.color['white:emphasis']).toBe('rgb(255, 255, 255)');
   });
 
   it('should merge additional arguments into the theme', () => {
@@ -191,19 +191,19 @@ describe('createTheme', () => {
     const theme = createTheme();
     const vars = theme.cssVariables;
     // Base alias points to main
-    expect(vars['--tonic-colors-red-600']).toBe('var(--tonic-colors-red-600-main)');
+    expect(vars['--tonic-color-red-600']).toBe('var(--tonic-color-red-600-main)');
     // Main value is defined
-    expect(vars['--tonic-colors-red-600-main']).toBe('#dd1128');
+    expect(vars['--tonic-color-red-600-main']).toBe('#dd1128');
     // Lighten variants are generated
-    expect(vars['--tonic-colors-red-600-lighten-80']).toBe('#e02439');
-    expect(vars['--tonic-colors-red-600-lighten-160']).toBe('#e2374a');
+    expect(vars['--tonic-color-red-600-lighten-80']).toBe('#e02439');
+    expect(vars['--tonic-color-red-600-lighten-160']).toBe('#e2374a');
     // Darken variants are generated
-    expect(vars['--tonic-colors-red-600-darken-80']).toBe('#cf1025');
-    expect(vars['--tonic-colors-red-600-darken-160']).toBe('#c20f22');
+    expect(vars['--tonic-color-red-600-darken-80']).toBe('#cf1025');
+    expect(vars['--tonic-color-red-600-darken-160']).toBe('#c20f22');
     // Same for blue
-    expect(vars['--tonic-colors-blue-600']).toBe('var(--tonic-colors-blue-600-main)');
-    expect(vars['--tonic-colors-blue-600-main']).toBe('#1362fc');
-    expect(vars['--tonic-colors-blue-600-lighten-80']).toBe('#266ffc');
+    expect(vars['--tonic-color-blue-600']).toBe('var(--tonic-color-blue-600-main)');
+    expect(vars['--tonic-color-blue-600-main']).toBe('#1362fc');
+    expect(vars['--tonic-color-blue-600-lighten-80']).toBe('#266ffc');
   });
 
   it('should apply custom prefix to CSS variables', () => {

@@ -2,7 +2,7 @@ import { Box, useColorMode } from '@tonic-ui/react';
 
 const App = () => {
   const [colorMode] = useColorMode();
-  const borderColor = colorMode === 'dark' ? 'gray:70' : 'gray:20';
+  const borderColor = colorMode === 'dark' ? '#424242' : '#e0e0e0';
 
   return (
     <Box borderStyle="solid" borderWidth="1q" borderColor={borderColor} borderRadius="sm">
@@ -12,8 +12,8 @@ const App = () => {
           py="2x"
           px="3x"
           _nthOfType={{ 'odd': {
-            bg: 'blue:40',
-            color: 'white:primary',
+            bg: '#6f9bf4',
+            color: 'rgba(255, 255, 255, .92)',
           } }}
         >
           {item}

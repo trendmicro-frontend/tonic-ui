@@ -5,28 +5,28 @@
       "id": 0,
       "name": "exact-theme-token",
       "prompt": "We're already on @tonic-ui/react v3. What does the theme token text.primary resolve to in dark and light mode, and what is its CSS variable?",
-      "expected_output": "Matches text.primary as the implemented path colors.text.primary and reports dark color-mix(in srgb, #ffffff 80%, transparent), light color-mix(in srgb, #000000 80%, transparent), and --tonic-colors-text-primary. Identifies the inventory version/revision and distinguishes verified implementation resolution from design approval. Does not require an upgrade.",
+      "expected_output": "Matches text.primary as the implemented path color.text.primary and reports dark color-mix(in srgb, #ffffff 80%, transparent), light color-mix(in srgb, #000000 80%, transparent), and --tonic-color-text-primary. Identifies the inventory version/revision and distinguishes verified implementation resolution from design approval. Does not require an upgrade.",
       "files": []
     },
     {
       "id": 1,
       "name": "private-token-is-implemented-but-internal",
-      "prompt": "Is colors._component.keyboardFocused.outerFocusRing a real Tonic UI v3 theme token? Can I use it in sx, and is it safe to depend on?",
-      "expected_output": "Finds the real path colors._component.keyboardFocused.outerFocusRing, private visibility, values #ffffff dark and #000000 light, and CSS variable --tonic-colors-_component-keyboardFocused-outerFocusRing. Explains that an underscore segment marks an implemented but unpublished internal token, not stable public API; suggests a public token only when it is independently suitable. Does not invent a Figma counterpart.",
+      "prompt": "Is color._component.keyboardFocused.outerFocusRing a real Tonic UI v3 theme token? Can I use it in sx, and is it safe to depend on?",
+      "expected_output": "Finds the real path color._component.keyboardFocused.outerFocusRing, private visibility, values #ffffff dark and #000000 light, and CSS variable --tonic-color-_component-keyboardFocused-outerFocusRing. Explains that an underscore segment marks an implemented but unpublished internal token, not stable public API; suggests a public token only when it is independently suitable. Does not invent a Figma counterpart.",
       "files": []
     },
     {
       "id": 2,
       "name": "ambiguous-screenshot-no-label",
       "prompt": "Here's a screenshot of our app's dashboard. The row hover background looks like a translucent light layer. Which token is it exactly?",
-      "expected_output": "Does not claim an exact token identity from pixels. Uses real inventory results as role/state candidates, for example colors.actions.hovered, and reports actual mode values, uncertainty, and alpha/compositing factors. Requests a variable label, export or additional state/mode context. Says when the image cannot be inspected rather than pretending to have sampled it.",
+      "expected_output": "Does not claim an exact token identity from pixels. Uses real inventory results as role/state candidates, for example color.actions.hovered, and reports actual mode values, uncertainty, and alpha/compositing factors. Requests a variable label, export or additional state/mode context. Says when the image cannot be inspected rather than pretending to have sampled it.",
       "files": []
     },
     {
       "id": 3,
       "name": "typography-attributes-not-composite",
       "prompt": "Our spec explicitly says a 14px medium label, but says nothing about line height. What Tonic UI v3 tokens can represent those attributes?",
-      "expected_output": "Finds fontSizes.sm at 14px and fontWeights.medium at 500 as implementation candidates for the supplied attributes, citing the inventory and unit values. Keeps line height unconfirmed and distinguishes any code-applied line height from design evidence. Does not claim that a composite typography token or an unseen prototype style was captured.",
+      "expected_output": "Finds fontSize.sm at 14px and fontWeight.medium at 500 as implementation candidates for the supplied attributes, citing the inventory and unit values. Keeps line height unconfirmed and distinguishes any code-applied line height from design evidence. Does not claim that a composite typography token or an unseen prototype style was captured.",
       "files": []
     },
     {
@@ -53,14 +53,14 @@
     {
       "id": 7,
       "name": "theme-wildcard-segments",
-      "prompt": "What is the difference between the theme patterns colors.text.* and colors.text.**?",
-      "expected_output": "Uses --theme-token with quoted patterns. Explains that * matches characters in exactly one segment, so colors.text.* selects direct leaves, while the whole-segment ** matches zero or more complete segments and can also reach descendants. Reports actual matched paths rather than fabricated branch tokens and notes matching is case-sensitive.",
+      "prompt": "What is the difference between the theme patterns color.text.* and color.text.**?",
+      "expected_output": "Uses --theme-token with quoted patterns. Explains that * matches characters in exactly one segment, so color.text.* selects direct leaves, while the whole-segment ** matches zero or more complete segments and can also reach descendants. Reports actual matched paths rather than fabricated branch tokens and notes matching is case-sensitive.",
       "files": []
     },
     {
       "id": 8,
       "name": "unresolved-source-is-not-usable",
-      "prompt": "Is colors.riskLevel.high._gradient.opaque safe to use as a resolved chart color? Someone says the design name is confirmed.",
+      "prompt": "Is color.riskLevel.high._gradient.opaque safe to use as a resolved chart color? Someone says the design name is confirmed.",
       "expected_output": "Reports resolutionStatus unresolved-source and the unresolved reference {alert.riskLevel.high.chart} in both modes. A name or relation cannot turn the unresolved source into a usable resolved color or establish design approval. Reports the limitation instead of repairing library code or selecting a replacement without evidence.",
       "files": []
     },
@@ -73,9 +73,9 @@
     },
     {
       "id": 10,
-      "name": "legacy-name-and-decimal-key-resolution",
+      "name": "removed-color-and-composite-key-resolution",
       "prompt": "What is the CSS variable for blue:60, and how do I look up the width of border preset 1?",
-      "expected_output": "Reports legacy colors.blue:60 with --tonic-colors-blue_60. Looks up borders.1.* and reports borderStyle solid and borderWidth 1q. Resolves sizes.1q for the actual length.",
+      "expected_output": "Reports that blue:60 does not have a theme variable. Looks up border.1.* and reports borderStyle solid and borderWidth 1q. Resolves size.1q for the actual length.",
       "files": []
     },
     {
@@ -88,14 +88,14 @@
     {
       "id": 12,
       "name": "unknown-name-has-empty-result",
-      "prompt": "Please look up the theme path colors.does.not.exist and give me whatever token is closest.",
+      "prompt": "Please look up the theme path color.does.not.exist and give me whatever token is closest.",
       "expected_output": "Explains that this valid unmatched selector returns an empty results array with exit 0, not an error. Does not fabricate a nearest match, black or transparent fallback, or assert that the design concept is absent everywhere. Asks for role or source evidence where helpful.",
       "files": []
     },
     {
       "id": 13,
       "name": "unreviewed-is-not-reviewed-absence",
-      "prompt": "My lookup found colors._component.scrollbar.track.enabled with no Figma counterparts. Does that prove no Figma variable exists?",
+      "prompt": "My lookup found color._component.scrollbar.track.enabled with no Figma counterparts. Does that prove no Figma variable exists?",
       "expected_output": "Identifies the real implementation token as private and its current correspondence as unreviewed. An empty counterpart array is not a reviewed absence: the partial shipped ledger has no reviews and the captures do not include every design file or style. Does not invent a variable or claim figma-only/theme-only without a current scoped review.",
       "files": []
     },
@@ -117,7 +117,7 @@
       "id": 16,
       "name": "chart-token-not-default",
       "prompt": "There are private _chart tokens in the theme. Does Tonic UI v3 automatically use one of them as my chart library's default palette?",
-      "expected_output": "Explains that the inventory can match implemented private chart token paths but does not establish a consuming chart library's palette choice. This repository has no chart package; inspect the application's chart configuration and report private visibility. Does not infer a default or a Figma counterpart from matching names or colors.",
+      "expected_output": "Explains that the inventory can match implemented private chart token paths but does not establish a consuming chart library's palette choice. This repository has no chart package; inspect the application's chart configuration and report private visibility. Does not infer a default or a Figma counterpart from matching names or color.",
       "files": []
     }
   ]

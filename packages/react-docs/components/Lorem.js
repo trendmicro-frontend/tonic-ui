@@ -31,8 +31,8 @@ const Lorem = forwardRef((
       borderStyle: 'solid',
       borderWidth: '1q',
       borderColor: {
-        light: 'gray:20',
-        dark: 'gray:70',
+        light: '#e0e0e0',
+        dark: '#424242',
       }[colorMode],
     },
   }[variant];

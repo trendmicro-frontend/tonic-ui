@@ -2,8 +2,8 @@
 
 exports[`Tree should render correctly 1`] = `
 .emotion-4 {
-  background-color: var(--tonic-colors-actions-enabled);
-  color: var(--tonic-colors-text-primary);
+  background-color: var(--tonic-color-actions-enabled);
+  color: var(--tonic-color-text-primary);
   cursor: pointer;
   display: -webkit-box;
   display: -webkit-flex;
@@ -28,15 +28,15 @@ exports[`Tree should render correctly 1`] = `
 }
 
 .emotion-4:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  background-color: var(--tonic-colors-actions-hovered);
+  background-color: var(--tonic-color-actions-hovered);
 }
 
 .emotion-4:hover+[role="group"] {
@@ -44,7 +44,7 @@ exports[`Tree should render correctly 1`] = `
 }
 
 .emotion-4:hover+[role="group"]::before {
-  background-color: var(--tonic-colors-actions-hovered);
+  background-color: var(--tonic-color-actions-hovered);
   content: "";
   position: absolute;
   top: 0;
@@ -61,7 +61,7 @@ exports[`Tree should render correctly 1`] = `
   -webkit-flex: none;
   -ms-flex: none;
   flex: none;
-  width: var(--tonic-sizes-6x);
+  width: var(--tonic-size-6x);
 }
 
 .emotion-8 {
@@ -79,7 +79,7 @@ exports[`Tree should render correctly 1`] = `
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
-  background-color: var(--tonic-colors-transparent);
+  background-color: var(--tonic-color-transparent);
 }
 
 .emotion-10 {
@@ -87,7 +87,7 @@ exports[`Tree should render correctly 1`] = `
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
-  color: var(--tonic-colors-text-secondary);
+  color: var(--tonic-color-text-secondary);
   -webkit-transform: rotate(0deg);
   -moz-transform: rotate(0deg);
   -ms-transform: rotate(0deg);
@@ -98,7 +98,7 @@ exports[`Tree should render correctly 1`] = `
 
 .emotion-10:hover,
 .emotion-10[data-hover] {
-  color: var(--tonic-colors-text-primary);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-12 {
@@ -109,8 +109,8 @@ exports[`Tree should render correctly 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -121,7 +121,7 @@ exports[`Tree should render correctly 1`] = `
   -webkit-flex: auto;
   -ms-flex: auto;
   flex: auto;
-  font-weight: var(--tonic-fontWeights-normal);
+  font-weight: var(--tonic-fontWeight-normal);
 }
 
 <div>

@@ -1,4 +1,4 @@
-export const fontSizes = {
+export const fontSize = {
   rem: {
     xs: '.75rem',
     sm: '.875rem',

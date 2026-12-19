@@ -6,7 +6,7 @@ const config = {
   backgroundBlendMode: true,
   boxShadow: {
     property: 'boxShadow',
-    scale: 'shadows',
+    scale: 'shadow',
   },
   filter: true,
   mixBlendMode: true,

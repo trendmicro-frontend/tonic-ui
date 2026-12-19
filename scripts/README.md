@@ -123,7 +123,7 @@ uses the v3 theme exports and the existing resolver and CSS-variable utilities.
 Its metadata records the theme version, source revision and fingerprints; its
 values include px/rem units and dark/light modes.
 
-- Public, private, primitive, semantic, retained legacy, state, chart, `main`
+- Public, private, primitive, semantic, state, chart, `main`
   and decimal-key paths are included. Private tokens are implemented but are
   not stable public API.
 - Source-resolution status is distinct from design correspondence: `verified`
@@ -160,8 +160,8 @@ plugin cache. It needs no Tonic UI checkout or npm dependency:
 
 ```bash
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token '_component.keyboardFocused.outerFocusRing'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders.1.*'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.text.*'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'border.1.*'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'color.text.*'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'Color/text/**'
 ```

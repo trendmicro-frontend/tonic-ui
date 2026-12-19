@@ -56,7 +56,7 @@ function ContainerExample() {
 <Box
   padding="4x"
   margin="2x"
-  backgroundColor="gray:10"
+  backgroundColor="white.300"
   borderRadius="md"
   display="flex"
   alignItems="center"
@@ -152,7 +152,7 @@ function BoxWithCallbackRef() {
 </Box>;
 
 // Callback values (per-property function receives the theme)
-<Box sx={{ color: (theme) => theme.sizes['2x'] }} />;
+<Box sx={{ color: (theme) => theme.size['2x'] }} />;
 
 // Array of objects with conditional styles
 <Box

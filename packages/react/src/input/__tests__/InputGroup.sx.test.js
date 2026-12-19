@@ -42,7 +42,7 @@ describe('InputGroup in-group rules', () => {
     expect(rules).toContain(':not(:last-child)');
     expect(rules).toContain('border-top-right-radius: 0');
     expect(rules).toContain('border-bottom-right-radius: 0');
-    expect(rules).toContain('margin-left: calc(var(--tonic-sizes-1q) * -1)');
+    expect(rules).toContain('margin-left: calc(var(--tonic-size-1q) * -1)');
   });
 
   it('InputGroupAppend keeps the child first-of-type radius rules', () => {
@@ -63,7 +63,7 @@ describe('InputGroup in-group rules', () => {
     expect(rules).toContain('border-top-left-radius: 0');
     expect(rules).toContain(':not(:last-child)>*:first-of-type');
     expect(rules).toContain('border-top-right-radius: 0');
-    expect(rules).toContain('margin-left: calc(var(--tonic-sizes-1q) * -1)'); // layoutStyle
+    expect(rules).toContain('margin-left: calc(var(--tonic-size-1q) * -1)'); // layoutStyle
   });
 
   it('InputGroupPrepend keeps the child first-of-type radius rules', () => {
@@ -84,6 +84,6 @@ describe('InputGroup in-group rules', () => {
     expect(rules).toContain('border-top-right-radius: 0');
     expect(rules).toContain(':not(:first-of-type)>*:first-of-type');
     expect(rules).toContain('border-top-left-radius: 0');
-    expect(rules).toContain('margin-right: calc(var(--tonic-sizes-1q) * -1)'); // layoutStyle
+    expect(rules).toContain('margin-right: calc(var(--tonic-size-1q) * -1)'); // layoutStyle
   });
 });

@@ -18,7 +18,7 @@ import { InternalLink } from '@tonic-ui/react';
 </InternalLink>;
 
 // StyleProps
-<InternalLink href="/" padding="2x" color="blue:50">Styled</InternalLink>;
+<InternalLink href="/" padding="2x" color="blue.500">Styled</InternalLink>;
 
 // Ref
 const anchorRef = createRef<HTMLAnchorElement>();

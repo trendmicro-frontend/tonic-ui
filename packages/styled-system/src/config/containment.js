@@ -5,7 +5,7 @@ const config = {
   contain: true,
   containIntrinsicSize: {
     property: 'containIntrinsicSize',
-    scale: 'sizes',
+    scale: 'size',
   },
   contentVisibility: true,
 };

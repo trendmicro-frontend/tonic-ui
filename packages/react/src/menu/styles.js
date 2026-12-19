@@ -19,7 +19,7 @@ const useMenuButtonStyle = ({ variant } = {}) => {
   //
   // The token string (not a manually resolved color) is what makes this color-mode aware:
   // it rides the `sx` transform, which resolves `text.primary` per color mode and keeps
-  // working when `useCSSVariables` is enabled (a hand-resolved `theme.colors['text.primary']`
+  // working when `useCSSVariables` is enabled (a hand-resolved `theme.color['text.primary']`
   // is a single CSS variable string there, so indexing a `_light`/`_dark` sub-key drops the rule).
   const variantStyle = {
     'ghost': {

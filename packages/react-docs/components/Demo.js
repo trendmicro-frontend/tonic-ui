@@ -26,18 +26,18 @@ const Demo = ({
   const theme = useTheme();
   const [colorMode] = useColorMode();
   const borderColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
+    dark: '#424242',
+    light: '#c9c9c9',
   }[colorMode];
   const liveProviderTheme = {
     dark: merge(themes.vsDark, {
       plain: {
-        backgroundColor: theme.colors['gray:90'],
+        backgroundColor: '#212121',
       },
     }),
     light: merge(themes.vsLight, {
       plain: {
-        backgroundColor: theme.colors['gray:10'],
+        backgroundColor: '#f2f2f2',
       },
     }),
   }[colorMode];

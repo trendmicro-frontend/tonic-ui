@@ -23,11 +23,11 @@ const ColorStyleBody = ({
   const [colorStyle] = useColorStyle({ colorMode });
   const colorStyleOfType = _get(customColorStyle, colorType) ?? _get(colorStyle, colorType);
 
-  // Helper function to resolve theme color values (handles v4 semantic token format)
+  // Helper function to resolve theme color values (handles semantic tokens)
   const resolveThemeColor = (tokenPath) => {
     // Split token path by dots for proper lodash.get access
-    // e.g., 'purple.600' -> ['colors', 'purple', '600']
-    const pathArray = ['colors', ...tokenPath.split('.')];
+    // e.g., 'purple.600' -> ['color', 'purple', '600']
+    const pathArray = ['color', ...tokenPath.split('.')];
     const colorValue = _get(theme, pathArray);
 
     // If the color value is an object with _dark/_light, resolve based on colorMode
@@ -48,11 +48,11 @@ const ColorStyleBody = ({
         const originalColorValue = _get(customColorStyle, `${colorType}.${colorKey}`) ?? _get(colorStyle, `${colorType}.${colorKey}`);
 
         const colorTokens = ensureArray(originalColorValue).map(x => {
-          // Check if token exists in theme.colors by splitting the path
+          // Check if token exists in theme.color by splitting the path
           if (typeof x !== 'string') {
             return null;
           }
-          const pathArray = ['colors', ...x.split('.')];
+          const pathArray = ['color', ...x.split('.')];
           return _has(theme, pathArray) ? x : null;
         });
         const colorValues = ensureArray(originalColorValue).map(x => {
@@ -96,7 +96,7 @@ const ColorStyleBody = ({
         if (typeof colorStyleOfType !== 'string') {
           return null;
         }
-        const pathArray = ['colors', ...colorStyleOfType.split('.')];
+        const pathArray = ['color', ...colorStyleOfType.split('.')];
         return _has(theme, pathArray) ? colorStyleOfType : null;
       })()],
       colorValues: [typeof colorStyleOfType === 'string' ? (resolveThemeColor(colorStyleOfType) ?? colorStyleOfType) : colorStyleOfType],

@@ -120,7 +120,7 @@ const useModalContentStyle = ({
 };
 
 const useModalCloseButtonStyle = () => {
-  const { sizes } = useTheme();
+  const { size: sizes } = useTheme();
   const color = 'text.secondary';
   const size = '8x';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
@@ -170,7 +170,7 @@ const useModalHeaderStyle = ({
 const useModalBodyStyle = ({
   scrollBehavior, // No default value if not specified
 }) => {
-  const { sizes, lineHeights } = useTheme();
+  const { size: sizes, lineHeight: lineHeights } = useTheme();
 
   return {
     px: '6x',
@@ -187,7 +187,7 @@ const useModalBodyStyle = ({
 };
 
 const useModalFooterStyle = () => {
-  const { sizes, lineHeights } = useTheme();
+  const { size: sizes, lineHeight: lineHeights } = useTheme();
   const borderColor = 'border.subtle';
 
   return {

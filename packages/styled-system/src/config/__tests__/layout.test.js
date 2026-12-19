@@ -3,7 +3,7 @@ import layout from '../layout';
 
 const defaultTheme = {
   breakpoints: createBreakpoints({ values: { sm: 40, md: 52, lg: 64 }, unit: 'em' }),
-  sizes: [0, 4, 8, 16, 32, 64, 128, 256, 512],
+  size: [0, 4, 8, 16, 32, 64, 128, 256, 512],
 };
 
 test('returns layout styles', () => {
@@ -46,11 +46,11 @@ test('returns responsive values', () => {
   });
 });
 
-test('returns 0 from theme.sizes', () => {
+test('returns 0 from theme.size', () => {
   const style = layout({
     theme: {
       ...defaultTheme,
-      sizes: [24, 48, 96],
+      size: [24, 48, 96],
     },
     width: 0,
     height: 0,

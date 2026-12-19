@@ -48,7 +48,7 @@ const useLinearProgressBarStyle = ({
 }) => {
   const theme = useTheme();
   const colors = ensureArray(color)
-    .map(c => theme.get(`colors.${c}`) ?? c);
+    .map(c => theme.get(`color.${c}`) ?? c);
 
   if (variant === 'determinate') {
     return {

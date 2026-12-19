@@ -97,11 +97,11 @@ const createLengthExpression = (theme, mode, scale, key, defaultValue) => {
  * @returns {ThemeToken}
  */
 const createThemeToken = (theme, mode) => Object.freeze({
-  size: (key, defaultValue) => createLengthExpression(theme, mode, 'sizes', key, defaultValue),
+  size: (key, defaultValue) => createLengthExpression(theme, mode, 'size', key, defaultValue),
   space: (key, defaultValue) => createLengthExpression(theme, mode, 'space', key, defaultValue),
   color: (key, defaultValue) => {
-    const raw = typeof key === 'string' && key ? theme.get(`colors.${key}`) : undefined;
-    const value = typeof raw === 'string' ? cssValue(theme, mode, 'colors', key, raw) : undefined;
+    const raw = typeof key === 'string' && key ? theme.get(`color.${key}`) : undefined;
+    const value = typeof raw === 'string' ? cssValue(theme, mode, 'color', key, raw) : undefined;
     const fallback = raw === undefined && typeof defaultValue === 'string' ? defaultValue : undefined;
     return Object.freeze({ css: () => value ?? fallback });
   },

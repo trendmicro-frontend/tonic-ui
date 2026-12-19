@@ -13,7 +13,7 @@ describe('Alert', () => {
   ])('positions the %s close button from the outer edges', (variant, top, right) => {
     const theme = createTheme({
       space: { '1x': variant === 'solid' ? '1q' : '6px', '1q': '2px', '2x': '12px' },
-      sizes: { '1q': '2px' },
+      size: { '1q': '2px' },
     });
     render(
       <TonicProvider theme={theme} useCSSVariables={false}>

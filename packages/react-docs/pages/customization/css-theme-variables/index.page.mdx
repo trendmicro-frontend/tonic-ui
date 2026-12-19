@@ -1,5 +1,7 @@
 # CSS theme variables
 
+Use a singular scale name in each custom property. For example, `var(--tonic-fontSize-md)` reads the medium font size. See [Migrating to singular theme keys](../../migrations/migrating-to-singular-theme-keys).
+
 Learn how to adopt CSS theme variables.
 
 ## Getting started
@@ -98,8 +100,8 @@ createTheme({
 
 ```css
 :root {
-  --custom-sizes-1q: 0.0625rem;
-  --custom-sizes-2q: 0.125rem;
+  --custom-size-1q: 0.0625rem;
+  --custom-size-2q: 0.125rem;
   /* More variables */
 }
 ```
@@ -116,8 +118,8 @@ createTheme({
 
 ```css
 :root {
-  --sizes-1q: 0.0625rem;
-  --sizes-2q: 0.125rem;
+  --size-1q: 0.0625rem;
+  --size-2q: 0.125rem;
   /* More variables */
 }
 ```
@@ -136,8 +138,8 @@ createTheme({
 
 ```css
 :host {
-  --tonic-sizes-1q: 0.0625rem;
-  --tonic-sizes-2q: 0.125rem;
+  --tonic-size-1q: 0.0625rem;
+  --tonic-size-2q: 0.125rem;
   /* More variables */
 }
 ```

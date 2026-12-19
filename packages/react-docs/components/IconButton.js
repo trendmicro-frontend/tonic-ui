@@ -7,16 +7,16 @@ import { forwardRef } from 'react';
 const IconButton = forwardRef((props, ref) => {
   const [colorMode] = useColorMode();
   const color = {
-    dark: 'white:secondary',
-    light: 'black:secondary',
+    dark: 'rgba(255, 255, 255, .60)',
+    light: 'rgba(0, 0, 0, .65)',
   }[colorMode];
   const hoverColor = {
-    dark: 'white:primary',
-    light: 'black:primary',
+    dark: 'rgba(255, 255, 255, .92)',
+    light: 'rgba(0, 0, 0, .92)',
   }[colorMode];
   const focusVisibleOutlineColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
+    dark: '#1e5ede',
+    light: '#1e5ede',
   }[colorMode];
 
   return (

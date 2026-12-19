@@ -6,9 +6,9 @@ exports[`Tooltip should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-_foreground-secondary-enabled);
   border: none;
-  color: var(--tonic-colors-text-accent);
+  color: var(--tonic-color-text-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -30,34 +30,34 @@ exports[`Tooltip should render correctly 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-radius: var(--tonic-radii-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  border-width: var(--tonic-size-1q);
+  border-radius: var(--tonic-radius-sm);
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  min-height: var(--tonic-sizes-8x);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  border-color: var(--tonic-colors-transparent);
+  min-height: var(--tonic-size-8x);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  border-color: var(--tonic-color-transparent);
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-sizes-1q) var(--tonic-colors-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-sizes-2q) var(--tonic-colors-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-colors-_foreground-secondary-hovered);
-  color: var(--tonic-colors-text-accent);
+  background-color: var(--tonic-color-_foreground-secondary-hovered);
+  color: var(--tonic-color-text-accent);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-colors-_foreground-secondary-active);
+  background-color: var(--tonic-color-_foreground-secondary-active);
 }
 
 .emotion-0:disabled,
@@ -67,25 +67,25 @@ exports[`Tooltip should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-secondary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-_foreground-secondary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
 .emotion-2 {
   position: absolute;
   pointer-events: none;
-  z-index: var(--tonic-zIndices-tooltip);
+  z-index: var(--tonic-zIndex-tooltip);
 }
 
 .emotion-4 {
-  background-color: var(--tonic-colors-background-highest);
-  border-radius: var(--tonic-radii-sm);
-  box-shadow: var(--tonic-shadows-high);
-  color: var(--tonic-colors-text-primary);
-  font-weight: var(--tonic-fontWeights-normal);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
+  background-color: var(--tonic-color-background-highest);
+  border-radius: var(--tonic-radius-sm);
+  box-shadow: var(--tonic-shadow-high);
+  color: var(--tonic-color-text-primary);
+  font-weight: var(--tonic-fontWeight-normal);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: var(--tonic-space-1x);
@@ -110,7 +110,7 @@ exports[`Tooltip should render correctly 1`] = `
   border-top: 4px solid;
   border-left: calc(8px/2) solid transparent;
   border-right: calc(8px/2) solid transparent;
-  box-shadow: var(--tonic-shadows-high);
+  box-shadow: var(--tonic-shadow-high);
   position: absolute;
   bottom: -4px;
   -webkit-transform: translateX(-50%);
@@ -129,7 +129,7 @@ exports[`Tooltip should render correctly 1`] = `
   border-bottom: 4px solid;
   border-left: calc(8px/2) solid transparent;
   border-right: calc(8px/2) solid transparent;
-  box-shadow: var(--tonic-shadows-high);
+  box-shadow: var(--tonic-shadow-high);
   position: absolute;
   top: -4px;
   -webkit-transform: translateX(-50%);
@@ -148,7 +148,7 @@ exports[`Tooltip should render correctly 1`] = `
   border-left: 4px solid;
   border-top: calc(8px/2) solid transparent;
   border-bottom: calc(8px/2) solid transparent;
-  box-shadow: var(--tonic-shadows-high);
+  box-shadow: var(--tonic-shadow-high);
   position: absolute;
   right: -4px;
   -webkit-transform: translateY(-50%);
@@ -167,7 +167,7 @@ exports[`Tooltip should render correctly 1`] = `
   border-right: 4px solid;
   border-top: calc(8px/2) solid transparent;
   border-bottom: calc(8px/2) solid transparent;
-  box-shadow: var(--tonic-shadows-high);
+  box-shadow: var(--tonic-shadow-high);
   position: absolute;
   left: -4px;
   -webkit-transform: translateY(-50%);

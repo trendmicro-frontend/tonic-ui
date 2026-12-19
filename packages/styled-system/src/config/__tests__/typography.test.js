@@ -1,11 +1,12 @@
 import typography from '../typography';
 
 const defaultTheme = {
-  fonts: {
+  letterSpacing: { tight: '-0.02em' },
+  fontFamily: {
     base: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif',
     mono: '"Segoe UI Mono", "SFMono-Medium", "SF Mono", Menlo, Consolas, Courier, monospace',
   },
-  fontSizes: {
+  fontSize: {
     xs: '.75rem',
     sm: '.875rem',
     md: '1rem',
@@ -15,7 +16,7 @@ const defaultTheme = {
     '3xl': '1.75rem',
     '4xl': '2rem',
   },
-  fontWeights: {
+  fontWeight: {
     thin: 100,
     extralight: 200,
     light: 300,
@@ -26,7 +27,7 @@ const defaultTheme = {
     extrabold: 800,
     black: 900,
   },
-  lineHeights: {
+  lineHeight: {
     normal: 'normal',
     base: '1.5',
     xs: '1.125rem',
@@ -45,12 +46,14 @@ test('returns typography styles', () => {
     theme: { ...defaultTheme },
     fontFamily: 'base',
     fontSize: 'md',
+    letterSpacing: 'tight',
     fontWeight: 'bold',
     lineHeight: 'md',
   });
   expect(style).toEqual({
     fontFamily: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif',
     fontSize: '1rem',
+    letterSpacing: '-0.02em',
     fontWeight: 700,
     lineHeight: '1.375rem',
   });

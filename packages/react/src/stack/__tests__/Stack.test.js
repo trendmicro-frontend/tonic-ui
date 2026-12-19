@@ -60,7 +60,7 @@ describe('Stack', () => {
     ), renderOptions);
 
     const stack = screen.getByTestId('stack');
-    expect(stack).toHaveStyle('row-gap: var(--tonic-sizes-2x)');
+    expect(stack).toHaveStyle('row-gap: var(--tonic-size-2x)');
   });
 
   it('should not wrap each child by default when shouldWrapChildren is false', () => {

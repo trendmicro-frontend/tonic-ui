@@ -103,7 +103,7 @@ design values:
 
 ```bash
 node plugins/tonic-ui-tokens/skills/tonic-ui-tokens/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'
-node plugins/tonic-ui-tokens/skills/tonic-ui-tokens/scripts/lookup-tokens.mjs --theme-token 'colors.text.primary'
+node plugins/tonic-ui-tokens/skills/tonic-ui-tokens/scripts/lookup-tokens.mjs --theme-token 'color.text.primary'
 ```
 
 Report endpoints, sources, modes and evidence reviewed, stale/unreviewed records, and

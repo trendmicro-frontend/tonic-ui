@@ -27,8 +27,8 @@ const IconView = ({ component: IconComponent, name, ...rest }) => {
   const portal = usePortalManager();
   const isDeprecated = IconComponent._isDeprecated;
   const deprecatedTextColor = {
-    dark: 'yellow:50',
-    light: 'yellow:50',
+    dark: '#faba2a',
+    light: '#faba2a',
   }[colorMode];
   const bitmapGridSize = 16;
   const handleClick = (e) => {
@@ -133,7 +133,7 @@ const IconView = ({ component: IconComponent, name, ...rest }) => {
           borderRadius="sm"
           color="text.secondary"
           _hover={{
-            borderColor: 'blue:60',
+            borderColor: '#1e5ede',
             color: 'text.primary',
           }}
           onClick={handleClick}

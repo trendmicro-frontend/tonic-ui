@@ -6,7 +6,7 @@ const createBorders = () => ({
   5: { borderStyle: 'solid', borderWidth: '5q' },
 });
 
-export const borders = {
+export const border = {
   rem: createBorders(),
   px: createBorders(),
 };

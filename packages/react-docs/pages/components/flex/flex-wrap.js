@@ -2,7 +2,7 @@ import { Box, Button, Flex, Stack } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const FlexItem = (props) => (
-  <Box bg="teal:50" borderStyle="solid" borderWidth="1q" borderColor="teal:60" p="3x" mr="4x" mb="4x" {...props} />
+  <Box bg="#00a584" borderStyle="solid" borderWidth="1q" borderColor="#00866c" p="3x" mr="4x" mb="4x" {...props} />
 );
 
 const App = () => {
@@ -18,7 +18,7 @@ const App = () => {
       <pre>
         {`<Flex wrap="${value}">`}
       </pre>
-      <Flex wrap={value} width={480} bg="gray:10" p="4x" pb={0} pr={0}>
+      <Flex wrap={value} width={480} bg="#f2f2f2" p="4x" pb={0} pr={0}>
         <FlexItem flex="auto" minWidth={120}>One</FlexItem>
         <FlexItem flex="auto" minWidth={120}>Two</FlexItem>
         <FlexItem flex="auto" minWidth={120}>Three</FlexItem>

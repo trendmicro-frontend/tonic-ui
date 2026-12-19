@@ -8,21 +8,21 @@ const defaultBreakpoints = createBreakpoints({
 
 const theme = {
   breakpoints: defaultBreakpoints,
-  colors: {
+  color: {
     primary: 'rebeccapurple',
     secondary: 'papayawhip',
   },
-  fontSizes: [0, 4, 8, 16],
+  fontSize: [0, 4, 8, 16],
 };
 
 const parser = system({
   color: {
     property: 'color',
-    scale: 'colors',
+    scale: 'color',
   },
   fontSize: {
     property: 'fontSize',
-    scale: 'fontSizes',
+    scale: 'fontSize',
   },
 });
 

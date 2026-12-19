@@ -26,8 +26,8 @@ const RadioControlBox = forwardRef((inProps, ref) => {
     md: '4x',
     sm: '3x',
   }[size];
-  const iconWidth = `calc(${theme?.sizes?.[width]} * .375)`;
-  const iconHeight = `calc(${theme?.sizes?.[height]} * .375)`;
+  const iconWidth = `calc(${theme?.size?.[width]} * .375)`;
+  const iconHeight = `calc(${theme?.size?.[height]} * .375)`;
   const inputType = 'radio';
   const getRadioControlBoxSelector = (pseudos) => {
     return `input[type="${inputType}"]` + ensureString(pseudos) + ' + &';

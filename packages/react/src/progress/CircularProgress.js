@@ -21,7 +21,7 @@ const CircularProgressIndicator = (props) => <Box as="circle" {...props} />;
 
 /**
  * @typedef {Object} CircularProgressProps
- * @property {string} [color='blue:60'] - The color of the circular progress. It supports both default and custom theme colors.
+ * @property {string} [color='_foreground.primary.active'] - The color of the circular progress. It supports both default and custom theme colors.
  * @property {number} [min=0] - The minimum value of the progress indicator.
  * @property {number} [max=100] - The maximum value of the progress indicator.
  * @property {number} [size=48] - The diameter of the circular progress, in pixels.

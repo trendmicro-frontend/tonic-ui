@@ -24,19 +24,19 @@ test('the default export must have all properties defined in the theme object', 
   expect(defaultQueries.gte('sm')).toBe('@container (width >= 40rem)');
   expect(containerQueries.gte('sm')).toBe(defaultQueries.gte('sm'));
 
-  expect(defaultExport).toHaveProperty('borders');
+  expect(defaultExport).toHaveProperty('border');
   expect(defaultExport).toHaveProperty('breakpoints');
-  expect(defaultExport).toHaveProperty('colors');
-  expect(defaultExport).toHaveProperty('fonts');
-  expect(defaultExport).toHaveProperty('fontSizes');
-  expect(defaultExport).toHaveProperty('fontWeights');
-  expect(defaultExport).toHaveProperty('lineHeights');
-  expect(defaultExport).toHaveProperty('outlines');
-  expect(defaultExport).toHaveProperty('radii');
-  expect(defaultExport).toHaveProperty('shadows');
-  expect(defaultExport).toHaveProperty('sizes');
+  expect(defaultExport).toHaveProperty('color');
+  expect(defaultExport).toHaveProperty('fontFamily');
+  expect(defaultExport).toHaveProperty('fontSize');
+  expect(defaultExport).toHaveProperty('fontWeight');
+  expect(defaultExport).toHaveProperty('lineHeight');
+  expect(defaultExport).toHaveProperty('outline');
+  expect(defaultExport).toHaveProperty('radius');
+  expect(defaultExport).toHaveProperty('shadow');
+  expect(defaultExport).toHaveProperty('size');
   expect(defaultExport).toHaveProperty('space');
-  expect(defaultExport).toHaveProperty('zIndices');
+  expect(defaultExport).toHaveProperty('zIndex');
 });
 
 test('the standalone preset locks both query snapshots', () => {
@@ -49,4 +49,16 @@ test('the standalone preset locks both query snapshots', () => {
   }
   expect(defaultExport.breakpoints.gte('md')).toBe('@media (width >= 48rem)');
   expect(defaultExport.containerQueries.gte('md')).toBe('@container (width >= 48rem)');
+});
+
+test.each(['px', 'rem'])('exposes read-only aliases on %s presets without duplicating scales', (unit) => {
+  const theme = createTheme(unit);
+  expect(theme.fontSizes).toBe(theme.fontSize);
+  expect(theme.colors).toBe(theme.color);
+  expect(theme.radii).toBe(theme.radius);
+  expect(theme.shadows).toBe(theme.shadow);
+  expect(Object.keys(theme)).not.toContain('colors');
+  expect(Reflect.set(theme, 'colors', {})).toBe(false);
+  expect(theme).not.toHaveProperty('letterSpacings');
+  expect(theme.color).not.toHaveProperty('red:70');
 });

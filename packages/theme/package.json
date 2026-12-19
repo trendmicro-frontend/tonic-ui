@@ -18,7 +18,8 @@
     "lint": "eslint --ext .js,.jsx,.mjs .",
     "pre-push": "bash -c 'echo -e \"=> \\e[1;33m$npm_package_name\\e[0m\"' && yarn run build && yarn run lint && yarn run test",
     "prepublishOnly": "yarn run build",
-    "test": "cross-env NODE_ENV=test jest --maxWorkers=2"
+    "test": "cross-env NODE_ENV=test jest --maxWorkers=2",
+    "test:build": "node --test __tests__/build.test.mjs"
   },
   "dependencies": {
     "@tonic-ui/utils": "workspace:^"

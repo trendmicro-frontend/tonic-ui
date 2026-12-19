@@ -12,19 +12,17 @@ const libraries = ['foundations', 'semantic'].map((name) => asset(`figma-variabl
 const matcher = createTokenMatcher({ inventory, relations, figmaVariables: libraries });
 const script = fileURLToPath(new URL('../lookup-tokens.mjs', import.meta.url));
 
-test('private focus token and legacy CSS variable retain source paths', () => {
+test('private focus token retains its path and removed tokens do not resolve', () => {
   const [focus] = matcher.matchThemeTokens('_component.keyboardFocused.outerFocusRing').results;
-  assert.equal(focus.path, 'colors._component.keyboardFocused.outerFocusRing');
+  assert.equal(focus.path, 'color._component.keyboardFocused.outerFocusRing');
   assert.equal(focus.visibility, 'private');
-  assert.equal(focus.cssVariable, '--tonic-colors-_component-keyboardFocused-outerFocusRing');
-  const [legacy] = matcher.matchThemeTokens('blue:60').results;
-  assert.equal(legacy.kind, 'legacy');
-  assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
+  assert.equal(focus.cssVariable, '--tonic-color-_component-keyboardFocused-outerFocusRing');
+  assert.deepEqual(matcher.matchThemeTokens('blue:60').results, []);
 });
 
 test('opaque gradients resolve to chart colors without implying design review', () => {
-  const [record] = matcher.matchThemeTokens('colors.riskLevel.high._gradient.opaque').results;
-  const [chart] = matcher.matchThemeTokens('colors.riskLevel.high.chart').results;
+  const [record] = matcher.matchThemeTokens('color.riskLevel.high._gradient.opaque').results;
+  const [chart] = matcher.matchThemeTokens('color.riskLevel.high.chart').results;
   assert.equal(record.resolutionStatus, 'verified');
   assert.deepEqual(record.values, chart.values);
   assert.equal(record.correspondence.status, 'unreviewed');
@@ -33,14 +31,14 @@ test('opaque gradients resolve to chart colors without implying design review', 
 });
 
 test('wildcard and exact paths retain composite border keys and units', () => {
-  const [style, width] = matcher.matchThemeTokens('borders.1.*').results;
-  assert.equal(style.path, 'borders.1.borderStyle');
+  const [style, width] = matcher.matchThemeTokens('border.1.*').results;
+  assert.equal(style.path, 'border.1.borderStyle');
   assert.equal(style.values.dark, 'solid');
-  assert.equal(width.path, 'borders.1.borderWidth');
+  assert.equal(width.path, 'border.1.borderWidth');
   assert.equal(width.values.dark, '1q');
   assert.equal(width.values.light, '1q');
   assert.deepEqual(matcher.matchThemeTokens('1.borderWidth').results, [width]);
-  assert.deepEqual(matcher.matchThemeTokens("borders.1.borderWidth").results, [width]);
+  assert.deepEqual(matcher.matchThemeTokens("border.1.borderWidth").results, [width]);
 });
 
 test('unknown tokens and variables return empty envelopes without fabricating values', () => {
@@ -63,7 +61,7 @@ test('selectors must be nonempty and the CLI accepts exactly one', () => {
     assert.throws(() => matcher.matchFigmaVariables(selector), /Selector must be a nonempty string/);
   }
   const execution = spawnSync(process.execPath, [
-    script, '--theme-token', 'colors.text.primary', '--figma-variable', '',
+    script, '--theme-token', 'color.text.primary', '--figma-variable', '',
   ], { encoding: 'utf8' });
   assert.notEqual(execution.status, 0);
   assert.equal(execution.stdout, '');

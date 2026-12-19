@@ -3,6 +3,34 @@ import { useTheme, Box, createTheme } from '@tonic-ui/react';
 
 const layoutTheme = createTheme({ breakpoints: { values: { mobile: 0, tablet: 640 } } });
 
+const providerTheme = createTheme({
+  breakpoints: { values: { narrow: 0, wide: 900 } },
+  colors: { brand: { 500: { main: { _dark: 0, _light: 'blue' } } } },
+  flags: { disabled: { main: false }, empty: { main: '' }, nullable: { main: null } },
+} as const);
+
+function UseProviderTheme() {
+  const current = useTheme<typeof providerTheme>();
+  current.breakpoints.only('wide');
+  // @ts-expect-error The provider replaces the default breakpoints.
+  current.containerQueries.only('md');
+  const ambient: 'blue' | 0 = current.colors.brand[500].main;
+  const dark: 0 = current.withColorMode('dark').get('colors.brand[500]', 'missing');
+  const light: 'blue' = useTheme<typeof providerTheme>({ colorMode: 'light' }).color.brand[500].main;
+  const disabled: false = current.get('flags.disabled', true);
+  const empty: '' = current.get('flags.empty', 'not empty');
+  const nullable: null = current.get('flags.nullable', 1);
+  const absent: undefined = current.get('flags.missing');
+  const fallback: number = current.get('flags.missing', 1);
+  const shade: string = current.get('colors.red[600]');
+  const weight: number = current.get('fontWeights.bold');
+  // @ts-expect-error Context mode can also select zero.
+  const wrong: string = current.get('color.brand.500');
+  // @ts-expect-error Provider aliases remain read-only.
+  current.colors = current.color;
+  return <Box color={light} />;
+}
+
 const $borderWidth = layoutTheme.token.size('1q').scale(1.5);
 layoutTheme.token.space('inset', 8).sub(layoutTheme.token.size('divider', '1px')).css();
 layoutTheme.token.color('label', 'currentColor').css();
@@ -20,7 +48,7 @@ const chainedFlag: boolean = standalone.withColorMode('light').useCSSVariables;
 layoutTheme.withColorMode('system');
 const padding: string | undefined = layoutTheme.token.space(undefined).sub($borderWidth).add(2).css();
 // @ts-expect-error Use token.size() for a dynamic size key.
-$borderWidth.sub(['sizes', '1q']);
+$borderWidth.sub(['size', '1q']);
 // @ts-expect-error The path argument is required.
 layoutTheme.token.size();
 const color: string | undefined = layoutTheme.token.color('text.primary').css();
@@ -62,8 +90,8 @@ function UseThemeColors() {
   return (
     <Box
       sx={{ [query]: { display: 'block' }, [directContainerQuery]: { display: 'none' }, [namedContainerQuery]: { display: 'flex' } }}
-      color={theme.colors.text.primary}
-      backgroundColor={theme.colors.background.primary}
+      color={theme.color.text.primary}
+      backgroundColor={theme.color.background.low}
     >
       Themed text
     </Box>
@@ -75,12 +103,12 @@ function UseThemeScales() {
   const theme = useTheme();
   return (
     <Box
-      fontSize={theme.fontSizes.md}
+      fontSize={theme.fontSize.md}
       padding={theme.space['4x']}
-      borderRadius={theme.radii.sm}
-      fontWeight={theme.fontWeights.semibold}
-      lineHeight={theme.lineHeights.normal}
-      fontFamily={theme.fonts.base}
+      borderRadius={theme.radius.sm}
+      fontWeight={theme.fontWeight.semibold}
+      lineHeight={theme.lineHeight.normal}
+      fontFamily={theme.fontFamily.base}
     >
       Scaled box
     </Box>
@@ -92,9 +120,25 @@ function UseThemeGet() {
   const theme = useTheme();
   return (
     <Box
-      color={theme.get('colors.red.600')}
+      color={theme.get('color.red.600')}
     >
       Via get()
     </Box>
   );
+}
+
+function DeprecatedThemeReads() {
+  const current = useTheme();
+  const oldFont: string = current.fontSizes.md;
+  const font: string = current.fontSize.md;
+  const weight: number = current.get('fontWeights.bold');
+  const shade: string = current.get('color.red.600');
+  const fallback: number = current.get('missing.key', 0);
+  // @ts-expect-error Numeric theme values are not CSS strings.
+  const modal: string = current.get('zIndex.modal');
+  // @ts-expect-error Deprecated aliases have no setter.
+  current.fontSizes = current.fontSize;
+  // @ts-expect-error Resolved aliases remain read-only in fixed modes.
+  current.withColorMode('dark').colors = current.color;
+  return <Box sx={{ fontSize: font, lineHeight: oldFont }} />;
 }

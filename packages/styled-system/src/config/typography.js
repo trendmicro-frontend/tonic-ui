@@ -4,25 +4,25 @@ const group = 'typography';
 const config = {
   fontFamily: {
     property: 'fontFamily',
-    scale: 'fonts',
+    scale: 'fontFamily',
   },
   fontSize: {
     property: 'fontSize',
-    scale: 'fontSizes',
+    scale: 'fontSize',
   },
   fontStyle: true,
   fontWeight: {
     property: 'fontWeight',
-    scale: 'fontWeights',
+    scale: 'fontWeight',
   },
   letterSpacing: {
     property: 'letterSpacing',
-    scale: 'letterSpacings',
+    scale: 'letterSpacing',
   },
   lineBreak: true,
   lineHeight: {
     property: 'lineHeight',
-    scale: 'lineHeights',
+    scale: 'lineHeight',
   },
   overflowWrap: true,
   textAlign: true,

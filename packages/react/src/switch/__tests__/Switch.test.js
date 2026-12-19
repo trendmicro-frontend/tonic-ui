@@ -117,7 +117,7 @@ describe('Switch', () => {
   it('should keep accent label color when readOnly (not disabled)', () => {
     const { container } = render(<Switch readOnly>Label</Switch>);
     const labelText = container.querySelector('label > div:last-child');
-    expect(labelText).toHaveStyleRule('color', 'var(--tonic-colors-text-accent)');
+    expect(labelText).toHaveStyleRule('color', 'var(--tonic-color-text-accent)');
   });
 
   it('should declare the checked icon opacity when readOnly', () => {

@@ -38,7 +38,7 @@ const App = () => (
             width: 'max-content',
 
             // The `z-index` of the side menu is "fixed"
-            zIndex: 'var(--tonic-zIndices-fixed)',
+            zIndex: 'var(--tonic-zIndex-fixed)',
           }}
         >
           <MenuItem pl="9x">
@@ -58,7 +58,7 @@ const App = () => (
                 width: 'max-content',
 
                 // The `z-index` of the side menu is "fixed"
-                zIndex: 'var(--tonic-zIndices-fixed)',
+                zIndex: 'var(--tonic-zIndex-fixed)',
               }}
             >
               <MenuItem>

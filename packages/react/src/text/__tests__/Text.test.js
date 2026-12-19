@@ -33,7 +33,7 @@ describe('TextLabel', () => {
     );
 
     ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'].forEach((size) => {
-      expect(screen.getByTestId(size)).toHaveStyle(`font-size: ${theme.fontSizes[size]}; line-height: ${theme.lineHeights[size]};`);
+      expect(screen.getByTestId(size)).toHaveStyle(`font-size: ${theme.fontSize[size]}; line-height: ${theme.lineHeight[size]};`);
     });
   });
 });

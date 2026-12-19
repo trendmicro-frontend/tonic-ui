@@ -9,7 +9,7 @@ import { MenuButton } from '@tonic-ui/react';
 <MenuButton disabled={false}>Enabled</MenuButton>;
 
 // StyleProps
-<MenuButton padding="4x" margin="2x" backgroundColor="blue:50">
+<MenuButton padding="4x" margin="2x" backgroundColor="blue.500">
   Styled
 </MenuButton>;
 

@@ -54,15 +54,15 @@ require('node:module').syncBuiltinESMExports();
       return envelope;
     };
     const tokenResults = lookup(['--theme-token', '_component.keyboardFocused.outerFocusRing']).results;
-    const fontSizeResults = lookup(['--theme-token', 'fontSizes.sm']).results;
+    const fontSizeResults = lookup(['--theme-token', 'fontSize.sm']).results;
     const variableResults = lookup(['--figma-variable', 'semantic:Color/text/primary']).results;
-    const accentResults = lookup(['--theme-token', 'colors.text.accent']).results;
+    const accentResults = lookup(['--theme-token', 'color.text.accent']).results;
     const token = tokenResults.length === 1 ? tokenResults[0] : undefined;
     const fontSize = fontSizeResults.length === 1 ? fontSizeResults[0] : undefined;
     const variable = variableResults.length === 1 ? variableResults[0] : undefined;
     const accent = accentResults.length === 1 ? accentResults[0] : undefined;
-    if (token?.path !== 'colors._component.keyboardFocused.outerFocusRing' || token.visibility !== 'private'
-      || fontSize?.path !== 'fontSizes.sm') {
+    if (token?.path !== 'color._component.keyboardFocused.outerFocusRing' || token.visibility !== 'private'
+      || fontSize?.path !== 'fontSize.sm') {
       throw new Error('Standalone token lookup did not return the expected private token and font size.');
     }
     if (variable?.source !== 'figma-variable'
@@ -72,20 +72,20 @@ require('node:module').syncBuiltinESMExports();
       || !Array.isArray(variable.themeTokens) || variable.themeTokens.length !== 0) {
       throw new Error('Standalone variable lookup did not return the unreviewed text primary capture.');
     }
-    if (accent?.path !== 'colors.text.accent'
+    if (accent?.path !== 'color.text.accent'
       || accent.correspondence?.status !== 'unreviewed'
       || !Array.isArray(accent.figmaVariables) || accent.figmaVariables.length !== 0) {
       throw new Error('Standalone token lookup did not return the unreviewed accent token.');
     }
-    const themeMatches = lookup(['--theme-token', 'colors.text.*']).results;
+    const themeMatches = lookup(['--theme-token', 'color.text.*']).results;
     const variableMatches = lookup(['--figma-variable', 'semantic:Color/text/*']).results;
     const assets = join(plugin, 'skills/tonic-ui-tokens/assets');
     const inventory = JSON.parse(readFileSync(join(assets, 'tokens.json'), 'utf8'));
     const semantic = JSON.parse(readFileSync(join(assets, 'figma-variables/semantic.json'), 'utf8'));
     const expectedThemePaths = inventory.tokens.filter((entry) => {
       const segments = parseThemePath(entry.path);
-      return (segments.length === 3 && segments[0] === 'colors' && segments[1] === 'text')
-        || (segments.length === 4 && segments[1] === 'colors' && segments[2] === 'text');
+      return (segments.length === 3 && segments[0] === 'color' && segments[1] === 'text')
+        || (segments.length === 4 && segments[1] === 'color' && segments[2] === 'text');
     }).map((entry) => entry.path).sort();
     const expectedVariablePaths = semantic.variables.filter((entry) => {
       const segments = entry.path.split('/');

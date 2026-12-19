@@ -8,8 +8,8 @@ export const minorWarning = {
     _light: '{yellow.550}'
   },
   _overlay: {
-    _dark: 'color-mix(in srgb, {colors.yellow.400} 16%, transparent)',
-    _light: 'color-mix(in srgb, {colors.yellow.200} 24%, transparent)'
+    _dark: 'color-mix(in srgb, {color.yellow.400} 16%, transparent)',
+    _light: 'color-mix(in srgb, {color.yellow.200} 24%, transparent)'
   },
   _onOverlay: {
     text: {

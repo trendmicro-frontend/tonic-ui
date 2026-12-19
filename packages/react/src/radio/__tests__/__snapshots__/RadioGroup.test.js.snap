@@ -47,47 +47,47 @@ exports[`RadioGroup should render correctly 1`] = `
   -ms-user-select: none;
   user-select: none;
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   border-radius: 50%;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  color: var(--tonic-colors-transparent);
-  background-color: var(--tonic-colors-transparent);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
+  border-color: var(--tonic-color-border-_primary-enabled);
+  color: var(--tonic-color-transparent);
+  background-color: var(--tonic-color-transparent);
 }
 
 input[type="radio"]:hover+.emotion-4 {
-  border-color: var(--tonic-colors-border-_primary-hovered);
-  background-color: var(--tonic-colors-_foreground-subtle-hovered);
+  border-color: var(--tonic-color-border-_primary-hovered);
+  background-color: var(--tonic-color-_foreground-subtle-hovered);
 }
 
 input[type="radio"]:focus-visible+.emotion-4 {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 input[type="radio"]:disabled+.emotion-4 {
-  border-color: var(--tonic-colors-border-_primary-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
 }
 
 input[type="radio"]:checked+.emotion-4 {
-  border-color: var(--tonic-colors-_foreground-primaryVariant-selected);
-  background-color: var(--tonic-colors-_foreground-primaryVariant-selected);
-  color: var(--tonic-colors-text-_fixed-dark-primary);
+  border-color: var(--tonic-color-_foreground-primaryVariant-selected);
+  background-color: var(--tonic-color-_foreground-primaryVariant-selected);
+  color: var(--tonic-color-text-_fixed-dark-primary);
 }
 
 input[type="radio"]:checked:hover:not(:disabled)+.emotion-4 {
-  border-color: var(--tonic-colors-_foreground-primaryVariant-selectedHovered);
-  background-color: var(--tonic-colors-_foreground-primaryVariant-selectedHovered);
-  color: var(--tonic-colors-text-_fixed-dark-primary);
+  border-color: var(--tonic-color-_foreground-primaryVariant-selectedHovered);
+  background-color: var(--tonic-color-_foreground-primaryVariant-selectedHovered);
+  color: var(--tonic-color-text-_fixed-dark-primary);
 }
 
 input[type="radio"]:checked:disabled+.emotion-4 {
-  border-color: var(--tonic-colors-transparent);
-  background-color: var(--tonic-colors-_foreground-primaryVariant-selectedDisabled);
-  color: var(--tonic-colors-text-disabled);
+  border-color: var(--tonic-color-transparent);
+  background-color: var(--tonic-color-_foreground-primaryVariant-selectedDisabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-6 {
@@ -107,7 +107,7 @@ input[type="radio"]:checked:disabled+.emotion-4 {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  color: var(--tonic-colors-text-primary);
+  color: var(--tonic-color-text-primary);
 }
 
 <div>

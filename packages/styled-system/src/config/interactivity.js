@@ -5,7 +5,7 @@ const config = {
   appearance: true,
   caretColor: {
     property: 'caretColor',
-    scale: 'colors',
+    scale: 'color',
   },
   cursor: true,
   pointerEvents: true,

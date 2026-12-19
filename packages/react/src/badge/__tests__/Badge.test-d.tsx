@@ -34,7 +34,7 @@ import { Badge, Icon } from '@tonic-ui/react';
 </Badge>;
 
 // StyleProps
-<Badge padding="1x" backgroundColor="red:50">Styled</Badge>;
+<Badge padding="1x" backgroundColor="red.500">Styled</Badge>;
 
 // Ref
 const badgeRef = createRef<HTMLDivElement>();

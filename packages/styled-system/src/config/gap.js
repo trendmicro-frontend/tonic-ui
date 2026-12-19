@@ -4,15 +4,15 @@ const group = 'gap';
 const config = {
   gap: {
     property: 'gap',
-    scale: 'sizes',
+    scale: 'size',
   },
   columnGap: {
     property: 'columnGap',
-    scale: 'sizes',
+    scale: 'size',
   },
   rowGap: {
     property: 'rowGap',
-    scale: 'sizes',
+    scale: 'size',
   },
 };
 

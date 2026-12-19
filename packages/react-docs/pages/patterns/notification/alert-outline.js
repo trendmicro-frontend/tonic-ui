@@ -40,7 +40,7 @@ const App = () => {
             icon={<Light2OIcon />}
             onClose={onClose}
             sx={{
-              borderImageSource: 'linear-gradient(90deg, var(--tonic-colors-purple-60) 0%, var(--tonic-colors-blue-50) 100%)',
+              borderImageSource: 'linear-gradient(90deg, var(--tonic-color-purple-60) 0%, var(--tonic-color-blue-50) 100%)',
               borderImageSlice: 1,
             }}
           >

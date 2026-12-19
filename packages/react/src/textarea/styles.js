@@ -99,7 +99,7 @@ const getUnstyledStyle = colorMode => {
 const useTextareaStyle = ({
   variant,
 }) => {
-  const { sizes } = useTheme();
+  const { size: sizes } = useTheme();
   const [colorMode] = useColorMode();
   const sizeStyle = (() => {
     const borderWidth = sizes['1q'];

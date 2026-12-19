@@ -8,7 +8,7 @@ export const promotion = {
     _light: '{purple.650}'
   },
   _overlay: {
-    _dark: 'color-mix(in srgb, {colors.purple.600} 24%, transparent)',
-    _light: 'color-mix(in srgb, {colors.purple.600} 12%, transparent)'
+    _dark: 'color-mix(in srgb, {color.purple.600} 24%, transparent)',
+    _light: 'color-mix(in srgb, {color.purple.600} 12%, transparent)'
   }
 };

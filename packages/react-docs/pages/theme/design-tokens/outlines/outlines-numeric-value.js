@@ -19,13 +19,13 @@ const App = () => {
   const theme = useTheme();
   const [colorMode] = useColorMode();
   const outlineColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
   const outlineKeys = [1, 2, 3, 4, 5];
   const [outlineKey, setOutlineKey] = useState(outlineKeys[0]);
-  const outlineValue = theme.get('outlines.' + outlineKey);
-  const outlineColorValue = theme.get('colors.' + outlineColor) || outlineColor;
+  const outlineValue = theme.get('outline.' + outlineKey);
+  const outlineColorValue = theme.get('color.' + outlineColor) || outlineColor;
 
   return (
     <>

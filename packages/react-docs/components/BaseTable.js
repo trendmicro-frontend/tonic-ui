@@ -98,12 +98,12 @@ const BaseTable = forwardRef((
   }[colorMode];
   const renderExpandedRow = ({ row }) => {
     const tableBorderColor = {
-      dark: 'gray:70',
-      light: 'gray:30',
+      dark: '#424242',
+      light: '#c9c9c9',
     }[colorMode];
     const dividerColor = {
-      dark: 'gray:60',
-      light: 'gray:30',
+      dark: '#5e5e5e',
+      light: '#c9c9c9',
     }[colorMode];
     const entries = Object.entries(row.original);
     const renderValue = (value) => {
@@ -169,9 +169,9 @@ const BaseTable = forwardRef((
 
     const gutterWidth = 12 + 12; // 12px padding on each side of the cell
     const tableHeaderCellFont = [
-      theme.fontWeights.semibold,
-      theme.fontSizes.sm,
-      theme.fonts.base,
+      theme.fontWeight.semibold,
+      theme.fontSize.sm,
+      theme.fontFamily.base,
     ].join(' '); // => '600 14px "Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif'
 
     // Fixed columns are columns with a fixed size (e.g. 100 or '10%')

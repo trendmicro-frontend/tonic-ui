@@ -54,10 +54,10 @@ describe('useTheme', () => {
     });
 
     const theme = result.current;
-    expect(theme.get('colors.background.high')).toBe('#161616');
-    expect(theme.get('colors.background.medium')).toBe('#121212');
-    expect(theme.get('colors.text.primary')).toBe('color-mix(in srgb, #ffffff 80%, transparent)');
-    expect(theme.get('colors.text.secondary')).toBe('color-mix(in srgb, #ffffff 64%, transparent)');
+    expect(theme.get('color.background.high')).toBe('#161616');
+    expect(theme.get('color.background.medium')).toBe('#121212');
+    expect(theme.get('color.text.primary')).toBe('color-mix(in srgb, #ffffff 80%, transparent)');
+    expect(theme.get('color.text.secondary')).toBe('color-mix(in srgb, #ffffff 64%, transparent)');
   });
 
   it('should resolve _light tokens when color mode is light', () => {
@@ -66,10 +66,10 @@ describe('useTheme', () => {
     });
 
     const theme = result.current;
-    expect(theme.get('colors.background.high')).toBe('#f8f8f8');
-    expect(theme.get('colors.background.medium')).toBe('#f5f5f5');
-    expect(theme.get('colors.text.primary')).toBe('color-mix(in srgb, #000000 80%, transparent)');
-    expect(theme.get('colors.text.secondary')).toBe('color-mix(in srgb, #000000 64%, transparent)');
+    expect(theme.get('color.background.high')).toBe('#f8f8f8');
+    expect(theme.get('color.background.medium')).toBe('#f5f5f5');
+    expect(theme.get('color.text.primary')).toBe('color-mix(in srgb, #000000 80%, transparent)');
+    expect(theme.get('color.text.secondary')).toBe('color-mix(in srgb, #000000 64%, transparent)');
   });
 
   it('should not modify tokens without _dark/_light properties', () => {
@@ -78,11 +78,11 @@ describe('useTheme', () => {
     });
 
     const theme = result.current;
-    expect(theme.get('colors.transparent')).toBe('transparent');
-    expect(theme.get('sizes.1x')).toBe('.25rem');
+    expect(theme.get('color.transparent')).toBe('transparent');
+    expect(theme.get('size.1x')).toBe('.25rem');
 
     // Primitive color objects with `main` should be preserved as-is on direct access
-    expect(theme.colors.red[600]).toMatchObject({
+    expect(theme.color.red[600]).toMatchObject({
       main: '#dd1128',
       lighten: { 80: '#e02439' },
       darken: { 80: '#cf1025' },
@@ -97,8 +97,8 @@ describe('useTheme', () => {
     );
 
     const theme = result.current;
-    expect(theme.get('colors.background.high')).toBe('#f8f8f8');
-    expect(theme.get('colors.text.primary')).toBe('color-mix(in srgb, #000000 80%, transparent)');
+    expect(theme.get('color.background.high')).toBe('#f8f8f8');
+    expect(theme.get('color.text.primary')).toBe('color-mix(in srgb, #000000 80%, transparent)');
   });
 
   it('should memoize the resolved theme when dependencies do not change', () => {
@@ -123,19 +123,19 @@ describe('useTheme', () => {
     );
 
     const firstResult = result.current;
-    expect(firstResult.get('colors.background.high')).toBe('#161616');
+    expect(firstResult.get('color.background.high')).toBe('#161616');
 
     rerender({ colorMode: 'light' });
     const secondResult = result.current;
 
-    expect(secondResult.get('colors.background.high')).toBe('#f8f8f8');
+    expect(secondResult.get('color.background.high')).toBe('#f8f8f8');
     expect(firstResult).not.toBe(secondResult);
   });
 
   it('should handle nested color mode tokens', () => {
     const { result } = renderHook(() => useTheme(), {
       wrapper: createWrapper('dark', {
-        colors: {
+        color: {
           nested: {
             level1: {
               level2: {
@@ -149,7 +149,7 @@ describe('useTheme', () => {
     });
 
     const theme = result.current;
-    expect(theme.get('colors.nested.level1.level2')).toBe('dark-value');
+    expect(theme.get('color.nested.level1.level2')).toBe('dark-value');
   });
 
   describe('theme.get()', () => {
@@ -159,8 +159,8 @@ describe('useTheme', () => {
       });
 
       const theme = result.current;
-      expect(theme.get('colors.transparent')).toBe('transparent');
-      expect(theme.get('sizes.1x')).toBe('.25rem');
+      expect(theme.get('color.transparent')).toBe('transparent');
+      expect(theme.get('size.1x')).toBe('.25rem');
     });
 
     it('should extract main from nested primitive color objects', () => {
@@ -169,10 +169,10 @@ describe('useTheme', () => {
       });
 
       const theme = result.current;
-      expect(theme.get('colors.red.600')).toBe('#dd1128');
-      expect(theme.get('colors.red.600.main')).toBe('#dd1128');
-      expect(theme.get('colors.blue.600')).toBe('#1362fc');
-      expect(theme.get('colors.blue.600.main')).toBe('#1362fc');
+      expect(theme.get('color.red.600')).toBe('#dd1128');
+      expect(theme.get('color.red.600.main')).toBe('#dd1128');
+      expect(theme.get('color.blue.600')).toBe('#1362fc');
+      expect(theme.get('color.blue.600.main')).toBe('#1362fc');
     });
 
     it('should resolve lighten/darken variant paths directly', () => {
@@ -181,9 +181,9 @@ describe('useTheme', () => {
       });
 
       const theme = result.current;
-      expect(theme.get('colors.red.600.lighten.80')).toBe('#e02439');
-      expect(theme.get('colors.red.600.darken.160')).toBe('#c20f22');
-      expect(theme.get('colors.blue.600.darken.80')).toBe('#115ced');
+      expect(theme.get('color.red.600.lighten.80')).toBe('#e02439');
+      expect(theme.get('color.red.600.darken.160')).toBe('#c20f22');
+      expect(theme.get('color.blue.600.darken.80')).toBe('#115ced');
     });
 
     it('should resolve _dark/_light tokens based on current color mode', () => {
@@ -192,7 +192,7 @@ describe('useTheme', () => {
       });
 
       const theme = result.current;
-      expect(theme.get('colors.text.primary')).toBe('color-mix(in srgb, #000000 80%, transparent)');
+      expect(theme.get('color.text.primary')).toBe('color-mix(in srgb, #000000 80%, transparent)');
     });
 
     it('should return defaultValue when path is not found', () => {
@@ -201,8 +201,8 @@ describe('useTheme', () => {
       });
 
       const theme = result.current;
-      expect(theme.get('colors.nonexistent')).toBeUndefined();
-      expect(theme.get('colors.nonexistent', '#fallback')).toBe('#fallback');
+      expect(theme.get('color.nonexistent')).toBeUndefined();
+      expect(theme.get('color.nonexistent', '#fallback')).toBe('#fallback');
     });
 
     it('should not be enumerable', () => {
@@ -264,7 +264,7 @@ describe('useTheme', () => {
     expect(Object.isFrozen(enabled.result.current)).toBe(true);
     expect({ ...enabled.result.current }.useCSSVariables).toBe(true);
     expect(enabled.result.current.cssVariablePrefix).toBe('tonic');
-    expect(enabled.result.current.get('colors.background.high')).toBe('#f8f8f8');
+    expect(enabled.result.current.get('color.background.high')).toBe('#f8f8f8');
     expect(Object.isExtensible(theme.toColorMode('light'))).toBe(true);
     expect({ ...disabled.result.current }.useCSSVariables).toBe(false);
     expect(Object.keys(disabled.result.current)).toContain('useCSSVariables');
@@ -276,7 +276,7 @@ describe('useTheme', () => {
       const theme = createTheme();
       const Probe = () => {
         const resolved = useTheme({ colorMode });
-        return <div data-testid="theme" data-enabled={String(resolved.useCSSVariables)} data-color={resolved.get('colors.background.high')} />;
+        return <div data-testid="theme" data-enabled={String(resolved.useCSSVariables)} data-color={resolved.get('color.background.high')} />;
       };
       const { getByTestId, rerender } = render(
         <TonicProvider theme={theme} useCSSVariables={false}><Probe /></TonicProvider>
@@ -331,14 +331,14 @@ describe('useTheme', () => {
 
       const theme = result.current;
       expect(theme.cssVariables).toBeDefined();
-      expect(theme.get('colors.background.high')).toBe('#f8f8f8');
+      expect(theme.get('color.background.high')).toBe('#f8f8f8');
     });
   });
 
   it('should handle fallback when only one color mode variant is provided', () => {
     const { result } = renderHook(() => useTheme(), {
       wrapper: createWrapper('dark', {
-        colors: {
+        color: {
           onlyDark: { _dark: 'dark-only-value' },
           onlyLight: { _light: 'light-only-value' },
         },
@@ -346,7 +346,7 @@ describe('useTheme', () => {
     });
 
     const theme = result.current;
-    expect(theme.get('colors.onlyDark')).toBe('dark-only-value');
-    expect(theme.get('colors.onlyLight')).toBe('light-only-value');
+    expect(theme.get('color.onlyDark')).toBe('dark-only-value');
+    expect(theme.get('color.onlyLight')).toBe('light-only-value');
   });
 });

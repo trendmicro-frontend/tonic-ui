@@ -1,33 +1,33 @@
 import { Box, Flex } from '@tonic-ui/react';
 
 const FlexItem = (props) => (
-  <Box bg="teal:50" borderStyle="solid" borderWidth="1q" borderColor="teal:60" p="3x" mr="4x" mb="4x" {...props} />
+  <Box bg="#00a584" borderStyle="solid" borderWidth="1q" borderColor="#00866c" p="3x" mr="4x" mb="4x" {...props} />
 );
 
 const App = () => {
   return (
     <>
-      <Flex bg="gray:10" p="4x" pb={0} pr={0} mb="4x">
+      <Flex bg="#f2f2f2" p="4x" pb={0} pr={0} mb="4x">
         <FlexItem flex="auto">auto</FlexItem>
         <FlexItem flex="auto">auto</FlexItem>
         <FlexItem flex="auto">auto</FlexItem>
       </Flex>
-      <Flex bg="gray:10" p="4x" pb={0} pr={0} mb="4x">
+      <Flex bg="#f2f2f2" p="4x" pb={0} pr={0} mb="4x">
         <FlexItem flex="auto">auto</FlexItem>
         <FlexItem flex="initial">initial</FlexItem>
         <FlexItem flex="initial">initial</FlexItem>
       </Flex>
-      <Flex bg="gray:10" p="4x" pb={0} pr={0} mb="4x">
+      <Flex bg="#f2f2f2" p="4x" pb={0} pr={0} mb="4x">
         <FlexItem flex="auto">auto</FlexItem>
         <FlexItem flex="auto">auto</FlexItem>
         <FlexItem flex="none">none</FlexItem>
       </Flex>
-      <Flex bg="gray:10" p="4x" pb={0} pr={0} mb="4x">
+      <Flex bg="#f2f2f2" p="4x" pb={0} pr={0} mb="4x">
         <FlexItem flex="initial">initial</FlexItem>
         <FlexItem flex="none">none</FlexItem>
         <FlexItem flex="none">none</FlexItem>
       </Flex>
-      <Flex bg="gray:10" p="4x" pb={0} pr={0}>
+      <Flex bg="#f2f2f2" p="4x" pb={0} pr={0}>
         <FlexItem flex={4}>4</FlexItem>
         <FlexItem flex={2}>2</FlexItem>
         <FlexItem flex={1}>1</FlexItem>

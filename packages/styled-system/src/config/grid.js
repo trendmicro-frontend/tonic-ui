@@ -21,17 +21,17 @@ const config = {
   gridGap: {
     group: 'gap',
     property: 'gridGap',
-    scale: 'sizes',
+    scale: 'size',
   },
   gridColumnGap: {
     group: 'gap',
     property: 'gridColumnGap',
-    scale: 'sizes',
+    scale: 'size',
   },
   gridRowGap: {
     group: 'gap',
     property: 'gridRowGap',
-    scale: 'sizes',
+    scale: 'size',
   },
 };
 

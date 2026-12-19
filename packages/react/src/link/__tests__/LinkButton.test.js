@@ -128,11 +128,11 @@ describe('LinkButton', () => {
     expect(button).toHaveStyleRule('text-decoration', 'underline');
 
     // :hover
-    expect(button).toHaveStyleRule('color', 'var(--tonic-colors-_link-hovered)', { target: ':hover' });
+    expect(button).toHaveStyleRule('color', 'var(--tonic-color-_link-hovered)', { target: ':hover' });
     expect(button).toHaveStyleRule('text-decoration', 'underline', { target: ':hover' });
 
     // :active
-    expect(button).toHaveStyleRule('color', 'var(--tonic-colors-_link-active)', { target: ':active' });
+    expect(button).toHaveStyleRule('color', 'var(--tonic-color-_link-active)', { target: ':active' });
     expect(button).toHaveStyleRule('text-decoration', 'underline', { target: ':active' });
   });
 
