@@ -16,24 +16,24 @@ const useInputTagStyle = ({
     light: 'white',
   }[colorMode];
   const borderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
   const hoverBorderColor = {
-    dark: 'blue:50',
-    light: 'blue:50',
+    dark: '#578aef',
+    light: '#578aef',
   }[colorMode];
   const invalidBorderColor = {
-    dark: 'red:50',
-    light: 'red:60',
+    dark: '#f24c4f',
+    light: '#e52630',
   }[colorMode];
   const focusBorderColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
+    dark: '#1e5ede',
+    light: '#1e5ede',
   }[colorMode];
   const disabledBorderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
   const disabledOpacity = {
     dark: 0.28,
@@ -68,12 +68,12 @@ const useInputTagStyle = ({
 const App = () => {
   const [colorMode] = useColorMode();
   const placeholderColor = {
-    dark: 'white:tertiary',
-    light: 'black:tertiary',
+    dark: 'rgba(255, 255, 255, .47)',
+    light: 'rgba(0, 0, 0, .54)',
   }[colorMode];
   const invalidColor = {
-    dark: 'red:50',
-    light: 'red:60',
+    dark: '#f24c4f',
+    light: '#e52630',
   }[colorMode];
   const tagInputRef = useRef();
   const [tags, setTags] = useState([]);

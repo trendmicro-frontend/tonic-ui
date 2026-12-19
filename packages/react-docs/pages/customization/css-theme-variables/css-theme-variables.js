@@ -6,12 +6,12 @@ const App = () => {
   const theme = useTheme();
   const [colorMode] = useColorMode();
   const borderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
   const tokenColor = {
-    dark: 'red:50',
-    light: 'red:60',
+    dark: '#f24c4f',
+    light: '#e52630',
   }[colorMode];
 
   return (

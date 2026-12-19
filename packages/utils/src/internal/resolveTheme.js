@@ -1,13 +1,14 @@
 import { isPlainObject } from '../assertion';
 import { get } from '../shared';
 import parsePath from './parsePath';
+import { attachDeprecatedThemeKeys, deprecatedThemeKeys, normalizeThemeKeys } from './themeKeys';
 
 /**
  * Resolve token references in any value.
  *
  * Handles single references (`{red.600}`), cross-domain references
- * (`{colors.red.600}`), inline references in strings
- * (`color-mix(in srgb, {colors.red.600} 24%, transparent)`), and
+ * (`{color.red.600}`), inline references in strings
+ * (`color-mix(in srgb, {color.red.600} 24%, transparent)`), and
  * `_dark`/`_light` mode pairs — preserving the pair structure while
  * resolving the references inside.
  *
@@ -18,7 +19,7 @@ import parsePath from './parsePath';
  *
  * @param {any} value - Value that may contain token references like {red.600}
  * @param {Object} allTokens - Complete token object for reference resolution
- * @param {string} [currentDomain=''] - Current domain being processed (e.g., 'colors', 'spacing')
+ * @param {string} [currentDomain=''] - Current domain being processed (e.g., 'color', 'space')
  * @param {WeakMap<object, string>} [mainReferences] - Direct main targets keyed by resolved parent.
  * @returns {any} - Value with resolved references
  */
@@ -29,13 +30,8 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
 
   // Recursive resolution function
   const resolveValue = (value, visited = new Set(), mainOwner) => {
-    if (typeof value === 'string' && value.startsWith('{') && value.endsWith('}')) {
+    if (typeof value === 'string' && /^\{[^{}]+\}$/.test(value)) {
       const tokenPath = value.slice(1, -1);
-
-      // Handle empty token references
-      if (tokenPath === '') {
-        return value;
-      }
 
       if (visited.has(tokenPath)) {
         return value;
@@ -47,25 +43,19 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
       let resolvedValue = domainTheme ? get(domainTheme, tokenPath) : undefined;
       const local = resolvedValue !== undefined;
 
-      // If not found and we have a domain theme, try global scope for cross-domain references
-      if (resolvedValue === undefined && domainTheme) {
-        resolvedValue = get(globalTheme, tokenPath);
-      }
-
-      // If still not found and no domain theme, use global scope
-      if (resolvedValue === undefined && !domainTheme) {
-        resolvedValue = get(globalTheme, tokenPath);
-      }
-
-      // Final fallback: try to resolve with currentDomain prefix for cross-domain references
-      if (resolvedValue === undefined && currentDomain) {
-        const domainPrefixedPath = `${currentDomain}.${tokenPath}`;
-        resolvedValue = get(globalTheme, domainPrefixedPath);
-      }
-
-      // If still not found and no domain theme, use global scope
-      if (resolvedValue === undefined && !domainTheme) {
-        resolvedValue = get(globalTheme, tokenPath);
+      // Only a global reference names a scale. Preserve local and literal keys.
+      let path = tokenPath;
+      if (!local && !Object.prototype.hasOwnProperty.call(globalTheme, tokenPath)) {
+        const parts = parsePath(tokenPath);
+        if (Object.prototype.hasOwnProperty.call(deprecatedThemeKeys, parts[0])) {
+          parts[0] = deprecatedThemeKeys[parts[0]];
+        }
+        resolvedValue = get(globalTheme, parts);
+        if (mainOwner && mainReferences) {
+          path = parts.join('.');
+        }
+      } else if (!local) {
+        resolvedValue = globalTheme[tokenPath];
       }
 
       if (resolvedValue !== undefined) {
@@ -80,10 +70,9 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
 
         if (mainOwner && mainReferences && finalValue !== undefined && finalValue !== value) {
           // Match get(): a literal key takes precedence over bracket notation.
-          const source = local ? domainTheme : globalTheme;
-          const path = tokenPath.includes('[') && !Object.prototype.hasOwnProperty.call(source, tokenPath)
-            ? parsePath(tokenPath).join('.')
-            : tokenPath;
+          if (local && tokenPath.includes('[') && !Object.prototype.hasOwnProperty.call(domainTheme, tokenPath)) {
+            path = parsePath(tokenPath).join('.');
+          }
           mainReferences.set(mainOwner, local ? `${currentDomain}.${path}` : path);
         }
 
@@ -98,22 +87,9 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
       return value;
     }
 
-    // Handle strings with multiple token references (like color-mix syntax)
+    // Replace only the matched occurrence, leaving double braces such as {{foo}} intact.
     if (typeof value === 'string' && value.includes('{')) {
-      let result = value;
-      const tokenPattern = /\{[^{}]+\}/g;
-      const matches = value.match(tokenPattern);
-
-      if (matches) {
-        for (const match of matches) {
-          const resolvedToken = resolveValue(match, visited);
-          if (resolvedToken !== match) {
-            result = result.replace(match, resolvedToken);
-          }
-        }
-      }
-
-      return result;
+      return value.replace(/(?<!\{)\{[^{}]+\}(?!\})/g, match => resolveValue(match, visited));
     }
 
     if (isPlainObject(value)) {
@@ -185,13 +161,13 @@ function applyColorMode(theme, colorMode) {
      * Retrieves a value from the theme by path, automatically extracting `main`
      * from nested primitive color objects (e.g. `red.600` → `{ main: '#dd1128', ... }` → `'#dd1128'`).
      *
-     * @param {string} path - Dot-separated path to the theme value (e.g. 'colors.red.600', 'sizes.4x').
+     * @param {string} path - Dot-separated path to the theme value (e.g. 'color.red.600', 'size.4x').
      * @param {any} [defaultValue] - Fallback value if the path is not found.
      * @returns {any} The resolved theme value.
      */
     value: (path, defaultValue) => {
       let value = get(colorModeTheme, path, defaultValue);
-      if (isPlainObject(value) && value.main) {
+      if (isPlainObject(value) && value.main !== undefined) {
         value = value.main;
       }
       return value;
@@ -199,7 +175,7 @@ function applyColorMode(theme, colorMode) {
     enumerable: false,
   });
 
-  return colorModeTheme;
+  return attachDeprecatedThemeKeys(colorModeTheme);
 }
 
 /**
@@ -221,6 +197,7 @@ function applyColorMode(theme, colorMode) {
  * @returns {ResolvedTheme} - A new theme object with all token references resolved.
  */
 export function resolveTheme(theme, mainReferences) {
+  theme = normalizeThemeKeys(theme);
   const resolved = {};
   for (const domain of Object.keys(theme)) {
     resolved[domain] = resolveTokenReferences(theme[domain], theme, domain, mainReferences);
@@ -247,5 +224,5 @@ export function resolveTheme(theme, mainReferences) {
     enumerable: true, // Must be enumerable to remain accessible in `useTheme()` after theme propagation.
   });
 
-  return resolved;
+  return attachDeprecatedThemeKeys(resolved);
 }

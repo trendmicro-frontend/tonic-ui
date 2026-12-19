@@ -30,15 +30,15 @@ exports[`Toast should render correctly 1`] = `
   padding-right: var(--tonic-space-4x);
   padding-top: var(--tonic-space-4x);
   padding-bottom: var(--tonic-space-4x);
-  background-color: var(--tonic-colors-background-highest);
-  color: var(--tonic-colors-text-primary);
-  border-left-color: var(--tonic-colors-success-icon);
+  background-color: var(--tonic-color-background-highest);
+  color: var(--tonic-color-text-primary);
+  border-left-color: var(--tonic-color-success-icon);
   border-left-style: solid;
-  border-left-width: var(--tonic-sizes-1x);
+  border-left-width: var(--tonic-size-1x);
 }
 
 .emotion-8 {
-  color: var(--tonic-colors-success-icon);
+  color: var(--tonic-color-success-icon);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
@@ -55,8 +55,8 @@ exports[`Toast should render correctly 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -88,25 +88,25 @@ exports[`Toast should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  color: var(--tonic-colors-text-tertiary);
-  width: var(--tonic-sizes-8x);
-  height: var(--tonic-sizes-8x);
-  background-color: var(--tonic-colors-transparent);
+  color: var(--tonic-color-text-tertiary);
+  width: var(--tonic-size-8x);
+  height: var(--tonic-size-8x);
+  background-color: var(--tonic-color-transparent);
   position: absolute;
   top: var(--tonic-space-10q);
   right: var(--tonic-space-2x);
 }
 
 .emotion-14:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-14:hover,
 .emotion-14[data-hover] {
-  color: var(--tonic-colors-text-primary);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-14:disabled,
@@ -116,7 +116,7 @@ exports[`Toast should render correctly 1`] = `
 .emotion-14[aria-disabled=true]:focus,
 .emotion-14[aria-disabled=true]:hover,
 .emotion-14[data-disabled] {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
 }
 
 <div>

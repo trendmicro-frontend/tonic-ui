@@ -7,14 +7,14 @@ import React, { useEffect, useRef } from 'react';
 
 describe('Checkbox', () => {
   it.each([true, false])('scales the control border with CSS variables enabled: %s', (useCSSVariables) => {
-    const theme = createTheme({ sizes: { '1q': '2px' } });
+    const theme = createTheme({ size: { '1q': '2px' } });
     const { container } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
         <Checkbox>Option</Checkbox>
       </TonicProvider>
     );
     const control = container.querySelector('input[type="checkbox"] + [role="checkbox"]');
-    const size = useCSSVariables ? 'var(--tonic-sizes-1q)' : '2px';
+    const size = useCSSVariables ? 'var(--tonic-size-1q)' : '2px';
     expect(control).toHaveStyleRule('border-style', 'solid');
     expect(control).toHaveStyleRule('border-width', `calc(${size} * 1.5)`);
   });

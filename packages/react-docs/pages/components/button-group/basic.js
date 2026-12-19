@@ -8,8 +8,8 @@ import {
 const App = () => {
   const [colorMode] = useColorMode();
   const dividerColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
+    dark: '#424242',
+    light: '#c9c9c9',
   }[colorMode];
 
   return (

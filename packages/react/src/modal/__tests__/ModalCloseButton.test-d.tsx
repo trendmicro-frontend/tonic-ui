@@ -11,7 +11,7 @@ import { ModalCloseButton } from '@tonic-ui/react';
 // StyleProps
 <ModalCloseButton padding="2x" />;
 <ModalCloseButton margin="1x" />;
-<ModalCloseButton color="gray:60" />;
+<ModalCloseButton color="gray.600" />;
 
 // Ref
 const closeButtonRef = createRef<HTMLButtonElement>();

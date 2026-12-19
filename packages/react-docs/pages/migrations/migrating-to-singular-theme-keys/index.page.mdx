@@ -1,0 +1,137 @@
+# Migrating to singular theme keys
+
+**Breaking CSS change:** Update your CSS custom properties and the packages that emit them in the same deployment. Tonic UI emits only the new names. Old declarations no longer override the theme. Reads of old names can silently use a fallback or invalidate a declaration.
+
+The v3 theme also drops 95 inherited v2 defaults. A JavaScript alias cannot restore a removed token. See [Removed defaults](#removed-defaults) before you rename variables.
+
+## Rename CSS variables and theme keys
+
+Change only the scale name. Keep the component prop, token key, custom prefix, root selector and color mode selectors. These examples use the default prefix.
+
+| Old key | New key | Old CSS property | New CSS property |
+| :-- | :-- | :-- | :-- |
+| `colors` | `color` | `--tonic-colors-text-primary-dark` | `--tonic-color-text-primary-dark` |
+| `fonts` | `fontFamily` | `--tonic-fonts-base` | `--tonic-fontFamily-base` |
+| `fontSizes` | `fontSize` | `--tonic-fontSizes-md` | `--tonic-fontSize-md` |
+| `fontWeights` | `fontWeight` | `--tonic-fontWeights-bold` | `--tonic-fontWeight-bold` |
+| `lineHeights` | `lineHeight` | `--tonic-lineHeights-md` | `--tonic-lineHeight-md` |
+| `sizes` | `size` | `--tonic-sizes-1q` | `--tonic-size-1q` |
+| `borders` | `border` | `--tonic-borders-1-borderWidth` | `--tonic-border-1-borderWidth` |
+| `outlines` | `outline` | `--tonic-outlines-1-outlineWidth` | `--tonic-outline-1-outlineWidth` |
+| `shadows` | `shadow` | `--tonic-shadows-low-down` | `--tonic-shadow-low-down` |
+| `radii` | `radius` | `--tonic-radii-md` | `--tonic-radius-md` |
+| `zIndices` | `zIndex` | `--tonic-zIndices-modal` | `--tonic-zIndex-modal` |
+
+Keep `space` unchanged, including `--tonic-space-1x`. Keep `breakpoints` and `containerQueries`. Border and outline presets contain style and width keys. A width such as `1q` comes from `size`, not a separate `borderWidths` scale. The `width`, `borderRadius` and `boxShadow` props keep their names. If you supply a custom `letterSpacings` scale, rename it to `letterSpacing`. The default theme does not emit custom properties for this scale.
+
+Preserve camelCase and hierarchy hyphens. Colons and spaces in keys become underscores. For example, a custom `brand:accent` color produces `--tonic-color-brand_accent`. Keep the `-main`, `-dark` and `-light` suffixes. The unsuffixed `--tonic-color-text-primary` variable selects the active mode. If your prefix is `app`, change `--app-fontSizes-md` to `--app-fontSize-md`. Keep your configured `rootSelector` and `[data-color-scheme]` selectors.
+
+```css
+/* Before */
+.card {
+  --tonic-zIndices-modal: 1600;
+  z-index: var(--tonic-zIndices-modal, 1500);
+  color: var(--tonic-colors-text-primary, var(--tonic-colors-gray-100));
+}
+
+/* After */
+.card {
+  --tonic-zIndex-modal: 1600;
+  z-index: var(--tonic-zIndex-modal, 1500);
+  color: var(--tonic-color-text-primary, var(--tonic-color-gray-100));
+}
+```
+
+Update CSS-in-JS strings, inline styles, DOM reads and writes too.
+
+```js
+// Before
+const oldStyle = { fontSize: 'var(--tonic-fontSizes-md, 1rem)' };
+const oldSize = getComputedStyle(element).getPropertyValue('--tonic-fontSizes-md');
+element.style.setProperty('--tonic-fontSizes-md', '18px');
+
+// After
+const style = { fontSize: 'var(--tonic-fontSize-md, 1rem)' };
+const size = getComputedStyle(element).getPropertyValue('--tonic-fontSize-md');
+element.style.setProperty('--tonic-fontSize-md', '18px');
+```
+
+## Update JavaScript and TypeScript
+
+Use the React factory for overrides. The factory in `@tonic-ui/theme` takes a unit (`px` or `rem`), not an options object.
+
+```js
+import { createTheme } from '@tonic-ui/react';
+
+// Before
+const oldTheme = createTheme({
+  fontSizes: { card: '1rem' },
+  colors: {
+    panel: '{colors.gray.100}',
+    tint: 'color-mix(in srgb, {colors.gray.100} 20%, transparent)',
+  },
+});
+const oldCard = oldTheme.fontSizes.card;
+const oldPrimary = oldTheme.toColorMode('dark').get('colors.text.primary');
+
+// After
+const theme = createTheme({
+  fontSize: { card: '1rem' },
+  color: {
+    panel: '{color.gray.100}',
+    tint: 'color-mix(in srgb, {color.gray.100} 20%, transparent)',
+  },
+});
+const card = theme.fontSize.card;
+const primary = theme.toColorMode('dark').get('color.text.primary');
+```
+
+In components, use `theme.get('color.text.primary')` with the resolved theme from `useTheme()`. Keep same-scale references such as `{low.down}`. The resolver checks the current scale before it translates the first segment of a global reference. Do not rename unrelated keys inside an extension.
+
+- The old names still work for override objects, direct reads, destructuring, and resolved `get()` paths. Each old key can trigger one development warning. Use the new names for new code.
+- Within one override, singular values win conflicts and both maps contribute distinct entries. Across overrides, the last value wins, even if it uses the old spelling. Rename any unrelated custom top-level keys that now collide with a scale such as `color` or `size`.
+- Each old name is a read-only, non-enumerable getter for the same scale. Do not reassign an old scale. Spread, `Object.assign` and JSON do not copy the getters. Read the singular keys from copies. Build a new theme from the original options instead of changing the returned object.
+- The named `createTheme` export and the default package theme are unchanged. Object getters cannot rename imports. If you import internal primitive or semantic modules directly, switch to the singular named exports or use the package root.
+
+## Removed defaults
+
+The v3 theme contains its own primitives and semantic tokens only. The following 92 flat color keys and three other defaults have no automatic fallback in either unit. For example, `--tonic-colors-red_70` is gone. Changing it to `--tonic-color-red_70` does not restore the color. A flat key such as `red:70` is not a nested shade such as `red.700`.
+
+For each row, append the column number to the prefix to get the removed path. For example, the first entry is `colors.red:10`. Values are the former CSS colors.
+
+| Prefix | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| `colors.red:` | `#fee1e2` | `#fcc3c4` | `#fd999a` | `#f46f71` | `#f24c4f` | `#e52630` | `#d71920` | `#b80003` | `#9d0003` | `#6e0002` |
+| `colors.magenta:` | `#fee1ec` | `#fcc3d8` | `#f9a0c1` | `#f36fa0` | `#e94181` | `#dc1d68` | `#ca0455` | `#b3004c` | `#960043` | `#750037` |
+| `colors.purple:` | `#eee1fe` | `#ddc3fc` | `#cca6f9` | `#bb89f6` | `#ab6ff3` | `#8f41e9` | `#771ddc` | `#6304ca` | `#5300a5` | `#460086` |
+| `colors.blue:` | `#e1ebfe` | `#c3d6fc` | `#95b7fc` | `#6f9bf4` | `#578aef` | `#1e5ede` | `#0547cd` | `#003db8` | `#00349d` | `#002a7e` |
+| `colors.green:` | `#c3fcd8` | `#89f6b2` | `#40e884` | `#04c45a` | `#00a94f` | `#008539` | `#00712e` | `#005c24` | `#00461a` | `#003011` |
+| `colors.teal:` | `#c3fcf0` | `#89f6df` | `#41e9c5` | `#04caa1` | `#00a584` | `#00866c` | `#00755f` | `#006451` | `#005242` | `#004034` |
+| `colors.cyan:` | `#c3f9fc` | `#89f0f6` | `#41d8e9` | `#10b4d3` | `#0095bf` | `#0075a5` | `#006496` | `#005486` | `#004575` | `#003664` |
+| `colors.gray:` | `#f2f2f2` | `#e0e0e0` | `#c9c9c9` | `#adadad` | `#8a8a8a` | `#5e5e5e` | `#424242` | `#303030` | `#212121` | `#151515` |
+
+| Other removed path | Former value | What to use |
+| :-- | :-- | :-- |
+| `colors.orange:50` | `#ff7633` | Choose a contextual color or keep the literal. |
+| `colors.yellow:50` | `#faba2a` | Choose a contextual color or keep the literal. |
+| `colors.white:emphasis`, `colors.white:primary`, `colors.white:secondary`, `colors.white:tertiary`, `colors.white:disabled` | White at 100%, 92%, 60%, 47%, 28% opacity, respectively | Choose a text token for the intended contrast, or set an explicit alpha. |
+| `colors.black:emphasis`, `colors.black:primary`, `colors.black:secondary`, `colors.black:tertiary`, `colors.black:disabled` | Black at 100%, 92%, 65%, 54%, 30% opacity, respectively | Choose a text token for the intended contrast, or set an explicit alpha. |
+| `radii.circle` | `50%` | Use `50%` for the same result. Use `radius.circular` for a circle on a square or a pill on a rectangle. |
+| `radii.none` | Numeric `0` | Use `0` as the radius. |
+| `shadows.none` | `none` | Use the CSS value `none`. |
+
+Two removed colors have identical primitive strings: `colors.gray:10` matches `color.white.300` (`#f2f2f2`), and `colors.gray:80` matches `color.gray.800.darken.160` (`#303030`). The other flat colors have no identical primitive string. For adaptive colors, choose a token such as `text.primary` or `background.low` by its purpose and check both modes. See [Migrating color tokens](../migrating-color-tokens-from-v2-to-v3). If an exact value is required, set a literal or define an application token:
+
+```js
+const theme = createTheme({
+  color: { brand: '#d71920' },
+  radius: { avatar: '50%', square: 0 },
+});
+```
+
+## Roll out and roll back
+
+1. Search application source, shared stylesheets, generated CSS, themes, tests and snapshots for all old keys in the table. Include custom prefixes, nested fallbacks, inline styles and calls to `getPropertyValue()` and `setProperty()`. Search separately for the removed values and any code that constructs names dynamically.
+2. Update the shared CSS producers, Tonic UI packages and applications together. Rebuild all consumers, including server-rendered bundles. Keep the previous matching package and stylesheet bundle available.
+3. Check types, active variable names, alias targets and computed styles. Test both modes, px and rem, CSS variables on and off, nested providers, responsive boundaries, server rendering and hydration. Stop if a variable is missing, a type fails or the appearance changes unexpectedly.
+4. Deploy the matched assets together. Invalidate cached pages and stylesheets. Repeat the smoke checks against the served assets. If a check fails, restore the previous packages and stylesheets together and invalidate the caches again.

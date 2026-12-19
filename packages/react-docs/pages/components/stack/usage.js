@@ -17,7 +17,7 @@ import { useState } from 'react';
 const Item = (props) => {
   const [colorMode] = useColorMode();
   const boxShadow = 'down.high';
-  const borderColor = colorMode === 'dark' ? 'gray:70' : 'gray:20';
+  const borderColor = colorMode === 'dark' ? '#424242' : '#e0e0e0';
   return (
     <Flex
       boxShadow={boxShadow}

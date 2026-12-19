@@ -47,11 +47,11 @@ exports[`Spinner renders correctly 1`] = `
 }
 
 .emotion-4 {
-  color: var(--tonic-colors-_overlay-thin);
+  color: var(--tonic-color-_overlay-thin);
 }
 
 .emotion-6 {
-  color: var(--tonic-colors-_foreground-primary-active);
+  color: var(--tonic-color-_foreground-primary-active);
   -webkit-animation: animation-1 1.5s ease-in-out infinite;
   animation: animation-1 1.5s ease-in-out infinite;
 }

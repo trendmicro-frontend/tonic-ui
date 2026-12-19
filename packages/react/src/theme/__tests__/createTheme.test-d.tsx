@@ -2,6 +2,12 @@ import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
 const viewportTheme = createTheme();
+const rawShadow: string = standalonePreset.shadow.low.main;
+const circular: string = standalonePreset.radius.circular;
+const shadowPair: string = viewportTheme.shadows.low.main._dark;
+const resolvedShadow: string = viewportTheme.withColorMode('light').get('shadow.low');
+// @ts-expect-error The default reference resolves to a mode pair before a mode is selected.
+const unresolvedShadow: string = viewportTheme.shadow.low.main;
 const viewportQuery: string = viewportTheme.breakpoints.only('md');
 const directContainerQuery: string = viewportTheme.containerQueries.gte('sm');
 const namedContainerQuery: string = viewportTheme.containerQueries('sidebar').only('md');
@@ -49,7 +55,7 @@ viewportTheme.breakpoints.values.md = 1000;
 
 // Basic usage
 const myTheme = createTheme({
-  colors: {
+  color: {
     primary: 'blue',
   },
 });
@@ -70,10 +76,10 @@ const themedWithCSS = createTheme({
 
 // With custom theme scales
 const customScales = createTheme({
-  colors: {
+  color: {
     brand: { 50: '#e3f2fd', 100: '#bbdefb' },
   },
-  fontSizes: {
+  fontSize: {
     xs: '0.75rem',
   },
   space: {
@@ -83,9 +89,9 @@ const customScales = createTheme({
 
 // Multiple theme objects merged
 const mergedTheme = createTheme(
-  { colors: { primary: 'blue' } },
-  { colors: { secondary: 'green' } },
-  { fontSizes: { lg: '1.25rem' } },
+  { color: { primary: 'blue' } },
+  { color: { secondary: 'green' } },
+  { fontSize: { lg: '1.25rem' } },
 );
 
 // Access return value properties
@@ -97,3 +103,21 @@ const rootSel = theme.rootSelector;
 viewportTheme.containerQueries = viewportTheme.containerQueries; // eslint-disable-line no-self-assign -- Deliberate type-contract negative test.
 // @ts-expect-error Standalone presets lock the same query binding.
 standalonePreset.containerQueries = standalonePreset.containerQueries; // eslint-disable-line no-self-assign -- Deliberate type-contract negative test.
+
+const singular = createTheme({ color: { brand: '#123' }, fontSize: { card: '1rem' } });
+const legacy = createTheme({ colors: { brand: '#123' }, fontSizes: { card: '1rem' } });
+const extended = createTheme({ layout: { gutter: 10 } }, { letterSpacings: { tight: '-1px' } });
+const card: string = legacy.fontSize.card;
+const brand: string = singular.colors.brand;
+const customSpacing: string = extended.letterSpacing.tight;
+const gutter: number = extended.layout.gutter;
+// @ts-expect-error Preserve the caller's custom scale type.
+const invalidGutter: string = extended.layout.gutter;
+// @ts-expect-error Deprecated scale aliases are read-only.
+legacy.fontSizes = singular.fontSize;
+// @ts-expect-error Deprecated aliases on raw presets have no setter.
+standalonePreset.colors = singular.color;
+// @ts-expect-error v3 no longer contains the v2-only radius.
+const circle = standalonePreset.radius.circle;
+const standaloneFont: string = standalonePreset.fontSizes.md;
+const standaloneSize: string = standalonePreset.size['1q'];

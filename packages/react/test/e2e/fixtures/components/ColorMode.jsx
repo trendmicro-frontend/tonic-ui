@@ -8,6 +8,12 @@ const ColorSample = ({ id }) => {
       data-testid={id}
       sx={{
         boxShadow: 'low',
+        fontSize: 'md',
+        width: { _: '16x', md: '32x' },
+        padding: '1x',
+        borderRadius: 'md',
+        borderStartStartRadius: 'sm',
+        zIndex: 'modal',
         color: theme.token.color('brand').css(),
         backgroundColor: theme.token.color('brand.main').css(),
         borderTopColor: theme.withColorMode('dark').token.color('brand').css(),
@@ -35,7 +41,7 @@ const ColorScopes = ({ mode, useCSSVariables }) => {
   }, [mode]);
   const theme = React.useMemo(() => createTheme({
     cssVariables: { prefix: 'sample', rootSelector: ':root[data-color-scheme]' },
-    colors: {
+    color: {
       brand: { main: '{labelColor}' },
       labelColor: { _light: '#111', _dark: '#eee' },
       label: '#123', 'label-dark': '#456', 'label-light': '#789',

@@ -166,11 +166,11 @@ const BlockquoteComponent = props => {
   const [colorStyle] = useColorStyle();
   const backgroundColor = {
     light: 'white',
-    dark: 'gray:80',
+    dark: '#303030',
   }[colorMode];
   const borderColor = {
-    light: 'gray:20',
-    dark: 'gray:60',
+    light: '#e0e0e0',
+    dark: '#5e5e5e',
   }[colorMode];
 
   return (
@@ -273,8 +273,8 @@ const TRComponent = props => (
 const THComponent = ({ align, ...props }) => {
   const [colorMode] = useColorMode();
   const borderColor = {
-    light: 'gray:40',
-    dark: 'gray:70',
+    light: '#adadad',
+    dark: '#424242',
   }[colorMode];
 
   return (
@@ -297,8 +297,8 @@ const THComponent = ({ align, ...props }) => {
 const TDComponent = ({ align, ...props }) => {
   const [colorMode] = useColorMode();
   const borderColor = {
-    light: 'gray:40',
-    dark: 'gray:70',
+    light: '#adadad',
+    dark: '#424242',
   }[colorMode];
 
   return (

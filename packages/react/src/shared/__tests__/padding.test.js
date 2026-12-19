@@ -14,7 +14,7 @@ const PaddingProbe = () => {
 
 describe('padding from outer spacing', () => {
   it('uses space rather than sizes and preserves a resolved CSS reference', () => {
-    const theme = { space: { '3x': '1rem' }, sizes: { '3x': '2rem' } };
+    const theme = { space: { '3x': '1rem' }, size: { '3x': '2rem' } };
     const wrapper = ({ children }) => <ThemeProvider theme={theme}>{children}</ThemeProvider>;
     const { result } = renderHook(
       () => useTheme().token.space('3x').sub('var(--border)').css(),
@@ -48,7 +48,7 @@ describe('padding from outer spacing', () => {
     const theme = { cssVariables: { prefix: 'custom' } };
     const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
     const { result } = renderHook(() => usePadding('3x', '1q'), { wrapper });
-    expect(result.current).toBe('calc(var(--custom-space-3x) - var(--custom-sizes-1q))');
+    expect(result.current).toBe('calc(var(--custom-space-3x) - var(--custom-size-1q))');
   });
 
   it('omits padding for a missing token with CSS variables enabled', () => {
@@ -58,9 +58,9 @@ describe('padding from outer spacing', () => {
   });
 
   it('updates a consumer when the theme changes', () => {
-    const theme = { space: { '3x': '24px' }, sizes: { '3x': '40px', '1q': '2px' } };
-    const nextTheme = { space: { '3x': '16px' }, sizes: { '3x': '48px', '1q': '2px' } };
-    const finalTheme = { space: { '3x': '16px' }, sizes: { '3x': '48px', '1q': '4px' } };
+    const theme = { space: { '3x': '24px' }, size: { '3x': '40px', '1q': '2px' } };
+    const nextTheme = { space: { '3x': '16px' }, size: { '3x': '48px', '1q': '2px' } };
+    const finalTheme = { space: { '3x': '16px' }, size: { '3x': '48px', '1q': '4px' } };
     const { getByTestId, rerender } = render(
       <ThemeProvider theme={theme}><PaddingProbe /></ThemeProvider>
     );

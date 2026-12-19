@@ -31,13 +31,13 @@ const getter = (scale, value, options) => {
     const cssVariable = toCSSVariable(
       // | contextScale | value                   |
       // | ------------ | ----------------------- |
-      // | colors       | 'text.normal.primary'   |
+      // | color        | 'text.normal.primary'   |
       // | space        | 0                       |
-      [contextScale, String(value ?? '')].filter(Boolean).join('.'), // => 'colors.text.normal.primary'
+      [contextScale, String(value ?? '')].filter(Boolean).join('.'), // => 'color.text.normal.primary'
       { prefix: cssVariablePrefix, delimiter: '-' },
-    ); // => '--tonic-colors-text-normal-primary'
+    ); // => '--tonic-color-text-normal-primary'
 
-    const cssVariableValue = cssVariables?.[cssVariable]; // => '#578aef' or 'var(--tonic-colors-gray-60-light)'
+    const cssVariableValue = cssVariables?.[cssVariable]; // => '#578aef' or 'var(--tonic-color-gray-60-light)'
 
     if (cssVariableValue !== undefined) {
       // If cssVariableValue is already a CSS variable reference, return the CSS variable directly
@@ -70,10 +70,10 @@ const getter = (scale, value, options) => {
   // <Box color="text.normal.primary" />
   // ```
   //
-  // The `colors` scale in the theme with color mode tokens:
+  // The `color` scale in the theme with color mode tokens:
   // ```js
   // {
-  //   colors: {
+  //   color: {
   //     text: {
   //       normal: {
   //         primary: {
@@ -89,7 +89,7 @@ const getter = (scale, value, options) => {
   // Or with the `main` property as the color-mode-neutral default and `_dark`/`_light` as overrides:
   // ```js
   // {
-  //   colors: {
+  //   color: {
   //     red: {
   //       600: {
   //         main: '#dd1128',  // default value — color mode is not a factor
@@ -104,7 +104,7 @@ const getter = (scale, value, options) => {
   // Or with the `value` property as a fallback if `main` is not provided:
   // ```js
   // {
-  //   colors: {
+  //   color: {
   //     white: {
   //       primary: {
   //         value: 'rgba(255, 255, 255, .92)',

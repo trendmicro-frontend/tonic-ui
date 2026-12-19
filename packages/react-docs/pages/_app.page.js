@@ -152,7 +152,7 @@ const DocsPage = (props) => {
     theme.breakpoints.gte('lg').replace(/^@media\s*/, ''),
   );
   const [isSidebarVisible, toggleSidebarVisible] = useToggle(isMediaQueryMatched ? true : false);
-  const headerHeight = theme.get('sizes.12x');
+  const headerHeight = theme.get('size.12x');
   const handleDragResizableHandle = useCallback((e) => {
     const { left: parentLeft } = containerRef.current.getBoundingClientRect();
     const minWidth = 240;

@@ -2,13 +2,13 @@
 
 ## Border and outline tokens
 
-`border` and `outline` read composite tokens from `theme.borders` and `theme.outlines`. Key `1` sets the style to `solid` and the width to `1q`. For one edge, `borderTop` sets `borderTopStyle` and `borderTopWidth`. Explicit longhands take precedence in the same style layer and breakpoint, regardless of property order.
+`border` and `outline` read composite tokens from `theme.border` and `theme.outline`. Key `1` sets the style to `solid` and the width to `1q`. For one edge, `borderTop` sets `borderTopStyle` and `borderTopWidth`. Explicit longhands take precedence in the same style layer and breakpoint, regardless of property order.
 
 Use a width key for length calculations. The composite token is an object, not a CSS length.
 
 ## Choosing between `token.space()` and `token.size()`
 
-If you only need a token, pass its key directly to the style prop. For example, `<Box p="2x" m="1x" width="6x" />` reads padding and margin from `theme.space` and width from `theme.sizes`.
+If you only need a token, pass its key directly to the style prop. For example, `<Box p="2x" m="1x" width="6x" />` reads padding and margin from `theme.space` and width from `theme.size`.
 
 For calculations, **choose each value by what it measures**, not by the property that receives the result.
 
@@ -16,7 +16,7 @@ For calculations, **choose each value by what it measures**, not by the property
 - Use `token.size()` for width, height, icon size, and border width.
 - For `gap`, `rowGap`, and `columnGap`, use `token.size()` to match the scale that these style props use in Tonic UI.
 
-The default theme gives the same value to `space['2x']` and `sizes['2x']`. A custom theme can change them independently. For example, increasing padding should not enlarge an icon or thicken its border.
+The default theme gives the same value to `space['2x']` and `size['2x']`. A custom theme can change them independently. For example, increasing padding should not enlarge an icon or thicken its border.
 
 **Example: Add a border without increasing the box height**
 
@@ -88,7 +88,7 @@ const doubleBorder = $borderWidth.scale(2).css();
 const darkText = theme.withColorMode('dark').token.color('text.primary').css();
 ```
 
-- `token.size(key)` and `token.space(key)` read lengths or percentages from `sizes` and `space`. Use percentages only for CSS properties that support them, such as `width` and `padding`, not `border-width`.
+- `token.size(key)` and `token.space(key)` read lengths or percentages from `size` and `space`. Use percentages only for CSS properties that support them, such as `width` and `padding`, not `border-width`.
 - `.add()` and `.sub()` accept an expression, a CSS length, a percentage, or a number of pixels. Each operation returns a new expression. Use `token.size('1q')` for the theme token. The string `'1q'` alone means one quarter of a millimeter.
 - `.scale()` takes a finite, unitless multiplier.
 - `token.color(key)` reads a color token. Color expressions support only `.css()`.
@@ -100,9 +100,9 @@ const padding = token.space('2x', 8).sub(token.size('1q', '1px')).css();
 const textColor = token.color('text.primary', 'currentColor').css();
 ```
 
-The default theme defines all three tokens. If neither `sizes['1q']` nor `space['2x']` exists in the resolved theme, `padding` is `calc(8px - 1px)`. Without a default, a missing token returns `undefined` from `.css()`. Unsupported operands also produce `undefined`.
+The default theme defines all three tokens. If neither `size['1q']` nor `space['2x']` exists in the resolved theme, `padding` is `calc(8px - 1px)`. Without a default, a missing token returns `undefined` from `.css()`. Unsupported operands also produce `undefined`.
 
-If a prop accepts a token key or a CSS length, you can pass the same value as `key` and `defaultValue`. For example, `token.size(width, width)` looks up `width` in `theme.sizes` first. In the default theme, `'1q'` selects a size token, but `'1px'` supplies a literal length.
+If a prop accepts a token key or a CSS length, you can pass the same value as `key` and `defaultValue`. For example, `token.size(width, width)` looks up `width` in `theme.size` first. In the default theme, `'1q'` selects a size token, but `'1px'` supplies a literal length.
 
 For `var()`, `env()`, `calc()`, `min()`, `max()`, and `clamp()`, the expression checks only the function name and that the parentheses contain text. The browser validates the arguments.
 With CSS variables enabled, `useTheme()` follows the current CSS scope. An explicit color mode uses the variable for that mode when available.

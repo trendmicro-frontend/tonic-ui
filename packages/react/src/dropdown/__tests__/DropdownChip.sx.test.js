@@ -36,12 +36,12 @@ describe('DropdownChip sx override', () => {
     // Passed as a style prop because `Tag`'s own radius is a style prop, which
     // outranks the `__sx` channel.
     const { container } = renderChip();
-    expect(getPill(container)).toHaveStyleRule('border-radius', 'var(--tonic-radii-lg)');
+    expect(getPill(container)).toHaveStyleRule('border-radius', 'var(--tonic-radius-lg)');
   });
 
   it('reserves room for the close button overlay on the pill', () => {
     const { container } = renderChip({ isClosable: true, onClose: () => {} });
-    expect(getPill(container)).toHaveStyleRule('padding-right', 'calc(calc(calc(var(--tonic-space-2x) - var(--tonic-sizes-1q)) + var(--tonic-sizes-4x)) + var(--tonic-space-2x))');
+    expect(getPill(container)).toHaveStyleRule('padding-right', 'calc(calc(calc(var(--tonic-space-2x) - var(--tonic-size-1q)) + var(--tonic-size-4x)) + var(--tonic-space-2x))');
   });
 
   it('consumer override: sx beats its own base width style', () => {

@@ -4,27 +4,27 @@ const group = 'layout';
 const config = {
   width: {
     property: 'width',
-    scale: 'sizes',
+    scale: 'size',
   },
   height: {
     property: 'height',
-    scale: 'sizes',
+    scale: 'size',
   },
   minWidth: {
     property: 'minWidth',
-    scale: 'sizes',
+    scale: 'size',
   },
   minHeight: {
     property: 'minHeight',
-    scale: 'sizes',
+    scale: 'size',
   },
   maxWidth: {
     property: 'maxWidth',
-    scale: 'sizes',
+    scale: 'size',
   },
   maxHeight: {
     property: 'maxHeight',
-    scale: 'sizes',
+    scale: 'size',
   },
   overflow: true,
   overflowX: true,

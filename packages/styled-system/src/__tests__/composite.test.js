@@ -4,17 +4,17 @@ import sx from '../sx';
 
 const theme = {
   breakpoints: createBreakpoints({ values: { md: 48 }, unit: 'rem' }),
-  borders: {
+  border: {
     1: { borderStyle: 'solid', borderWidth: '1q' },
     2: { borderStyle: 'solid', borderWidth: '2q' },
     components: { panel: { borderColor: 'accent', borderStyle: 'dotted', borderWidth: '2q' } },
     legacy: '3px double red',
   },
-  outlines: {
+  outline: {
     focus: { outlineStyle: 'solid', outlineWidth: '1q', outlineColor: 'accent', outlineOffset: 'gap' },
   },
-  colors: { accent: 'red' },
-  sizes: { '1q': '1px', '2q': '2px' },
+  color: { accent: 'red' },
+  size: { '1q': '1px', '2q': '2px' },
   space: { gap: '4px' },
 };
 
@@ -72,6 +72,6 @@ test('later sx layers override earlier longhands, including nested selectors', (
 });
 
 test('uses the width variable, not the composite key as a CSS value', () => {
-  const variables = { ...theme, useCSSVariables: true, cssVariablePrefix: 'local', cssVariables: { '--local-sizes-1q': '1px' } };
-  expect(sx({ border: 1 })({ theme: variables })).toEqual({ borderStyle: 'solid', borderWidth: 'var(--local-sizes-1q)' });
+  const variables = { ...theme, useCSSVariables: true, cssVariablePrefix: 'local', cssVariables: { '--local-size-1q': '1px' } };
+  expect(sx({ border: 1 })({ theme: variables })).toEqual({ borderStyle: 'solid', borderWidth: 'var(--local-size-1q)' });
 });

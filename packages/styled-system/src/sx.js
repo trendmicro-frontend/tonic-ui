@@ -1,4 +1,5 @@
 import { get, isNullish, isPlainObject } from '@tonic-ui/utils';
+import normalizeStyleTheme from './core/normalizeStyleTheme';
 import system from './system';
 import { pseudoClassSelector, pseudoElementSelector } from './pseudo';
 
@@ -279,7 +280,7 @@ const resolveSx = (valueOrFn, props, theme, context) => {
       //
       // ```js
       // {
-      //   '&:hover': { color: 'var(--tonic-colors-text-primary)' },
+      //   '&:hover': { color: 'var(--tonic-color-text-primary)' },
       //   width: '100%',
       //   '@media (width >= 48rem)': { width: '50%' },
       // }
@@ -296,7 +297,7 @@ const resolveSx = (valueOrFn, props, theme, context) => {
 };
 
 const sx = (valueOrFn) => (props = {}) => {
-  const theme = { ...(props.theme || props) };
+  const theme = normalizeStyleTheme(props.theme || props, true);
   const context = {};
   return finalizeResolvedSx(resolveSx(valueOrFn, props, theme, context), context);
 };

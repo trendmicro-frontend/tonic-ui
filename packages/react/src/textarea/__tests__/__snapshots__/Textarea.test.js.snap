@@ -22,101 +22,101 @@ exports[`Textarea should render correctly 1`] = `
   align-items: center;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: var(--tonic-radii-sm);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  min-height: var(--tonic-sizes-9x);
+  border-radius: var(--tonic-radius-sm);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  min-height: var(--tonic-size-9x);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: calc(.375rem - .0625rem);
   padding-bottom: calc(.625rem - .0625rem);
   width: 100%;
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-_foreground-subtle-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-_primary-enabled);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:-moz-read-only {
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
-  color: var(--tonic-colors-text-primary);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:read-only,
 .emotion-0[aria-readonly=true],
 .emotion-0[data-readonly] {
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
-  color: var(--tonic-colors-text-primary);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:-moz-read-only:hover {
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
 }
 
 .emotion-0:read-only:hover,
 .emotion-0[aria-readonly=true]:hover,
 .emotion-0[data-readonly]:hover {
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
 }
 
 .emotion-0:-moz-read-only:focus {
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
 }
 
 .emotion-0:read-only:focus,
 .emotion-0[aria-readonly=true]:focus,
 .emotion-0[data-readonly]:focus {
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-_negative-enabled);
 }
 
 .emotion-0:invalid:focus:hover,
 .emotion-0[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-_primary-focused);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-_negative-enabled);
 }
 
 .emotion-0::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
 }
 
 .emotion-0::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
 }
 
 .emotion-0:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
 }
 
 .emotion-0::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
 }
 
 .emotion-0:focus,
 .emotion-0[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
-  background-color: var(--tonic-colors-_foreground-subtle-active);
+  border-color: var(--tonic-color-border-_primary-focused);
+  background-color: var(--tonic-color-_foreground-subtle-active);
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
-  background-color: var(--tonic-colors-_foreground-subtle-hovered);
+  border-color: var(--tonic-color-border-_primary-hovered);
+  background-color: var(--tonic-color-_foreground-subtle-hovered);
 }
 
 .emotion-0:disabled,
@@ -126,94 +126,94 @@ exports[`Textarea should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
+  color: var(--tonic-color-text-disabled);
+  border-color: var(--tonic-color-border-_primary-disabled);
+  background-color: var(--tonic-color-_foreground-subtle-disabled);
   cursor: not-allowed;
 }
 
 .emotion-0:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled::placeholder,
@@ -223,7 +223,7 @@ exports[`Textarea should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus::placeholder,
 .emotion-0[aria-disabled=true]:hover::placeholder,
 .emotion-0[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-2 {
@@ -247,10 +247,10 @@ exports[`Textarea should render correctly 1`] = `
   align-items: center;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: var(--tonic-radii-sm);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  min-height: var(--tonic-sizes-9x);
+  border-radius: var(--tonic-radius-sm);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  min-height: var(--tonic-size-9x);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: calc(.375rem - .0625rem);
@@ -280,15 +280,15 @@ exports[`Textarea should render correctly 1`] = `
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 0;
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  min-height: var(--tonic-sizes-9x);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  min-height: var(--tonic-size-9x);
   padding-top: calc(.375rem - .0625rem);
   padding-bottom: calc(.625rem - .0625rem);
   width: 100%;
-  background-color: var(--tonic-colors-transparent);
+  background-color: var(--tonic-color-transparent);
   border: 0;
-  color: var(--tonic-colors-text-primary);
+  color: var(--tonic-color-text-primary);
 }
 
 <div>

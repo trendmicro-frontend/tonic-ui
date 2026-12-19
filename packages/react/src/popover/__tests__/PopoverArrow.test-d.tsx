@@ -13,4 +13,4 @@ const wrongRef = createRef<SVGSVGElement>();
 <PopoverArrow ref={wrongRef} />;
 
 // StyleProps
-<PopoverArrow borderColor="gray:60" />;
+<PopoverArrow borderColor="gray.600" />;

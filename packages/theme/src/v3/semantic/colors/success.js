@@ -8,8 +8,8 @@ export const success = {
     _light: '{green.550}'
   },
   _overlay: {
-    _dark: 'color-mix(in srgb, {colors.green.600} 24%, transparent)',
-    _light: 'color-mix(in srgb, {colors.green.200} 24%, transparent)'
+    _dark: 'color-mix(in srgb, {color.green.600} 24%, transparent)',
+    _light: 'color-mix(in srgb, {color.green.200} 24%, transparent)'
   },
   _onOverlay: {
     text: {

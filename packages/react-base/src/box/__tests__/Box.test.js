@@ -99,9 +99,9 @@ describe('Box __sx internal base-style channel', () => {
   // Test 8: __sx as theme => ({...}) function form
   it('should resolve __sx as a theme function at the lowest priority tier', () => {
     const theme = {
-      colors: { primary: 'green' },
+      color: { primary: 'green' },
     };
-    function baseSx(t) { return { color: t.colors.primary }; } // eslint-disable-line @stylistic/max-statements-per-line
+    function baseSx(t) { return { color: t.color.primary }; } // eslint-disable-line @stylistic/max-statements-per-line
     const { container } = render(
       <ThemeProvider theme={theme}>
         <Box __sx={baseSx} /> {/* eslint-disable-line react/jsx-no-bind */}

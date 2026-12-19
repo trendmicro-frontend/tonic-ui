@@ -17,7 +17,7 @@ import { LinkButton } from '@tonic-ui/react';
 <LinkButton onClick={() => console.log('clicked')}>Clickable</LinkButton>;
 
 // StyleProps
-<LinkButton padding="2x" color="blue:50">Styled</LinkButton>;
+<LinkButton padding="2x" color="blue.500">Styled</LinkButton>;
 
 // Ref
 const linkButtonRef = createRef<HTMLButtonElement>();

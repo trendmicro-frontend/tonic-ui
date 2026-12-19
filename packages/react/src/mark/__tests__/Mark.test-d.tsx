@@ -10,7 +10,7 @@ import { Mark } from '@tonic-ui/react';
 <Mark variant="highlight">Highlight</Mark>;
 
 // StyleProps
-<Mark padding="1x" backgroundColor="yellow:50">
+<Mark padding="1x" backgroundColor="yellow.500">
   Styled mark
 </Mark>;
 

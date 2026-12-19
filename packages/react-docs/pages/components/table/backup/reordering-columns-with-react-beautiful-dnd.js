@@ -6,7 +6,6 @@ import {
   TableRow,
   TableCell,
   useColorMode,
-  useTheme,
 } from '@tonic-ui/react';
 import { useTable, useBlockLayout, useColumnOrder } from 'react-table';
 import { DragDropContext, Droppable, Draggable, resetServerContext } from 'react-beautiful-dnd';
@@ -51,29 +50,28 @@ const App = () => {
   ], []);
 
   const { colorMode } = useColorMode();
-  const theme = useTheme();
   const columnPlaceholderProps = {
     'dark': {
-      backgroundColor: 'gray:90',
-      color: 'gray:50',
+      backgroundColor: '#212121',
+      color: '#8a8a8a',
     },
     'light': {
-      backgroundColor: 'gray:10',
-      color: 'gray:30',
+      backgroundColor: '#f2f2f2',
+      color: '#c9c9c9',
     }
   }[colorMode];
   const columnDraggerProps = {
     'dark': {
-      backgroundColor: 'gray:80',
-      color: 'gray:30',
+      backgroundColor: '#303030',
+      color: '#c9c9c9',
       boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.48), 0 2px 4px 0 rgba(0, 0, 0, 0.16)',
-      border: `1px solid ${theme.get('colors.gray:60')}`,
+      border: '1px solid #5e5e5e',
     },
     'light': {
-      backgroundColor: 'gray:10',
-      color: 'gray:80',
+      backgroundColor: '#f2f2f2',
+      color: '#303030',
       boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.16), 0 2px 4px 0 rgba(0, 0, 0, 0.08)',
-      border: `1px solid ${theme.get('colors.gray:20')}`,
+      border: '1px solid #e0e0e0',
     }
   }[colorMode];
 

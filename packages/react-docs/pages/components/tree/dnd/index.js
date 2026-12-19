@@ -75,12 +75,12 @@ const App = () => {
   const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle();
   const dividerColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
+    dark: '#424242',
+    light: '#c9c9c9',
   }[colorMode];
   const highlightedDividerColor = {
-    dark: 'gray:50',
-    light: 'gray:50',
+    dark: '#8a8a8a',
+    light: '#8a8a8a',
   }[colorMode];
   const containerRef = useRef();
   const resizableRef = useRef();

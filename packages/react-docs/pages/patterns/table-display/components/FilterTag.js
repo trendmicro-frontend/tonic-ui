@@ -13,8 +13,8 @@ const FilterTag = forwardRef((
 ) => {
   const [colorMode] = useColorMode();
   const hoverBackgroundColor = {
-    dark: 'gray:60',
-    light: 'gray:40',
+    dark: '#5e5e5e',
+    light: '#adadad',
   }[colorMode];
   const styleProps = {
     borderRadius: '.75rem',

@@ -26,17 +26,17 @@ const _border = {
    */
   border: {
     property: 'border',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderColor: {
     property: 'borderColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderStyle: true,
   borderWidth: {
     property: 'borderWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -48,17 +48,17 @@ const _borderTop = {
    */
   borderTop: {
     property: 'borderTop',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderTopColor: {
     property: 'borderTopColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderTopStyle: true,
   borderTopWidth: {
     property: 'borderTopWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -70,17 +70,17 @@ const _borderRight = {
    */
   borderRight: {
     property: 'borderRight',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderRightColor: {
     property: 'borderRightColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderRightStyle: true,
   borderRightWidth: {
     property: 'borderRightWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -92,17 +92,17 @@ const _borderBottom = {
    */
   borderBottom: {
     property: 'borderBottom',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderBottomColor: {
     property: 'borderBottomColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderBottomStyle: true,
   borderBottomWidth: {
     property: 'borderBottomWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -114,17 +114,17 @@ const _borderLeft = {
    */
   borderLeft: {
     property: 'borderLeft',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderLeftColor: {
     property: 'borderLeftColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderLeftStyle: true,
   borderLeftWidth: {
     property: 'borderLeftWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -136,39 +136,39 @@ const _borderRadius = {
    */
   borderRadius: {
     property: 'borderRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderTopLeftRadius: {
     property: 'borderTopLeftRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderTopRightRadius: {
     property: 'borderTopRightRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderBottomLeftRadius: {
     property: 'borderBottomLeftRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderBottomRightRadius: {
     property: 'borderBottomRightRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderEndEndRadius: {
     property: 'borderEndEndRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderEndStartRadius: {
     property: 'borderEndStartRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderStartEndRadius: {
     property: 'borderStartEndRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
   borderStartStartRadius: {
     property: 'borderStartStartRadius',
-    scale: 'radii',
+    scale: 'radius',
   },
 };
 
@@ -178,47 +178,47 @@ const _borderBlock = {
    */
   borderBlock: {
     property: 'borderBlock',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderBlockColor: {
     property: 'borderBlockColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderBlockStyle: true,
   borderBlockWidth: {
     property: 'borderBlockWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
   borderBlockEnd: {
     property: 'borderBlockEnd',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderBlockEndColor: {
     property: 'borderBlockEndColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderBlockEndStyle: true,
   borderBlockEndWidth: {
     property: 'borderBlockEndWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
   borderBlockStart: {
     property: 'borderBlockStart',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderBlockStartColor: {
     property: 'borderBlockStartColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderBlockStartStyle: true,
   borderBlockStartWidth: {
     property: 'borderBlockStartWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -242,7 +242,7 @@ const _borderImage = {
   borderImageSource: true,
   borderImageWidth: {
     property: 'borderImageWidth',
-    scale: 'sizes',
+    scale: 'size',
   },
 };
 
@@ -252,47 +252,47 @@ const _borderInline = {
    */
   borderInline: {
     property: 'borderInline',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderInlineColor: {
     property: 'borderInlineColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderInlineStyle: true,
   borderInlineWidth: {
     property: 'borderInlineWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
   borderInlineEnd: {
     property: 'borderInlineEnd',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderInlineEndColor: {
     property: 'borderInlineEndColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderInlineEndStyle: true,
   borderInlineEndWidth: {
     property: 'borderInlineEndWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
   borderInlineStart: {
     property: 'borderInlineStart',
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderInlineStartColor: {
     property: 'borderInlineStartColor',
-    scale: 'colors',
+    scale: 'color',
   },
   borderInlineStartStyle: true,
   borderInlineStartWidth: {
     property: 'borderInlineStartWidth',
-    scale: 'sizes',
+    scale: 'size',
     transform: resolveBorderWidth,
   },
 };
@@ -312,17 +312,17 @@ const config = {
   borderCollapse: true,
   borderSpacing: {
     property: 'borderSpacing',
-    scale: 'sizes',
+    scale: 'size',
   },
 
   borderX: {
     properties: ['borderLeft', 'borderRight'],
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
   borderY: {
     properties: ['borderTop', 'borderBottom'],
-    scale: 'borders',
+    scale: 'border',
     composite: true,
   },
 };

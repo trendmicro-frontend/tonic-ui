@@ -19,7 +19,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     ...rest
   } = inProps;
   const theme = useTheme();
-  const { sizes } = theme;
+  const { size: sizes } = theme;
   const iconSize = {
     lg: sizes['6x'],
     md: sizes['4x'],

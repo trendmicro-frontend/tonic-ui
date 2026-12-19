@@ -5,7 +5,7 @@ const group = 'background';
 const config = {
   background: {
     property: 'background',
-    scale: 'colors',
+    scale: 'color',
   },
   backgroundAttachment: {
     property: 'backgroundAttachment',
@@ -15,7 +15,7 @@ const config = {
   },
   backgroundColor: {
     property: 'backgroundColor',
-    scale: 'colors',
+    scale: 'color',
   },
   backgroundImage: {
     property: 'backgroundImage',
@@ -40,7 +40,7 @@ const config = {
   },
   backgroundSize: {
     property: 'backgroundSize',
-    scale: 'sizes',
+    scale: 'size',
   },
 };
 

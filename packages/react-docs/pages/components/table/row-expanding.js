@@ -89,12 +89,12 @@ const App = () => {
   /*
   const renderExpandedRow = ({ row }) => {
     const tableBorderColor = {
-      dark: 'gray:70',
-      light: 'gray:30',
+      dark: '#424242',
+      light: '#c9c9c9',
     }[colorMode];
     const dividerColor = {
-      dark: 'gray:60',
-      light: 'gray:30',
+      dark: '#5e5e5e',
+      light: '#c9c9c9',
     }[colorMode];
 
     return (

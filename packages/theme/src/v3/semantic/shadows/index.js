@@ -1,1 +1,1 @@
-export { shadows } from './shadows';
+export { shadow } from './shadows';

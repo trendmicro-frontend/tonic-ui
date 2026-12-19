@@ -9,14 +9,14 @@ function GlobalStyles() {
   const theme = useTheme();
 
   const scrollbarTrackColor = colorMode === 'dark'
-    ? theme.get('colors.gray:70')
-    : theme.get('colors.gray:30');
+    ? '#424242'
+    : '#c9c9c9';
   const scrollbarThumbColor = colorMode === 'dark'
-    ? theme.get('colors.white:disabled')
-    : theme.get('colors.black:disabled');
+    ? 'rgba(255, 255, 255, .28)'
+    : 'rgba(0, 0, 0, .30)';
   const scrollbarThumbHoverColor = colorMode === 'dark'
-    ? theme.get('colors.white:tertiary')
-    : theme.get('colors.black:tertiary');
+    ? 'rgba(255, 255, 255, .47)'
+    : 'rgba(0, 0, 0, .54)';
 
   return (
     <Global
@@ -31,8 +31,8 @@ function GlobalStyles() {
           outline: none;
         }
         body {
-          font-size: ${theme.get('fontSizes.sm')};
-          line-height: ${theme.get('lineHeights.sm')};
+          font-size: ${theme.get('fontSize.sm')};
+          line-height: ${theme.get('lineHeight.sm')};
         }
 
         ::-webkit-scrollbar {

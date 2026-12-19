@@ -6,7 +6,7 @@ const usePopoverArrowStyle = ({
   arrowHeight: arrowHeightProp,
   arrowWidth: arrowWidthProp,
 }) => {
-  const { sizes } = useTheme();
+  const { size: sizes } = useTheme();
   const [colorMode] = useColorMode();
   const arrowHeight = sizes[arrowHeightProp] ?? pixelize(arrowHeightProp);
   const arrowWidth = sizes[arrowWidthProp] ?? pixelize(arrowWidthProp);

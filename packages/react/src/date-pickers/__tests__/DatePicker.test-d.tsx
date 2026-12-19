@@ -98,7 +98,7 @@ const datePickerRef = createRef<HTMLDivElement>();
         placeholder="yyyy-MM-dd"
         error={!!error}
       />
-      {error ? <Text mt="1x" color="red:50">{error}</Text> : null}
+      {error ? <Text mt="1x" color="red.500">{error}</Text> : null}
     </Box>
   )}
 />;

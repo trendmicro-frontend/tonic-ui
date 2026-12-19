@@ -18,7 +18,7 @@ import { TextLabel } from '@tonic-ui/react';
 <TextLabel htmlFor="input-id">Form Label</TextLabel>;
 
 // StyleProps
-<TextLabel color="gray:50" fontWeight="bold">Styled</TextLabel>;
+<TextLabel color="gray.500" fontWeight="bold">Styled</TextLabel>;
 
 // Ref
 const labelRef = createRef<HTMLLabelElement>();

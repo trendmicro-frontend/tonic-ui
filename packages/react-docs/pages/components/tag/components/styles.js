@@ -7,21 +7,21 @@ const getSolidEditableTagStyle = ({
 }) => {
   // Hover
   const hoverBackgroundColor = {
-    dark: 'gray:60',
-    light: 'gray:10',
+    dark: '#5e5e5e',
+    light: '#f2f2f2',
   }[colorMode];
   // Invalid
   const invalidBackgroundColor = {
-    dark: 'red:60',
-    light: 'red:20',
+    dark: '#e52630',
+    light: '#fcc3c4',
   }[colorMode];
   const hoverInvalidBackgroundColor = {
-    dark: 'red:50',
-    light: 'red:10',
+    dark: '#f24c4f',
+    light: '#fee1e2',
   }[colorMode];
   const invalidColor = {
-    dark: 'white:emphasis',
-    light: 'red:100',
+    dark: 'rgba(255, 255, 255, 1.0)',
+    light: '#6e0002',
   }[colorMode];
 
   return {
@@ -46,30 +46,30 @@ const getOutlineEditableTagStyle = ({
 }) => {
   // Focus
   const focusColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
+    dark: '#1e5ede',
+    light: '#1e5ede',
   }[colorMode];
   // Hover
   const hoverBorderColor = {
-    dark: 'gray:30',
-    light: 'gray:50',
+    dark: '#c9c9c9',
+    light: '#8a8a8a',
   }[colorMode];
   const hoverColor = {
-    dark: 'gray:30',
-    light: 'gray:50',
+    dark: '#c9c9c9',
+    light: '#8a8a8a',
   }[colorMode];
   // Invalid
   const invalidBackgroundColor = {
-    dark: 'red:60',
-    light: 'red:20',
+    dark: '#e52630',
+    light: '#fcc3c4',
   }[colorMode];
   const hoverInvalidBackgroundColor = {
-    dark: 'red:50',
-    light: 'red:10',
+    dark: '#f24c4f',
+    light: '#fee1e2',
   }[colorMode];
   const invalidColor = {
-    dark: 'white:emphasis',
-    light: 'red:100',
+    dark: 'rgba(255, 255, 255, 1.0)',
+    light: '#6e0002',
   }[colorMode];
 
   return {

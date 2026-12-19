@@ -38,7 +38,7 @@ export { _link } from './_link';
 export { _overlay } from './_overlay';
 export { _shadow } from './_shadow';
 
-export const colors = {
+export const color = {
   actions,
   background,
   border,

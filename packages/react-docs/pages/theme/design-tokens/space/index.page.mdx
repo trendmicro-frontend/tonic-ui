@@ -25,7 +25,7 @@ export const SpaceTable = () => {
             <td style={{ textAlign: 'left' }}>
               <Flex columnGap="4x">
                 <Text minWidth="10x">{key}</Text>
-                <Box bg="teal:50" h="4x" w={key === '0' ? 0 : key} />
+                <Box bg="#00a584" h="4x" w={key === '0' ? 0 : key} />
               </Flex>
             </td>
             <td style={{ textAlign: 'right' }}>{rem}</td>
@@ -45,13 +45,9 @@ By default, the values are proportional. Therefore, a `1x` spacing unit is equal
 
 ## Design tokens
 
-### Primitive tokens (v3)
+### Primitive tokens
 
 <ThemeTokens type="primitive" scales={[{ name: 'space', defaultIsExpanded: true }]} />
-
-### Primitive tokens (v2)
-
-<ThemeTokens type="legacy" scales={[{ name: 'space', defaultIsExpanded: true }]} />
 
 ## Examples
 

@@ -10,7 +10,8 @@ const pkg = createRequire(import.meta.url)('./package.json');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const input = path.resolve(__dirname, 'src', 'index.ts');
+const main = path.resolve(__dirname, 'src', 'index.ts');
+const input = [main, path.resolve(__dirname, 'src', 'v2', 'index.js')];
 const cjsOutputDirectory = path.resolve(__dirname, 'dist', 'cjs');
 const esmOutputDirectory = path.resolve(__dirname, 'dist', 'esm');
 const extensions = ['.js', '.jsx', '.ts', '.tsx', '.mjs'];
@@ -75,7 +76,7 @@ export default [
     ],
   },
   {
-    input: input,
+    input: main,
     output: [{ file: 'dist/index.d.ts', format: 'es' }],
     plugins: [
       dts(),

@@ -11,7 +11,7 @@ test('returns a style parser', () => {
     color: true,
     backgroundColor: {
       property: 'backgroundColor',
-      scale: 'colors',
+      scale: 'color',
     },
     mx: {
       scale: 'space',
@@ -23,7 +23,7 @@ test('returns a style parser', () => {
     theme: {
       breakpoints: defaultBreakpoints,
       space: [0, 4, 8, 16, 32],
-      colors: {
+      color: {
         primary: 'rebeccapurple',
       },
     },
@@ -115,13 +115,13 @@ test('gets values from theme', () => {
     },
     color: {
       property: 'color',
-      scale: 'colors',
+      scale: 'color',
     },
   });
   const style = parser({
     theme: {
       breakpoints: defaultBreakpoints,
-      colors: {
+      color: {
         primary: 'tomato',
       },
       space: [0, 6, 12, 24, 48, 96],
@@ -153,13 +153,13 @@ test('gets 0 index values from theme', () => {
   const parser = system({
     width: {
       property: 'width',
-      scale: 'sizes',
+      scale: 'size',
     }
   });
   const style = parser({
     theme: {
       breakpoints: defaultBreakpoints,
-      sizes: [24, 48],
+      size: [24, 48],
     },
     width: 0,
   });
@@ -183,7 +183,7 @@ test('skips nullish values in breakpoint objects', () => {
   const parser = system({
     fontSize: {
       property: 'fontSize',
-      scale: 'fontSizes',
+      scale: 'fontSize',
     },
   });
   const style = parser({

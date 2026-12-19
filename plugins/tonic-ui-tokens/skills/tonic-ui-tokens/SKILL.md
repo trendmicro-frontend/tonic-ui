@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-tokens
-description: Use for Tonic UI v3 theme-token paths and values, captured Figma variable identity and reviewed correspondence, wildcard lookup, screenshots or unconfirmed design handoffs. Includes private and legacy tokens, CSS variables and unresolved source values. Not for capturing or regenerating data, upgrading packages, general component development or release verification.
+description: Use for Tonic UI v3 theme-token paths and values, captured Figma variable identity and reviewed correspondence, wildcard lookup, screenshots or unconfirmed design handoffs. Includes private tokens, CSS variables and unresolved source values. Not for capturing or regenerating data, upgrading packages, general component development or release verification.
 ---
 
 # Tonic UI v3 token resolution
@@ -13,7 +13,7 @@ selection does not require an upgrade or package change.
 ## Data and boundaries
 
 - `assets/tokens.json` is generated from the Tonic UI v3 theme source and includes public
-  and private, primitive, semantic and legacy leaves, mode and unit values, and emitted
+  and private, primitive and semantic leaves, mode and unit values, and emitted
   CSS variables. Its metadata identifies the theme version and source revision.
 - `assets/figma-variables/` contains location-redacted snapshots of Tonic One v4
   Foundations and Semantic variables, including modes and alias targets. Their
@@ -37,8 +37,7 @@ component renders.
 2. Match the relevant selector below. For a screenshot, first gather role, state, mode and
    surface; use only actual inventory results as candidates.
 3. Report the complete matching paths, mode/unit values and CSS variable when available.
-   A path with an `_` segment is private: implemented, but not stable public API. Keep
-   retained legacy tokens identified as legacy.
+   A path with an `_` segment is private: implemented, but not stable public API.
 4. Interpret implementation `resolutionStatus` separately from variable
    `correspondence`. An unresolved source reference is not a usable resolved value even
    when its relation is current. Only current positive reviews provide counterparts.
@@ -53,9 +52,9 @@ Resolve the command relative to **this skill's directory**, including in a plugi
 ```bash
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'text.primary'
 node <skill-dir>/scripts/lookup-tokens.mjs --theme-token '_component.keyboardFocused.outerFocusRing'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'borders.1.*'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.text.*'
-node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'colors.**.disabled'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'border.1.*'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'color.text.*'
+node <skill-dir>/scripts/lookup-tokens.mjs --theme-token 'color.**.disabled'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'semantic:Color/text/primary'
 node <skill-dir>/scripts/lookup-tokens.mjs --figma-variable 'Color/text/**'
 ```
@@ -66,10 +65,10 @@ Supply exactly one `--theme-token` or `--figma-variable` selector. The output is
 substring search.
 
 - Theme selectors accept full paths, exact short names such as `text.primary`, decimal
-  short names such as `0.5`, private names, and legacy names such as `blue:60`.
+  short names such as `0.5`, and private names.
 - `*` matches any characters within one segment; an entire unquoted `**` segment matches
-  zero or more complete segments. Thus `colors.text.*` selects direct leaves, while
-  `colors.text.**` also reaches descendants. Quote patterns in a shell.
+  zero or more complete segments. Thus `color.text.*` selects direct leaves, while
+  `color.text.**` also reaches descendants. Quote patterns in a shell.
 - Theme segments are separated by dots; bracket-quoted keys remain one segment, and
   quoted stars in bracket keys are literal. Figma paths use slashes; dots in a Figma
   segment are literal. Matching is case-sensitive.

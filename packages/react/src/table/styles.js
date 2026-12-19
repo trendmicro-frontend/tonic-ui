@@ -115,11 +115,11 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
   const borderWidth = borderBottomWidth ?? (isHeader ? '2q' : '1q');
   const py = paddingYBySize[size];
   // token.size(key, defaultValue) takes the same prop twice:
-  //   key (first argument): look up borderWidth in theme.sizes.
+  //   key (first argument): look up borderWidth in theme.size.
   //   defaultValue (second argument): use borderWidth as a literal if the key is missing.
   // With the default rem theme and CSS variables off:
-  //   <TableCell borderBottomWidth="1q" />  → token.size('1q', '1q').css()   → '.0625rem' (sizes['1q'])
-  //   <TableCell borderBottomWidth="1px" /> → token.size('1px', '1px').css() → '1px' (no sizes['1px'])
+  //   <TableCell borderBottomWidth="1q" />  → token.size('1q', '1q').css()   → '.0625rem' (size['1q'])
+  //   <TableCell borderBottomWidth="1px" /> → token.size('1px', '1px').css() → '1px' (no size['1px'])
   // Default md cells at a 16px root font size:
   // Body:   '2x' - '1q' = 8px - 1px = 7px
   // Header: '2x' - '2q' = 8px - 2px = 6px

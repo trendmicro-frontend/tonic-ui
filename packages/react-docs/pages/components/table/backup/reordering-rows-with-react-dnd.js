@@ -162,15 +162,15 @@ const App = () => {
   const { colorMode } = useColorMode();
   const tableProps = {
     'dark': {
-      backgroundColor: 'gray:80',
+      backgroundColor: '#303030',
     },
     'light': {
-      backgroundColor: 'gray:10',
+      backgroundColor: '#f2f2f2',
     }
   }[colorMode];
   const rowProps = {
     'dark': {
-      backgroundColor: 'gray:100',
+      backgroundColor: '#151515',
     },
     'light': {
       backgroundColor: 'white',

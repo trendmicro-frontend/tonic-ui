@@ -40,11 +40,11 @@ const App = () => {
         mt="4x"
         padding="4x"
         border="1px dashed"
-        borderColor="gray:50"
+        borderColor="#8a8a8a"
         borderRadius="sm"
         minHeight="240px"
       >
-        <Text fontSize="sm" color="gray:60">
+        <Text fontSize="sm" color="#5e5e5e">
           The portalled dropdown is rendered inside this container
         </Text>
       </Box>

@@ -24,7 +24,7 @@ import { CircularProgress } from '@tonic-ui/react';
 <CircularProgress thickness={4} />;
 
 // With color
-<CircularProgress color="blue:50" />;
+<CircularProgress color="blue.500" />;
 
 // StyleProps
 <CircularProgress padding="2x" />;

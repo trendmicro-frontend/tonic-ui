@@ -92,9 +92,9 @@ describe('InputControl', () => {
     );
     const inputControl = screen.getByTestId('input');
     const input = inputControl.querySelector('input');
-    const defaultBorderColor = 'var(--tonic-colors-border-_primary-enabled)';
-    const focusBorderColor = 'var(--tonic-colors-border-_primary-focused)';
-    const hoverBorderColor = 'var(--tonic-colors-border-_primary-hovered)';
+    const defaultBorderColor = 'var(--tonic-color-border-_primary-enabled)';
+    const focusBorderColor = 'var(--tonic-color-border-_primary-focused)';
+    const hoverBorderColor = 'var(--tonic-color-border-_primary-hovered)';
 
     expect(input).toBeValid();
     expect(document.body).toHaveFocus();
@@ -119,8 +119,8 @@ describe('InputControl', () => {
     );
     const inputControl = screen.getByTestId('input');
     const input = inputControl.querySelector('input');
-    const errorBorderColor = 'var(--tonic-colors-border-_negative-enabled)';
-    const focusBorderColor = 'var(--tonic-colors-border-_primary-focused)';
+    const errorBorderColor = 'var(--tonic-color-border-_negative-enabled)';
+    const focusBorderColor = 'var(--tonic-color-border-_primary-focused)';
 
     expect(input).toBeInvalid();
     expect(document.body).toHaveFocus();

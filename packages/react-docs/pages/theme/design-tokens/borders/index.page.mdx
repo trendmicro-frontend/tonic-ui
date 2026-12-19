@@ -1,22 +1,18 @@
 import ThemeTokens from "@/components/ThemeTokens";
 
-# borders
+# border
 
 ## Design tokens
 
-### Primitive tokens (v3)
+### Primitive tokens
 
-<ThemeTokens type="primitive" scales={[{ name: 'borders', defaultIsExpanded: true }]} />
-
-### Primitive tokens (v2)
-
-<ThemeTokens type="legacy" scales={[{ name: 'borders', defaultIsExpanded: true }]} />
+<ThemeTokens type="primitive" scales={[{ name: 'border', defaultIsExpanded: true }]} />
 
 ## Examples
 
 ### Composite tokens
 
-`theme.borders[1]` contains `{ borderStyle: 'solid', borderWidth: '1q' }`. Pass the key to `border` to set both properties without changing the color. For example, `borderTop` applies the same token to the top edge only.
+`theme.border[1]` contains `{ borderStyle: 'solid', borderWidth: '1q' }`. Pass the key to `border` to set both properties without changing the color. For example, `borderTop` applies the same token to the top edge only.
 
 An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
 

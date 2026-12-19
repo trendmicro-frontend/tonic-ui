@@ -1,6 +1,6 @@
 import getUnitTokens from '../../utils/getUnitTokens';
 
-export const sizes = {
+export const size = {
   rem: getUnitTokens('rem'),
   px: getUnitTokens('px'),
 };

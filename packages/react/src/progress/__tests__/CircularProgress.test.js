@@ -61,9 +61,9 @@ describe('CircularProgress', () => {
     const track = progress.querySelector('svg circle:first-of-type');
     const indicator = progress.querySelector('svg circle:last-of-type');
     expect(track).toHaveAttribute('stroke-width', '5');
-    expect(track).toHaveStyleRule('color', 'var(--tonic-colors-_overlay-thin)');
+    expect(track).toHaveStyleRule('color', 'var(--tonic-color-_overlay-thin)');
     expect(indicator).toHaveAttribute('stroke-width', '5');
-    expect(indicator).toHaveStyleRule('color', 'var(--tonic-colors-red-600)');
+    expect(indicator).toHaveStyleRule('color', 'var(--tonic-color-red-600)');
   });
 
   it('should handle unknown variant gracefully', () => {

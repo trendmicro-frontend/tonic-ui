@@ -28,7 +28,7 @@ import { Button } from '@tonic-ui/react';
 <Button onClick={(e) => console.log(e.currentTarget)}>Clickable</Button>;
 
 // StyleProps
-<Button padding="4x" margin="2x" backgroundColor="blue:50">Styled</Button>;
+<Button padding="4x" margin="2x" backgroundColor="blue.500">Styled</Button>;
 
 // Ref
 const buttonRef = createRef<HTMLButtonElement>();

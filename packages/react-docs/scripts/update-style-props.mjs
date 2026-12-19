@@ -3,6 +3,7 @@ import { system } from '@tonic-ui/styled-system';
 import { isNullish } from '@tonic-ui/utils';
 import { ensureString } from 'ensure-type';
 import _ from 'lodash';
+import { designTokenPages } from '../config/design-token-pages.mjs';
 
 const args = process.argv.slice(2);
 const source = args[0];
@@ -14,13 +15,6 @@ const kebabize = str => {
       ? `${idx !== 0 ? '-' : ''}${letter.toLowerCase()}`
       : letter;
   }).join('');
-};
-
-// Theme scale pages use the scale name (e.g. `theme/design-tokens/fontSizes`),
-// not a kebab-case derivative. Only link a scale that actually has a page; scales
-// without one (e.g. `letterSpacings`) render an empty cell instead of a dead link.
-const hasThemePage = (scale) => {
-  return fs.existsSync(new URL(`../pages/theme/design-tokens/${scale}/index.page.mdx`, import.meta.url));
 };
 
 const data = _.reduce(system.config, (result, value, key) => {
@@ -51,7 +45,7 @@ try {
         const cells = [
           '`' + x.prop + '`',
           '`' + x.properties.join('`, `') + '`',
-          x.scale && hasThemePage(x.scale) ? `[${x.scale}](../../theme/design-tokens/${x.scale})` : '',
+          designTokenPages[x.scale] ? `[${x.scale}](../../${designTokenPages[x.scale]})` : '',
         ];
         return '| ' + cells.join(' | ') + ' |';
       }));

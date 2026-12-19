@@ -2,14 +2,14 @@
 
 exports[`ResizeHandle should render correctly 1`] = `
 .emotion-0 {
-  background-color: var(--tonic-colors-transparent);
+  background-color: var(--tonic-color-transparent);
   box-sizing: border-box;
   cursor: col-resize;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  width: var(--tonic-sizes-2x);
+  width: var(--tonic-size-2x);
 }
 
 <div>

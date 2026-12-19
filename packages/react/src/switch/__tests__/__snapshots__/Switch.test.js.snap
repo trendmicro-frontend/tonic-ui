@@ -167,7 +167,7 @@ input[type="checkbox"][aria-readonly="true"]:checked:not(:disabled)+.emotion-4>[
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  color: var(--tonic-colors-text-accent);
+  color: var(--tonic-color-text-accent);
 }
 
 .emotion-24 {
@@ -449,7 +449,7 @@ input[type="checkbox"][aria-readonly="true"]:checked:not(:disabled)+.emotion-44>
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-120 {

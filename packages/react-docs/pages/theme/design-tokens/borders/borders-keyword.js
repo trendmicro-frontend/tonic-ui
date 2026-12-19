@@ -19,13 +19,13 @@ const App = () => {
   const theme = useTheme();
   const [colorMode] = useColorMode();
   const borderColor = {
-    dark: 'gray:60',
-    light: 'gray:30',
+    dark: '#5e5e5e',
+    light: '#c9c9c9',
   }[colorMode];
   const borderStyle = 'solid';
   const borderWidths = ['thin', 'medium', 'thick'];
   const [borderWidth, setBorderWidth] = useState(borderWidths[0]);
-  const borderColorValue = theme.get('colors.' + borderColor) || borderColor;
+  const borderColorValue = theme.get('color.' + borderColor) || borderColor;
 
   return (
     <>

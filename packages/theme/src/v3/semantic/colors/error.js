@@ -12,8 +12,8 @@ export const error = {
     _light: '{red.550}'
   },
   _overlay: {
-    _dark: 'color-mix(in srgb, {colors.red.700} 24%, transparent)',
-    _light: 'color-mix(in srgb, {colors.red.300} 24%, transparent)'
+    _dark: 'color-mix(in srgb, {color.red.700} 24%, transparent)',
+    _light: 'color-mix(in srgb, {color.red.300} 24%, transparent)'
   },
   _onOverlay: {
     text: {

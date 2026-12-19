@@ -3,35 +3,35 @@ import { Box, Flex, Text } from '@tonic-ui/react';
 // One colour per delivery provider, so the same provider reads the same way in
 // every chart on the page.
 export const providerColors = (theme) => ({
-  'esm.sh': theme.get('colors._chart.categorical.unpredictable.chart-1'),
-  jsDelivr: theme.get('colors._chart.categorical.unpredictable.chart-2'),
-  'Self-hosted': theme.get('colors._chart.categorical.unpredictable.chart-3'),
-  'esm.sh + jsDelivr': theme.get('colors._chart.categorical.unpredictable.chart-4'),
+  'esm.sh': theme.get('color._chart.categorical.unpredictable.chart-1'),
+  jsDelivr: theme.get('color._chart.categorical.unpredictable.chart-2'),
+  'Self-hosted': theme.get('color._chart.categorical.unpredictable.chart-3'),
+  'esm.sh + jsDelivr': theme.get('color._chart.categorical.unpredictable.chart-4'),
 });
 
 export const getComparisonTokens = (theme) => {
   const series = [1, 2, 3].map((index) => (
-    theme.get(`colors._chart.categorical.unpredictable.chart-${index}`)
+    theme.get(`color._chart.categorical.unpredictable.chart-${index}`)
   ));
   const family = {
-    'Tonic UI bundle (merged dependencies)': theme.get('colors._chart.categorical.unpredictable.chart-8'),
-    'Tonic UI packages': theme.get('colors._chart.categorical.unpredictable.chart-9'),
-    'React / React DOM': theme.get('colors._chart.categorical.unpredictable.chart-3'),
-    Emotion: theme.get('colors._chart.categorical.unpredictable.chart-1'),
-    'Other dependencies': theme.get('colors._chart.categorical.unpredictable.chart-14'),
+    'Tonic UI bundle (merged dependencies)': theme.get('color._chart.categorical.unpredictable.chart-8'),
+    'Tonic UI packages': theme.get('color._chart.categorical.unpredictable.chart-9'),
+    'React / React DOM': theme.get('color._chart.categorical.unpredictable.chart-3'),
+    Emotion: theme.get('color._chart.categorical.unpredictable.chart-1'),
+    'Other dependencies': theme.get('color._chart.categorical.unpredictable.chart-14'),
   };
-  const surface = theme.get('colors.background.highest');
-  const border = theme.get('colors.border.subtle');
+  const surface = theme.get('color.background.highest');
+  const border = theme.get('color.border.subtle');
 
   return {
     series,
     family,
     surface,
-    recess: theme.get('colors.background.high'),
+    recess: theme.get('color.background.high'),
     border,
-    ink: theme.get('colors.text.primary'),
-    muted: theme.get('colors.text.secondary'),
-    faint: theme.get('colors.text.tertiary'),
+    ink: theme.get('color.text.primary'),
+    muted: theme.get('color.text.secondary'),
+    faint: theme.get('color.text.tertiary'),
     panel: {
       background: surface,
       border: `1px solid ${border}`,

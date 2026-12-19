@@ -47,7 +47,7 @@ test('resolves legacy grid gap style props, including responsive size tokens', (
   const style = system({
     theme: {
       breakpoints: createBreakpoints({ values: { sm: 600 } }),
-      sizes: { '2x': '.5rem', '3x': '.75rem', '4x': '1rem' },
+      size: { '2x': '.5rem', '3x': '.75rem', '4x': '1rem' },
     },
     gridGap: '2x',
     gridRowGap: { _: '3x', sm: '4x' },

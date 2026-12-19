@@ -14,8 +14,8 @@ const SearchResultLink = forwardRef((props, ref) => {
   const hoverColor = colorStyle.color.primary;
   const visitedColor = colorStyle.color.secondary;
   const hoverBorderColor = {
-    dark: 'blue:50',
-    light: 'blue:50',
+    dark: '#578aef',
+    light: '#578aef',
   }[colorMode];
 
   return (

@@ -1,4 +1,4 @@
-export const lineHeights = {
+export const lineHeight = {
   rem: {
     normal: 'normal',
     base: '1.5',

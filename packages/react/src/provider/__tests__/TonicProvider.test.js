@@ -187,7 +187,7 @@ describe('TonicProvider', () => {
   });
 
   it('should warn and auto-normalize when theme is a plain object', () => {
-    const plainTheme = { colors: { brand: 'red' } };
+    const plainTheme = { color: { brand: 'red' } };
     const wrapper = ({ children }) => (
       <TonicProvider theme={plainTheme}>{children}</TonicProvider>
     );

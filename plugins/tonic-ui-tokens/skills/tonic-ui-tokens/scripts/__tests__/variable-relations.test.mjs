@@ -9,47 +9,47 @@ const inventory = {
   meta: { themeVersion: 'test-theme', sourceRevision: 'test-revision', units: { rem: 16 } },
   tokens: [
     {
-      path: 'colors.text.primary',
+      path: 'color.text.primary',
       token: 'text.primary',
-      scale: 'colors',
+      scale: 'color',
       kind: 'semantic',
       visibility: 'public',
       raw: '#123456',
       values: { dark: '#123456', light: '#123456' },
-      cssVariable: '--tonic-colors-text-primary',
+      cssVariable: '--tonic-color-text-primary',
       resolutionStatus: 'verified',
     },
     {
-      path: 'colors.risk.high',
+      path: 'color.risk.high',
       token: 'risk.high',
-      scale: 'colors',
+      scale: 'color',
       kind: 'semantic',
       visibility: 'public',
       raw: '{missing.risk.high}',
       values: { dark: '{missing.risk.high}', light: '{missing.risk.high}' },
-      cssVariable: '--tonic-colors-risk-high',
+      cssVariable: '--tonic-color-risk-high',
       resolutionStatus: 'unresolved-source',
     },
     {
-      path: 'fontSizes.sm',
+      path: 'fontSize.sm',
       token: 'sm',
-      scale: 'fontSizes',
+      scale: 'fontSize',
       kind: 'primitive',
       visibility: 'public',
       raw: '14px',
       values: { dark: '14px', light: '14px' },
-      cssVariable: '--tonic-fontSizes-sm',
+      cssVariable: '--tonic-fontSize-sm',
       resolutionStatus: 'verified',
     },
     {
-      path: 'fontWeights.normal',
+      path: 'fontWeight.normal',
       token: 'normal',
-      scale: 'fontWeights',
+      scale: 'fontWeight',
       kind: 'primitive',
       visibility: 'public',
       raw: '400',
       values: { dark: '400', light: '400' },
-      cssVariable: '--tonic-fontWeights-normal',
+      cssVariable: '--tonic-fontWeight-normal',
       resolutionStatus: 'verified',
     },
   ],
@@ -104,7 +104,7 @@ function relationFixture() {
   return { inventory: structuredClone(inventory), relations, libraries };
 }
 
-function reviewedRelation(fixture, { status = 'mapped', figma = { library: 'semantic', key: 'semantic-key' }, themePath = 'colors.text.primary' } = {}) {
+function reviewedRelation(fixture, { status = 'mapped', figma = { library: 'semantic', key: 'semantic-key' }, themePath = 'color.text.primary' } = {}) {
   const relation = {
     status,
     figma,
@@ -138,8 +138,8 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
 
   test('implemented accent retains its v3 values without an inferred variable', () => {
     const [accent] = matcher({ inventory: liveInventory, relations: liveRelations, libraries: liveLibraries })
-      .matchThemeTokens('colors.text.accent').results;
-    assert.equal(accent.path, 'colors.text.accent');
+      .matchThemeTokens('color.text.accent').results;
+    assert.equal(accent.path, 'color.text.accent');
     assert.equal(accent.correspondence.status, 'unreviewed');
     assert.deepEqual(accent.figmaVariables, []);
   });
@@ -158,7 +158,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     assert.equal(record.correspondence.status, 'mapped');
     assert.equal(record.correspondence.relations[0].freshness, 'current');
     assert.deepEqual(record.correspondence.relations[0].modeMap, { Dark: ['dark'], Light: ['light'] });
-    assert.deepEqual(record.themeTokens.map((token) => token.path), ['colors.text.primary']);
+    assert.deepEqual(record.themeTokens.map((token) => token.path), ['color.text.primary']);
     assert.equal(record.variable.values.Light.hex, '#abcdef');
     assert.equal(record.themeTokens[0].values.light, '#123456');
     assert.equal(byPath.meta.variableRelationCoverage, 'partial');
@@ -170,7 +170,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     fixture.relations.variableRelations.push(reviewedRelation(fixture));
     fixture.relations.variableRelations.push(reviewedRelation(fixture, { figma: { library: 'foundations', key: 'foundations-key' } }));
     const instance = matcher(fixture);
-    const [primary] = instance.matchThemeTokens('colors.text.primary').results;
+    const [primary] = instance.matchThemeTokens('color.text.primary').results;
     assert.equal(primary.correspondence.status, 'mapped');
     assert.equal(primary.correspondence.relations.length, 2);
     assert.ok(primary.correspondence.relations.every((relation) => relation.freshness === 'current'));
@@ -178,7 +178,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
       ['foundations', 'Color/primitive'],
       ['semantic', 'Color/primary'],
     ]);
-    const [unreviewed] = instance.matchThemeTokens('colors.risk.high').results;
+    const [unreviewed] = instance.matchThemeTokens('color.risk.high').results;
     assert.equal(unreviewed.correspondence.status, 'unreviewed');
     assert.deepEqual(unreviewed.figmaVariables, []);
     validateVariableRelations(fixture.inventory, fixture.relations, fixture.libraries);
@@ -187,13 +187,13 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
   test('one variable can map to several theme paths without resolving an unresolved token', () => {
     const fixture = relationFixture();
     fixture.relations.variableRelations.push(reviewedRelation(fixture));
-    fixture.relations.variableRelations.push(reviewedRelation(fixture, { themePath: 'colors.risk.high' }));
+    fixture.relations.variableRelations.push(reviewedRelation(fixture, { themePath: 'color.risk.high' }));
     const instance = matcher(fixture);
     const [result] = instance.matchFigmaVariables('semantic:Color/primary').results;
-    assert.deepEqual(result.themeTokens.map((token) => token.path), ['colors.risk.high', 'colors.text.primary']);
+    assert.deepEqual(result.themeTokens.map((token) => token.path), ['color.risk.high', 'color.text.primary']);
     assert.equal(result.themeTokens[0].resolutionStatus, 'unresolved-source');
     assert.equal(result.themeTokens[0].values.dark, '{missing.risk.high}');
-    const [reverse] = instance.matchThemeTokens('colors.risk.high').results;
+    const [reverse] = instance.matchThemeTokens('color.risk.high').results;
     assert.equal(reverse.resolutionStatus, 'unresolved-source');
     assert.equal(reverse.correspondence.status, 'mapped');
     validateVariableRelations(fixture.inventory, fixture.relations, fixture.libraries);
@@ -229,7 +229,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
 
   test('empty ledgers remain unreviewed and reviews require both libraries', () => {
     const instance = createTokenMatcher({ inventory });
-    const [token] = instance.matchThemeTokens('colors.text.primary').results;
+    const [token] = instance.matchThemeTokens('color.text.primary').results;
     assert.deepEqual(token.correspondence, { status: 'unreviewed', coverage: 'partial', relations: [] });
     assert.deepEqual(token.figmaVariables, []);
     assert.deepEqual(instance.matchFigmaVariables('semantic:Color/primary').results, []);
@@ -245,11 +245,11 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
   test('negative reviews require full-snapshot evidence and become stale when scope grows', () => {
     const fixture = relationFixture();
     fixture.relations.variableRelations.push(reviewedRelation(fixture, { status: 'figma-only', themePath: null }));
-    fixture.relations.variableRelations.push(reviewedRelation(fixture, { status: 'theme-only', figma: null, themePath: 'colors.risk.high' }));
+    fixture.relations.variableRelations.push(reviewedRelation(fixture, { status: 'theme-only', figma: null, themePath: 'color.risk.high' }));
     validateVariableRelations(fixture.inventory, fixture.relations, fixture.libraries);
     const current = matcher(fixture);
     assert.equal(current.matchFigmaVariables('semantic:Color/primary').results[0].correspondence.status, 'figma-only');
-    assert.equal(current.matchThemeTokens('colors.risk.high').results[0].correspondence.status, 'theme-only');
+    assert.equal(current.matchThemeTokens('color.risk.high').results[0].correspondence.status, 'theme-only');
     const updated = structuredClone(fixture);
     const extra = structuredClone(updated.libraries[0].variables[0]);
     extra.figmaKey = 'added-key';
@@ -264,12 +264,12 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     assert.throws(() => validateVariableRelations(updated.inventory, updated.relations, updated.libraries), /stale.*foundations/i);
     const semanticUpdate = structuredClone(fixture);
     semanticUpdate.libraries[1].variables[0].description = 'Changed captured scope.';
-    assert.equal(matcher(semanticUpdate).matchThemeTokens('colors.risk.high').results[0].correspondence.status, 'stale');
+    assert.equal(matcher(semanticUpdate).matchThemeTokens('color.risk.high').results[0].correspondence.status, 'stale');
     assert.throws(() => validateVariableRelations(semanticUpdate.inventory, semanticUpdate.relations, semanticUpdate.libraries), /stale.*semantic/i);
     const themeUpdate = structuredClone(fixture);
-    const extraToken = { ...themeUpdate.inventory.tokens[0], path: 'colors.text.added', token: 'text.added' };
+    const extraToken = { ...themeUpdate.inventory.tokens[0], path: 'color.text.added', token: 'text.added' };
     themeUpdate.inventory.tokens.push(extraToken);
-    assert.equal(matcher(themeUpdate).matchThemeTokens('colors.risk.high').results[0].correspondence.status, 'stale');
+    assert.equal(matcher(themeUpdate).matchThemeTokens('color.risk.high').results[0].correspondence.status, 'stale');
   });
 
   test('positive reviews ignore metadata and unrelated records but stale changed endpoints or modes', () => {
@@ -279,12 +279,12 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     unrelated.libraries[1].meta.exportedAt = '2026-11-15T10:00:00.000Z';
     unrelated.libraries[1].meta.capturedAt = '2026-11-14T10:00:00.000Z';
     unrelated.libraries[0].variables[0].description = 'An unrelated variable changed.';
-    unrelated.inventory.tokens.find((token) => token.path === 'fontSizes.sm').values.dark = '15px';
-    assert.equal(matcher(unrelated).matchThemeTokens('colors.text.primary').results[0].correspondence.status, 'mapped');
+    unrelated.inventory.tokens.find((token) => token.path === 'fontSize.sm').values.dark = '15px';
+    assert.equal(matcher(unrelated).matchThemeTokens('color.text.primary').results[0].correspondence.status, 'mapped');
     const changed = structuredClone(fixture);
     changed.libraries[1].variables[0].description = 'Changed role';
     const before = structuredClone(changed);
-    const [record] = matcher(changed).matchThemeTokens('colors.text.primary').results;
+    const [record] = matcher(changed).matchThemeTokens('color.text.primary').results;
     assert.equal(record.correspondence.status, 'stale');
     assert.equal(record.correspondence.relations[0].freshness, 'stale');
     assert.deepEqual(record.figmaVariables, []);
@@ -300,7 +300,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     assert.throws(() => validateVariableRelations(variableMode.inventory, variableMode.relations, variableMode.libraries), /variable mode Dark is missing/i);
     const themeValue = structuredClone(fixture);
     themeValue.inventory.tokens[0].values.dark = '#fedcba';
-    const [staleTheme] = matcher(themeValue).matchThemeTokens('colors.text.primary').results;
+    const [staleTheme] = matcher(themeValue).matchThemeTokens('color.text.primary').results;
     assert.equal(staleTheme.correspondence.status, 'stale');
     assert.deepEqual(staleTheme.figmaVariables, []);
     assert.throws(() => validateVariableRelations(themeValue.inventory, themeValue.relations, themeValue.libraries), /stale.*theme snapshot digest changed/i);
@@ -322,7 +322,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     fixture.libraries[1].meta.variableCount = 0;
     fixture.libraries[1].meta.collections[0].variableCount = 0;
     assert.equal(relationSnapshotDigests(relation, fixture.inventory, fixture.libraries).figma, null);
-    const [token] = matcher(fixture).matchThemeTokens('colors.text.primary').results;
+    const [token] = matcher(fixture).matchThemeTokens('color.text.primary').results;
     assert.equal(token.correspondence.status, 'stale');
     assert.ok(token.correspondence.relations[0].staleReasons.includes('variable endpoint is missing'));
     assert.deepEqual(token.figmaVariables, []);
@@ -334,7 +334,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
     fixture.relations.variableRelations.push(reviewedRelation(fixture));
     fixture.relations.variableRelations.push(reviewedRelation(fixture, { figma: { library: 'foundations', key: 'foundations-key' } }));
     fixture.libraries[1].variables[0].description = 'Changed';
-    const [result] = matcher(fixture).matchThemeTokens('colors.text.primary').results;
+    const [result] = matcher(fixture).matchThemeTokens('color.text.primary').results;
     assert.equal(result.correspondence.status, 'stale');
     assert.deepEqual(result.correspondence.relations.map((review) => review.freshness), ['stale', 'current']);
     assert.deepEqual(result.figmaVariables.map((variable) => variable.library), ['foundations']);
@@ -350,7 +350,7 @@ describe('plugins/tonic-ui-tokens / Partial variable relations', () => {
       [(f) => { f.relations.variableRelations[0].evidence.sourceRows.push({ figma: '$historical', contentId: '10', version: 2, row: '' }); }, /Historical source row requires figma, contentId, version and row/],
       [(f) => { f.relations.variableRelations[0].figma = null; f.relations.variableRelations[0].themePath = null; }, /endpoints/i],
       [(f) => { f.relations.variableRelations[0].figma.key = 'unknown'; }, /stale.*endpoint/i],
-      [(f) => { f.relations.variableRelations[0].themePath = 'colors.unknown'; }, /stale.*endpoint/i],
+      [(f) => { f.relations.variableRelations[0].themePath = 'color.unknown'; }, /stale.*endpoint/i],
       [(f) => { f.relations.variableRelations[0].modeMap = {}; }, /modeMap/i],
       [(f) => { f.relations.variableRelations.push(structuredClone(f.relations.variableRelations[0])); }, /duplicate mapped/i],
       [(f) => { f.relations.variableRelations.push(reviewedRelation(f, { status: 'figma-only', themePath: null })); }, /contradictory/i],

@@ -11,6 +11,6 @@ import { PopoverContent } from '@tonic-ui/react';
 </PopoverContent>;
 
 // StyleProps
-<PopoverContent padding="4x" margin="2x" backgroundColor="white:emphasis">
+<PopoverContent padding="4x" margin="2x" backgroundColor="gray.100">
   Styled content
 </PopoverContent>;

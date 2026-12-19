@@ -9,19 +9,19 @@ const SkeletonContent = (props) => {
   const [colorStyle] = useColorStyle({ colorMode });
   const styleProps = {
     light: {
-      color: 'black:primary',
+      color: 'rgba(0, 0, 0, .92)',
       bg: 'white',
       borderWidth: '1q',
       borderStyle: 'solid',
-      borderColor: 'gray:20',
+      borderColor: '#e0e0e0',
       boxShadow: colorStyle?.shadow?.thick,
     },
     dark: {
-      color: 'white:primary',
-      bg: 'gray:90',
+      color: 'rgba(255, 255, 255, .92)',
+      bg: '#212121',
       borderWidth: '1q',
       borderStyle: 'solid',
-      borderColor: 'gray:80',
+      borderColor: '#303030',
       boxShadow: colorStyle?.shadow?.thick,
     },
   }[colorMode];

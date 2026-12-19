@@ -10,8 +10,8 @@ const App = () => {
   const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle({ colorMode });
   const invertedPrimaryColor = {
-    dark: 'black:primary',
-    light: 'white:primary',
+    dark: 'rgba(0, 0, 0, .92)',
+    light: 'rgba(255, 255, 255, .92)',
   }[colorMode];
 
   return (

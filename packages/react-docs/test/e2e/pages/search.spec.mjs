@@ -8,7 +8,7 @@ const STORAGE_KEY = 'tonic-ui-docs:search-query';
 
 // `Mark variant="highlight"` styles a match with the `_highlight` theme token.
 // The docs render with `useCSSVariables`, so the rule is
-// `background-color: var(--tonic-colors-_highlight)`. Read the variable the page
+// `background-color: var(--tonic-color-_highlight)`. Read the variable the page
 // resolves for the current colour mode instead of hard-coding a value.
 const highlightColor = (page) => page.evaluate((variable) => {
   const value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
@@ -18,7 +18,7 @@ const highlightColor = (page) => page.evaluate((variable) => {
   const color = getComputedStyle(probe).backgroundColor;
   probe.remove();
   return color;
-}, '--tonic-colors-_highlight');
+}, '--tonic-color-_highlight');
 
 const headerSearch = page => page.locator('[data-track="Search|open_search_modal"]');
 const marks = page => page.locator('#main mark[data-tonic="Mark"]');

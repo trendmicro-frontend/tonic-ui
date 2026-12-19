@@ -9,8 +9,8 @@ export const riskLevel = {
       _light: '{red.550}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.red.600} 24%, transparent)',
-      _light: 'color-mix(in srgb, {colors.red.300} 40%, transparent)'
+      _dark: 'color-mix(in srgb, {color.red.600} 24%, transparent)',
+      _light: 'color-mix(in srgb, {color.red.300} 40%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -24,8 +24,8 @@ export const riskLevel = {
         _light: '{riskLevel.high.chart}'
       },
       none: {
-        _dark: 'color-mix(in srgb, {colors.red.550} 0%, transparent)',
-        _light: 'color-mix(in srgb, {colors.red.550} 0%, transparent)'
+        _dark: 'color-mix(in srgb, {color.red.550} 0%, transparent)',
+        _light: 'color-mix(in srgb, {color.red.550} 0%, transparent)'
       }
     }
   },
@@ -39,8 +39,8 @@ export const riskLevel = {
       _light: '{yellow.550}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.yellow.400} 24%, transparent)',
-      _light: 'color-mix(in srgb, {colors.yellow.200} 24%, transparent)'
+      _dark: 'color-mix(in srgb, {color.yellow.400} 24%, transparent)',
+      _light: 'color-mix(in srgb, {color.yellow.200} 24%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -54,8 +54,8 @@ export const riskLevel = {
         _light: '{riskLevel.medium.chart}'
       },
       none: {
-        _dark: 'color-mix(in srgb, {colors.yellow.200} 0%, transparent)',
-        _light: 'color-mix(in srgb, {colors.yellow.500} 0%, transparent)'
+        _dark: 'color-mix(in srgb, {color.yellow.200} 0%, transparent)',
+        _light: 'color-mix(in srgb, {color.yellow.500} 0%, transparent)'
       }
     }
   },
@@ -69,8 +69,8 @@ export const riskLevel = {
       _light: '{green.550}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.green.500} 24%, transparent)',
-      _light: 'color-mix(in srgb, {colors.green.200} 40%, transparent)'
+      _dark: 'color-mix(in srgb, {color.green.500} 24%, transparent)',
+      _light: 'color-mix(in srgb, {color.green.200} 40%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -84,8 +84,8 @@ export const riskLevel = {
         _light: '{riskLevel.low.chart}'
       },
       none: {
-        _dark: 'color-mix(in srgb, {colors.green.400} 0%, transparent)',
-        _light: 'color-mix(in srgb, {colors.green.500} 0%, transparent)'
+        _dark: 'color-mix(in srgb, {color.green.400} 0%, transparent)',
+        _light: 'color-mix(in srgb, {color.green.500} 0%, transparent)'
       }
     }
   },
@@ -99,8 +99,8 @@ export const riskLevel = {
       _light: '{gray.600}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.gray.700} 24%, transparent)',
-      _light: 'color-mix(in srgb, {colors.gray.300} 40%, transparent)'
+      _dark: 'color-mix(in srgb, {color.gray.700} 24%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.300} 40%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -122,8 +122,8 @@ export const severity = {
       _light: '{magenta.650}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.magenta.600} 32%, transparent)',
-      _light: 'color-mix(in srgb, {colors.magenta.400} 28%, transparent)'
+      _dark: 'color-mix(in srgb, {color.magenta.600} 32%, transparent)',
+      _light: 'color-mix(in srgb, {color.magenta.400} 28%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -142,8 +142,8 @@ export const severity = {
       _light: '{red.600}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.red.600} 24%, transparent)',
-      _light: 'color-mix(in srgb, {colors.red.300} 40%, transparent)'
+      _dark: 'color-mix(in srgb, {color.red.600} 24%, transparent)',
+      _light: 'color-mix(in srgb, {color.red.300} 40%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -162,8 +162,8 @@ export const severity = {
       _light: '{orange.550}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.orange.500} 40%, transparent)',
-      _light: 'color-mix(in srgb, {colors.orange.300} 20%, transparent)'
+      _dark: 'color-mix(in srgb, {color.orange.500} 40%, transparent)',
+      _light: 'color-mix(in srgb, {color.orange.300} 20%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -182,8 +182,8 @@ export const severity = {
       _light: '{yellow.550}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.yellow.300} 24%, transparent)',
-      _light: 'color-mix(in srgb, {colors.yellow.100} 72%, transparent)'
+      _dark: 'color-mix(in srgb, {color.yellow.300} 24%, transparent)',
+      _light: 'color-mix(in srgb, {color.yellow.100} 72%, transparent)'
     },
     _onOverlay: {
       text: {
@@ -202,8 +202,8 @@ export const severity = {
       _light: '{gray.600}'
     },
     _overlay: {
-      _dark: 'color-mix(in srgb, {colors.gray.700} 40%, transparent)',
-      _light: 'color-mix(in srgb, {colors.gray.300} 40%, transparent)'
+      _dark: 'color-mix(in srgb, {color.gray.700} 40%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.300} 40%, transparent)'
     },
     _onOverlay: {
       text: {

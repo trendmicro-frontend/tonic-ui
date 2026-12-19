@@ -15,7 +15,7 @@ declare global {
    *
    * @example
    * // The sx prop for custom styles with theme access
-   * <Box sx={{ ':hover': { backgroundColor: 'blue:50' } }} />
+   * <Box sx={{ ':hover': { backgroundColor: 'blue.500' } }} />
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   type StyleProps = Record<string, any>;
@@ -52,11 +52,14 @@ declare global {
   /**
    * Theme token scales returned by `createTheme()` and `useTheme()`.
    * Represents the theme object structure with nested token values
-   * (e.g. `{ colors: { red: { 600: '#dd1128' } }, space: { '4x': '1rem' } }`).
+   * (e.g. `{ color: { red: { 600: '#dd1128' } }, space: { '4x': '1rem' } }`).
    *
    * This is intentionally separate from `StyleProps` which describes
    * styled-system props on components (e.g. `<Box mb="2x" />`).
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  type ThemeScales = Record<string, any>;
+  interface ThemeScales {
+    // Keep custom scales open to application augmentation.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    [scale: string]: any;
+  }
 }

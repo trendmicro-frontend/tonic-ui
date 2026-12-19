@@ -35,12 +35,12 @@ const ColorStyleBlock = ({
   const blockStyle = (() => {
     const style = {};
     const containerBackgroundColor = {
-      dark: 'gray:100',
-      light: 'white:emphasis',
+      dark: '#151515',
+      light: 'rgba(255, 255, 255, 1.0)',
     }[colorMode];
     const borderColor = {
-      dark: 'gray:70',
-      light: 'gray:20',
+      dark: '#424242',
+      light: '#e0e0e0',
     }[colorMode];
 
     if (colorType === 'gradient') {
@@ -51,7 +51,7 @@ const ColorStyleBlock = ({
 
     if (colorType === 'shadow') {
       style.backgroundColor = {
-        dark: 'gray:90',
+        dark: '#212121',
         light: 'white',
       }[colorMode];
       style.boxShadow = colorValues[0];

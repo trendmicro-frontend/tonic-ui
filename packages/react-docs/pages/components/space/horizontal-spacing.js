@@ -3,7 +3,7 @@ import { AddIcon, SettingsIcon } from '@tonic-ui/react-icons';
 
 const App = () => (
   <>
-    <Button variant="ghost" width="8x" height="8x" borderRadius="circle">
+    <Button variant="ghost" width="8x" height="8x" borderRadius="circular">
       <AddIcon />
     </Button>
     <Space width="2x" />

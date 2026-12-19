@@ -6,85 +6,85 @@ const App = () => {
     dark: [
       {
         label: 'Light gray',
-        backgroundColor: 'gray:70',
-        color: 'gray:20'
+        backgroundColor: '#424242',
+        color: '#e0e0e0'
       },
       {
         label: 'Red',
-        backgroundColor: 'red:80',
-        color: 'red:20'
+        backgroundColor: '#b80003',
+        color: '#fcc3c4'
       },
       {
         label: 'Magenta',
-        backgroundColor: 'magenta:80',
-        color: 'magenta:20'
+        backgroundColor: '#b3004c',
+        color: '#fcc3d8'
       },
       {
         label: 'Purple',
-        backgroundColor: 'purple:80',
-        color: 'purple:20'
+        backgroundColor: '#6304ca',
+        color: '#ddc3fc'
       },
       {
         label: 'Blue',
-        backgroundColor: 'blue:80',
-        color: 'blue:20'
+        backgroundColor: '#003db8',
+        color: '#c3d6fc'
       },
       {
         label: 'Green',
-        backgroundColor: 'green:70',
-        color: 'green:20'
+        backgroundColor: '#00712e',
+        color: '#89f6b2'
       },
       {
         label: 'Teal',
-        backgroundColor: 'teal:70',
-        color: 'teal:20'
+        backgroundColor: '#00755f',
+        color: '#89f6df'
       },
       {
         label: 'Cyan',
-        backgroundColor: 'cyan:70',
-        color: 'cyan:20'
+        backgroundColor: '#006496',
+        color: '#89f0f6'
       },
     ],
     light: [
       {
         label: 'Light gray',
-        backgroundColor: 'gray:20',
-        color: 'black:emphasis'
+        backgroundColor: '#e0e0e0',
+        color: 'rgba(0, 0, 0, 1.0)'
       },
       {
         label: 'Red',
-        backgroundColor: 'red:20',
-        color: 'red:100'
+        backgroundColor: '#fcc3c4',
+        color: '#6e0002'
       },
       {
         label: 'Magenta',
-        backgroundColor: 'magenta:20',
-        color: 'magenta:100'
+        backgroundColor: '#fcc3d8',
+        color: '#750037'
       },
       {
         label: 'Purple',
-        backgroundColor: 'purple:20',
-        color: 'purple:100'
+        backgroundColor: '#ddc3fc',
+        color: '#460086'
       },
       {
         label: 'Blue',
-        backgroundColor: 'blue:20',
-        color: 'blue:100'
+        backgroundColor: '#c3d6fc',
+        color: '#002a7e'
       },
       {
         label: 'Green',
-        backgroundColor: 'green:20',
-        color: 'green:100'
+        backgroundColor: '#89f6b2',
+        color: '#003011'
       },
       {
         label: 'Teal',
-        backgroundColor: 'teal:20',
-        color: 'teal:100'
+        backgroundColor: '#89f6df',
+        color: '#004034'
       },
       {
         label: 'Cyan',
-        backgroundColor: 'cyan:20',
-        color: 'cyan:100'
+        backgroundColor: '#89f0f6',
+        color: '#003664'
       },
     ]
   }[colorMode];
@@ -92,85 +92,85 @@ const App = () => {
     dark: [
       {
         label: 'Light gray',
-        borderColor: 'gray:40',
-        color: 'gray:40'
+        borderColor: '#adadad',
+        color: '#adadad'
       },
       {
         label: 'Red',
-        borderColor: 'red:50',
-        color: 'red:50'
+        borderColor: '#f24c4f',
+        color: '#f24c4f'
       },
       {
         label: 'Magenta',
-        borderColor: 'magenta:50',
-        color: 'magenta:50'
+        borderColor: '#e94181',
+        color: '#e94181'
       },
       {
         label: 'Purple',
-        borderColor: 'purple:50',
-        color: 'purple:50'
+        borderColor: '#ab6ff3',
+        color: '#ab6ff3'
       },
       {
         label: 'Blue',
-        borderColor: 'blue:50',
-        color: 'blue:50'
+        borderColor: '#578aef',
+        color: '#578aef'
       },
       {
         label: 'Green',
-        borderColor: 'green:50',
-        color: 'green:50'
+        borderColor: '#00a94f',
+        color: '#00a94f'
       },
       {
         label: 'Teal',
-        borderColor: 'teal:50',
-        color: 'teal:50'
+        borderColor: '#00a584',
+        color: '#00a584'
       },
       {
         label: 'Cyan',
-        borderColor: 'cyan:50',
-        color: 'cyan:50'
+        borderColor: '#0095bf',
+        color: '#0095bf'
       },
     ],
     light: [
       {
         label: 'Light gray',
-        borderColor: 'gray:60',
-        color: 'gray:60'
+        borderColor: '#5e5e5e',
+        color: '#5e5e5e'
       },
       {
         label: 'Red',
-        borderColor: 'red:60',
-        color: 'red:60'
+        borderColor: '#e52630',
+        color: '#e52630'
       },
       {
         label: 'Magenta',
-        borderColor: 'magenta:60',
-        color: 'magenta:60'
+        borderColor: '#dc1d68',
+        color: '#dc1d68'
       },
       {
         label: 'Purple',
-        borderColor: 'purple:50',
-        color: 'purple:50'
+        borderColor: '#ab6ff3',
+        color: '#ab6ff3'
       },
       {
         label: 'Blue',
-        borderColor: 'blue:60',
-        color: 'blue:60'
+        borderColor: '#1e5ede',
+        color: '#1e5ede'
       },
       {
         label: 'Green',
-        borderColor: 'green:60',
-        color: 'green:60'
+        borderColor: '#008539',
+        color: '#008539'
       },
       {
         label: 'Teal',
-        borderColor: 'teal:60',
-        color: 'teal:60'
+        borderColor: '#00866c',
+        color: '#00866c'
       },
       {
         label: 'Cyan',
-        borderColor: 'cyan:60',
-        color: 'cyan:60'
+        borderColor: '#0075a5',
+        color: '#0075a5'
       },
     ]
   }[colorMode];

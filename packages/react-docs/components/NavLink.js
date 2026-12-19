@@ -23,8 +23,8 @@ const NavLink = forwardRef((
   }[colorMode];
   const activeColor = colorStyle.color.primary;
   const focusVisibleOutlineColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
+    dark: '#1e5ede',
+    light: '#1e5ede',
   }[colorMode];
   const hoverBackgroundColor = {
     light: 'rgba(0, 0, 0, 0.12)',

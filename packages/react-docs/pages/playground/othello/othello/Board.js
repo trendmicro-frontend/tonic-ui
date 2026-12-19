@@ -49,7 +49,7 @@ const Board = (props) => {
             sx={{
               position: 'absolute',
               inset: 0,
-              backgroundColor: 'black:primary',
+              backgroundColor: 'rgba(0, 0, 0, .92)',
               opacity: 0.7,
             }}
           />
@@ -67,7 +67,7 @@ const Board = (props) => {
             }}
           >
             <Text
-              color="white:primary"
+              color="rgba(255, 255, 255, .92)"
               fontSize={48}
               lineHeight="1"
             >

@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 
 const ColorPalette = ({ hue }) => {
   const theme = useTheme();
-  const colorTokens = useMemo(() => theme.colors?.[hue] || {}, [theme.colors, hue]);
+  const colorTokens = useMemo(() => theme.color?.[hue] || {}, [theme.color, hue]);
   const [expandedShade, setExpandedShade] = useState(null);
 
   // Build shade entries, detecting objects with { main, lighten, darken }

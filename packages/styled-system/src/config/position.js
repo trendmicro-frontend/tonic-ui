@@ -61,7 +61,7 @@ const config = {
   },
   zIndex: {
     property: 'zIndex',
-    scale: 'zIndices',
+    scale: 'zIndex',
   },
 };
 

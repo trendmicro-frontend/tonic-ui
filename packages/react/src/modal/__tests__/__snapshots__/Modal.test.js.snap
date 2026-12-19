@@ -12,7 +12,7 @@ exports[`Modal should render correctly 1`] = `
   display: -ms-flexbox;
   display: flex;
   overflow: auto;
-  z-index: var(--tonic-zIndices-modal);
+  z-index: var(--tonic-zIndex-modal);
 }
 
 .emotion-2 {
@@ -21,7 +21,7 @@ exports[`Modal should render correctly 1`] = `
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--tonic-colors-_overlay-_fixed-light-thicker);
+  background-color: var(--tonic-color-_overlay-_fixed-light-thicker);
   opacity: 1;
   -webkit-transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -38,12 +38,12 @@ exports[`Modal should render correctly 1`] = `
   outline: 0;
   overflow: clip;
   position: relative;
-  background: var(--tonic-colors-background-high);
-  color: var(--tonic-colors-text-primary);
-  border-width: var(--tonic-sizes-1q);
+  background: var(--tonic-color-background-high);
+  color: var(--tonic-color-text-primary);
+  border-width: var(--tonic-size-1q);
   border-style: solid;
-  border-color: var(--tonic-colors-border-tertiary);
-  box-shadow: var(--tonic-shadows-medium);
+  border-color: var(--tonic-color-border-tertiary);
+  box-shadow: var(--tonic-shadow-medium);
   margin: auto;
   width: auto;
   height: auto;
@@ -55,14 +55,14 @@ exports[`Modal should render correctly 1`] = `
 }
 
 .emotion-6 {
-  color: var(--tonic-colors-text-accent);
+  color: var(--tonic-color-text-accent);
   padding-top: var(--tonic-space-4x);
   padding-bottom: var(--tonic-space-6x);
   padding-left: var(--tonic-space-6x);
   padding-right: var(--tonic-space-6x);
   position: relative;
-  font-size: var(--tonic-fontSizes-xl);
-  line-height: var(--tonic-lineHeights-xl);
+  font-size: var(--tonic-fontSize-xl);
+  line-height: var(--tonic-lineHeight-xl);
 }
 
 .emotion-8 {
@@ -94,8 +94,8 @@ exports[`Modal should render correctly 1`] = `
   padding-top: var(--tonic-space-4x);
   padding-bottom: var(--tonic-space-4x);
   border-top-style: solid;
-  border-top-width: var(--tonic-sizes-1q);
-  border-top-color: var(--tonic-colors-border-subtle);
+  border-top-width: var(--tonic-size-1q);
+  border-top-color: var(--tonic-color-border-subtle);
 }
 
 .emotion-10:first-of-type {
@@ -125,26 +125,26 @@ exports[`Modal should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  color: var(--tonic-colors-text-secondary);
-  width: var(--tonic-sizes-8x);
-  height: var(--tonic-sizes-8x);
-  background-color: var(--tonic-colors-transparent);
+  color: var(--tonic-color-text-secondary);
+  width: var(--tonic-size-8x);
+  height: var(--tonic-size-8x);
+  background-color: var(--tonic-color-transparent);
   position: absolute;
   top: calc(.5rem - .0625rem);
   right: calc(.5rem - .0625rem);
 }
 
 .emotion-12:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-12:hover,
 .emotion-12[data-hover] {
-  background-color: var(--tonic-colors-_foreground-subtle-hovered);
-  color: var(--tonic-colors-text-accent);
+  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  color: var(--tonic-color-text-accent);
 }
 
 .emotion-12:disabled,
@@ -154,7 +154,7 @@ exports[`Modal should render correctly 1`] = `
 .emotion-12[aria-disabled=true]:focus,
 .emotion-12[aria-disabled=true]:hover,
 .emotion-12[data-disabled] {
-  color: var(--tonic-colors-text-secondary);
+  color: var(--tonic-color-text-secondary);
 }
 
 .emotion-14 {
@@ -165,8 +165,8 @@ exports[`Modal should render correctly 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -176,7 +176,7 @@ exports[`Modal should render correctly 1`] = `
   max-width: 100%;
   overflow: hidden;
   position: fixed;
-  z-index: var(--tonic-zIndices-toast);
+  z-index: var(--tonic-zIndex-toast);
   bottom: 0;
   left: 50%;
   -webkit-transform: translateX(-50%);
@@ -191,7 +191,7 @@ exports[`Modal should render correctly 1`] = `
   max-width: 100%;
   overflow: hidden;
   position: fixed;
-  z-index: var(--tonic-zIndices-toast);
+  z-index: var(--tonic-zIndex-toast);
   bottom: 0;
   right: 0;
 }
@@ -202,7 +202,7 @@ exports[`Modal should render correctly 1`] = `
   max-width: 100%;
   overflow: hidden;
   position: fixed;
-  z-index: var(--tonic-zIndices-toast);
+  z-index: var(--tonic-zIndex-toast);
   bottom: 0;
   left: 0;
 }
@@ -213,7 +213,7 @@ exports[`Modal should render correctly 1`] = `
   max-width: 100%;
   overflow: hidden;
   position: fixed;
-  z-index: var(--tonic-zIndices-toast);
+  z-index: var(--tonic-zIndex-toast);
   top: 0;
   left: 50%;
   -webkit-transform: translateX(-50%);
@@ -228,7 +228,7 @@ exports[`Modal should render correctly 1`] = `
   max-width: 100%;
   overflow: hidden;
   position: fixed;
-  z-index: var(--tonic-zIndices-toast);
+  z-index: var(--tonic-zIndex-toast);
   top: 0;
   left: 0;
 }
@@ -239,7 +239,7 @@ exports[`Modal should render correctly 1`] = `
   max-width: 100%;
   overflow: hidden;
   position: fixed;
-  z-index: var(--tonic-zIndices-toast);
+  z-index: var(--tonic-zIndex-toast);
   top: 0;
   right: 0;
 }

@@ -13,7 +13,7 @@ const config = {
   flexShrink: true,
   flexBasis: {
     property: 'flexBasis',
-    scale: 'sizes',
+    scale: 'size',
   },
   justifySelf: true,
   alignSelf: true,

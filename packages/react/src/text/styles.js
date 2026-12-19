@@ -1,12 +1,12 @@
 import { useTheme } from '../theme';
 
 const useTextStyle = ({ size }) => {
-  const { fontSizes, lineHeights } = useTheme();
+  const { fontSize, lineHeight } = useTheme();
 
   return {
     display: 'block', // Apply 'display: block' to ensure Text-based components behave as block-level elements
-    fontSize: fontSizes?.[size],
-    lineHeight: lineHeights?.[size],
+    fontSize: fontSize?.[size],
+    lineHeight: lineHeight?.[size],
   };
 };
 
