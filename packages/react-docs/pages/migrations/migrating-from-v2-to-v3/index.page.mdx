@@ -438,7 +438,7 @@ If a query helper call uses a nonzero number, use a breakpoint name when the thr
 
 ### Border widths and table spacing
 
-If you used an earlier v3 prerelease, check for `borders['1.5']`. The default theme no longer includes this shorthand. To retain a solid border, set `borderStyle="solid"` and use `theme.token.size('1q').scale(1.5).css()` for `borderWidth`.
+Use `borderStyle="solid"` and a size token such as `borderWidth="1q"` to specify the border style and width separately.
 
 `Table` now uses `sizes['2q']` for the header divider and `sizes['1q']` for body and footer dividers. Overrides of `borders[2]` and `borders[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. Keywords such as `thin` keep the full padding because CSS cannot subtract them.
 
