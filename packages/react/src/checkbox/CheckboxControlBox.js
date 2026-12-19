@@ -18,7 +18,8 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     sx: sxProp,
     ...rest
   } = inProps;
-  const { sizes } = useTheme();
+  const theme = useTheme();
+  const { sizes } = theme;
   const iconSize = {
     lg: sizes['6x'],
     md: sizes['4x'],
@@ -164,7 +165,8 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
   };
   const sx = {
     position: 'relative',
-    border: 1.5,
+    borderStyle: 'solid',
+    borderWidth: theme.token.size('1q').scale(1.5).css(),
     borderRadius: 'sm',
     width,
     height,

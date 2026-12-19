@@ -10360,12 +10360,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cssstyle@npm:^2.3.0":
+"cssstyle@npm:2.3.0":
   version: 2.3.0
   resolution: "cssstyle@npm:2.3.0"
   dependencies:
     cssom: "npm:~0.3.6"
   checksum: 10/46f7f05a153446c4018b0454ee1464b50f606cb1803c90d203524834b7438eb52f3b173ba0891c618f380ced34ee12020675dc0052a7f1be755fe4ebc27ee977
+  languageName: node
+  linkType: hard
+
+"cssstyle@patch:cssstyle@npm%3A2.3.0#./.yarn/patches/cssstyle-npm-2.3.0.patch::locator=tonic-ui-monorepo%40workspace%3A.":
+  version: 2.3.0
+  resolution: "cssstyle@patch:cssstyle@npm%3A2.3.0#./.yarn/patches/cssstyle-npm-2.3.0.patch::version=2.3.0&hash=22a712&locator=tonic-ui-monorepo%40workspace%3A."
+  dependencies:
+    cssom: "npm:~0.3.6"
+  checksum: 10/d1bc0b9847f3ba0dfdb65b5baf83392e5cd96ee58ef387dfb97fcc79bfba59fd4542bcad19f44ce16d7ff289ca583ae7c95c126e29aa77afb43430a32330c410
   languageName: node
   linkType: hard
 

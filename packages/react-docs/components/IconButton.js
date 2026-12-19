@@ -22,7 +22,8 @@ const IconButton = forwardRef((props, ref) => {
   return (
     <ButtonBase
       ref={ref}
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderColor="transparent"
       color={color}
       height="8x"

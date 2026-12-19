@@ -17,6 +17,7 @@ import useTableGroup from './useTableGroup';
  */
 const TableCell = forwardRef((inProps, ref) => {
   const {
+    borderBottomWidth,
     role: roleProp,
     sx: sxProp,
     ...rest
@@ -36,7 +37,7 @@ const TableCell = forwardRef((inProps, ref) => {
     [GROUP_VARIANT_BODY]: 'cell',
     [GROUP_VARIANT_FOOTER]: 'cell',
   }[groupVariant] ?? 'cell';
-  const styleProps = useTableCellStyle({ groupVariant, layout, size, variant });
+  const styleProps = useTableCellStyle({ groupVariant, layout, size, variant, borderBottomWidth });
   let sx = {};
 
   // Remove bottom border if the layout is not 'table'

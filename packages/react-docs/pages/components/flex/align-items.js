@@ -2,7 +2,7 @@ import { Box, Button, Flex, Stack } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const FlexItem = (props) => (
-  <Box bg="teal:50" border={1} borderColor="teal:60" p="3x" mr="4x" mb="4x" {...props} />
+  <Box bg="teal:50" borderStyle="solid" borderWidth="1q" borderColor="teal:60" p="3x" mr="4x" mb="4x" {...props} />
 );
 
 const App = () => {

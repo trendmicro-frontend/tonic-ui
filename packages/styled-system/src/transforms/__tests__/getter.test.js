@@ -350,6 +350,26 @@ describe('getter', () => {
   });
 
   describe('edge cases for v3/v4 compatibility', () => {
+    it.each([
+      ['light', '0 4px 8px #111'],
+      ['dark', '0 4px 8px #222'],
+    ])('resolves a main reference in %s mode when no CSS variable is available', (colorMode, expected) => {
+      const down = { _light: '0 4px 8px #111', _dark: '0 4px 8px #222' };
+      const shadows = { low: { main: down, down } };
+      const options = { props: { __colorMode: colorMode, theme: { useCSSVariables: false } } };
+
+      expect(getter(shadows, 'low', options)).toBe(expected);
+      expect(getter(shadows, 'low.main', options)).toBe(expected);
+      expect(getter(shadows, 'low.down', options)).toBe(expected);
+    });
+
+    it('prefers a direct mode over main and preserves structured value fallbacks', () => {
+      const pair = { _light: '#111', _dark: '#eee' };
+      const scale = { direct: { _light: '#123', main: pair }, fallback: { value: pair } };
+      expect(getter(scale, 'direct')).toBe('#123');
+      expect(getter(scale, 'fallback')).toBe(pair);
+    });
+
     it('should return original path when token does not exist in any layer', () => {
       const mixedTheme = {
         colors: {

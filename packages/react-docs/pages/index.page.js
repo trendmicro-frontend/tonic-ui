@@ -398,7 +398,8 @@ const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
       width="100%"
       backdropFilter="blur(20px)"
       backgroundColor="background.high"
-      borderBottom={1}
+      borderBottomStyle="solid"
+      borderBottomWidth="1q"
       borderBottomColor="border.subtle"
       transition="all 0.2s"
       {...props}
@@ -527,7 +528,7 @@ const Round = (props) => {
 
   return (
     <Box
-      borderWidth={1}
+      borderWidth="1q"
       borderColor={borderColor}
       borderStyle="solid"
       borderRadius="md"

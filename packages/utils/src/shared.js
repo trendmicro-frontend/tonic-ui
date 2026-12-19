@@ -1,5 +1,6 @@
 import { ensureArray, ensureBoolean, ensureString } from 'ensure-type';
 import { isPlainObject } from './assertion';
+import parsePath from './internal/parsePath';
 
 const _deepClone = (source, seen = new WeakMap()) => {
   // Use a `WeakMap` to track objects and detect circular references.
@@ -29,30 +30,6 @@ const _deepClone = (source, seen = new WeakMap()) => {
   // For primitive values and other types, return as is
   return source;
 };
-
-/**
- * Converts a path string into an array of keys.
- * Supports:
- *  - Dot notation: foo.bar
- *  - Bracket notation: foo["bar.baz"]
- *  - Array indexes: foo[0]
- *  - Floating point numbers: arr[0.1], arr[-1.5]
- *  - Mixed usage: foo.bar[0]["baz.qux"]
- */
-function _parsePath(path) {
-  const pattern = /[^.[\]'"]+|\[(-?\d+(?:\.\d*)?)\]|\["([^"]*)"\]|\['([^']*)'\]/g;
-  const parts = [];
-  let match;
-
-  while ((match = pattern.exec(path))) {
-    // match[1] is a numeric index
-    // match[2] is a double-quoted string key
-    // match[3] is a single-quoted string key
-    parts.push(match[1] ?? match[2] ?? match[3] ?? match[0]);
-  }
-
-  return parts;
-}
 
 const _joinWords = (words) => {
   words = ensureArray(words);
@@ -109,7 +86,7 @@ export const get = (object, path, defaultValue) => {
 
   const keys = Array.isArray(path)
     ? path
-    : _parsePath(String(path)); // null/undefined → "null"/"undefined"
+    : parsePath(String(path)); // null/undefined → "null"/"undefined"
 
   // Return default value if no valid keys are resolved
   if (keys.length === 0) {

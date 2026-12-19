@@ -10,7 +10,8 @@ const App = () => {
           <Box
             key={name}
             backgroundColor="background.high"
-            border={1}
+            borderStyle="solid"
+            borderWidth="1q"
             borderColor="border.tertiary"
             boxShadow="down.high"
             color="text.secondary"

@@ -22,9 +22,9 @@ const App = () => {
     dark: 'gray:60',
     light: 'gray:30',
   }[colorMode];
-  const outlineWidths = [1, 2, 3, 4, 5];
-  const [outlineWidth, setOutlineWidth] = useState(outlineWidths[0]);
-  const outlineValue = theme.get('outlines.' + outlineWidth) || outlineWidth;
+  const outlineKeys = [1, 2, 3, 4, 5];
+  const [outlineKey, setOutlineKey] = useState(outlineKeys[0]);
+  const outlineValue = theme.get('outlines.' + outlineKey);
   const outlineColorValue = theme.get('colors.' + outlineColor) || outlineColor;
 
   return (
@@ -33,11 +33,11 @@ const App = () => {
         <TextLabel>outline =</TextLabel>
         <Space width="2x" />
         <Stack direction="row" spacing="2x">
-          {outlineWidths.map((width) => (
+          {outlineKeys.map((width) => (
             <Button
               key={width}
-              onClick={() => setOutlineWidth(width)}
-              variant={width === outlineWidth ? 'primary' : 'secondary'}
+              onClick={() => setOutlineKey(width)}
+              variant={width === outlineKey ? 'primary' : 'secondary'}
             >
               <Text fontFamily="mono">{width}</Text>
             </Button>
@@ -46,10 +46,10 @@ const App = () => {
       </Flex>
       <Flex>
         <Block
-          outline={outlineWidth}
+          outline={outlineKey}
           outlineColor={outlineColor}
         >
-          <Text>outline="{outlineValue}"</Text>
+          <Text>outline={JSON.stringify(outlineValue)}</Text>
           <Text>outlineColor="{outlineColorValue}"</Text>
         </Block>
       </Flex>

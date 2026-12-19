@@ -28,7 +28,8 @@ const Lorem = forwardRef((
     default: {
     },
     outline: {
-      border: 1,
+      borderStyle: 'solid',
+      borderWidth: '1q',
       borderColor: {
         light: 'gray:20',
         dark: 'gray:70',

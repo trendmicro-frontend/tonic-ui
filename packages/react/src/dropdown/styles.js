@@ -1,3 +1,4 @@
+import { getFocusRingShadow } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // Content sizing behavior:
@@ -84,11 +85,10 @@ const useDropdownChipRootStyle = () => {
   };
 };
 
+const getChipInset = token => token.space('2x').sub(token.size('1q'));
+
 const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
-  const theme = useTheme();
-  const borderWidth = theme.sizes['1q'];
-  const closeButtonSize = theme.sizes['4x'];
-  const gap = theme.sizes['2x'];
+  const { token } = useTheme();
 
   return {
     sx: {
@@ -108,7 +108,7 @@ const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
       borderRadius: 'lg', // Override the pill radius of `Tag`
       // Reserve room for the close button overlay so the label truncates before it
       ...(isClosable && {
-        pr: `calc(${theme.sizes['2x']} - ${borderWidth} + ${closeButtonSize} + ${gap})`,
+        pr: getChipInset(token).add(token.size('4x')).add(token.space('2x')).css(),
       }),
       // Keyboard focus ring: the toggle convention (mirrors `useButtonStyle`) —
       // a white outer ring with an inner hairline. `outline: none` clears the
@@ -119,10 +119,7 @@ const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
       // paint the pill above the close button overlay and hide it.
       _focusVisible: {
         borderColor: '_component.keyboardFocused.outerFocusRing',
-        boxShadow: [
-          `inset 0 0 0 ${theme.sizes['1q']} ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
-          `inset 0 0 0 ${theme.sizes['2q']} ${theme.get('colors._component.keyboardFocused.innerFocusRing')}`,
-        ].join(', '),
+        boxShadow: getFocusRingShadow(token),
         outline: 'none',
       },
     },
@@ -130,12 +127,11 @@ const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
 };
 
 const useDropdownChipCloseButtonStyle = () => {
-  const theme = useTheme();
-  const borderWidth = theme.sizes['1q'];
+  const { token } = useTheme();
 
   return {
     position: 'absolute',
-    right: `calc(${theme.sizes['2x']} - ${borderWidth})`, // align with the pill's own horizontal padding
+    right: getChipInset(token).css(),
     top: '50%',
     transform: 'translateY(-50%)',
   };

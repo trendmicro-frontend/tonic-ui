@@ -1,6 +1,7 @@
 import { Global } from '@emotion/react';
 import { ensurePlainObject } from 'ensure-type';
 import React, { useCallback } from 'react';
+import { getModeBindings } from '../theme/utils/css-vars';
 
 const CSSVariables = () => {
   const styles = useCallback((theme) => {
@@ -11,55 +12,25 @@ const CSSVariables = () => {
       return {};
     }
 
-    // Separate variable types
-    const rootVariables = {}; // All original variables (includes -dark/-light and non color mode variables)
-    const colorModeVariables = {}; // Track variables that need color mode switching
-
-    // First, find all paired -dark/-light variables
-    for (const key of Object.keys(cssVariables)) {
-      if (key.endsWith('-dark')) {
-        const baseKey = key.slice(0, -5); // Remove '-dark'
-        const lightKey = `${baseKey}-light`;
-
-        // Add to switching if corresponding -light variable exists
-        if (cssVariables[lightKey]) {
-          colorModeVariables[baseKey] = {
-            light: lightKey,
-            dark: key
-          };
-        }
+    const bindings = getModeBindings(cssVariables);
+    const root = {};
+    const dark = {};
+    const light = {};
+    for (const [name, value] of Object.entries(cssVariables)) {
+      const binding = bindings?.[name];
+      if (!binding) {
+        root[name] = value;
+        continue;
       }
+      // Rebind main aliases here: inherited custom properties have already been computed.
+      dark[name] = `var(${binding.alias ?? binding.dark})`;
+      light[name] = `var(${binding.alias ?? binding.light})`;
     }
-
-    // Place variables in root (exclude base variables that need color mode switching)
-    for (const [key, value] of Object.entries(cssVariables)) {
-      // If this key is not a baseKey in colorModeVariables, put it in root
-      if (!colorModeVariables[key]) {
-        rootVariables[key] = value;
-      }
-    }
-
-    // Build CSS rules
-    const cssRules = {
-      // :root - Define all variables (excluding color mode switching)
-      [rootSelector]: rootVariables,
+    return {
+      [rootSelector]: root,
+      '[data-color-scheme="dark"]': dark,
+      '[data-color-scheme="light"]': light,
     };
-
-    // :root [data-color-scheme="dark"] - Use -dark variables
-    const darkSelector = '[data-color-scheme="dark"]';
-    cssRules[darkSelector] = {};
-    for (const [baseKey, variants] of Object.entries(colorModeVariables)) {
-      cssRules[darkSelector][baseKey] = `var(${variants.dark})`;
-    }
-
-    // :root [data-color-scheme="light"] - Use -light variables
-    const lightSelector = '[data-color-scheme="light"]';
-    cssRules[lightSelector] = {};
-    for (const [baseKey, variants] of Object.entries(colorModeVariables)) {
-      cssRules[lightSelector][baseKey] = `var(${variants.light})`;
-    }
-
-    return cssRules;
   }, []);
 
   return (

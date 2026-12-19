@@ -9,6 +9,8 @@ import {
   AccordionBody,
   Box,
   Text,
+  TonicProvider,
+  createTheme,
 } from '@tonic-ui/react/src';
 import React from 'react';
 
@@ -49,6 +51,24 @@ describe('Accordion', () => {
         },
       },
     });
+  });
+
+  it('uses the same quarter-millimeter length for the header border and padding', () => {
+    const theme = createTheme({ space: { '3x': '24px' }, sizes: { '1q': '2q', '2q': '4px' } });
+    render(
+      <TonicProvider theme={theme} useCSSVariables={false}>
+        <Accordion>
+          <AccordionItem>
+            <AccordionHeader>Section</AccordionHeader>
+            <AccordionBody>Content</AccordionBody>
+          </AccordionItem>
+        </Accordion>
+      </TonicProvider>
+    );
+    const header = screen.getByRole('button', { name: 'Section' });
+    expect(header).toHaveStyleRule('border-width', '2q');
+    expect(header).toHaveStyleRule('padding-top', 'calc(24px - 2q)');
+    expect(header).toHaveStyleRule('padding-bottom', 'calc(24px - 2q)');
   });
 
   it('should toggle visibility of accordion items when clicked', async () => {

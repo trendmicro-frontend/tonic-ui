@@ -58,7 +58,8 @@ const H1Component = props => {
       mt="8x"
       mb="2x"
       pb="2x"
-      borderBottom={1}
+      borderBottomStyle="solid"
+      borderBottomWidth="1q"
       borderBottomColor={colorStyle.divider}
       color={colorStyle.color.primary}
       fontSize="3xl"
@@ -283,7 +284,8 @@ const THComponent = ({ align, ...props }) => {
       py="2x"
       fontWeight="semibold"
       whiteSpace="nowrap"
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderBottom={2}
       borderColor={borderColor}
       textAlign={align}
@@ -304,7 +306,8 @@ const TDComponent = ({ align, ...props }) => {
       as="td"
       px="3x"
       py="2x"
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderColor={borderColor}
       textAlign={align}
       {...props}
@@ -339,7 +342,8 @@ const HRComponent = props => {
     <Box
       as="hr"
       border={0}
-      borderTop={1}
+      borderTopStyle="solid"
+      borderTopWidth="1q"
       borderColor={colorStyle.divider}
       my="4x"
       {...props}

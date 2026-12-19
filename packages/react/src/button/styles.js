@@ -1,5 +1,6 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { ensureBoolean } from 'ensure-type';
+import { getFocusRingShadow } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // ---------------- Default Button ----------------//
@@ -28,10 +29,7 @@ const defaultVariantStyle = ({
 
   // focusVisible
   const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = [
-    `inset 0 0 0 ${theme.get('sizes.1q')} ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
-    `inset 0 0 0 ${theme.get('sizes.2q')} ${theme.get('colors._component.keyboardFocused.innerFocusRing')}`,
-  ].join(', ');
+  const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
 
   // disabled
   const disabledBackgroundColor = isInButtonGroup
@@ -100,11 +98,7 @@ const secondaryVariantStyle = ({
 
   // focusVisible
   const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = [
-    `inset 0 0 0 ${theme.get('sizes.1q')} ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
-    `inset 0 0 0 ${theme.get('sizes.2q')} ${theme.get('colors._component.keyboardFocused.innerFocusRing')}`,
-    `inset 0 0 0 ${theme.get('sizes.3q')} ${theme.get('colors.border._primary.enabled')}`,
-  ].join(', ');
+  const focusVisibleBoxShadow = getFocusRingShadow(theme.token, 'secondary');
 
   // disabled
   const disabledBorderColor = 'border._primary.disabled';
@@ -171,9 +165,7 @@ const ghostVariantStyle = ({
 
   // focusVisible
   const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = [
-    `inset 0 0 0 ${theme.get('sizes.1q')} ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
-  ].join(', ');
+  const focusVisibleBoxShadow = getFocusRingShadow(theme.token, 'ghost');
 
   return {
     ...style,
@@ -222,10 +214,7 @@ const fillColorVariantStyle = ({
 
   // focusVisible
   const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = [
-    `inset 0 0 0 ${theme.get('sizes.1q')} ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
-    `inset 0 0 0 ${theme.get('sizes.2q')} ${theme.get('colors._component.keyboardFocused.innerFocusRing')}`,
-  ].join(', ');
+  const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
 
   // disabled
   const disabledBackgroundColor = '_foreground.primary.disabled';
@@ -264,6 +253,8 @@ const useButtonStyle = ({
   variant,
 }) => {
   const theme = useTheme();
+  const borderWidth = '1q';
+  const px = '3x';
   const baseStyle = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -271,9 +262,10 @@ const useButtonStyle = ({
     appearance: 'none',
     userSelect: 'none',
     whiteSpace: 'nowrap',
-    border: 1,
+    borderStyle: 'solid',
+    borderWidth,
     borderRadius: 'sm',
-    px: '3x',
+    px: theme.token.space(px).sub(theme.token.size(borderWidth)).css(),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
   const orientationStyle = {
@@ -321,12 +313,12 @@ const useButtonStyle = ({
   }[size];
 
   const variantStyle = {
-    'secondary': secondaryVariantStyle({ theme, isInButtonGroup }),
-    'ghost': ghostVariantStyle({ theme }),
-    'emphasis': fillColorVariantStyle({ type: 'emphasis', theme }),
-    'primary': fillColorVariantStyle({ type: 'primary', theme }),
-    'default': defaultVariantStyle({ theme, isInButtonGroup }),
-  }[variant];
+    secondary: secondaryVariantStyle,
+    ghost: ghostVariantStyle,
+    emphasis: fillColorVariantStyle,
+    primary: fillColorVariantStyle,
+    default: defaultVariantStyle,
+  }[variant]?.({ type: variant, theme, isInButtonGroup });
 
   return {
     ...baseStyle,

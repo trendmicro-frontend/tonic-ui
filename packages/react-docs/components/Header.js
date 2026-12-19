@@ -130,7 +130,8 @@ const Header = forwardRef((
       width="100%"
       backdropFilter="blur(20px)"
       backgroundColor="background.high"
-      borderBottom={1}
+      borderBottomStyle="solid"
+      borderBottomWidth="1q"
       borderBottomColor="border.subtle"
       boxShadow="down.medium"
       {...rest}

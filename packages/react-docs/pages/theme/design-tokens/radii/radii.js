@@ -2,7 +2,8 @@ import { Flex, Stack } from '@tonic-ui/react';
 
 const App = () => {
   const styleProps = {
-    border: 1,
+    borderStyle: 'solid',
+    borderWidth: '1q',
     borderColor: 'border.secondary',
     backgroundColor: 'background.high',
     color: 'text.secondary',

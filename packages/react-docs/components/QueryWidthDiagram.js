@@ -7,7 +7,8 @@ const containerExample = `@container (width >= 14rem) {
   /* Container styles */
 }`;
 const exampleStyle = {
-  border: 1,
+  borderStyle: 'solid',
+  borderWidth: '1q',
   borderRadius: 'lg',
   color: 'text.primary',
   fontFamily: 'mono',

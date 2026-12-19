@@ -1,4 +1,3 @@
-import { Box, Stack } from "@tonic-ui/react";
 import ThemeTokens from "@/components/ThemeTokens";
 
 # outlines
@@ -15,7 +14,21 @@ import ThemeTokens from "@/components/ThemeTokens";
 
 ## Examples
 
-The outline shorthand property sets all the outline properties in one declaration.
+### Composite tokens
+
+`theme.outlines[1]` contains `{ outlineStyle: 'solid', outlineWidth: '1q' }`. Pass the key to `outline` to set both properties without changing the color.
+
+An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
+
+```jsx
+<Box outline={1} outlineStyle="dashed" />
+```
+
+{render('./outlines-numeric-value')}
+
+### CSS shorthand
+
+Use a CSS string directly or define a custom token with a CSS string value. Use `0` or `'none'` to remove the outline.
 
 ```js
 /* style */
@@ -52,15 +65,9 @@ Sets the style of the outline. Defaults to `none` if absent.
 `<outline-width>`
 Sets the thickness of the outline. Defaults to `medium` if absent.
 
-### Nonnegative length
-
-If the outline is a numeric value defined in the theme, the `solid` outline style will be applied as a shorthand for the `outlineWidth` and `outlineStyle` properties.
-
-{render('./outlines-numeric-value')}
-
 ### Keyword
 
-`thin`, `medium`, and `thick` are keywords that indicate the outline width. You can use them in the `outline` property, but you have to set the `outlineStyle` property to `solid` as well.
+Use `thin`, `medium`, or `thick` for `outlineWidth`. Set `outlineStyle` to make the outline visible.
 
 Note: Because the specification doesn't define the exact thickness denoted by each keyword, the precise result when using one of them is implementation-specific. Nevertheless, they always follow the pattern `thin ≤ medium ≤ thick`, and the values are constant within a single document.
 

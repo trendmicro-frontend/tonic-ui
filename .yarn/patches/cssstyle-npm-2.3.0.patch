@@ -1,0 +1,50 @@
+diff --git a/lib/CSSStyleDeclaration.js b/lib/CSSStyleDeclaration.js
+--- a/lib/CSSStyleDeclaration.js
++++ b/lib/CSSStyleDeclaration.js
+@@ -18,11 +18,8 @@ var CSSStyleDeclaration = function CSSStyleDeclaration(onChangeCallback) {
+   this._values = {};
+   this._importants = {};
+   this._length = 0;
+-  this._onChange =
+-    onChangeCallback ||
+-    function() {
+-      return;
+-    };
++  // JSDOM builds computed styles one property at a time, without a change listener.
++  this._onChange = onChangeCallback;
+ };
+ CSSStyleDeclaration.prototype = {
+   constructor: CSSStyleDeclaration,
+@@ -91,7 +88,9 @@ CSSStyleDeclaration.prototype = {
+     }
+     this._values[name] = value;
+     this._importants[name] = priority;
+-    this._onChange(this.cssText);
++    if (this._onChange) {
++      this._onChange(this.cssText);
++    }
+   },
+ 
+   /**
+@@ -121,7 +120,9 @@ CSSStyleDeclaration.prototype = {
+     // That's what Firefox does
+     //this[index] = ""
+ 
+-    this._onChange(this.cssText);
++    if (this._onChange) {
++      this._onChange(this.cssText);
++    }
+     return prevValue;
+   },
+ 
+@@ -206,7 +207,9 @@ Object.defineProperties(CSSStyleDeclaration.prototype, {
+           dummyRule.getPropertyPriority(name)
+         );
+       }
+-      this._onChange(this.cssText);
++      if (this._onChange) {
++        this._onChange(this.cssText);
++      }
+     },
+     enumerable: true,
+     configurable: true,

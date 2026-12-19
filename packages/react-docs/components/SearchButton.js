@@ -10,7 +10,8 @@ const SearchButton = forwardRef(({ children, ...rest }, ref) => {
       display="flex"
       alignItems="center"
       justifyContent="space-between"
-      border={1}
+      borderStyle="solid"
+      borderWidth="1q"
       borderColor="border._primary.enabled"
       borderRadius="sm"
       _focus={{

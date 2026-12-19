@@ -227,26 +227,29 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
   test('a reviewed variable relation cannot resolve an unresolved theme value', () => {
     const fixture = relationAssets();
     const { inventory, relations, libraries } = fixture;
-    const relation = syntheticRelation(inventory, libraries, 'colors.riskLevel.high._gradient.opaque');
+    const gradient = inventory.tokens.find((entry) => entry.path === 'colors.riskLevel.high._gradient.opaque');
+    gradient.raw = { _dark: '{missing.chart}', _light: '{missing.chart}' };
+    gradient.values = { dark: '{missing.chart}', light: '{missing.chart}' };
+    gradient.resolutionStatus = 'unresolved-source';
+    const relation = syntheticRelation(inventory, libraries, gradient.path);
     relations.variableRelations = [relation];
     const instance = matcher(fixture);
     const variable = instance.matchFigmaVariables('semantic:Color/text/primary').results[0];
     const unresolved = variable.themeTokens.find((token) => token.path === relation.themePath);
     assert.equal(unresolved.resolutionStatus, 'unresolved-source');
-    assert.equal(unresolved.values.dark, '{alert.riskLevel.high.chart}');
+    assert.equal(unresolved.values.dark, '{missing.chart}');
     const token = instance.matchThemeTokens(relation.themePath).results[0];
     assert.equal(token.resolutionStatus, 'unresolved-source');
     assert.equal(token.correspondence.status, 'mapped');
     assert.equal(token.figmaVariables[0].path, 'Color/text/primary');
   });
 
-  test('legacy CSS variables and decimal border keys preserve source values', () => {
+  test('legacy CSS variables and composite border keys preserve source values', () => {
     const [legacy] = result(['--theme-token', 'blue:60']);
     assert.equal(legacy.kind, 'legacy');
     assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
-    const borders = result(['--theme-token', 'borders.*']);
-    assert.equal(borders.find((entry) => entry.path === 'borders["0.5"]').values.dark, '0.5px solid');
-    assert.equal(borders.find((entry) => entry.path === 'borders["1.5"]').values.dark, '1.5px solid');
+    const borders = result(['--theme-token', 'borders.*.borderWidth']);
+    assert.equal(borders.find((entry) => entry.path === 'borders.1.borderWidth').values.dark, '1q');
   });
 
   test('generated inventory round-trips breakpoint values through JSON checks', () => {
@@ -294,17 +297,17 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     }
   });
 
-  test('generation keeps decimal-key tokens addressable with their actual unit values', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'tonic-decimal-token-'));
+  test('generation keeps composite widths as size keys in both units', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'tonic-border-token-'));
     try {
       const file = join(directory, 'tokens.json');
       const execution = run(generator, ['--output', file]);
       assert.equal(execution.status, 0, execution.stderr);
       const inventory = JSON.parse(readFileSync(file, 'utf8'));
-      const token = inventory.tokens.find((entry) => entry.path === 'borders["0.5"]');
-      assert.equal(token.values.dark, '0.5px solid');
-      assert.equal(token.unitValues.rem.dark, '0.0313rem solid');
-      assert.equal(token.cssVariable, '--tonic-borders-0-5');
+      const token = inventory.tokens.find((entry) => entry.path === 'borders.1.borderWidth');
+      assert.equal(token.values.dark, '1q');
+      assert.equal(token.values.light, '1q');
+      assert.equal(token.cssVariable, '--tonic-borders-1-borderWidth');
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

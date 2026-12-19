@@ -16,6 +16,55 @@ an alternative to the `sx` / `__sx` precedence rules.
 
 To write or review documentation, use [tonic-ui-technical-writing](../tonic-ui-technical-writing/SKILL.md).
 
+## Border-aware padding
+
+Use three distinct forms in a style hook:
+
+| Form | Naming | Example |
+|---|---|---|
+| Token key | Match the style prop. Use property shorthand when possible. | `const px = '3x';` |
+| Token expression | Prefix the local name with `$`. | `const $px = token.space(px);` |
+| CSS value | Call `.css()` at the point of use. If stored, use a descriptive name without `$`. | `const paddingX = $px.sub($borderWidth).css();` |
+
+**Related calculations.** Group the keys first, then the expressions. When two calculations share a pattern, name the operands together even if each spacing expression is used only once. Keep them local. A repeated key alone does not justify a shared helper.
+
+```js
+const { token } = useTheme();
+const px = '3x';
+const py = '2x';
+const borderWidth = '1q';
+
+const $px = token.space(px);
+const $py = token.space(py);
+const $borderWidth = token.size(borderWidth);
+
+return {
+  px: $px.sub($borderWidth).css(),
+  py: $py.sub($borderWidth).css(),
+};
+```
+
+**Single calculation.** Prefer an inline expression. Pass unchanged keys directly to the matching style props.
+
+```js
+const { token } = useTheme();
+const px = '3x';
+const py = '2x';
+const borderWidth = '1q';
+
+return {
+  px,
+  pt: py,
+  pb: token.space(py).sub(token.size(borderWidth)).css(),
+};
+```
+
+Use the same naming pattern for `p`, `m`, `mx`, and `my` and their expressions `$p`, `$m`, `$mx`, and `$my`. Choose the scale by the source key, not the variable name. Reserve `$` for expression objects, including intermediate results such as `const $inset = $py.sub($borderWidth);`. Chain `.add()`, `.sub()`, and `.scale()` on length expressions before `.css()`. Color expressions such as `const $color = token.color(color);` only support `.css()`. Never pass an expression object directly as a CSS value.
+
+Pass `borderWidth` directly to `borderBottomWidth` because it reads `sizes`. Use `token.size(borderWidth)` in calculations. A bare `.sub('1q')` uses the CSS quarter-millimeter unit.
+
+`border` and `outline` read composite tokens from `theme.borders` and `theme.outlines`. Key `1` sets the style to `solid` and the width to `1q`. For one edge, `borderTop` sets `borderTopStyle` and `borderTopWidth`. Explicit longhands take precedence in the same style layer and breakpoint, regardless of property order. Keep explicit style and width props when calculating with the width. Preserve custom CSS string tokens, raw CSS, and resets such as `0` and `'none'`.
+
 ## Commit Conventions
 
 This project uses **conventional commits** with scope:

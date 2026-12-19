@@ -1,3 +1,5 @@
+import { useTheme } from '../../theme';
+
 const useDateCalendarStyle = ({ tabIndex }) => {
   return {
     display: 'inline-flex',
@@ -99,6 +101,7 @@ const useDayStyle = ({
   isSelectable,
   isToday,
 }) => {
+  const theme = useTheme();
   const color = (() => {
     if (isToday) {
       return 'text.accent';
@@ -123,7 +126,8 @@ const useDayStyle = ({
     justifyContent: 'center',
     height: '10x',
     color,
-    border: '1.5',
+    borderStyle: 'solid',
+    borderWidth: theme.token.size('1q').scale(1.5).css(),
     borderRadius: 'sm',
     borderColor,
     cursor: isSelectable ? 'pointer' : 'default',

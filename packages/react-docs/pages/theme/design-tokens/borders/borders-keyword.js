@@ -25,13 +25,12 @@ const App = () => {
   const borderStyle = 'solid';
   const borderWidths = ['thin', 'medium', 'thick'];
   const [borderWidth, setBorderWidth] = useState(borderWidths[0]);
-  const borderValue = theme.get('borders.' + borderWidth) || borderWidth;
   const borderColorValue = theme.get('colors.' + borderColor) || borderColor;
 
   return (
     <>
       <Flex alignItems="center" mb="5x">
-        <TextLabel>border =</TextLabel>
+        <TextLabel>borderWidth =</TextLabel>
         <Space width="2x" />
         <Stack direction="row" spacing="2x">
           {borderWidths.map((width) => (
@@ -51,47 +50,47 @@ const App = () => {
         rowGap="6x"
       >
         <Block
-          border={borderWidth}
+          borderWidth={borderWidth}
           borderColor={borderColor}
           borderStyle={borderStyle}
         >
-          <Text>border={borderValue}</Text>
+          <Text>borderWidth={borderWidth}</Text>
           <Text>borderColor={borderColorValue}</Text>
           <Text>borderStyle={borderStyle}</Text>
         </Block>
         <Block
-          borderTop={borderWidth}
+          borderTopWidth={borderWidth}
           borderTopColor={borderColor}
           borderTopStyle={borderStyle}
         >
-          <Text>borderTop={borderValue}</Text>
+          <Text>borderTopWidth={borderWidth}</Text>
           <Text>borderTopColor={borderColorValue}</Text>
           <Text>borderTopStyle={borderStyle}</Text>
         </Block>
         <Block
-          borderRight={borderWidth}
+          borderRightWidth={borderWidth}
           borderRightColor={borderColor}
           borderRightStyle={borderStyle}
         >
-          <Text>borderRight={borderValue}</Text>
+          <Text>borderRightWidth={borderWidth}</Text>
           <Text>borderRightColor={borderColorValue}</Text>
           <Text>borderRightStyle={borderStyle}</Text>
         </Block>
         <Block
-          borderBottom={borderWidth}
+          borderBottomWidth={borderWidth}
           borderBottomColor={borderColor}
           borderBottomStyle={borderStyle}
         >
-          <Text>borderBottom={borderValue}</Text>
+          <Text>borderBottomWidth={borderWidth}</Text>
           <Text>borderBottomColor={borderColorValue}</Text>
           <Text>borderBottomStyle={borderStyle}</Text>
         </Block>
         <Block
-          borderLeft={borderWidth}
+          borderLeftWidth={borderWidth}
           borderLeftColor={borderColor}
           borderLeftStyle={borderStyle}
         >
-          <Text>borderLeft={borderValue}</Text>
+          <Text>borderLeftWidth={borderWidth}</Text>
           <Text>borderLeftColor={borderColorValue}</Text>
           <Text>borderLeftStyle={borderStyle}</Text>
         </Block>

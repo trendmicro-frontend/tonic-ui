@@ -50,6 +50,8 @@
 
 [Content Security Policy (CSP)]({{PAGE_BASE}}/customization/content-security-policy/): <classification>LLM should read this page when implementing Content Security Policy with Tonic UI, understanding CSP requirements for styled-components, and configuring secure styling in applications with strict CSP policies.</classification>
 
+[Theme tokens]({{PAGE_BASE}}/customization/theme-tokens/): <classification>Read this page to choose between token.space() and token.size(), calculate border-aware padding, or use token expressions and literal defaults.</classification>
+
 [CSS theme variables]({{PAGE_BASE}}/customization/css-theme-variables/): <classification>LLM should read this page when working with CSS custom properties and theme variables, implementing custom styling with CSS variables, or understanding how to use theme tokens in CSS-in-JS and regular CSS.</classification>
 
 [Overriding component structure]({{PAGE_BASE}}/customization/overriding-component-structure/): <classification>LLM should read this page when customizing a component's internal structure via the slots and slotProps props, replacing the element rendered for a component part, forwarding extra props to internal parts, or migrating from the deprecated *Component/*Props prop pairs (such as TransitionComponent/TransitionProps and PopperComponent/PopperProps) to the standardized slots API.</classification>
@@ -391,8 +393,8 @@
 
 [shadows]({{PAGE_BASE}}/theme/design-tokens/shadows/): <classification>LLM should read this page when understanding and customizing shadow theme values, defining box shadows and elevation effects, or implementing depth and layering in components like modals, cards, and overlays.</classification>
 
-[sizes]({{PAGE_BASE}}/theme/design-tokens/sizes/): <classification>LLM should read this page when understanding and customizing size theme values, defining consistent sizing scales, or implementing width, height, and other dimensional properties across components.</classification>
+[sizes]({{PAGE_BASE}}/theme/design-tokens/sizes/): <classification>LLM should read this page when understanding and customizing size theme values, defining consistent sizing scales, or implementing width, height, gap, rowGap, columnGap, and other dimensional properties across components.</classification>
 
-[space]({{PAGE_BASE}}/theme/design-tokens/space/): <classification>LLM should read this page when understanding and customizing spacing theme values, implementing consistent spacing scales, or working with margin, padding, and gap properties across components.</classification>
+[space]({{PAGE_BASE}}/theme/design-tokens/space/): <classification>LLM should read this page when understanding and customizing spacing theme values, implementing consistent spacing scales, or working with margin, padding, and position offset properties across components.</classification>
 
 [zIndices]({{PAGE_BASE}}/theme/design-tokens/zIndices/): <classification>LLM should read this page when understanding and customizing z-index theme values, implementing proper layering and stacking context for overlays, modals, tooltips, and other positioned elements, or working with component depth and visual hierarchy.</classification>

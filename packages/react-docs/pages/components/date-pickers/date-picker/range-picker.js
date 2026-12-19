@@ -161,7 +161,8 @@ const DateTimePicker = ({
       top={0}
       px="3x"
       py="3x"
-      borderLeft={1}
+      borderLeftStyle="solid"
+      borderLeftWidth="1q"
       borderColor="border.subtle"
     >
       <Flex

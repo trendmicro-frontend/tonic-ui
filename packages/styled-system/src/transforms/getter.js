@@ -63,7 +63,7 @@ const getter = (scale, value, options) => {
   // Handle token objects (for non-CSS Variables mode):
   // - If either _dark or _light is defined, resolves using props.__colorMode (injected from ColorModeContext
   //   via Box wrapper), falling back to 'light' if not available.
-  // - Otherwise, falls back to `main` (color-mode-neutral default) or `value`.
+  // - Otherwise, resolve `main` (which can reference a mode pair) or fall back to `value`.
   //
   // Example usage:
   // ```
@@ -117,15 +117,19 @@ const getter = (scale, value, options) => {
   // By this point the gate-keeper above has already confirmed at least one
   // recognized property is present, so this block will always produce a value.
   if (typeof result === 'object') {
-    // Handle _dark/_light color mode tokens (for non-CSS Variables mode)
-    if (result?._dark !== undefined || result?._light !== undefined) {
+    if (result._dark === undefined && result._light === undefined) {
+      if (isNullish(result.main)) {
+        return result.value;
+      }
+      result = result.main;
+    }
+    if (result._dark !== undefined || result._light !== undefined) {
       // Resolve color mode: props.__colorMode (from ColorModeContext) or default to 'light'
       const colorMode = options?.props?.__colorMode ?? 'light';
-      result = (colorMode === 'dark') ? result._dark : result._light;
-    } else {
-      // `main` — color-mode-neutral primitive default (e.g. red.600.main)
-      // `value` — single-value token fallback
-      result = result?.main ?? result?.value;
+      const preferred = colorMode === 'dark' ? result._dark : result._light;
+      result = preferred === undefined
+        ? (colorMode === 'dark' ? result._light : result._dark)
+        : preferred;
     }
   }
 

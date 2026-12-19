@@ -46,7 +46,8 @@ exports[`Radio should render correctly 1`] = `
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-radius: 50%;
   width: var(--tonic-sizes-3x);
   height: var(--tonic-sizes-3x);
@@ -129,7 +130,8 @@ input[type="radio"]:checked:disabled+.emotion-4 {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-radius: 50%;
   width: var(--tonic-sizes-4x);
   height: var(--tonic-sizes-4x);
@@ -203,7 +205,8 @@ input[type="radio"]:checked:disabled+.emotion-14 {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-radius: 50%;
   width: var(--tonic-sizes-6x);
   height: var(--tonic-sizes-6x);

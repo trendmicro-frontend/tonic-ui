@@ -31,7 +31,8 @@ const SearchResultLink = forwardRef((props, ref) => {
         columnGap="3x"
         height="12x"
         color={defaultColor}
-        border={1}
+        borderStyle="solid"
+        borderWidth="1q"
         borderColor="transparent"
         borderRadius="md"
         px="3x"

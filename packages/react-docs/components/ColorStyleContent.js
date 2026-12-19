@@ -8,12 +8,14 @@ const ColorStyleContent = (props) => {
   const baseProps = {
     dark: {
       backgroundColor: 'gray:100',
-      border: 1,
+      borderStyle: 'solid',
+      borderWidth: '1q',
       borderColor: 'gray:70',
     },
     light: {
       backgroundColor: 'white:emphasis',
-      border: 1,
+      borderStyle: 'solid',
+      borderWidth: '1q',
       borderColor: 'gray:20',
     },
   }[colorMode];

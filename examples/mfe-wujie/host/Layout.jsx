@@ -61,7 +61,8 @@ function Layout({ label, activeView, onSelectView, children }) {
           columnGap: '3x',
           px: '4x',
           py: '3x',
-          borderBottom: 1,
+          borderBottomStyle: 'solid',
+          borderBottomWidth: '1q',
           borderColor: 'border.secondary',
           backgroundColor: 'background.high',
         }}
@@ -81,7 +82,8 @@ function Layout({ label, activeView, onSelectView, children }) {
           sx={{
             width: 180,
             flex: 'none',
-            borderRight: 1,
+            borderRightStyle: 'solid',
+            borderRightWidth: '1q',
             borderColor: 'border.secondary',
             backgroundColor: 'background.high',
           }}

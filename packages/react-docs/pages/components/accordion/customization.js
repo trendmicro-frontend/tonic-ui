@@ -28,10 +28,10 @@ const App = () => {
   const getAccordionItemProps = item => {
     const isExpanded = expandedItem === item;
     const itemStyleProps = {
-      border: 1,
-      borderColor,
       borderStyle: 'solid',
-      borderBottomWidth: isExpanded ? 1 : 0,
+      borderWidth: '1q',
+      borderColor,
+      borderBottomWidth: isExpanded ? '1q' : 0,
       transition: 'all .2s',
       my: isExpanded ? '3x' : 0,
       _firstOfType: {
@@ -39,7 +39,7 @@ const App = () => {
       },
       _lastOfType: {
         mb: 0,
-        borderBottomWidth: 1,
+        borderBottomWidth: '1q',
       },
     };
 

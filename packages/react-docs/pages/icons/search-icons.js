@@ -127,7 +127,8 @@ const IconView = ({ component: IconComponent, name, ...rest }) => {
         <ButtonBase
           width={64}
           height={64}
-          border={1}
+          borderStyle="solid"
+          borderWidth="1q"
           borderColor="transparent"
           borderRadius="sm"
           color="text.secondary"

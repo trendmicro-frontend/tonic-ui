@@ -153,7 +153,7 @@ const useAlertStyle = ({
   variant,
   severity,
 }) => {
-  const { sizes } = useTheme();
+  const theme = useTheme();
   const px = '4x';
   const py = '10q';
   const baseStyle = {
@@ -175,6 +175,9 @@ const useAlertStyle = ({
 
   if (variant === 'outline') {
     const borderWidth = '1q';
+    const $px = theme.token.space(px);
+    const $py = theme.token.space(py);
+    const $borderWidth = theme.token.size(borderWidth);
     const severityStyle = getOutlineStyle({ severity });
     return {
       ...baseStyle,
@@ -182,8 +185,8 @@ const useAlertStyle = ({
       borderStyle: 'solid',
       borderWidth,
       borderRadius: 'sm',
-      px: `calc(${sizes[px]} - ${sizes[borderWidth]})`,
-      py: `calc(${sizes[py]} - ${sizes[borderWidth]})`, // (40px - 20px) / 2 = 10px
+      px: $px.sub($borderWidth).css(),
+      py: $py.sub($borderWidth).css(),
       ...severityStyle,
     };
   }
@@ -296,7 +299,7 @@ const useAlertCloseButtonStyle = ({
   isClosable,
   variant,
 }) => {
-  const { sizes } = useTheme();
+  const { token, space } = useTheme();
   const color = 'text.secondary';
   const size = '8x';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
@@ -320,15 +323,22 @@ const useAlertCloseButtonStyle = ({
   };
 
   if (isClosable) {
-    const parentBorderWidth = sizes['1q'];
-    const top = `calc(${sizes['1x']} - ${parentBorderWidth})`;
-    const right = `calc(${sizes['2x']} - ${parentBorderWidth})`;
+    const borderWidth = variant === 'outline' ? '1q' : undefined;
+    const offset = key => {
+      const $inset = token.space(key);
+      if (borderWidth) {
+        return $inset.sub(token.size(borderWidth)).css();
+      }
+      // Let the position prop resolve the original key if a length like 1q is also a spacing key.
+      const value = $inset.css();
+      return space[value] === undefined ? value : key;
+    };
 
     return {
       ...baseStyle,
       position: 'absolute',
-      top,
-      right,
+      top: offset('1x'),
+      right: offset('2x'),
     };
   }
 

@@ -1,12 +1,30 @@
 import { screen, waitForElementToBeRemoved } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Alert, Collapse } from '@tonic-ui/react/src';
+import { Alert, Collapse, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import { useToggle } from '@tonic-ui/react-hooks';
 import { callEventHandlers, transitionDuration } from '@tonic-ui/utils';
 import React from 'react';
 
 describe('Alert', () => {
+  it.each([
+    ['solid', '1q', '12px'],
+    ['outline', 'calc(6px - 2px)', 'calc(12px - 2px)'],
+  ])('positions the %s close button from the outer edges', (variant, top, right) => {
+    const theme = createTheme({
+      space: { '1x': variant === 'solid' ? '1q' : '6px', '1q': '2px', '2x': '12px' },
+      sizes: { '1q': '2px' },
+    });
+    render(
+      <TonicProvider theme={theme} useCSSVariables={false}>
+        <Alert variant={variant} isClosable>Message</Alert>
+      </TonicProvider>
+    );
+    const close = screen.getByRole('button');
+    expect(close).toHaveStyleRule('top', top);
+    expect(close).toHaveStyleRule('right', right);
+  });
+
   it('should render correctly', async () => {
     const user = userEvent.setup();
     const message = 'This is an alert message';

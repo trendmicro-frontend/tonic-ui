@@ -179,7 +179,7 @@ const finalizeResolvedSx = (state, context) => {
   return result;
 };
 
-const resolveDeclaration = (key, value, styleProps, props, theme) => {
+const resolveDeclaration = (key, value, styleProps, props, theme, current) => {
   // Use the same aliases and token transforms as `system` (e.g. `bg` uses the color scale).
   // Pass through CSS properties with no registered transform.
   const style = system.config[key];
@@ -187,7 +187,7 @@ const resolveDeclaration = (key, value, styleProps, props, theme) => {
     return { [key]: value };
   }
   const scale = get(theme, style.scale, style.defaultScale);
-  return style(scale, value, { ...styleProps, theme, __colorMode: props.__colorMode });
+  return style(scale, value, { ...styleProps, theme, __colorMode: props.__colorMode }, current);
 };
 
 const resolveSx = (valueOrFn, props, theme, context) => {
@@ -244,16 +244,16 @@ const resolveSx = (valueOrFn, props, theme, context) => {
         if (Array.isArray(item)) {
           throw new TypeError(`Array values are not supported for sx property "${key}". Use named breakpoint maps or explicit queries instead.`);
         }
-        const declaration = resolveDeclaration(key, item, styleProps, props, theme);
         if (isBase) {
-          assignDeclarations(result, declaration);
+          assignDeclarations(result, resolveDeclaration(key, item, styleProps, props, theme, result.styles));
           continue;
         }
         if (!context.mediaOrder) {
           context.mediaOrder = [...new Set(breakpoints.keys.map(breakpoint => breakpoints.gte(breakpoint)))];
         }
         const media = breakpoints.gte(name);
-        assignDeclarations(getRule(result, media, 'generated'), declaration);
+        const rule = getRule(result, media, 'generated');
+        assignDeclarations(rule, resolveDeclaration(key, item, styleProps, props, theme, rule.styles));
       }
       continue;
     }
@@ -289,7 +289,7 @@ const resolveSx = (valueOrFn, props, theme, context) => {
       continue;
     }
 
-    assignDeclarations(result, resolveDeclaration(key, value, styleProps, props, theme));
+    assignDeclarations(result, resolveDeclaration(key, value, styleProps, props, theme, result.styles));
   }
 
   return result;

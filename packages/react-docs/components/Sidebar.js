@@ -81,7 +81,8 @@ const Sidebar = forwardRef((
       id="sidenav"
       ref={combinedRef}
       backgroundColor={colorStyle.background.primary}
-      borderRight={1}
+      borderRightStyle="solid"
+      borderRightWidth="1q"
       borderRightColor="border.subtle"
       pt={{
         _: 0,

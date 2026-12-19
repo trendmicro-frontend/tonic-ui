@@ -128,6 +128,15 @@ test.describe('documentation search', { tag: ['@docs', '@search'] }, () => {
     await expect(getResults(dialog).first()).toContainText('onInteractOutside');
   });
 
+  test('opens the Theme tokens guide from search', async ({ page }) => {
+    const { dialog, input } = await openSearch(page);
+    await typeQuery(input, 'Theme tokens');
+    const result = getResults(dialog).and(dialog.locator('[href*="/customization/theme-tokens/"]')).first();
+    await result.click();
+    await expect(page.locator('#main').getByRole('heading', { name: 'Theme tokens', level: 1 })).toBeVisible();
+    await expect(page.locator('#using-token-expressions')).toBeVisible();
+  });
+
   test('suggests document names and applies a suggestion', async ({ page }) => {
     const { dialog, input } = await openSearch(page);
 

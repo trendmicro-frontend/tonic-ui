@@ -7,7 +7,8 @@ const App = () => (
     py="2x"
     px="3x"
     bg="gray:20"
-    border={1}
+    borderStyle="solid"
+    borderWidth="1q"
     borderColor="transparent"
     borderRadius="sm"
     outline="none"

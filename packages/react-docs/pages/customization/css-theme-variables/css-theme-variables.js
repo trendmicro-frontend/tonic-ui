@@ -24,7 +24,7 @@ const App = () => {
               <Text color={tokenColor}>{name}:</Text>
               <Flex alignItems="center" columnGap="1x">
                 {isColorCode(value) && (
-                  <Box backgroundColor={value} border={1} borderColor={borderColor} width="3x" height="3x" />
+                  <Box backgroundColor={value} borderStyle="solid" borderWidth="1q" borderColor={borderColor} width="3x" height="3x" />
                 )}
                 <Text>{value};</Text>
               </Flex>

@@ -201,6 +201,17 @@ const theme = useTheme({ colorMode: 'dark' });
 theme.get('colors.text.primary'); // always uses the `_dark` value
 ```
 
+### CSS token expressions (optional)
+
+Keep `theme.get()` for values that you read in JavaScript. For CSS calculations, use `theme.token` to preserve CSS variable references. With CSS variables enabled, the browser resolves these references in the nearest color mode scope. Use `theme.withColorMode('dark')` to select a mode without changing the scope.
+
+```js
+const { token } = useTheme();
+const paddingBottom = token.space('2x').sub(token.size('1q')).css();
+```
+
+If a token can be absent, supply a literal default as the second argument, for example `token.size('1q', '1px')`. See [Using token expressions](../../customization/theme-tokens#using-token-expressions).
+
 ## Breaking changes
 
 ### `sx` array merging
@@ -425,9 +436,15 @@ When you replace `breakpoints.values`, omitted `unit` means `px`. If your custom
 
 If a query helper call uses a nonzero number, use a breakpoint name when the threshold should follow the theme. Otherwise, add the original theme's unit to the value: for example, replace `gte(800)` with `gte('800px')` if the original unit was `px`. This applies to `gte`, `lt`, and `between` on both `theme.breakpoints` and `theme.containerQueries`. The number `0` needs no unit.
 
+### Border widths and table spacing
+
+Use `borderStyle="solid"` and a size token such as `borderWidth="1q"` to specify the border style and width separately.
+
+`Table` now uses `sizes['2q']` for the header divider and `sizes['1q']` for body and footer dividers. Overrides of `borders[2]` and `borders[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. Keywords such as `thin` keep the full padding because CSS cannot subtract them.
+
 ### Other scales
 
-- `borders` — v3 adds `0.5`, `1.5`, and `6`–`10`; keys `1`–`5` are unchanged in meaning.
+- `borders` — v3 adds `0.5` and `6`–`10`; keys `1`–`5` are unchanged in meaning.
 - `radii` — v3 adds `xs` alongside `sm` / `md` / `lg`.
 - `shadows` — v3 adds semantic `low` / `medium` / `high` shadows (each with `main` / `down` / `up` / `left` / `right` and dark/light variants). `shadows.none` is preserved.
 - `fontSizes`, `lineHeights`, `outlines`, `sizes`, `space`, `zIndices` — unchanged.

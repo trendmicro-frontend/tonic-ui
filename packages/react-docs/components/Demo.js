@@ -77,7 +77,7 @@ const Demo = ({
 
   return (
     <LiveProvider code={file?.data} disabled={true} language="jsx" theme={liveProviderTheme}>
-      <Box border={1} borderColor={borderColor} p="4x">
+      <Box borderStyle="solid" borderWidth="1q" borderColor={borderColor} p="4x">
         <Box fontSize="sm" lineHeight="sm">
           <Fragment key={updateKey}>
             <Component />

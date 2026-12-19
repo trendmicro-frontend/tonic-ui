@@ -1,5 +1,23 @@
+import { isCSSLength } from '@tonic-ui/utils/internal';
 import system from '../core/system';
+import getter from '../transforms/getter';
 import positiveOrNegativeTransform from '../transforms/positiveOrNegative';
+
+const resolveBorderWidth = (scale, value, options) => {
+  // A q suffix identifies a size token here, but a resolved length can use CSS quarter-millimeters.
+  if (isCSSLength(value) && !/q\s*$/i.test(value)) {
+    return value;
+  }
+  // A numeric custom property has no length unit. Match theme.token for legacy size tokens.
+  const token = scale?.[value];
+  const width = token && typeof token === 'object'
+    ? getter(scale, value, { props: { __colorMode: options?.props?.__colorMode } })
+    : token;
+  if (Number.isFinite(width)) {
+    return `${width}px`;
+  }
+  return getter(scale, value, options);
+};
 
 const _border = {
   /**
@@ -9,6 +27,7 @@ const _border = {
   border: {
     property: 'border',
     scale: 'borders',
+    composite: true,
   },
   borderColor: {
     property: 'borderColor',
@@ -18,6 +37,7 @@ const _border = {
   borderWidth: {
     property: 'borderWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -29,6 +49,7 @@ const _borderTop = {
   borderTop: {
     property: 'borderTop',
     scale: 'borders',
+    composite: true,
   },
   borderTopColor: {
     property: 'borderTopColor',
@@ -38,6 +59,7 @@ const _borderTop = {
   borderTopWidth: {
     property: 'borderTopWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -49,6 +71,7 @@ const _borderRight = {
   borderRight: {
     property: 'borderRight',
     scale: 'borders',
+    composite: true,
   },
   borderRightColor: {
     property: 'borderRightColor',
@@ -58,6 +81,7 @@ const _borderRight = {
   borderRightWidth: {
     property: 'borderRightWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -69,6 +93,7 @@ const _borderBottom = {
   borderBottom: {
     property: 'borderBottom',
     scale: 'borders',
+    composite: true,
   },
   borderBottomColor: {
     property: 'borderBottomColor',
@@ -78,6 +103,7 @@ const _borderBottom = {
   borderBottomWidth: {
     property: 'borderBottomWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -89,6 +115,7 @@ const _borderLeft = {
   borderLeft: {
     property: 'borderLeft',
     scale: 'borders',
+    composite: true,
   },
   borderLeftColor: {
     property: 'borderLeftColor',
@@ -98,6 +125,7 @@ const _borderLeft = {
   borderLeftWidth: {
     property: 'borderLeftWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -151,6 +179,7 @@ const _borderBlock = {
   borderBlock: {
     property: 'borderBlock',
     scale: 'borders',
+    composite: true,
   },
   borderBlockColor: {
     property: 'borderBlockColor',
@@ -160,10 +189,12 @@ const _borderBlock = {
   borderBlockWidth: {
     property: 'borderBlockWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderBlockEnd: {
     property: 'borderBlockEnd',
     scale: 'borders',
+    composite: true,
   },
   borderBlockEndColor: {
     property: 'borderBlockEndColor',
@@ -173,10 +204,12 @@ const _borderBlock = {
   borderBlockEndWidth: {
     property: 'borderBlockEndWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderBlockStart: {
     property: 'borderBlockStart',
     scale: 'borders',
+    composite: true,
   },
   borderBlockStartColor: {
     property: 'borderBlockStartColor',
@@ -186,6 +219,7 @@ const _borderBlock = {
   borderBlockStartWidth: {
     property: 'borderBlockStartWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -219,6 +253,7 @@ const _borderInline = {
   borderInline: {
     property: 'borderInline',
     scale: 'borders',
+    composite: true,
   },
   borderInlineColor: {
     property: 'borderInlineColor',
@@ -228,10 +263,12 @@ const _borderInline = {
   borderInlineWidth: {
     property: 'borderInlineWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderInlineEnd: {
     property: 'borderInlineEnd',
     scale: 'borders',
+    composite: true,
   },
   borderInlineEndColor: {
     property: 'borderInlineEndColor',
@@ -241,10 +278,12 @@ const _borderInline = {
   borderInlineEndWidth: {
     property: 'borderInlineEndWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderInlineStart: {
     property: 'borderInlineStart',
     scale: 'borders',
+    composite: true,
   },
   borderInlineStartColor: {
     property: 'borderInlineStartColor',
@@ -254,6 +293,7 @@ const _borderInline = {
   borderInlineStartWidth: {
     property: 'borderInlineStartWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -278,10 +318,12 @@ const config = {
   borderX: {
     properties: ['borderLeft', 'borderRight'],
     scale: 'borders',
+    composite: true,
   },
   borderY: {
     properties: ['borderTop', 'borderBottom'],
     scale: 'borders',
+    composite: true,
   },
 };
 

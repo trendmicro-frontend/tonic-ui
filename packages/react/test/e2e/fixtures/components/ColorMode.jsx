@@ -1,5 +1,59 @@
 import React, { useCallback, useRef } from 'react';
-import { Box, ColorModeProvider, useColorMode } from '../../../../src';
+import { Box, ColorModeProvider, DarkMode, LightMode, TonicProvider, createTheme, useColorMode, useTheme } from '../../../../src';
+
+const ColorSample = ({ id }) => {
+  const theme = useTheme();
+  return (
+    <Box
+      data-testid={id}
+      sx={{
+        boxShadow: 'low',
+        color: theme.token.color('brand').css(),
+        backgroundColor: theme.token.color('brand.main').css(),
+        borderTopColor: theme.withColorMode('dark').token.color('brand').css(),
+        borderBottomColor: theme.withColorMode('light').token.color('brand').css(),
+        outlineColor: theme.token.color('label').css(),
+      }}
+    >
+      <Box data-testid={`${id}-down`} sx={{ boxShadow: 'low.down' }} />
+    </Box>
+  );
+};
+
+const ColorScopes = ({ mode, useCSSVariables }) => {
+  React.useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previous = root.getAttribute('data-color-scheme');
+    root.setAttribute('data-color-scheme', mode);
+    return () => {
+      if (previous === null) {
+        root.removeAttribute('data-color-scheme');
+      } else {
+        root.setAttribute('data-color-scheme', previous);
+      }
+    };
+  }, [mode]);
+  const theme = React.useMemo(() => createTheme({
+    cssVariables: { prefix: 'sample', rootSelector: ':root[data-color-scheme]' },
+    colors: {
+      brand: { main: '{labelColor}' },
+      labelColor: { _light: '#111', _dark: '#eee' },
+      label: '#123', 'label-dark': '#456', 'label-light': '#789',
+    },
+  }), []);
+  return (
+    <TonicProvider theme={theme} colorMode={{ value: mode }} useCSSVariables={useCSSVariables}>
+      <ColorSample id="root-sample" />
+      <LightMode>
+        <ColorSample id="light" />
+        <DarkMode>
+          <ColorSample id="dark" />
+          <LightMode><ColorSample id="nested-light" /></LightMode>
+        </DarkMode>
+      </LightMode>
+    </TonicProvider>
+  );
+};
 
 const CurrentMode = () => {
   const [mode] = useColorMode();
@@ -10,6 +64,9 @@ const ColorModeFixture = ({ params, record }) => {
   const recordRef = useRef(record);
   recordRef.current = record;
   const onChange = useCallback(mode => recordRef.current({ type: 'color-mode', mode }), []);
+  if (params.has('scopes')) {
+    return <ColorScopes mode={params.get('colorMode') || 'light'} useCSSVariables={!params.has('noVariables')} />;
+  }
   return (
     <ColorModeProvider defaultValue="light" useSystemColorMode onChange={onChange} value={params.has('controlled') ? 'light' : undefined}>
       <CurrentMode />

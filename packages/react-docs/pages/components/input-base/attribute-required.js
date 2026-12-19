@@ -6,7 +6,8 @@ const App = () => (
     placeholder="Placeholder text"
     px="2x"
     py="1x"
-    border={1}
+    borderStyle="solid"
+    borderWidth="1q"
     borderColor="transparent"
     _invalid={{
       borderColor: 'border.negative',

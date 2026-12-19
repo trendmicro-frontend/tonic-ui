@@ -43,7 +43,8 @@ function UpdateRecommendedWidget() {
     <Box
       sx={{
         backgroundColor: 'background.primary',
-        border: 1,
+        borderStyle: 'solid',
+        borderWidth: '1q',
         borderColor: 'border.secondary',
         borderRadius: 'md',
         px: '4x',

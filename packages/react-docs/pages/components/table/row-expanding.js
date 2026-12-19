@@ -57,7 +57,8 @@ const App = () => {
 
     return (
       <Flex
-        borderBottom={1}
+        borderBottomStyle="solid"
+        borderBottomWidth="1q"
         borderBottomColor={tableBorderColor}
       >
         <Box width="12x" borderRight={2} borderRightColor={dividerColor} />
@@ -98,7 +99,8 @@ const App = () => {
 
     return (
       <Flex
-        borderBottom={1}
+        borderBottomStyle="solid"
+        borderBottomWidth="1q"
         borderBottomColor={tableBorderColor}
       >
         <Box width="12x" borderRight={2} borderRightColor={dividerColor} />

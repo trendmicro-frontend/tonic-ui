@@ -2,10 +2,23 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { testA11y } from '@tonic-ui/react/test-utils/accessibility';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Checkbox, CheckboxGroup } from '@tonic-ui/react/src';
+import { Checkbox, CheckboxGroup, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import React, { useEffect, useRef } from 'react';
 
 describe('Checkbox', () => {
+  it.each([true, false])('scales the control border with CSS variables enabled: %s', (useCSSVariables) => {
+    const theme = createTheme({ sizes: { '1q': '2px' } });
+    const { container } = render(
+      <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
+        <Checkbox>Option</Checkbox>
+      </TonicProvider>
+    );
+    const control = container.querySelector('input[type="checkbox"] + [role="checkbox"]');
+    const size = useCSSVariables ? 'var(--tonic-sizes-1q)' : '2px';
+    expect(control).toHaveStyleRule('border-style', 'solid');
+    expect(control).toHaveStyleRule('border-width', `calc(${size} * 1.5)`);
+  });
+
   it('should render correctly', async () => {
     const renderOptions = {};
     const { container } = render((
