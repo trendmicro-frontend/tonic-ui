@@ -1,5 +1,13 @@
 # @tonic-ui/react-hooks
 
+## 3.0.0-alpha.3
+
+### Patch Changes
+
+- chore(deps): use the current workspace versions of React Hooks and Utils as the minimum versions in published caret ranges by [@cheton](https://github.com/cheton) in [#1284](https://github.com/trendmicro-frontend/tonic-ui/pull/1284)
+- Updated dependencies [[`8985296`](https://github.com/trendmicro-frontend/tonic-ui/commit/89852965d72bb164310f01ad684c9ed57251d451)]
+  - @tonic-ui/utils@3.0.0-alpha.2
+
 ## 3.0.0-alpha.2
 
 ### Patch Changes

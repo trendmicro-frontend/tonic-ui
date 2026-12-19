@@ -1,5 +1,25 @@
 # @tonic-ui/react
 
+## 3.0.0-alpha.6
+
+### Minor Changes
+
+- feat(react/badge): add the `content` prop and deprecate `badgeContent` and `isInvisible` by [@cheton](https://github.com/cheton) in [#1277](https://github.com/trendmicro-frontend/tonic-ui/pull/1277)
+  Use `content` instead of `badgeContent`. To hide a solid badge, set `content` to `null`. To hide a dot, use `sx={{ display: 'none' }}`.
+
+- feat(react): add `theme.token` and `theme.withColorMode()`, account for borders in spacing, and remove the default `borders["1.5"]` token by [@cheton](https://github.com/cheton) in [#1292](https://github.com/trendmicro-frontend/tonic-ui/pull/1292)
+  BREAKING CHANGE: Rename `_overlay.thinest` to `_overlay.thinnest` in theme overrides, style props, and CSS variable references. Apply the same spelling to `inverse`, `_fixed.dark`, and `_fixed.light`. The color values are unchanged. Default `borders` and `outlines` entries are now objects instead of CSS strings. Pass the key to the style prop instead of reading the old shorthand CSS variable. Custom string tokens still work. For half-pixel borders, use `token.size('1q').scale(0.5).css()`. For border keys 6 through 10, set `borderStyle: 'solid'` and the corresponding `borderWidth` (for example, `'6q'`).
+  feat(styled-system): expand border and outline tokens into longhands. Explicit longhands take precedence in the same style layer and breakpoint.
+
+### Patch Changes
+
+- chore(deps): use the current workspace versions of React Hooks and Utils as the minimum versions in published caret ranges by [@cheton](https://github.com/cheton) in [#1284](https://github.com/trendmicro-frontend/tonic-ui/pull/1284)
+- Updated dependencies [[`a75b280`](https://github.com/trendmicro-frontend/tonic-ui/commit/a75b28048b16b27bfa24fccd72539ea0053598bb), [`8985296`](https://github.com/trendmicro-frontend/tonic-ui/commit/89852965d72bb164310f01ad684c9ed57251d451)]
+  - @tonic-ui/react-hooks@3.0.0-alpha.3
+  - @tonic-ui/styled-system@3.0.0-alpha.2
+  - @tonic-ui/utils@3.0.0-alpha.2
+  - @tonic-ui/theme@3.0.0-alpha.2
+
 ## 3.0.0-alpha.5
 
 ### Patch Changes
