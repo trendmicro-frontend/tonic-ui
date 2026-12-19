@@ -19,7 +19,7 @@ defaults:
     shell: bash
 
 jobs:
-  changeset:
+  pr-changeset:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     concurrency:
@@ -50,7 +50,7 @@ jobs:
             const { updateChangesetComment } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/github-pr-changeset-cli/index.mjs`);
             await updateChangesetComment({ github, context });
 
-  plugin-review:
+  pr-plugin-review:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     permissions:
@@ -183,7 +183,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  workspaces:
+  pr-workspaces:
     needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -241,7 +241,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  lint:
+  pr-lint:
     runs-on: ubuntu-latest
     outputs:
       LOG_ATTEMPT: ${{ github.run_attempt }}
@@ -272,7 +272,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  tooling:
+  pr-tooling:
     needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -330,7 +330,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  e2e:
+  pr-e2e:
     needs: pr-build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -384,8 +384,8 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  coverage:
-    needs: workspaces
+  pr-coverage:
+    needs: pr-workspaces
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env:
@@ -403,8 +403,8 @@ jobs:
     steps:
       - name: Require workspace tests and coverage transfer
         run: |
-          test '${{ needs.workspaces.result }}' = success
-          test '${{ needs.workspaces.outputs.coverage }}' = success
+          test '${{ needs['pr-workspaces'].result }}' = success
+          test '${{ needs['pr-workspaces'].outputs.coverage }}' = success
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -428,8 +428,8 @@ jobs:
           disable_search: true
           files: ${{ steps.reports.outputs.files }}
 
-  ci-report:
-    needs: [changeset, pr-build, workspaces, lint, tooling, e2e, coverage, plugin-review, deploy]
+  pr-report:
+    needs: [pr-changeset, pr-build, pr-workspaces, pr-lint, pr-tooling, pr-e2e, pr-coverage, pr-plugin-review, pr-deploy]
     if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The report executes same-repository PR code with comment permissions; forks are excluded.
@@ -450,7 +450,7 @@ jobs:
       - name: Publish CI report
         uses: actions/github-script@v7
         env:
-          PLUGIN_REVIEW: ${{ needs.plugin-review.outputs.review }}
+          PLUGIN_REVIEW: ${{ needs['pr-plugin-review'].outputs.review }}
           JOB_RESULTS: ${{ toJSON(needs) }}
           DEPLOY_REQUIRED: ${{ github.actor != 'dependabot[bot]' }}
         with:
@@ -459,8 +459,8 @@ jobs:
             context.runAttempt = Number(process.env.GITHUB_RUN_ATTEMPT);
             await reportCiFailure({ github, context });
 
-  deploy:
-    needs: [pr-build, workspaces]
+  pr-deploy:
+    needs: [pr-build, pr-workspaces]
     runs-on: ubuntu-latest
     if: ${{ success() && github.actor != 'dependabot[bot]' }}
     concurrency:

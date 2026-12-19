@@ -23,8 +23,8 @@ function describeJob(name, checks, needs, job, reviewFailed) {
   const { result = 'unknown', outputs = {} } = needs[name] ?? {};
   const steps = [];
   if (result === 'skipped' || result === 'unknown') {
-    const blockedBy = name === 'deploy' && result === 'skipped'
-      ? ['pr-build', 'workspaces'].filter((id) => needs[id] && needs[id].result !== 'success')
+    const blockedBy = name === 'pr-deploy' && result === 'skipped'
+      ? ['pr-build', 'pr-workspaces'].filter((id) => needs[id] && needs[id].result !== 'success')
       : [];
     return { name, result, steps, blockedBy };
   }
@@ -39,11 +39,11 @@ function describeJob(name, checks, needs, job, reviewFailed) {
     const step = apiSteps.find((entry) => entry.name === label);
     const outcome = stepOutcome(result, step?.conclusion, outputKey, outputs);
     // Show both sides of paired checks, even when only one failed.
-    if (outcome && (outcome !== 'success' || name === 'tooling' || name === 'e2e')) {
+    if (outcome && (outcome !== 'success' || name === 'pr-tooling' || name === 'pr-e2e')) {
       steps.push({ label, outcome });
     }
   }
-  if (name === 'plugin-review' && result === 'success' && reviewFailed) {
+  if (name === 'pr-plugin-review' && result === 'success' && reviewFailed) {
     steps.push({ label: 'Plugin review output', outcome: 'unknown' });
   }
   return { name, result, steps, logs: getLogArtifact(name, outputs) };
@@ -63,7 +63,7 @@ export async function reportCiFailure({ github, context, env = process.env }) {
   const reviewErrors = bumpRequired || !review.violations.length
     ? review.errors : [...new Set([...review.errors, ...review.violations])];
   const jobs = Object.entries(requiredSteps)
-    .filter(([name]) => !(name === 'deploy' && env.DEPLOY_REQUIRED === 'false' && needs.deploy?.result === 'skipped'))
+    .filter(([name]) => !(name === 'pr-deploy' && env.DEPLOY_REQUIRED === 'false' && needs['pr-deploy']?.result === 'skipped'))
     .map(([name, checks]) => describeJob(name, checks, needs, collected.get(name), bumpRequired || reviewErrors.length > 0));
   const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}/attempts/${context.runAttempt}`;
   const { body, resolved } = renderReport({ jobs, review, reviewErrors, runUrl, headSha: head.sha });

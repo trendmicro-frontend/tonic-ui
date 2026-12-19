@@ -8,7 +8,7 @@ import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
 
 const { jobs } = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
-const required = ['pr-build', 'workspaces', 'tooling', 'e2e', 'lint', 'coverage'];
+const required = ['pr-build', 'pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-lint', 'pr-coverage'];
 
 // These workflow predicates use the common JS/Actions subset of boolean expressions.
 function runs(name, results, { fork = false, actor = 'contributor', cancelled = false } = {}) {
@@ -20,12 +20,12 @@ function runs(name, results, { fork = false, actor = 'contributor', cancelled = 
 }
 
 test('preview needs build and workspace success, not other checks; Dependabot never deploys', () => {
-  const passed = { 'pr-build': 'success', workspaces: 'success' };
-  assert.equal(runs('deploy', passed), true);
-  assert.equal(runs('deploy', passed, { actor: 'dependabot[bot]' }), false);
+  const passed = { 'pr-build': 'success', 'pr-workspaces': 'success' };
+  assert.equal(runs('pr-deploy', passed), true);
+  assert.equal(runs('pr-deploy', passed, { actor: 'dependabot[bot]' }), false);
   for (const name of Object.keys(passed)) {
     for (const result of ['failure', 'cancelled', 'skipped', undefined]) {
-      assert.equal(runs('deploy', { ...passed, [name]: result }), false);
+      assert.equal(runs('pr-deploy', { ...passed, [name]: result }), false);
     }
   }
 });
@@ -33,21 +33,21 @@ test('preview needs build and workspace success, not other checks; Dependabot ne
 test('required jobs run on forks and same-repo PRs; reporting excludes forks and workflow cancellation', () => {
   for (const fork of [false, true]) {
     for (const name of required) assert.equal(runs(name, {}, { fork }), true, name);
-    assert.equal(runs('ci-report', { workspaces: 'failure' }, { fork }), !fork);
+    assert.equal(runs('pr-report', { 'pr-workspaces': 'failure' }, { fork }), !fork);
   }
-  assert.equal(runs('ci-report', {}, { cancelled: true }), false);
+  assert.equal(runs('pr-report', {}, { cancelled: true }), false);
 });
 
 test('dependent jobs reject unsuccessful or missing prerequisites before using artifacts', () => {
-  for (const name of ['workspaces', 'tooling', 'e2e', 'coverage']) {
+  for (const name of ['pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-coverage']) {
     const guard = jobs[name].steps[0].run;
     const run = (result, transfer) => spawnSync('bash', ['-ec', guard
-      .replaceAll(/\$\{\{ needs(?:\.workspaces|\['pr-build'\])\.result \}\}/g, result)
-      .replaceAll('${{ needs.workspaces.outputs.coverage }}', transfer)], { env: { BUILD_RESULT: result } }).status;
+      .replaceAll(/\$\{\{ needs\['(?:pr-workspaces|pr-build)'\]\.result \}\}/g, result)
+      .replaceAll("${{ needs['pr-workspaces'].outputs.coverage }}", transfer)], { env: { BUILD_RESULT: result } }).status;
     assert.equal(run('success', 'success'), 0);
     for (const outcome of ['failure', 'cancelled', 'skipped', '']) {
       assert.notEqual(run(outcome, 'success'), 0, name);
-      if (name === 'coverage') assert.notEqual(run('success', outcome), 0);
+      if (name === 'pr-coverage') assert.notEqual(run('success', outcome), 0);
     }
   }
 });
@@ -71,7 +71,7 @@ test('the shared archive restores icon types, generated docs and public assets o
   writeFileSync(join(source, page), page);
   const packed = run(pack, source);
   assert.equal(packed.status, 0, packed.stderr);
-  for (const name of ['workspaces', 'tooling', 'e2e']) {
+  for (const name of ['pr-workspaces', 'pr-tooling', 'pr-e2e']) {
     const cwd = join(root, name);
     mkdirSync(cwd);
     const restore = jobs[name].steps.find((step) => step.name === 'Restore test inputs');
@@ -100,13 +100,13 @@ test('script failure still runs validation; failed browser setup stops E2E', () 
   }
   const tooling = ['yarn test:scripts', 'yarn validate-ai-tooling'];
   for (const failures of [[tooling[0]], [tooling[1]], tooling]) {
-    const result = simulate('tooling', failures);
+    const result = simulate('pr-tooling', failures);
     assert.deepEqual(result.failed, failures);
     assert.ok(result.executed.includes(tooling[1]));
   }
   const setup = 'yarn playwright install --with-deps chromium';
-  const browser = simulate('e2e', [setup]);
+  const browser = simulate('pr-e2e', [setup]);
   assert.deepEqual(browser.failed, [setup]);
   assert.ok(!browser.executed.includes('yarn test:e2e'));
-  assert.deepEqual(simulate('e2e', ['yarn test:e2e']).failed, ['yarn test:e2e']);
+  assert.deepEqual(simulate('pr-e2e', ['yarn test:e2e']).failed, ['yarn test:e2e']);
 });

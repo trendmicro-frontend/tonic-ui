@@ -12,8 +12,12 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  build:
+  ci-build:
     runs-on: ubuntu-latest
     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idoutputs
     outputs:
@@ -22,6 +26,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           # Fetch the entire Git history to access the latest tag release
           fetch-depth: 0
 
@@ -47,7 +52,7 @@ jobs:
             v.label;
           ")
           if [ -z "$TONIC_UI_REACT_VERSION" ]; then echo 'no current version in config'; exit 1; fi
-          echo "CI_BRANCH=${{ github.ref_name }}" >> $GITHUB_ENV
+          echo "CI_BRANCH=$GITHUB_REF_NAME" >> $GITHUB_ENV
           echo "CI_COMMIT=${{ github.sha }}" >> $GITHUB_ENV
           echo "MATOMO_URL=//matomo.xdr.trendmicro.com" >> $GITHUB_ENV
           echo "MATOMO_CONTAINER_ID=N8rpl9LU" >> $GITHUB_ENV
@@ -59,34 +64,186 @@ jobs:
 
       - name: Install packages
         run: |
-          yarn up
-          yarn install
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
 
-      - name: Build and lint
+      # Keep the token-bearing build output in the masked Actions log only.
+      - name: Build
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn build
+
+      - name: Package test inputs
         run: |
-          set -euo pipefail
-          yarn build
-          yarn lint
+          for template in packages/react-docs/pages/*/*/index.page.mdx.template; do
+            test -s "${template%.template}" || { echo "::error::Missing ${template%.template}"; exit 1; }
+          done
+          tar -czf "$RUNNER_TEMP/test-inputs.tar.gz" --exclude=packages/react-docs/dist packages/*/dist packages/react-icons/@types \
+            packages/react-docs/pages packages/react-docs/public
 
-      - name: Test scripts
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: yarn test:scripts
+      - name: Upload test inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}/test-inputs.tar.gz
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
 
+      - name: Prepare artifact
+        run: |
+          mkdir -p ${{ github.workspace }}/artifact
+          tar -zcf ${{ github.workspace }}/artifact/react-docs.tar.gz --dereference --directory packages/react-docs/dist .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-artifact
+          path: artifact/react-docs.tar.gz
+          overwrite: true
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload CI failure logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  ci-workspaces:
+    needs: ci-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
       - name: Test workspaces
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: yarn test
+        run: yarn test 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workspace-coverage
+          path: packages/*/coverage/lcov.info
+          if-no-files-found: error
+          overwrite: true
+      - name: Upload CI failure logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
 
+  ci-lint:
+    needs: ci-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+      - name: Lint
+        run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
+      - name: Upload CI failure logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  ci-tooling:
+    needs: ci-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+      - name: Test scripts
+        id: test_scripts
+        run: yarn test:scripts 2>&1 | tee "$CI_LOG_DIR/test-scripts.log"
       - name: Validate AI tooling
+        if: ${{ !cancelled() && (steps.test_scripts.outcome == 'success' || steps.test_scripts.outcome == 'failure') }}
         env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
           VALIDATION_BRANCH: ${{ github.ref_name }}
           VALIDATION_MCP: '1'
-        run: yarn validate-ai-tooling
+        run: yarn validate-ai-tooling 2>&1 | tee "$CI_LOG_DIR/validate.log"
+      - name: Upload CI failure logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
 
+  ci-coverage:
+    needs: ci-workspaces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: workspace-coverage
+          path: packages
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         env:
@@ -104,22 +261,8 @@ jobs:
             ./packages/theme/coverage/lcov.info
             ./packages/utils/coverage/lcov.info
 
-      - name: Prepare artifact
-        run: |
-          mkdir -p ${{ github.workspace }}/artifact
-          tar -zcvf ${{ github.workspace }}/artifact/react-docs.tar.gz --dereference --directory packages/react-docs/dist .
-        continue-on-error: true
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-artifact
-          path: |
-            artifact/react-docs.tar.gz
-          if-no-files-found: error
-
-  deploy:
-    needs: build
+  ci-deploy:
+    needs: [ci-build, ci-workspaces, ci-lint, ci-tooling, ci-coverage]
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-tonic-ui-docs
@@ -148,7 +291,7 @@ jobs:
       - name: Deploy to tonic-ui-docs
         env:
           DEPLOY_TOKEN: ${{ steps.app-token.outputs.token }}
-          TONIC_UI_REACT_DOCS_VERSION: ${{ needs.build.outputs.TONIC_UI_REACT_DOCS_VERSION }}
+          TONIC_UI_REACT_DOCS_VERSION: ${{ needs['ci-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
           WRITE_ROOT_REDIRECT: ${{ github.ref_name == 'main' }}
           OWNER: ${{ github.repository_owner }}
           SOURCE_SHA: ${{ github.sha }}
