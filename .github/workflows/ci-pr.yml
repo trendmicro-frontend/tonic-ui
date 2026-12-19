@@ -109,16 +109,15 @@ jobs:
         id: step_setup_env
         run: |
           TONIC_UI_REACT_VERSION=pr-${{ github.event.number }}
-          echo "CI_BRANCH=${{ github.ref_name }}" >> $GITHUB_ENV
-          echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> $GITHUB_ENV
-          echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> $GITHUB_ENV
-          echo "MATOMO_URL=//matomo.xdr.trendmicro.com" >> $GITHUB_ENV
-          echo "MATOMO_CONTAINER_ID=N8rpl9LU" >> $GITHUB_ENV
-          echo "TONIC_UI_REACT_DOCS_BASE_PATH=/tonic-ui-previews/${TONIC_UI_REACT_VERSION}" >> $GITHUB_ENV
-          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> $GITHUB_ENV
+          echo "CI_BRANCH=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_ENV"
+          echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> "$GITHUB_ENV"
+          echo "MATOMO_URL=//matomo.xdr.trendmicro.com" >> "$GITHUB_ENV"
+          echo "MATOMO_CONTAINER_ID=N8rpl9LU" >> "$GITHUB_ENV"
+          echo "TONIC_UI_REACT_DOCS_BASE_PATH=/tonic-ui-previews/${TONIC_UI_REACT_VERSION}" >> "$GITHUB_ENV"
+          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> "$GITHUB_ENV"
 
-          # $GITHUB_OUTPUT is shared between all steps in a job
-          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> $GITHUB_OUTPUT
+          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Install packages
         run: |
@@ -201,28 +200,37 @@ jobs:
             echo "::error::Required build result: ${BUILD_RESULT:-missing}"
             exit 1
           fi
-      - uses: actions/checkout@v4
+
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           check-latest: true
+
       - name: Install packages
         run: |
           mkdir -p "$RUNNER_TEMP/ci-logs"
           echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
           yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
       - name: Download test inputs
         uses: actions/download-artifact@v4
         with:
           name: test-inputs
           path: ${{ runner.temp }}
+
       - name: Restore test inputs
         run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
       - name: Test workspaces
         id: test_workspaces
         run: yarn test 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"
+
       # Fail the producer so "Re-run failed jobs" retries the transfer.
       - name: Upload workspace coverage
         uses: actions/upload-artifact@v4
@@ -232,6 +240,7 @@ jobs:
           path: packages/*/coverage/lcov.info
           if-no-files-found: error
           overwrite: true
+
       - name: Upload CI failure logs
         id: logs
         if: failure() && !cancelled()
@@ -259,27 +268,36 @@ jobs:
             echo "::error::Required build result: ${BUILD_RESULT:-missing}"
             exit 1
           fi
-      - uses: actions/checkout@v4
+
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           check-latest: true
+
       - name: Install packages
         run: |
           mkdir -p "$RUNNER_TEMP/ci-logs"
           echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
           yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
       - name: Download test inputs
         uses: actions/download-artifact@v4
         with:
           name: test-inputs
           path: ${{ runner.temp }}
+
       - name: Restore test inputs
         run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
       - name: Lint
         run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
+
       - name: Upload CI failure logs
         id: logs
         if: failure() && !cancelled()
@@ -309,28 +327,37 @@ jobs:
             echo "::error::Required build result: ${BUILD_RESULT:-missing}"
             exit 1
           fi
-      - uses: actions/checkout@v4
+
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           check-latest: true
+
       - name: Install packages
         run: |
           mkdir -p "$RUNNER_TEMP/ci-logs"
           echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
           yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
       - name: Download test inputs
         uses: actions/download-artifact@v4
         with:
           name: test-inputs
           path: ${{ runner.temp }}
+
       - name: Restore test inputs
         run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
       - name: Test scripts
         id: test_scripts
         run: yarn test:scripts 2>&1 | tee "$CI_LOG_DIR/test-scripts.log"
+
       - name: Validate AI tooling
         id: validate_ai
         if: ${{ !cancelled() && (steps.test_scripts.outcome == 'success' || steps.test_scripts.outcome == 'failure') }}
@@ -338,6 +365,7 @@ jobs:
           VALIDATION_BRANCH: ${{ github.base_ref }}
           VALIDATION_MCP: '1'
         run: yarn validate-ai-tooling 2>&1 | tee "$CI_LOG_DIR/validate.log"
+
       - name: Upload CI failure logs
         id: logs
         if: failure() && !cancelled()
@@ -367,28 +395,37 @@ jobs:
             echo "::error::Required build result: ${BUILD_RESULT:-missing}"
             exit 1
           fi
-      - uses: actions/checkout@v4
+
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           check-latest: true
+
       - name: Install packages
         run: |
           mkdir -p "$RUNNER_TEMP/ci-logs"
           echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
           yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
       - name: Download test inputs
         uses: actions/download-artifact@v4
         with:
           name: test-inputs
           path: ${{ runner.temp }}
+
       - name: Restore test inputs
         run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
       - name: Install browser dependencies
         id: install_browser
         run: yarn playwright install --with-deps chromium 2>&1 | tee "$CI_LOG_DIR/install-browser.log"
+
       - name: Test browser integrations
         id: test_e2e
         env:
@@ -397,6 +434,7 @@ jobs:
           TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
           TONIC_UI_REACT_DOCS_BASE_PATH: /tonic-ui-previews/${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
         run: yarn test:e2e 2>&1 | tee "$CI_LOG_DIR/test-e2e.log"
+
       - name: Upload CI failure logs
         id: logs
         if: failure() && !cancelled()
@@ -429,13 +467,17 @@ jobs:
         run: |
           test '${{ needs['pr-workspaces'].result }}' = success
           test '${{ needs['pr-workspaces'].outputs.coverage }}' = success
-      - uses: actions/checkout@v4
+
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
+
       - uses: actions/download-artifact@v4
         with:
           name: workspace-coverage
           path: packages
+
       - name: Verify coverage files
         run: |
           for report in $REQUIRED_REPORTS; do
@@ -445,6 +487,7 @@ jobs:
           IFS=,
           echo "files=${reports[*]}" >> "$GITHUB_OUTPUT"
         id: reports
+
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         env:
@@ -517,10 +560,10 @@ jobs:
         env:
           TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
         run: |
-          echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> $GITHUB_ENV
-          echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> $GITHUB_ENV
-          echo "TONIC_UI_PREVIEWS_PAGES_URL=https://trendmicro-frontend.github.io/tonic-ui-previews" >> $GITHUB_ENV
-          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_DOCS_VERSION}" >> $GITHUB_ENV
+          echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_ENV"
+          echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> "$GITHUB_ENV"
+          echo "TONIC_UI_PREVIEWS_PAGES_URL=https://trendmicro-frontend.github.io/tonic-ui-previews" >> "$GITHUB_ENV"
+          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_DOCS_VERSION}" >> "$GITHUB_ENV"
 
       - name: Download artifact
         uses: actions/download-artifact@v4
@@ -584,7 +627,7 @@ jobs:
           done
 
           GIT_LOG_LAST_COMMIT_DATE=$(date -u '+%Y-%m-%d %H:%M:%S +0000')
-          echo "GIT_LOG_LAST_COMMIT_DATE=${GIT_LOG_LAST_COMMIT_DATE}" >> $GITHUB_ENV
+          echo "GIT_LOG_LAST_COMMIT_DATE=${GIT_LOG_LAST_COMMIT_DATE}" >> "$GITHUB_ENV"
 
       - name: Comment preview URL on PR
         run: |
