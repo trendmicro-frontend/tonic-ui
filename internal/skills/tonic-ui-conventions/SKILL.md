@@ -16,6 +16,26 @@ an alternative to the `sx` / `__sx` precedence rules.
 
 To write or review documentation, use [tonic-ui-technical-writing](../tonic-ui-technical-writing/SKILL.md).
 
+## Border-aware padding
+
+Name local spacing keys `padding` or `margin` for all sides. Use `paddingX` and `marginX` for horizontal spacing, and `paddingY` and `marginY` for vertical spacing. Keep `p`, `px`, `py`, `m`, `mx`, and `my` as style properties. Resolve each key where you use it. A repeated key alone does not justify a shared helper.
+
+For example, `useAccordionHeaderStyle` subtracts the border width from the padding on both vertical edges:
+
+```js
+const theme = useTheme();
+const paddingY = '3x';
+const borderWidth = '1q';
+
+return {
+  borderStyle: 'solid',
+  borderWidth,
+  py: theme.token.space(paddingY).sub(theme.token.size(borderWidth)).css(),
+};
+```
+
+`borderWidth` reads `sizes` directly. In the calculation, use `theme.token.size(borderWidth)` to read the same scale.
+
 ## Commit Conventions
 
 This project uses **conventional commits** with scope:

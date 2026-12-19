@@ -89,8 +89,7 @@ const useTagStyle = ({
   const theme = useTheme();
   const { token } = theme;
   const borderWidth = '1q';
-  const border = token.size(borderWidth);
-  const px = token.space('2x').sub(border).css();
+  const paddingX = '2x';
   const baseStyle = {
     alignItems: 'center',
     borderColor: 'transparent',
@@ -99,7 +98,7 @@ const useTagStyle = ({
     borderWidth,
     display: 'inline-flex',
     position: 'relative',
-    px,
+    px: token.space(paddingX).sub(token.size(borderWidth)).css(),
   };
   const sizeStyle = {
     sm: {
@@ -111,13 +110,13 @@ const useTagStyle = ({
       fontSize: 'xs',
       lineHeight: 'xs',
       minHeight: '6x',
-      py: token.space('1h').sub(border).css(),
+      py: token.space('1h').sub(token.size(borderWidth)).css(),
     },
     lg: {
       fontSize: 'md',
       lineHeight: 'md',
       minHeight: '8x',
-      py: token.space('1x').sub(border).css(),
+      py: token.space('1x').sub(token.size(borderWidth)).css(),
     },
   }[size];
   const variantStyle = {

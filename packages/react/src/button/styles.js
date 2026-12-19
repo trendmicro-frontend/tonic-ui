@@ -254,7 +254,7 @@ const useButtonStyle = ({
 }) => {
   const theme = useTheme();
   const borderWidth = '1q';
-  const px = theme.token.space('3x').sub(theme.token.size(borderWidth)).css();
+  const paddingX = '3x';
   const baseStyle = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -265,7 +265,7 @@ const useButtonStyle = ({
     borderStyle: 'solid',
     borderWidth,
     borderRadius: 'sm',
-    px,
+    px: theme.token.space(paddingX).sub(theme.token.size(borderWidth)).css(),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
   const orientationStyle = {

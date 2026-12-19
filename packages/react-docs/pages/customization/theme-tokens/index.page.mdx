@@ -39,11 +39,16 @@ import { Box, useTheme } from '@tonic-ui/react';
 
 function IconFrame({ children }) {
   const { token } = useTheme();
-  const border = token.size('1q');
-  const padding = token.space('2x').sub(border).css();
+  const padding = '2x';
+  const borderWidth = '1q';
 
   return (
-    <Box display="inline-flex" p={padding} borderStyle="solid" borderWidth="1q">
+    <Box
+      display="inline-flex"
+      borderStyle="solid"
+      borderWidth={borderWidth}
+      p={token.space(padding).sub(token.size(borderWidth)).css()}
+    >
       {children}
     </Box>
   );
@@ -60,11 +65,11 @@ Call `.css()` to get a CSS string. The browser evaluates `var()` and `calc()` in
 ```jsx
 const theme = useTheme();
 const { token } = theme;
-const border = token.size('1q');
+const borderWidth = '1q';
 
-const padding = token.space('3x').sub(border).css();
-const inset = token.space('2x').add(border).css();
-const doubleBorder = border.scale(2).css();
+const padding = token.space('3x').sub(token.size(borderWidth)).css();
+const inset = token.space('2x').add(token.size(borderWidth)).css();
+const doubleBorder = token.size(borderWidth).scale(2).css();
 const darkText = theme.withColorMode('dark').token.color('text.primary').css();
 ```
 
@@ -76,8 +81,8 @@ const darkText = theme.withColorMode('dark').token.color('text.primary').css();
 If a token is missing, `token.size()`, `token.space()`, and `token.color()` use the optional second argument (`defaultValue`). Supply a literal value, not another token key. For sizes and spacing, use a CSS length, a percentage, or a number of pixels. For colors, use a CSS color string.
 
 ```js
-const border = token.size('1q', '1px');
-const padding = token.space('2x', 8).sub(border).css();
+const borderWidth = token.size('1q', '1px');
+const padding = token.space('2x', 8).sub(borderWidth).css();
 const textColor = token.color('text.primary', 'currentColor').css();
 ```
 

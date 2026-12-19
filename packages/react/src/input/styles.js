@@ -446,7 +446,9 @@ const useInputStyle = ({
 }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const borderedPx = hasBorder ? token.space('3x').sub(token.size('1q')).css() : undefined;
+  const paddingX = '3x';
+  const borderWidth = '1q';
+  const borderedPaddingX = hasBorder ? token.space(paddingX).sub(token.size(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -480,7 +482,7 @@ const useInputStyle = ({
 
     // Adjust the padding based on the input variant
     if (hasBorder) {
-      _style.px = borderedPx;
+      _style.px = borderedPaddingX;
     } else if (variant === VARIANT_FLUSH) {
       // Set no padding
     }
@@ -561,7 +563,9 @@ const useInputGroupAddonStyle = ({
 }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const borderedPx = hasBorder ? token.space('3x').sub(token.size('1q')).css() : undefined;
+  const paddingX = '3x';
+  const borderWidth = '1q';
+  const borderedPaddingX = hasBorder ? token.space(paddingX).sub(token.size(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -594,9 +598,9 @@ const useInputGroupAddonStyle = ({
 
     // Adjust the padding based on the input variant
     if (hasBorder) {
-      _style.px = borderedPx;
+      _style.px = borderedPaddingX;
     } else if (variant === VARIANT_FLUSH) {
-      _style.px = '3x';
+      _style.px = paddingX;
     }
 
     return _style;
@@ -761,7 +765,9 @@ const useInputControlInputStyle = ({
 }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const borderedPx = hasBorder ? token.space('3x').sub(token.size('1q')).css() : undefined;
+  const paddingX = '3x';
+  const borderWidth = '1q';
+  const borderedPaddingX = hasBorder ? token.space(paddingX).sub(token.size(borderWidth)).css() : undefined;
   const baseStyle = {
     cursor: inputState?.disabled ? 'not-allowed' : undefined,
     width: '100%',
@@ -784,7 +790,7 @@ const useInputControlInputStyle = ({
 
     // Adjust the padding based on the input variant
     if (hasBorder) {
-      _style.px = borderedPx;
+      _style.px = borderedPaddingX;
     }
 
     // Adjust padding based on the input adornments

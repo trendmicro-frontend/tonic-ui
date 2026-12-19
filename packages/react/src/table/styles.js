@@ -1,7 +1,7 @@
 import { useTheme } from '../theme';
 import { GROUP_VARIANT_HEADER, LAYOUT_TABLE, SIZE_MEDIUM, VARIANT_OUTLINE } from './constants';
 
-const paddingY = { sm: '1x', md: '2x', lg: '3x' };
+const paddingYBySize = { sm: '1x', md: '2x', lg: '3x' };
 
 const useTableStyle = ({ layout, variant }) => {
   const layoutStyle = (() => {
@@ -113,19 +113,18 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
   const { token } = useTheme();
   const isHeader = groupVariant === GROUP_VARIANT_HEADER;
   const borderWidth = borderBottomWidth ?? (isHeader ? '2q' : '1q');
-  const py = paddingY[size];
+  const paddingY = paddingYBySize[size];
   // token.size(key, defaultValue) takes the same prop twice:
   //   key (first argument): look up borderWidth in theme.sizes.
   //   defaultValue (second argument): use borderWidth as a literal if the key is missing.
   // With the default rem theme and CSS variables off:
   //   <TableCell borderBottomWidth="1q" />  → token.size('1q', '1q').css()   → '.0625rem' (sizes['1q'])
   //   <TableCell borderBottomWidth="1px" /> → token.size('1px', '1px').css() → '1px' (no sizes['1px'])
-  const border = token.size(borderWidth, borderWidth);
   // Default md cells at a 16px root font size:
   // Body:   '2x' - '1q' = 8px - 1px = 7px
   // Header: '2x' - '2q' = 8px - 2px = 6px
   // A width of 0 or a keyword such as 'thin' keeps the full 8px.
-  const pb = borderWidth === 0 ? py : token.space(py).sub(border).css() ?? py;
+  const pb = borderWidth === 0 ? paddingY : token.space(paddingY).sub(token.size(borderWidth, borderWidth)).css() ?? paddingY;
 
   // HEADER
   if (isHeader) {
@@ -142,7 +141,7 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
     const variantStyle = (() => {
       const borderColor = 'border.tertiary';
       const color = 'text.secondary';
-      const px = '3x';
+      const paddingX = '3x';
       const width = 150;
 
       if (variant === VARIANT_OUTLINE) {
@@ -154,8 +153,8 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
           borderLeftColor: borderColor,
           color,
           fontWeight: 'semibold',
-          px,
-          pt: py,
+          px: paddingX,
+          pt: paddingY,
           pb,
           width,
           _firstChild: {
@@ -170,8 +169,8 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
         borderBottomColor: borderColor,
         color,
         fontWeight: 'semibold',
-        px,
-        pt: py,
+        px: paddingX,
+        pt: paddingY,
         pb,
         width,
       };
@@ -196,7 +195,7 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
   const variantStyle = (() => {
     const borderColor = 'border.tertiary';
     const color = 'text.primary';
-    const px = '3x';
+    const paddingX = '3x';
     const width = 150;
 
     if (variant === VARIANT_OUTLINE) {
@@ -207,8 +206,8 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
         borderLeft: 1,
         borderLeftColor: borderColor,
         color,
-        px,
-        pt: py,
+        px: paddingX,
+        pt: paddingY,
         pb,
         width,
         _firstChild: {
@@ -222,8 +221,8 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
       borderBottomWidth: borderWidth,
       borderBottomColor: borderColor,
       color,
-      px,
-      pt: py,
+      px: paddingX,
+      pt: paddingY,
       pb,
       width,
     };

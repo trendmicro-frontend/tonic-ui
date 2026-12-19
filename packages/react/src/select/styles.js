@@ -142,7 +142,8 @@ const useSelectStyle = ({
 }) => {
   const [colorMode] = useColorMode();
   const { token } = useTheme();
-  const py = token.space('3h').sub(token.size('1q')).css();
+  const paddingY = '3h';
+  const borderWidth = '1q';
   const sizeStyle = (() => {
     const defaultSize = 'md';
     const style = {
@@ -152,7 +153,7 @@ const useSelectStyle = ({
         lineHeight: 'sm',
         pl: '3x',
         pr: '8x',
-        py,
+        py: token.space(paddingY).sub(token.size(borderWidth)).css(),
         width: '100%',
       },
     }[defaultSize];
