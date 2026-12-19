@@ -76,7 +76,8 @@ const useTabStyle = ({
     }[orientation];
 
     const borderWidth = '1h';
-    const inset = token.space('2x').add(token.size(borderWidth)).css();
+    const $borderWidth = token.size(borderWidth);
+    const inset = token.space('2x').add($borderWidth).css();
     const paddingStyle = (() => {
       if (orientation === 'horizontal') {
         return {
@@ -88,7 +89,7 @@ const useTabStyle = ({
 
       if (orientation === 'vertical') {
         return {
-          pl: token.space('4x').sub(token.size(borderWidth)).css(),
+          pl: token.space('4x').sub($borderWidth).css(),
           pr: '4x',
           py: inset,
         };
@@ -139,7 +140,7 @@ const useTabStyle = ({
     const hoverBackgroundColor = '_foreground.subtle.hovered';
     const selectedBackgroundColor = '_foreground.subtle.selected';
 
-    const borderWidth = token.size('1q').scale(1.5);
+    const $borderWidth = token.size('1q').scale(1.5);
     const hoveredSelectedBorderWidth = '2q';
 
     // border color
@@ -237,7 +238,7 @@ const useTabStyle = ({
     const marginStyle = (() => {
       if (orientation === 'horizontal') {
         return {
-          mr: borderWidth.scale(-1).css(),
+          mr: $borderWidth.scale(-1).css(),
           _lastOfType: {
             mr: 0,
           },
@@ -246,7 +247,7 @@ const useTabStyle = ({
 
       if (orientation === 'vertical') {
         return {
-          mb: borderWidth.scale(-1).css(),
+          mb: $borderWidth.scale(-1).css(),
           _lastOfType: {
             mb: 0,
           },
@@ -256,17 +257,19 @@ const useTabStyle = ({
       return {};
     })();
 
-    const paddingX = '4x';
-    const paddingY = '10q';
-    const adjustmentToken = { horizontal: paddingY, vertical: paddingX }[orientation];
-    const paddingStyle = adjustmentToken
+    const px = '4x';
+    const py = '10q';
+    const $px = token.space(px);
+    const $py = token.space(py);
+    const $adjustment = { horizontal: $py, vertical: $px }[orientation];
+    const paddingStyle = $adjustment
       ? {
-          px: token.space(paddingX).sub(borderWidth).css(),
-          py: token.space(paddingY).sub(borderWidth).css(),
+          px: $px.sub($borderWidth).css(),
+          py: $py.sub($borderWidth).css(),
         }
       : {};
-    const hoveredSelectedPaddingAdjustment = adjustmentToken
-      ? token.space(adjustmentToken).sub(token.size(hoveredSelectedBorderWidth)).css()
+    const hoveredSelectedPaddingAdjustment = $adjustment
+      ? $adjustment.sub(token.size(hoveredSelectedBorderWidth)).css()
       : '';
 
     return {
@@ -275,7 +278,7 @@ const useTabStyle = ({
       backgroundColor: getBackgroundColorStyleWithFallback(backgroundColor),
       borderColor: getBorderColorStyleWithFallback(borderColor),
       borderStyle: 'solid',
-      borderWidth: borderWidth.css(),
+      borderWidth: $borderWidth.css(),
       color: getColorStyleWithFallback(color),
       cursor: getCursorStyle(),
       display: 'flex',

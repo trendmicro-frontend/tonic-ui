@@ -3,7 +3,7 @@ import { useTheme, Box, createTheme } from '@tonic-ui/react';
 
 const layoutTheme = createTheme({ breakpoints: { values: { mobile: 0, tablet: 640 } } });
 
-const border = layoutTheme.token.size('1q').scale(1.5);
+const $borderWidth = layoutTheme.token.size('1q').scale(1.5);
 layoutTheme.token.space('inset', 8).sub(layoutTheme.token.size('divider', '1px')).css();
 layoutTheme.token.color('label', 'currentColor').css();
 // @ts-expect-error A color default must be a string.
@@ -18,18 +18,18 @@ const standaloneModeFlag: boolean = standalone.useCSSVariables;
 const chainedFlag: boolean = standalone.withColorMode('light').useCSSVariables;
 // @ts-expect-error Only light and dark are valid modes.
 layoutTheme.withColorMode('system');
-const padding: string | undefined = layoutTheme.token.space(undefined).sub(border).add(2).css();
+const padding: string | undefined = layoutTheme.token.space(undefined).sub($borderWidth).add(2).css();
 // @ts-expect-error Use token.size() for a dynamic size key.
-border.sub(['sizes', '1q']);
+$borderWidth.sub(['sizes', '1q']);
 // @ts-expect-error The path argument is required.
 layoutTheme.token.size();
 const color: string | undefined = layoutTheme.token.color('text.primary').css();
 // @ts-expect-error Colors do not support length arithmetic.
 layoutTheme.token.color('text.primary').scale(2);
 // @ts-expect-error A multiplier must be unitless.
-border.scale('2px');
+$borderWidth.scale('2px');
 // @ts-expect-error Math expressions are not CSS strings.
-const invalidWidth: string = border;
+const invalidWidth: string = $borderWidth;
 
 function UseLayoutTheme() {
   const { breakpoints, containerQueries } = useTheme<(typeof layoutTheme.breakpoints.keys)[number]>();
@@ -45,7 +45,7 @@ function UseThemeColors() {
   const providerModeFlag: boolean = theme.withColorMode('dark').useCSSVariables;
   theme.withColorMode('dark').token.color('text.primary').css();
   // @ts-expect-error Color tokens are not lengths.
-  border.sub(theme.token.color('text.primary'));
+  $borderWidth.sub(theme.token.color('text.primary'));
   // @ts-expect-error Missing keys can produce undefined.
   const width: string = theme.token.size('unknown').css();
   const query: string = theme.breakpoints.between('sm', '1000rem');

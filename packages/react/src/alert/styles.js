@@ -154,15 +154,15 @@ const useAlertStyle = ({
   severity,
 }) => {
   const theme = useTheme();
-  const paddingX = '4x';
-  const paddingY = '10q';
+  const px = '4x';
+  const py = '10q';
   const baseStyle = {
     display: 'flex',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     position: 'relative',
-    px: paddingX,
-    py: paddingY,
+    px,
+    py,
   };
 
   if (variant === 'solid') {
@@ -175,6 +175,9 @@ const useAlertStyle = ({
 
   if (variant === 'outline') {
     const borderWidth = '1q';
+    const $px = theme.token.space(px);
+    const $py = theme.token.space(py);
+    const $borderWidth = theme.token.size(borderWidth);
     const severityStyle = getOutlineStyle({ severity });
     return {
       ...baseStyle,
@@ -182,8 +185,8 @@ const useAlertStyle = ({
       borderStyle: 'solid',
       borderWidth,
       borderRadius: 'sm',
-      px: theme.token.space(paddingX).sub(theme.token.size(borderWidth)).css(),
-      py: theme.token.space(paddingY).sub(theme.token.size(borderWidth)).css(),
+      px: $px.sub($borderWidth).css(),
+      py: $py.sub($borderWidth).css(),
       ...severityStyle,
     };
   }
@@ -322,12 +325,12 @@ const useAlertCloseButtonStyle = ({
   if (isClosable) {
     const borderWidth = variant === 'outline' ? '1q' : undefined;
     const offset = key => {
-      const inset = token.space(key);
+      const $inset = token.space(key);
       if (borderWidth) {
-        return inset.sub(token.size(borderWidth)).css();
+        return $inset.sub(token.size(borderWidth)).css();
       }
       // Let the position prop resolve the original key if a length like 1q is also a spacing key.
-      const value = inset.css();
+      const value = $inset.css();
       return space[value] === undefined ? value : key;
     };
 

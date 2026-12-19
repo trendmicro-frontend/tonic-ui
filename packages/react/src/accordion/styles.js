@@ -14,7 +14,7 @@ const useAccordionHeaderStyle = () => {
   const color = 'text.primary';
   const disabledColor = 'text.disabled';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-  const paddingY = '3x';
+  const py = '3x';
 
   return {
     display: 'flex',
@@ -36,7 +36,7 @@ const useAccordionHeaderStyle = () => {
       outlineWidth: '1h',
     },
     px: '4x',
-    py: theme.token.space(paddingY).sub(theme.token.size(borderWidth)).css(),
+    py: theme.token.space(py).sub(theme.token.size(borderWidth)).css(),
     width: '100%',
   };
 };

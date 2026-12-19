@@ -446,9 +446,9 @@ const useInputStyle = ({
 }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const paddingX = '3x';
+  const px = '3x';
   const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(paddingX).sub(token.size(borderWidth)).css() : undefined;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -563,9 +563,9 @@ const useInputGroupAddonStyle = ({
 }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const paddingX = '3x';
+  const px = '3x';
   const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(paddingX).sub(token.size(borderWidth)).css() : undefined;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -600,7 +600,7 @@ const useInputGroupAddonStyle = ({
     if (hasBorder) {
       _style.px = borderedPaddingX;
     } else if (variant === VARIANT_FLUSH) {
-      _style.px = paddingX;
+      _style.px = px;
     }
 
     return _style;
@@ -765,9 +765,9 @@ const useInputControlInputStyle = ({
 }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const paddingX = '3x';
+  const px = '3x';
   const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(paddingX).sub(token.size(borderWidth)).css() : undefined;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
   const baseStyle = {
     cursor: inputState?.disabled ? 'not-allowed' : undefined,
     width: '100%',

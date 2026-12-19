@@ -119,9 +119,9 @@ describe('theme.token', () => {
   });
 
   it('passes CSS function arguments to the browser without evaluating them', () => {
-    const inset = token.space('inset');
-    expect(inset.sub('var(--border, calc(1px + 1em))').css()).toBe('calc(12px - var(--border, calc(1px + 1em)))');
-    expect(inset.sub('var()').css()).toBeUndefined();
+    const $inset = token.space('inset');
+    expect($inset.sub('var(--border, calc(1px + 1em))').css()).toBe('calc(12px - var(--border, calc(1px + 1em)))');
+    expect($inset.sub('var()').css()).toBeUndefined();
   });
 
   it('keeps the built-in shadow main as a reference to down', () => {
@@ -186,36 +186,36 @@ describe('theme.token', () => {
   });
 
   it('accepts CSS lengths but not token paths as operands', () => {
-    const inset = token.space('inset');
-    expect(inset.add('space.inset').css()).toBeUndefined();
-    expect(inset.sub(['sizes', '0.5']).css()).toBeUndefined();
-    expect(inset.sub('1q').css()).toBe('calc(12px - 1q)');
+    const $inset = token.space('inset');
+    expect($inset.add('space.inset').css()).toBeUndefined();
+    expect($inset.sub(['sizes', '0.5']).css()).toBeUndefined();
+    expect($inset.sub('1q').css()).toBe('calc(12px - 1q)');
   });
 
   it('preserves grouping and lets consumers reuse the original operands', () => {
-    const inset = token.space('inset');
-    const border = token.size('0.5');
-    expect(inset.sub(border).scale(2).css()).toBe('calc(calc(12px - 0.5px) * 2)');
-    expect(inset.sub(border.scale(1.5)).css()).toBe('calc(12px - calc(0.5px * 1.5))');
-    expect(inset.add(2).css()).toBe('calc(12px + 2px)');
-    expect(inset.scale(0).css()).toBe('calc(12px * 0)');
-    expect(inset.scale(-1).css()).toBe('calc(12px * -1)');
-    expect(inset.css()).toBe('12px');
+    const $inset = token.space('inset');
+    const $borderWidth = token.size('0.5');
+    expect($inset.sub($borderWidth).scale(2).css()).toBe('calc(calc(12px - 0.5px) * 2)');
+    expect($inset.sub($borderWidth.scale(1.5)).css()).toBe('calc(12px - calc(0.5px * 1.5))');
+    expect($inset.add(2).css()).toBe('calc(12px + 2px)');
+    expect($inset.scale(0).css()).toBe('calc(12px * 0)');
+    expect($inset.scale(-1).css()).toBe('calc(12px * -1)');
+    expect($inset.css()).toBe('12px');
   });
 
   it('propagates invalid paths and invalid operands through the entire expression', () => {
-    const inset = token.space('inset');
+    const $inset = token.space('inset');
     for (const path of [['space', undefined], 'sizes.keyword', 'sizes.0.5', 'colors.text.primary', 'missing.key']) {
-      expect(inset.sub(path).scale(2).add(1).css()).toBeUndefined();
-      expect(inset.sub(path).css()).toBeUndefined();
-      expect(inset.add(path).scale(2).css()).toBeUndefined();
+      expect($inset.sub(path).scale(2).add(1).css()).toBeUndefined();
+      expect($inset.sub(path).css()).toBeUndefined();
+      expect($inset.add(path).scale(2).css()).toBeUndefined();
     }
     for (const factor of [NaN, Infinity, -Infinity, '2px']) {
-      expect(inset.scale(factor).css()).toBeUndefined();
+      expect($inset.scale(factor).css()).toBeUndefined();
     }
     expect(token.space(undefined).add(1).css()).toBeUndefined();
-    expect(inset.sub(token.size('keyword')).css()).toBeUndefined();
-    expect(inset.add('solid').css()).toBeUndefined();
+    expect($inset.sub(token.size('keyword')).css()).toBeUndefined();
+    expect($inset.add('solid').css()).toBeUndefined();
   });
 
   it('keeps variable settings local to the provider and numeric lengths in pixels', () => {
