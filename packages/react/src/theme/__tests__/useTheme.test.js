@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react';
+import { render, renderHook } from '@testing-library/react';
 import {
   TonicProvider,
   createTheme,
@@ -216,7 +216,81 @@ describe('useTheme', () => {
     });
   });
 
+  it('isolates the variable setting between providers sharing a theme', () => {
+    const theme = createTheme();
+    const Probe = ({ id }) => {
+      const resolved = useTheme();
+      return <div data-testid={id} data-enabled={String(resolved.useCSSVariables)} data-enumerable={String(Object.keys(resolved).includes('useCSSVariables'))} />;
+    };
+    const { getByTestId } = render(
+      <>
+        <TonicProvider theme={theme} useCSSVariables><Probe id="enabled" /></TonicProvider>
+        <TonicProvider theme={theme}><Probe id="disabled" /></TonicProvider>
+      </>
+    );
+    expect(getByTestId('enabled').getAttribute('data-enabled')).toBe('true');
+    expect(getByTestId('disabled').getAttribute('data-enabled')).toBe('false');
+    expect(getByTestId('enabled').getAttribute('data-enumerable')).toBe('true');
+  });
+
+  it('shares one view per mode across hook calls in a provider', () => {
+    const { result, rerender } = renderHook(
+      ({ colorMode }) => [useTheme({ colorMode }), useTheme({ colorMode })],
+      {
+        initialProps: { colorMode: 'light' },
+        wrapper: createWrapper('light'),
+      }
+    );
+    const [light, sameLight] = result.current;
+    expect(sameLight).toBe(light);
+
+    rerender({ colorMode: 'dark' });
+    const [dark, sameDark] = result.current;
+    expect(sameDark).toBe(dark);
+    expect(dark).not.toBe(light);
+
+    rerender({ colorMode: 'light' });
+    expect(result.current[0]).toBe(light);
+  });
+
+  it('freezes a provider theme without affecting other providers sharing the cached theme', () => {
+    const theme = createTheme();
+    const enabledWrapper = ({ children }) => <TonicProvider theme={theme} useCSSVariables>{children}</TonicProvider>;
+    const disabledWrapper = ({ children }) => <TonicProvider theme={theme}>{children}</TonicProvider>;
+    const enabled = renderHook(() => useTheme(), { wrapper: enabledWrapper });
+    const disabled = renderHook(() => useTheme(), { wrapper: disabledWrapper });
+
+    Object.freeze(enabled.result.current);
+    expect(Object.isFrozen(enabled.result.current)).toBe(true);
+    expect({ ...enabled.result.current }.useCSSVariables).toBe(true);
+    expect(enabled.result.current.cssVariablePrefix).toBe('tonic');
+    expect(enabled.result.current.get('colors.background.high')).toBe('#f8f8f8');
+    expect(Object.isExtensible(theme.toColorMode('light'))).toBe(true);
+    expect({ ...disabled.result.current }.useCSSVariables).toBe(false);
+    expect(Object.keys(disabled.result.current)).toContain('useCSSVariables');
+    expect(disabled.result.current.cssVariables).toBe(theme.cssVariables);
+  });
+
   describe('cssVariables', () => {
+    it.each(['light', 'dark'])('exposes the provider setting in %s mode and responds to changes', (colorMode) => {
+      const theme = createTheme();
+      const Probe = () => {
+        const resolved = useTheme({ colorMode });
+        return <div data-testid="theme" data-enabled={String(resolved.useCSSVariables)} data-color={resolved.get('colors.background.high')} />;
+      };
+      const { getByTestId, rerender } = render(
+        <TonicProvider theme={theme} useCSSVariables={false}><Probe /></TonicProvider>
+      );
+      expect(getByTestId('theme').getAttribute('data-enabled')).toBe('false');
+      const color = getByTestId('theme').getAttribute('data-color');
+      rerender(<TonicProvider theme={theme} useCSSVariables><Probe /></TonicProvider>);
+      expect(getByTestId('theme').getAttribute('data-enabled')).toBe('true');
+      expect(getByTestId('theme').getAttribute('data-color')).toBe(color);
+      rerender(<TonicProvider theme={theme} useCSSVariables={false}><Probe /></TonicProvider>);
+      expect(getByTestId('theme').getAttribute('data-enabled')).toBe('false');
+      expect(getByTestId('theme').getAttribute('data-color')).toBe(color);
+    });
+
     it('should expose cssVariables on the resolved theme', () => {
       const { result } = renderHook(() => useTheme(), {
         wrapper: createWrapper('light'),

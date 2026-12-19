@@ -1,0 +1,89 @@
+# Theme tokens
+
+## Choosing between `token.space()` and `token.size()`
+
+If you only need a token, pass its key directly to the style prop. For example, `<Box p="2x" m="1x" width="6x" />` reads padding and margin from `theme.space` and width from `theme.sizes`.
+
+For calculations, **choose each value by what it measures**, not by the property that receives the result.
+
+- Use `token.space()` for padding, margin, and position offsets such as `top` and `inset`.
+- Use `token.size()` for width, height, icon size, and border width.
+- For `gap`, `rowGap`, and `columnGap`, use `token.size()` to match the scale that these style props use in Tonic UI.
+
+The default theme gives the same value to `space['2x']` and `sizes['2x']`. A custom theme can change them independently. For example, increasing padding should not enlarge an icon or thicken its border.
+
+**Example: Add a border without increasing the box height**
+
+<svg viewBox="0 0 480 208" width="100%" style={{ maxWidth: 600, display: 'block' }} role="img" aria-label="Two 32px boxes with 16px icons. The first has 8px padding on each side. The second has 7px padding and a 1px border on each side." fill="currentColor" fontSize="15" textAnchor="middle">
+  <text x="110" y="20">Without a border</text>
+  <text x="370" y="20">With a 1px border</text>
+  <path d="M22 36H198V164H22Z M286 40H454V160H286Z" fill="#528ce0" fillOpacity="0.22" />
+  <path d="M78 68H142V132H78Z M338 68H402V132H338Z" fill="#39a77c" fillOpacity="0.32" />
+  <path d="M22 36H198V164H22Z" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeDasharray="3 3" />
+  <rect x="284" y="38" width="172" height="124" fill="none" stroke="#c28a20" strokeWidth="4" />
+  <path d="M198 68H282 M198 132H282" fill="none" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="4 4" />
+  <text x="110" y="57">8px padding</text>
+  <text x="370" y="59">7px padding</text>
+  <text x="110" y="105">16px</text>
+  <text x="370" y="105">16px</text>
+  <text x="110" y="153">8px padding</text>
+  <text x="370" y="151">7px padding</text>
+  <text x="110" y="191">32px total</text>
+  <text x="370" y="191">32px total</text>
+</svg>
+
+Pass a 16px icon to `IconFrame`. Start with its height (`4x`) and 8px of padding (`2x`) on each side. To keep the same outer dimensions, subtract the 1px border (`1q`) from the padding on each side.
+
+```jsx
+import { Box, useTheme } from '@tonic-ui/react';
+
+function IconFrame({ children }) {
+  const { token } = useTheme();
+  const border = token.size('1q');
+  const padding = token.space('2x').sub(border).css();
+
+  return (
+    <Box display="inline-flex" p={padding} borderStyle="solid" borderWidth="1q">
+      {children}
+    </Box>
+  );
+}
+```
+
+The result sets padding, but the amount you subtract is a border width. Use `token.size('1q')`, not `token.space('1q')`, so the calculation uses the same scale as `borderWidth`.
+
+## Using token expressions
+
+Use `theme.get()` to read a resolved token value in JavaScript. Use `theme.token` to build a CSS expression.
+Call `.css()` to get a CSS string. The browser evaluates `var()` and `calc()` in that string.
+
+```jsx
+const theme = useTheme();
+const { token } = theme;
+const border = token.size('1q');
+
+const padding = token.space('3x').sub(border).css();
+const inset = token.space('2x').add(border).css();
+const doubleBorder = border.scale(2).css();
+const darkText = theme.withColorMode('dark').token.color('text.primary').css();
+```
+
+- `token.size(key)` and `token.space(key)` read lengths or percentages from `sizes` and `space`. Use percentages only for CSS properties that support them, such as `width` and `padding`, not `border-width`.
+- `.add()` and `.sub()` accept an expression, a CSS length, a percentage, or a number of pixels. Each operation returns a new expression. Use `token.size('1q')` for the theme token. The string `'1q'` alone means one quarter of a millimeter.
+- `.scale()` takes a finite, unitless multiplier.
+- `token.color(key)` reads a color token. Color expressions support only `.css()`.
+
+If a token is missing, `token.size()`, `token.space()`, and `token.color()` use the optional second argument (`defaultValue`). Supply a literal value, not another token key. For sizes and spacing, use a CSS length, a percentage, or a number of pixels. For colors, use a CSS color string.
+
+```js
+const border = token.size('1q', '1px');
+const padding = token.space('2x', 8).sub(border).css();
+const textColor = token.color('text.primary', 'currentColor').css();
+```
+
+The default theme defines all three tokens. If neither `sizes['1q']` nor `space['2x']` exists in the resolved theme, `padding` is `calc(8px - 1px)`. Without a default, a missing token returns `undefined` from `.css()`. Unsupported operands also produce `undefined`.
+
+If a prop accepts a token key or a CSS length, you can pass the same value as `key` and `defaultValue`. For example, `token.size(width, width)` looks up `width` in `theme.sizes` first. In the default theme, `'1q'` selects a size token, but `'1px'` supplies a literal length.
+
+For `var()`, `env()`, `calc()`, `min()`, `max()`, and `clamp()`, the expression checks only the function name and that the parentheses contain text. The browser validates the arguments.
+With CSS variables enabled, `useTheme()` follows the current CSS scope. An explicit color mode uses the variable for that mode when available.

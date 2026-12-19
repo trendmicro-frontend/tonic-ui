@@ -20,8 +20,8 @@ export const riskLevel = {
     },
     _gradient: {
       opaque: {
-        _dark: '{alert.riskLevel.high.chart}',
-        _light: '{alert.riskLevel.high.chart}'
+        _dark: '{riskLevel.high.chart}',
+        _light: '{riskLevel.high.chart}'
       },
       none: {
         _dark: 'color-mix(in srgb, {colors.red.550} 0%, transparent)',
@@ -50,8 +50,8 @@ export const riskLevel = {
     },
     _gradient: {
       opaque: {
-        _dark: '{alert.riskLevel.medium.chart}',
-        _light: '{alert.riskLevel.medium.chart}'
+        _dark: '{riskLevel.medium.chart}',
+        _light: '{riskLevel.medium.chart}'
       },
       none: {
         _dark: 'color-mix(in srgb, {colors.yellow.200} 0%, transparent)',
@@ -80,8 +80,8 @@ export const riskLevel = {
     },
     _gradient: {
       opaque: {
-        _dark: '{alert.riskLevel.low.chart}',
-        _light: '{alert.riskLevel.low.chart}'
+        _dark: '{riskLevel.low.chart}',
+        _light: '{riskLevel.low.chart}'
       },
       none: {
         _dark: 'color-mix(in srgb, {colors.green.400} 0%, transparent)',

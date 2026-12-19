@@ -4,10 +4,13 @@ import { render } from '@tonic-ui/react/test-utils/render';
 import { testA11y } from '@tonic-ui/react/test-utils/accessibility';
 import {
   Box,
+  DateCalendar,
   DatePicker,
   InputAdornment,
   InputControl,
   Text,
+  TonicProvider,
+  createTheme,
   useColorStyle,
 } from '@tonic-ui/react/src';
 import { CalendarIcon } from '@tonic-ui/react-icons/src';
@@ -16,6 +19,19 @@ import * as dateFnsLocale from 'date-fns/locale';
 import React, { useCallback } from 'react';
 
 describe('DatePicker', () => {
+  it.each([true, false])('scales the calendar day border with CSS variables enabled: %s', (useCSSVariables) => {
+    const theme = createTheme({ sizes: { '1q': '2px' } });
+    const { container } = render(
+      <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
+        <DateCalendar defaultValue={new Date(2024, 7, 15)} />
+      </TonicProvider>
+    );
+    const day = container.querySelector('[data-date="2024-08-15"]');
+    const size = useCSSVariables ? 'var(--tonic-sizes-1q)' : '2px';
+    expect(day).toHaveStyleRule('border-style', 'solid');
+    expect(day).toHaveStyleRule('border-width', `calc(${size} * 1.5)`);
+  });
+
   const TestComponent = ({
     inputFormat = 'yyyy-MM-dd',
     ...rest

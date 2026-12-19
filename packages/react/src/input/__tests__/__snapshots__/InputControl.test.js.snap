@@ -18,7 +18,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-sm);
   height: var(--tonic-sizes-6x);
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   border-radius: var(--tonic-radii-sm);
   color: var(--tonic-colors-text-primary);
@@ -196,8 +197,8 @@ exports[`InputControl should render correctly 1`] = `
   width: 100%;
   font-size: var(--tonic-fontSizes-sm);
   line-height: var(--tonic-lineHeights-sm);
-  padding-left: calc(.75rem - .0625rem);
-  padding-right: calc(.75rem - .0625rem);
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
 }
 
 .emotion-4 {
@@ -217,7 +218,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-sm);
   height: var(--tonic-sizes-6x);
   background-color: var(--tonic-colors-_foreground-secondary-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   border-radius: var(--tonic-radii-sm);
   color: var(--tonic-colors-text-primary);
@@ -616,7 +618,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-sm);
   height: var(--tonic-sizes-8x);
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   border-radius: var(--tonic-radii-sm);
   color: var(--tonic-colors-text-primary);
@@ -798,7 +801,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-sm);
   height: var(--tonic-sizes-8x);
   background-color: var(--tonic-colors-_foreground-secondary-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   border-radius: var(--tonic-radii-sm);
   color: var(--tonic-colors-text-primary);
@@ -1162,7 +1166,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-md);
   height: var(--tonic-sizes-10x);
   background-color: var(--tonic-colors-_foreground-subtle-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   border-radius: var(--tonic-radii-sm);
   color: var(--tonic-colors-text-primary);
@@ -1340,8 +1345,8 @@ exports[`InputControl should render correctly 1`] = `
   width: 100%;
   font-size: var(--tonic-fontSizes-md);
   line-height: var(--tonic-lineHeights-md);
-  padding-left: calc(.75rem - .0625rem);
-  padding-right: calc(.75rem - .0625rem);
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
 }
 
 .emotion-36 {
@@ -1361,7 +1366,8 @@ exports[`InputControl should render correctly 1`] = `
   line-height: var(--tonic-lineHeights-md);
   height: var(--tonic-sizes-10x);
   background-color: var(--tonic-colors-_foreground-secondary-enabled);
-  border: var(--tonic-borders-1);
+  border-style: solid;
+  border-width: var(--tonic-sizes-1q);
   border-color: var(--tonic-colors-border-_primary-enabled);
   border-radius: var(--tonic-radii-sm);
   color: var(--tonic-colors-text-primary);

@@ -2,6 +2,38 @@ import { expect, test } from '@playwright/test';
 import { events, visit } from '../helpers.mjs';
 
 test.describe('System color mode', { tag: ['@color-mode', '@media'] }, () => {
+  test('uses the dark root scheme with a more specific variable selector', async ({ page }) => {
+    await visit(page, 'color-mode', { scopes: '1', colorMode: 'dark' });
+    await expect(page.locator(':root')).toHaveAttribute('data-color-scheme', 'dark');
+    const sample = page.getByTestId('root-sample');
+    await expect(sample).toHaveCSS('color', 'rgb(238, 238, 238)');
+    await expect(sample).toHaveCSS('background-color', 'rgb(238, 238, 238)');
+    await expect(page.getByTestId('light')).toHaveCSS('color', 'rgb(17, 17, 17)');
+  });
+
+  for (const useCSSVariables of [true, false]) {
+    test(`resolves nested main aliases and fixed mode references with useCSSVariables=${useCSSVariables}`, async ({ page }) => {
+      const scope = await visit(page, 'color-mode', {
+        scopes: '1',
+        ...(!useCSSVariables && { noVariables: '1' }),
+      });
+      const light = 'rgb(17, 17, 17)';
+      const dark = 'rgb(238, 238, 238)';
+      for (const [id, color] of [['light', light], ['dark', dark], ['nested-light', light]]) {
+        const sample = scope.getByTestId(id);
+        await expect(sample).toHaveCSS('color', color);
+        await expect(sample).toHaveCSS('background-color', color);
+        await expect(sample).toHaveCSS('border-top-color', dark);
+        await expect(sample).toHaveCSS('border-bottom-color', light);
+        await expect(sample).toHaveCSS('outline-color', 'rgb(17, 34, 51)');
+        const down = await scope.getByTestId(`${id}-down`).evaluate(el => getComputedStyle(el).boxShadow);
+        expect(down).not.toBe('none');
+        await expect(sample).toHaveCSS('box-shadow', down);
+      }
+      const lightShadow = await scope.getByTestId('light').evaluate(el => getComputedStyle(el).boxShadow);
+      await expect(scope.getByTestId('dark')).not.toHaveCSS('box-shadow', lightShadow);
+    });
+  }
   for (const environment of ['document', 'iframe']) {
     test(`tracks the native system preference in ${environment}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: 'dark' });

@@ -871,6 +871,7 @@ export const componentExports = Object.freeze({
   "packages/react/src/textarea/Textarea.js": { "default": "Textarea" },
   "packages/react/src/theme/constants.js": {},
   "packages/react/src/theme/createTheme.js": {},
+  "packages/react/src/theme/createThemeToken.js": {},
   "packages/react/src/theme/index.js": { "ThemeProvider": "ThemeProvider" },
   "packages/react/src/theme/theme.js": {},
   "packages/react/src/theme/ThemeProvider.js": { "default": "ThemeProvider" },

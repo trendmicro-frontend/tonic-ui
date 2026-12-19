@@ -1,17 +1,32 @@
 import { toCSSVariable } from '@tonic-ui/utils/internal';
 import { ensureString } from 'ensure-type';
 
+// Keep mode metadata private and share it across provider views of the same variable map.
+const bindings = new WeakMap();
+export const getModeBindings = variables => bindings.get(variables);
+
 /**
  * Recursively processes theme object and converts _dark/_light structure to variables
  */
-const processColorModeTokens = (obj, path = '', prefix = '') => {
+const processColorModeTokens = (obj, path, context) => {
+  const { prefix, modes, mainReferences, aliases } = context;
   const result = {};
 
   for (const [key, value] of Object.entries(obj)) {
-    if (!path && (key === 'breakpoints' || key === 'containerQueries')) {
+    const currentPath = path ? `${path}.${key}` : key;
+
+    // Keep main as a leaf, even when its reference resolves to a mode pair.
+    if (key === 'main') {
+      const target = mainReferences?.get(obj);
+      if (target) {
+        aliases.set(path, target);
+      }
+      // Keep the scalar if the target scale has no CSS variables. bindMain replaces it otherwise.
+      if (typeof value !== 'object') {
+        result[currentPath] = value;
+      }
       continue;
     }
-    const currentPath = path ? `${path}.${key}` : key;
 
     if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
       // Check if it's a _dark/_light structure (must have both _dark and _light properties)
@@ -22,6 +37,10 @@ const processColorModeTokens = (obj, path = '', prefix = '') => {
         // Also generate base variable that defaults to light mode
         const baseVarName = toCSSVariable(`${currentPath}-light`, { prefix });
         result[currentPath] = `var(${baseVarName})`;
+        modes[toCSSVariable(currentPath, { prefix })] = {
+          light: baseVarName,
+          dark: toCSSVariable(`${currentPath}-dark`, { prefix }),
+        };
       } else if (Object.prototype.hasOwnProperty.call(value, 'main')) {
         // Primitive color object with a `main` default and lighten/darken variants.
         // Example input:  red.600 = { main: '#dd1128', lighten: { 80: '#e02439', ... }, darken: { 80: '#cf1025', ... } }
@@ -29,13 +48,16 @@ const processColorModeTokens = (obj, path = '', prefix = '') => {
         //                 --tonic-colors-red-600-lighten-80:  #e02439
         //                 --tonic-colors-red-600-darken-80:   #cf1025
         //                 --tonic-colors-red-600:             var(--tonic-colors-red-600-main)  ← alias
-        const nestedResults = processColorModeTokens(value, currentPath, prefix);
+        const nestedResults = processColorModeTokens(value, currentPath, context);
         Object.assign(result, nestedResults);
+        if (nestedResults[`${currentPath}.main`] === undefined) {
+          continue;
+        }
         const mainVarName = toCSSVariable(`${currentPath}.main`, { prefix }); // --tonic-colors-red-600: var(--tonic-colors-red-600-main)
         result[currentPath] = `var(${mainVarName})`;
       } else {
         // Recursively process nested objects (not a complete _dark/_light structure)
-        const nestedResults = processColorModeTokens(value, currentPath, prefix);
+        const nestedResults = processColorModeTokens(value, currentPath, context);
         Object.assign(result, nestedResults);
       }
     } else {
@@ -51,7 +73,7 @@ const processColorModeTokens = (obj, path = '', prefix = '') => {
  * Generates CSS variables from a theme object.
  *
  * @param {{ [key: string]: * }} theme - The theme object containing key-value pairs for the variables.
- * @param {{ prefix?: string }} [options] - Optional configuration for variable generation.
+ * @param {{ prefix?: string, mainReferences?: WeakMap<object, string> }} [options] - Optional configuration for variable generation.
  * @param {string} [options.prefix] - A prefix to prepend to each generated CSS variable.
  *
  * @example
@@ -70,8 +92,11 @@ const processColorModeTokens = (obj, path = '', prefix = '') => {
 export const mapThemeToCSSVariables = (theme, options) => {
   const prefix = ensureString(options?.prefix);
 
-  // Process _dark/_light structure and generate base variables
-  const processedTokens = processColorModeTokens(theme, '', prefix);
+  // Query helpers are not CSS variables.
+  const tokens = Object.fromEntries(Object.entries(theme).filter(([key]) => key !== 'breakpoints' && key !== 'containerQueries'));
+  const modes = {};
+  const aliases = new Map();
+  const processedTokens = processColorModeTokens(tokens, '', { prefix, modes, aliases, mainReferences: options?.mainReferences });
   const cssVariables = {};
 
   for (const [name, value] of Object.entries(processedTokens)) {
@@ -84,5 +109,32 @@ export const mapThemeToCSSVariables = (theme, options) => {
     cssVariables[variable] = value;
   }
 
+  // Resolve references after all targets are available, regardless of definition order.
+  const bindMain = (path, target) => {
+    aliases.delete(path);
+    const owner = target.replace(/\.main$/, '');
+    if (aliases.has(owner)) {
+      bindMain(owner, aliases.get(owner));
+    }
+    // Only paired mode leaves use the generated -light and -dark suffixes.
+    const leaf = /^(.*)\._(light|dark)$/.exec(target);
+    const modeVariable = leaf && modes[toCSSVariable(leaf[1], { prefix })]?.[leaf[2]];
+    const ref = modeVariable ?? toCSSVariable(target, { prefix });
+    if (cssVariables[ref] === undefined) {
+      return;
+    }
+    const name = toCSSVariable(path, { prefix });
+    const main = toCSSVariable(`${path}.main`, { prefix });
+    cssVariables[main] = `var(${ref})`;
+    cssVariables[name] = `var(${main})`;
+    if (modes[ref]) {
+      modes[main] = { ...modes[ref], alias: ref };
+      modes[name] = { ...modes[ref], alias: main };
+    }
+  };
+  for (const [path, target] of aliases) {
+    bindMain(path, target);
+  }
+  bindings.set(cssVariables, modes);
   return cssVariables;
 };

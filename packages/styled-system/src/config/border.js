@@ -1,5 +1,23 @@
+import { isCSSLength } from '@tonic-ui/utils/internal';
 import system from '../core/system';
+import getter from '../transforms/getter';
 import positiveOrNegativeTransform from '../transforms/positiveOrNegative';
+
+const resolveBorderWidth = (scale, value, options) => {
+  // A q suffix identifies a size token here, but a resolved length can use CSS quarter-millimeters.
+  if (isCSSLength(value) && !/q\s*$/i.test(value)) {
+    return value;
+  }
+  // A numeric custom property has no length unit. Match theme.token for legacy size tokens.
+  const token = scale?.[value];
+  const width = token && typeof token === 'object'
+    ? getter(scale, value, { props: { __colorMode: options?.props?.__colorMode } })
+    : token;
+  if (Number.isFinite(width)) {
+    return `${width}px`;
+  }
+  return getter(scale, value, options);
+};
 
 const _border = {
   /**
@@ -18,6 +36,7 @@ const _border = {
   borderWidth: {
     property: 'borderWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -38,6 +57,7 @@ const _borderTop = {
   borderTopWidth: {
     property: 'borderTopWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -58,6 +78,7 @@ const _borderRight = {
   borderRightWidth: {
     property: 'borderRightWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -78,6 +99,7 @@ const _borderBottom = {
   borderBottomWidth: {
     property: 'borderBottomWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -98,6 +120,7 @@ const _borderLeft = {
   borderLeftWidth: {
     property: 'borderLeftWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -160,6 +183,7 @@ const _borderBlock = {
   borderBlockWidth: {
     property: 'borderBlockWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderBlockEnd: {
     property: 'borderBlockEnd',
@@ -173,6 +197,7 @@ const _borderBlock = {
   borderBlockEndWidth: {
     property: 'borderBlockEndWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderBlockStart: {
     property: 'borderBlockStart',
@@ -186,6 +211,7 @@ const _borderBlock = {
   borderBlockStartWidth: {
     property: 'borderBlockStartWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 
@@ -228,6 +254,7 @@ const _borderInline = {
   borderInlineWidth: {
     property: 'borderInlineWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderInlineEnd: {
     property: 'borderInlineEnd',
@@ -241,6 +268,7 @@ const _borderInline = {
   borderInlineEndWidth: {
     property: 'borderInlineEndWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
   borderInlineStart: {
     property: 'borderInlineStart',
@@ -254,6 +282,7 @@ const _borderInline = {
   borderInlineStartWidth: {
     property: 'borderInlineStartWidth',
     scale: 'sizes',
+    transform: resolveBorderWidth,
   },
 };
 

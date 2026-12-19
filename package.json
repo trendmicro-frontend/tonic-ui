@@ -48,5 +48,8 @@
     "lerna": "9.x",
     "yaml": "2.9.0"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.18.1",
+  "resolutions": {
+    "jsdom@20.0.3/cssstyle": "patch:cssstyle@npm%3A2.3.0#./.yarn/patches/cssstyle-npm-2.3.0.patch"
+  }
 }

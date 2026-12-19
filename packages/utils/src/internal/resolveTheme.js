@@ -1,5 +1,6 @@
 import { isPlainObject } from '../assertion';
 import { get } from '../shared';
+import parsePath from './parsePath';
 
 /**
  * Resolve token references in any value.
@@ -18,15 +19,16 @@ import { get } from '../shared';
  * @param {any} value - Value that may contain token references like {red.600}
  * @param {Object} allTokens - Complete token object for reference resolution
  * @param {string} [currentDomain=''] - Current domain being processed (e.g., 'colors', 'spacing')
+ * @param {WeakMap<object, string>} [mainReferences] - Direct main targets keyed by resolved parent.
  * @returns {any} - Value with resolved references
  */
-function resolveTokenReferences(value, allTokens, currentDomain = '') {
+function resolveTokenReferences(value, allTokens, currentDomain = '', mainReferences) {
   // First try the current domain for performance, fallback to global scope for cross-domain references
   const domainTheme = allTokens[currentDomain];
   const globalTheme = allTokens;
 
   // Recursive resolution function
-  const resolveValue = (value, visited = new Set()) => {
+  const resolveValue = (value, visited = new Set(), mainOwner) => {
     if (typeof value === 'string' && value.startsWith('{') && value.endsWith('}')) {
       const tokenPath = value.slice(1, -1);
 
@@ -43,6 +45,7 @@ function resolveTokenReferences(value, allTokens, currentDomain = '') {
 
       // First try to resolve in current domain for performance
       let resolvedValue = domainTheme ? get(domainTheme, tokenPath) : undefined;
+      const local = resolvedValue !== undefined;
 
       // If not found and we have a domain theme, try global scope for cross-domain references
       if (resolvedValue === undefined && domainTheme) {
@@ -73,6 +76,15 @@ function resolveTokenReferences(value, allTokens, currentDomain = '') {
         // value so that string references always resolve to a scalar color string.
         if (isPlainObject(finalValue)) {
           finalValue = finalValue.main ?? finalValue;
+        }
+
+        if (mainOwner && mainReferences && finalValue !== undefined && finalValue !== value) {
+          // Match get(): a literal key takes precedence over bracket notation.
+          const source = local ? domainTheme : globalTheme;
+          const path = tokenPath.includes('[') && !Object.prototype.hasOwnProperty.call(source, tokenPath)
+            ? parsePath(tokenPath).join('.')
+            : tokenPath;
+          mainReferences.set(mainOwner, local ? `${currentDomain}.${path}` : path);
         }
 
         // Remove from visited only after complete resolution
@@ -127,7 +139,7 @@ function resolveTokenReferences(value, allTokens, currentDomain = '') {
       // Process other objects recursively
       const resolved = {};
       for (const [key, val] of Object.entries(value)) {
-        resolved[key] = resolveValue(val, visited);
+        resolved[key] = resolveValue(val, visited, key === 'main' ? resolved : undefined);
       }
       return resolved;
     }
@@ -205,12 +217,13 @@ function applyColorMode(theme, colorMode) {
  * `toColorMode(colorMode)` method for resolving `_dark`/`_light` tokens on demand.
  *
  * @param {Record<string, unknown>} theme - The theme object to resolve.
+ * @param {WeakMap<object, string>} [mainReferences] - Preserve direct main references for CSS generation.
  * @returns {ResolvedTheme} - A new theme object with all token references resolved.
  */
-export function resolveTheme(theme) {
+export function resolveTheme(theme, mainReferences) {
   const resolved = {};
   for (const domain of Object.keys(theme)) {
-    resolved[domain] = resolveTokenReferences(theme[domain], theme, domain);
+    resolved[domain] = resolveTokenReferences(theme[domain], theme, domain, mainReferences);
   }
 
   // Pre-build both color-mode variants so toColorMode() is only a cache lookup.

@@ -2,10 +2,30 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { render } from '@tonic-ui/react/test-utils/render';
 import { testA11y } from '@tonic-ui/react/test-utils/accessibility';
-import { Input } from '@tonic-ui/react/src';
+import { Input, InputGroup, InputGroupAppend, InputGroupPrepend, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import React from 'react';
 
 describe('Input', () => {
+  it.each([
+    ['outline', 'calc(2px * -1)'],
+    ['filled', 'calc(2px * -1)'],
+    ['flush', '0'],
+    ['unstyled', '0'],
+  ])('overlaps only the shared side borders of %s groups', (variant, overlap) => {
+    const theme = createTheme({ sizes: { '1q': 2 } });
+    render(
+      <TonicProvider theme={theme} useCSSVariables>
+        <InputGroup variant={variant}>
+          <InputGroupPrepend>Before</InputGroupPrepend>
+          <Input />
+          <InputGroupAppend>After</InputGroupAppend>
+        </InputGroup>
+      </TonicProvider>
+    );
+    expect(screen.getByText('Before')).toHaveStyleRule('margin-right', overlap);
+    expect(screen.getByText('After')).toHaveStyleRule('margin-left', overlap);
+  });
+
   it('should render correctly', async () => {
     const sizes = ['sm', 'md', 'lg'];
     const variants = ['outline', 'filled', 'flush', 'unstyled'];

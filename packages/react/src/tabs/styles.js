@@ -7,8 +7,7 @@ const useTabStyle = ({
   tabIndex,
   variant,
 }) => {
-  const theme = useTheme();
-  const { sizes, borders } = theme;
+  const { token } = useTheme();
   const getCursorStyle = () => {
     if (disabled) {
       return 'not-allowed';
@@ -76,20 +75,22 @@ const useTabStyle = ({
       'vertical': 'borderLeftWidth',
     }[orientation];
 
+    const border = token.size('1h');
+    const inset = token.space('2x').add(border).css();
     const paddingStyle = (() => {
       if (orientation === 'horizontal') {
         return {
           px: '4x',
-          pt: `calc(${sizes?.['2x']} + ${sizes?.['1h']})`,
+          pt: inset,
           pb: '2x',
         };
       }
 
       if (orientation === 'vertical') {
         return {
-          pl: `calc(${sizes?.['4x']} - ${sizes?.['1h']})`,
+          pl: token.space('4x').sub(border).css(),
           pr: '4x',
-          py: `calc(${sizes?.['2x']} + ${sizes?.['1h']})`,
+          py: inset,
         };
       }
 
@@ -138,9 +139,10 @@ const useTabStyle = ({
     const hoverBackgroundColor = '_foreground.subtle.hovered';
     const selectedBackgroundColor = '_foreground.subtle.selected';
 
-    // border width
-    const borderWidth = borders['1.5'].split(' ')[0];
-    const hoveredSelectedBorderWidth = borders['2'].split(' ')[0];
+    const border = token.size('1q').scale(1.5);
+    const hoveredSelectedBorderWidth = '2q';
+    const selectedBorder = token.size(hoveredSelectedBorderWidth);
+    const borderWidth = border.css();
 
     // border color
     const borderColor = 'border.tertiary';
@@ -237,7 +239,7 @@ const useTabStyle = ({
     const marginStyle = (() => {
       if (orientation === 'horizontal') {
         return {
-          mr: -1.5,
+          mr: border.scale(-1).css(),
           _lastOfType: {
             mr: 0,
           },
@@ -246,7 +248,7 @@ const useTabStyle = ({
 
       if (orientation === 'vertical') {
         return {
-          mb: -1.5,
+          mb: border.scale(-1).css(),
           _lastOfType: {
             mb: 0,
           },
@@ -256,35 +258,16 @@ const useTabStyle = ({
       return {};
     })();
 
-    const paddingStyle = (() => {
-      if (orientation === 'horizontal') {
-        return {
-          px: `calc(${sizes?.['4x']} - ${borderWidth})`,
-          py: `calc(${sizes?.['10q']} - ${borderWidth})`,
-        };
-      }
-
-      if (orientation === 'vertical') {
-        return {
-          px: `calc(${sizes?.['4x']} - ${borderWidth})`,
-          py: `calc(${sizes?.['10q']} - ${borderWidth})`,
-        };
-      }
-
-      return {};
-    })();
-
-    const hoveredSelectedPaddingAdjustment = (() => {
-      if (orientation === 'horizontal') {
-        return `calc(${sizes?.['10q']} - ${hoveredSelectedBorderWidth})`;
-      }
-
-      if (orientation === 'vertical') {
-        return `calc(${sizes?.['4x']} - ${hoveredSelectedBorderWidth})`;
-      }
-
-      return '';
-    })();
+    const adjustmentToken = { horizontal: '10q', vertical: '4x' }[orientation];
+    const paddingStyle = adjustmentToken
+      ? {
+          px: token.space('4x').sub(border).css(),
+          py: token.space('10q').sub(border).css(),
+        }
+      : {};
+    const hoveredSelectedPaddingAdjustment = adjustmentToken
+      ? token.space(adjustmentToken).sub(selectedBorder).css()
+      : '';
 
     return {
       fontSize: 'sm',

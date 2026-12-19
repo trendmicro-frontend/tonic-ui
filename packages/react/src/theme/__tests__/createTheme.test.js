@@ -26,6 +26,29 @@ describe('createTheme', () => {
     defaultThemeScales.forEach(scale => expect(theme).toHaveProperty(scale));
   });
 
+  it('resolves every default mode leaf to a primitive without token references', () => {
+    const theme = createTheme();
+    const invalid = {};
+    const check = (node, path) => {
+      for (const [key, value] of Object.entries(node)) {
+        const name = `${path}.${key}`;
+        if (key === '_light' || key === '_dark') {
+          if (!['string', 'number', 'boolean'].includes(typeof value) || /\{[^{}]+\}/.test(value)) {
+            invalid[name] = value;
+          }
+        } else if (value && typeof value === 'object') {
+          check(value, name);
+        }
+      }
+    };
+    check(theme, 'theme');
+    expect(invalid).toStrictEqual({});
+    for (const level of ['high', 'medium', 'low']) {
+      const { chart, _gradient } = theme.colors.riskLevel[level];
+      expect(_gradient.opaque).toEqual(chart);
+    }
+  });
+
   it('replaces breakpoint values and rebuilds helpers without mutating the original', () => {
     const values = { xl: 80, sm: 0, md: 48 };
     const original = createTheme({ breakpoints: { values, unit: 'em' } });

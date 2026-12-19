@@ -1,5 +1,6 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { useTheme } from '../theme';
+import useInputGroup from './useInputGroup';
 import {
   VARIANT_OUTLINE,
   VARIANT_FILLED,
@@ -63,7 +64,8 @@ const getInputOutlineStyle = () => {
 
   return {
     backgroundColor,
-    border: 1,
+    borderStyle: 'solid',
+    borderWidth: '1q',
     borderColor,
     borderRadius: 'sm',
     color,
@@ -235,7 +237,8 @@ const getInputControlOutlineStyle = inputState => {
 
   return {
     backgroundColor,
-    border: 1,
+    borderStyle: 'solid',
+    borderWidth: '1q',
     borderColor,
     borderRadius: 'sm',
     color,
@@ -381,7 +384,8 @@ const getInputControlVariantStyle = ({
 
 const getInputGroupAddonOutlineStyle = () => {
   return {
-    border: 1,
+    borderStyle: 'solid',
+    borderWidth: '1q',
     borderColor,
     borderRadius: 'sm',
     color,
@@ -440,7 +444,9 @@ const useInputStyle = ({
   variant,
   inputGroup,
 }) => {
-  const { sizes } = useTheme();
+  const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
+  const { token } = useTheme();
+  const borderedPx = hasBorder ? token.space('3x').sub(token.size('1q')).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -473,8 +479,8 @@ const useInputStyle = ({
     }
 
     // Adjust the padding based on the input variant
-    if (variant === VARIANT_OUTLINE || variant === VARIANT_FILLED) {
-      _style.px = `calc(${sizes['3x']} - ${sizes['1q']})`;
+    if (hasBorder) {
+      _style.px = borderedPx;
     } else if (variant === VARIANT_FLUSH) {
       // Set no padding
     }
@@ -493,7 +499,7 @@ const useInputStyle = ({
   // rules (`&:not(:first-child)` etc.) that win by specificity regardless of order; group is
   // kept first to mirror its original lower tier (it sat on `__sx` below the variant base).
   if (inputGroup) {
-    return [getInputGroupSx({ variant }), combinedStyle];
+    return [getInputGroupSx({ variant, token }), combinedStyle];
   }
 
   return combinedStyle;
@@ -517,11 +523,13 @@ const useInputBaseStyle = () => {
   };
 };
 
-const getInputGroupSx = ({
-  variant,
-}) => {
-  const useNegativeMargin = (variant === VARIANT_OUTLINE || variant === VARIANT_FILLED);
+const getGroupOverlap = (token, variant) => (
+  variant === VARIANT_OUTLINE || variant === VARIANT_FILLED
+    ? token.size('1q').scale(-1).css()
+    : 0
+);
 
+const getInputGroupSx = ({ variant, token }) => {
   return {
     '&:not(:first-child)': {
       borderTopLeftRadius: 0,
@@ -533,7 +541,7 @@ const getInputGroupSx = ({
     },
     // adjacent sibling
     '&+&': {
-      marginLeft: useNegativeMargin ? -1 : 0,
+      marginLeft: getGroupOverlap(token, variant),
     },
   };
 };
@@ -551,7 +559,9 @@ const useInputGroupAddonStyle = ({
   size,
   variant,
 }) => {
-  const { sizes } = useTheme();
+  const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
+  const { token } = useTheme();
+  const borderedPx = hasBorder ? token.space('3x').sub(token.size('1q')).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -583,8 +593,8 @@ const useInputGroupAddonStyle = ({
     }
 
     // Adjust the padding based on the input variant
-    if (variant === VARIANT_OUTLINE || variant === VARIANT_FILLED) {
-      _style.px = `calc(${sizes['3x']} - ${sizes['1q']})`;
+    if (hasBorder) {
+      _style.px = borderedPx;
     } else if (variant === VARIANT_FLUSH) {
       _style.px = '3x';
     }
@@ -600,6 +610,12 @@ const useInputGroupAddonStyle = ({
   };
 };
 
+const useGroupOverlap = () => {
+  const { token } = useTheme();
+  const group = useInputGroup();
+  return getGroupOverlap(token, group?.variant);
+};
+
 const useInputGroupAppendStyle = () => {
   const childRadiusStyle = {
     '& > *:first-of-type': {
@@ -613,7 +629,7 @@ const useInputGroupAppendStyle = () => {
   };
   const layoutStyle = {
     display: 'flex',
-    ml: -1,
+    ml: useGroupOverlap(),
   };
 
   return {
@@ -635,7 +651,7 @@ const useInputGroupPrependStyle = () => {
   };
   const layoutStyle = {
     display: 'flex',
-    mr: -1,
+    mr: useGroupOverlap(),
   };
 
   return {
@@ -650,6 +666,7 @@ const useInputControlBaseStyle = ({
   variant,
   inputGroup,
 }) => {
+  const { token } = useTheme();
   // Invalid/focus border-color overrides via `:has()`. `outline`/`filled` color the full
   // border; `flush` colors only the bottom border; other variants get nothing.
   const baseSx = {
@@ -730,7 +747,7 @@ const useInputControlBaseStyle = ({
 
   return [
     baseSx,
-    ...(inputGroup ? [getInputGroupSx({ variant })] : []),
+    ...(inputGroup ? [getInputGroupSx({ variant, token })] : []),
     baseStyleProps,
   ];
 };
@@ -742,7 +759,9 @@ const useInputControlInputStyle = ({
   startAdornment,
   endAdornment,
 }) => {
-  const { sizes } = useTheme();
+  const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
+  const { token } = useTheme();
+  const borderedPx = hasBorder ? token.space('3x').sub(token.size('1q')).css() : undefined;
   const baseStyle = {
     cursor: inputState?.disabled ? 'not-allowed' : undefined,
     width: '100%',
@@ -764,8 +783,8 @@ const useInputControlInputStyle = ({
     }[size];
 
     // Adjust the padding based on the input variant
-    if (variant === VARIANT_OUTLINE || variant === VARIANT_FILLED) {
-      _style.px = `calc(${sizes['3x']} - ${sizes['1q']})`;
+    if (hasBorder) {
+      _style.px = borderedPx;
     }
 
     // Adjust padding based on the input adornments

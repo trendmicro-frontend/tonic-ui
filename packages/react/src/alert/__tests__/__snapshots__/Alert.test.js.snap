@@ -87,8 +87,8 @@ exports[`Alert should render correctly 1`] = `
   height: var(--tonic-sizes-8x);
   background-color: var(--tonic-colors-transparent);
   position: absolute;
-  top: calc(.25rem - .0625rem);
-  right: calc(.5rem - .0625rem);
+  top: var(--tonic-space-1x);
+  right: var(--tonic-space-2x);
 }
 
 .emotion-12:focus-visible {
@@ -188,10 +188,10 @@ exports[`Alert variants should render outline variant with error severity 1`] = 
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(1rem - .0625rem);
-  padding-right: calc(1rem - .0625rem);
-  padding-top: calc(.625rem - .0625rem);
-  padding-bottom: calc(.625rem - .0625rem);
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
   border-color: var(--tonic-colors-error-icon);
   border-style: solid;
   border-width: var(--tonic-sizes-1q);
@@ -274,10 +274,10 @@ exports[`Alert variants should render outline variant with info severity 1`] = `
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(1rem - .0625rem);
-  padding-right: calc(1rem - .0625rem);
-  padding-top: calc(.625rem - .0625rem);
-  padding-bottom: calc(.625rem - .0625rem);
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
   border-color: var(--tonic-colors-info-icon);
   border-style: solid;
   border-width: var(--tonic-sizes-1q);
@@ -360,10 +360,10 @@ exports[`Alert variants should render outline variant with success severity 1`] 
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(1rem - .0625rem);
-  padding-right: calc(1rem - .0625rem);
-  padding-top: calc(.625rem - .0625rem);
-  padding-bottom: calc(.625rem - .0625rem);
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
   border-color: var(--tonic-colors-success-icon);
   border-style: solid;
   border-width: var(--tonic-sizes-1q);
@@ -446,10 +446,10 @@ exports[`Alert variants should render outline variant with warning severity 1`] 
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(1rem - .0625rem);
-  padding-right: calc(1rem - .0625rem);
-  padding-top: calc(.625rem - .0625rem);
-  padding-bottom: calc(.625rem - .0625rem);
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-sizes-1q));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-sizes-1q));
   border-color: var(--tonic-colors-minorWarning-icon);
   border-style: solid;
   border-width: var(--tonic-sizes-1q);

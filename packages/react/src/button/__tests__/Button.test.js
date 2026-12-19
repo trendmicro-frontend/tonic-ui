@@ -1,5 +1,5 @@
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Button } from '@tonic-ui/react/src';
+import { Button, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import React from 'react';
 
 describe('Button', () => {
@@ -10,15 +10,99 @@ describe('Button', () => {
     variants.forEach((variant) => {
       sizes.forEach((size) => {
         it(`should render ${variant} variant with ${size} size`, () => {
-          const { asFragment } = render(
+          const { asFragment, getByRole } = render(
             <Button variant={variant} size={size}>
               Button
             </Button>
           );
+          expect(getByRole('button')).toHaveStyleRule('border-width', 'var(--tonic-sizes-1q)');
+          expect(getByRole('button')).toHaveStyleRule('padding-left', 'calc(var(--tonic-space-3x) - var(--tonic-sizes-1q))');
+          expect(getByRole('button')).toHaveStyleRule('padding-right', 'calc(var(--tonic-space-3x) - var(--tonic-sizes-1q))');
           expect(asFragment()).toMatchSnapshot();
         });
       });
     });
+  });
+
+  it('allows horizontal padding overrides', () => {
+    const { getByRole } = render(<Button px="4x">Button</Button>);
+    expect(getByRole('button')).toHaveStyleRule('padding-left', 'var(--tonic-space-4x)');
+    expect(getByRole('button')).toHaveStyleRule('padding-right', 'var(--tonic-space-4x)');
+  });
+
+  it.each([true, false])('preserves percentage padding with useCSSVariables=%s', (useCSSVariables) => {
+    const theme = createTheme({ space: { '3x': '5%' }, sizes: { '1q': '1px' } });
+    const { getByRole } = render(
+      <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
+        <Button>Button</Button>
+      </TonicProvider>
+    );
+    const padding = useCSSVariables ? 'calc(var(--tonic-space-3x) - var(--tonic-sizes-1q))' : 'calc(5% - 1px)';
+    expect(getByRole('button')).toHaveStyleRule('padding-left', padding);
+    expect(getByRole('button')).toHaveStyleRule('padding-right', padding);
+  });
+
+  it('uses space for padding and the same size token for the border and adjustment', () => {
+    const theme = {
+      space: { '3x': '24px' },
+      sizes: { '3x': '40px', '1q': '2px' },
+      borders: { 1: '7px dashed' },
+    };
+    const { getByRole } = render(
+      <TonicProvider theme={theme}>
+        <Button variant="secondary">Button</Button>
+      </TonicProvider>
+    );
+    const button = getByRole('button');
+    expect(button).toHaveStyleRule('border-style', 'solid');
+    expect(button).toHaveStyleRule('border-width', '2px');
+    expect(button).toHaveStyleRule('padding-left', 'calc(24px - 2px)');
+    expect(button).toHaveStyleRule('padding-right', 'calc(24px - 2px)');
+  });
+
+  it('treats a resolved quarter-millimeter width as CSS, not another size token', () => {
+    const theme = { space: { '3x': '24px' }, sizes: { '1q': '2q', '2q': '4px' } };
+    const { getByRole } = render(
+      <TonicProvider theme={theme}>
+        <Button>Button</Button>
+      </TonicProvider>
+    );
+    const button = getByRole('button');
+    expect(button).toHaveStyleRule('border-width', '2q');
+    expect(button).toHaveStyleRule('padding-left', 'calc(24px - 2q)');
+  });
+
+  it.each([
+    ['light', '2px'],
+    ['dark', '3px'],
+  ])('uses the %s numeric size for both border and padding with CSS variables', (mode, width) => {
+    const theme = createTheme({ sizes: { '1q': { _light: 2, _dark: 3 } } });
+    const { getByRole } = render(
+      <TonicProvider theme={theme} useCSSVariables colorMode={{ value: mode }}>
+        <Button>Button</Button>
+      </TonicProvider>
+    );
+    const button = getByRole('button');
+    expect(button).toHaveStyleRule('border-width', width);
+    expect(button).toHaveStyleRule('padding-left', `calc(var(--tonic-space-3x) - ${width})`);
+  });
+
+  it.each([true, false])('uses a light-only border token in dark mode with useCSSVariables=%s', (useCSSVariables) => {
+    const theme = { space: { '3x': '24px' }, sizes: { '1q': { _light: '2px' } } };
+    const { getByRole } = render(
+      <TonicProvider theme={theme} useCSSVariables={useCSSVariables} colorMode={{ value: 'dark' }}>
+        <Button>Button</Button>
+      </TonicProvider>
+    );
+    const button = getByRole('button');
+    expect(button).toHaveStyleRule('border-width', '2px');
+    const spacing = useCSSVariables ? 'var(--tonic-space-3x)' : '24px';
+    expect(button).toHaveStyleRule('padding-left', `calc(${spacing} - 2px)`);
+  });
+
+  it('still resolves a borderWidth style prop from the sizes scale', () => {
+    const { getByRole } = render(<Button borderWidth="2q">Button</Button>);
+    expect(getByRole('button')).toHaveStyleRule('border-width', 'var(--tonic-sizes-2q)');
   });
 
   describe('states', () => {

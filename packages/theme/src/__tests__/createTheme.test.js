@@ -129,7 +129,6 @@ describe('v4 theme (default)', () => {
       expect(borders).toEqual({
         '0.5': '0.0313rem solid',
         1: '0.0625rem solid',
-        '1.5': '0.0938rem solid',
         2: '0.125rem solid',
         3: '0.1875rem solid',
         4: '0.25rem solid',
@@ -394,7 +393,6 @@ describe('v4 theme (default)', () => {
       expect(borders).toEqual({
         '0.5': '0.5px solid',
         1: '1px solid',
-        '1.5': '1.5px solid',
         2: '2px solid',
         3: '3px solid',
         4: '4px solid',

@@ -46,7 +46,7 @@ exports[`Tabs should render correctly 1`] = `
   align-items: center;
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(.5rem + .125rem);
+  padding-top: calc(var(--tonic-space-2x) + var(--tonic-sizes-1h));
   padding-bottom: var(--tonic-space-2x);
   border-bottom-color: var(--tonic-colors-transparent);
   border-bottom-style: solid;
@@ -103,7 +103,7 @@ exports[`Tabs should render correctly 1`] = `
   align-items: center;
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(.5rem + .125rem);
+  padding-top: calc(var(--tonic-space-2x) + var(--tonic-sizes-1h));
   padding-bottom: var(--tonic-space-2x);
   border-bottom-color: var(--tonic-colors-transparent);
   border-bottom-style: solid;
@@ -159,7 +159,7 @@ exports[`Tabs should render correctly 1`] = `
   align-items: center;
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(.5rem + .125rem);
+  padding-top: calc(var(--tonic-space-2x) + var(--tonic-sizes-1h));
   padding-bottom: var(--tonic-space-2x);
   border-bottom-color: var(--tonic-colors-transparent);
   border-bottom-style: solid;

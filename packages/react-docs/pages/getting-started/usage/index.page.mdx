@@ -353,6 +353,8 @@ const customTheme = createTheme({
 });
 ```
 
+> **Important:** To create a theme with different settings, reuse the original options: `createTheme(options, overrides)`. Do not pass a theme returned by `createTheme()` as the first argument. It contains resolved values, so tokens that reference an overridden color can keep the old value.
+
 #### 2. Setting up the provider
 
 ```jsx
@@ -411,6 +413,11 @@ To resolve tokens for a specific color mode regardless of the current context, p
 const theme = useTheme({ colorMode: 'light' });
 const lightBackground = theme.get('colors.background.high');
 ```
+
+Use `theme.withColorMode('light')` or `theme.withColorMode('dark')` to read another color mode from the same theme.
+The returned theme uses the specified mode. This method does not change the current theme or the color mode of child components.
+
+For CSS calculations and guidance on `token.space()` and `token.size()`, see [Theme tokens](../../customization/theme-tokens).
 
 ## How to use Tonic UI
 

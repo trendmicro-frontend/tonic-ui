@@ -47,7 +47,8 @@ exports[`CheckboxGroup should render correctly 1`] = `
   -ms-user-select: none;
   user-select: none;
   position: relative;
-  border: var(--tonic-borders-1-5);
+  border-style: solid;
+  border-width: calc(var(--tonic-sizes-1q) * 1.5);
   border-radius: var(--tonic-radii-sm);
   width: var(--tonic-sizes-4x);
   height: var(--tonic-sizes-4x);

@@ -8,14 +8,13 @@ const useAccordionStyle = () => {
 };
 
 const useAccordionHeaderStyle = () => {
-  const { sizes } = useTheme();
+  const theme = useTheme();
   const backgroundColor = '_overlay.thinner';
-  const borderWidth = sizes['1q'];
+  const borderWidth = '1q';
   const color = 'text.primary';
   const disabledColor = 'text.disabled';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-  const px = sizes['4x'];
-  const py = `calc(${sizes['3x']} - ${borderWidth})`;
+  const py = theme.token.space('3x').sub(theme.token.size(borderWidth)).css();
 
   return {
     display: 'flex',
@@ -36,7 +35,7 @@ const useAccordionHeaderStyle = () => {
       outlineStyle: 'solid',
       outlineWidth: '1h',
     },
-    px,
+    px: '4x',
     py,
     width: '100%',
   };

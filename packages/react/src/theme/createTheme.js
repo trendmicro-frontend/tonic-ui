@@ -4,6 +4,7 @@ import { createBreakpoints, createContainerQueries, resolveTheme } from '@tonic-
 import { ensurePlainObject } from 'ensure-type';
 import { mapThemeToCSSVariables } from './utils/css-vars';
 import { TONIC_THEME } from './constants';
+import createThemeToken from './createThemeToken';
 
 const defaultCSSVariablePrefix = 'tonic';
 const defaultCSSVariableRootSelector = ':root';
@@ -34,7 +35,7 @@ const defaultCSSVariableRootSelector = ':root';
  *
  * @template {[options?: CreateThemeOptions & ThemeOverrides, ...args: ThemeOverrides[]]} Options
  * @param {Options} input - Theme configuration and additional overrides.
- * @returns {import('./breakpoint-types').CreatedTheme<Options>} The created theme object.
+ * @returns {import('./breakpoint-types').CreatedTheme<Options>} The created theme object with CSS variables, prefix, and root selector.
  */
 const createTheme = (...input) => {
   const [options = {}] = input;
@@ -81,13 +82,16 @@ const createTheme = (...input) => {
   theme.containerQueries = containerQueries;
 
   // Resolve token references before attaching the same immutable snapshot to every mode.
-  theme = resolveTheme(theme);
+  const mainReferences = new WeakMap();
+  theme = resolveTheme(theme, mainReferences);
   const queryDescriptors = {
     breakpoints: { value: breakpoints, enumerable: true, writable: false, configurable: false },
     containerQueries: { value: containerQueries, enumerable: true, writable: false, configurable: false },
   };
   for (const variant of [theme, theme.toColorMode('light'), theme.toColorMode('dark')]) {
     Object.defineProperties(variant, queryDescriptors);
+    Object.defineProperty(variant, 'withColorMode', { value: theme.toColorMode });
+    Object.defineProperty(variant, 'token', { value: createThemeToken(variant === theme ? theme.toColorMode() : variant) });
   }
 
   // Configure the prefix and root selector for CSS variables
@@ -104,7 +108,7 @@ const createTheme = (...input) => {
 
   // Create CSS variables with the appropriate prefix (preserve _dark/_light structure for CSS variables)
   // Frozen so the shared map cannot be mutated by consumers — it's a flat name→value map, so a shallow freeze suffices.
-  const cssVariables = Object.freeze(mapThemeToCSSVariables(cssVariableTheme, { prefix: cssVariablePrefix }));
+  const cssVariables = Object.freeze(mapThemeToCSSVariables(cssVariableTheme, { prefix: cssVariablePrefix, mainReferences }));
 
   Object.defineProperties(theme, {
     // TONIC_THEME is a non-enumerable property used to identify themes created with `createTheme()`.
