@@ -81,7 +81,8 @@ type ResolveValue<T, Domain extends keyof T, Value, Seen extends [PropertyKey, s
         : ResolveValue<T, Domain, Main<Target>, Seen | [Domain, Path]>
       : never
     : Value extends readonly unknown[] | ((...args: never[]) => unknown) ? Value
-      : Value extends object ? { [K in keyof Value]: ResolveValue<T, Domain, Value[K], Seen> } : Value;
+      : Value extends object ? { [K in keyof Value]: ResolveValue<T, Domain, Value[K], Seen> }
+        : Value extends `${string}{${string}}${string}` ? string : Value;
 type ResolveScales<T> = { [K in keyof T]: ResolveValue<T, K, T[K]> };
 
 type Mode = 'light' | 'dark';

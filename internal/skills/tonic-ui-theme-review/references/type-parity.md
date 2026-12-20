@@ -26,7 +26,13 @@ Use `--verbose` on the scan to list `UNKNOWN` and `ANY` paths. Record each compi
 
 Investigate every non-`MATCH`. Do not count missing rows, compiler failures or an empty scan as passes. A match does not prove that a union is precise or that an invalid operation fails.
 
+## Cross-package checks
+
+Compile the indexed fixture against built package entry points. Verify that `resolveTheme(createPreset('px')).toColorMode('dark')` exposes the consumer’s `get(path, fallback)` interface and rejects unsupported modes. Check downstream declaration builds at the same SHA. A React build alone does not cover these consumers. If the build is unavailable, report the missing evidence. Do not rebuild during review.
+
 ## Consumer cases beyond default leaves
+
+Check that an embedded reference produces a string but rejects assignment to the original template literal. Preserve the target type of a standalone reference and the literal type of plain text.
 
 Pair runtime assertions with positive assignments and negative `@ts-expect-error` cases. Check that each rejection fails for the intended reason. Flag unused directives, casts that hide errors and unintended widening in either compiler mode.
 

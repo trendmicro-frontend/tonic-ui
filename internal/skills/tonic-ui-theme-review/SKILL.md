@@ -48,7 +48,7 @@ node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs --check
 
 For type parity, report per-mode classifications, failing paths and gaps in committed coverage. Mark missing evidence as blocked or not run, not a pass.
 
-For versioned changes, inspect the actual changeset in the PR diff. Check its filename, affected publishable packages, bump levels, and migration instructions. A green workflow alone does not prove coverage.
+For versioned changes, inspect the actual changeset in the PR diff. Check its filename, affected publishable packages, bump levels, and migration instructions. A green workflow alone does not prove coverage. Compare each changed package's shipped JavaScript and declarations, including bundled global types, with the changeset. Explain each omission, including private packages and comment-only edits.
 
 ## Review report
 

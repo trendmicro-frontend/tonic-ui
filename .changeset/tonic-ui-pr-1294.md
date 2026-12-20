@@ -1,5 +1,6 @@
 ---
 "@tonic-ui/react": major
+"@tonic-ui/react-base": patch
 "@tonic-ui/theme": major
 "@tonic-ui/styled-system": major
 "@tonic-ui/utils": patch

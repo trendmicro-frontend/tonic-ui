@@ -1,4 +1,13 @@
 import { createTheme, useTheme } from '@tonic-ui/react';
+import { createTheme as createPreset } from '@tonic-ui/theme';
+import { resolveTheme } from '@tonic-ui/utils/internal';
+
+// The package resolver exposes the lookup interface, not the raw mode pairs.
+const resolvedPreset = resolveTheme(createPreset('px'));
+const darkPreset = resolvedPreset.toColorMode('dark');
+const lookup: (path: string, fallback?: unknown) => unknown = darkPreset.get;
+// @ts-expect-error Only the supported color modes select a resolved view.
+resolvedPreset.toColorMode('sepia');
 
 const labels: Record<string, string> = { ink: 'gold' };
 const steps: Record<number, string> = { 1: 'red' };
@@ -6,6 +15,7 @@ const nested: Record<string, { ink: string }> = { a: { ink: 'gold' } };
 const theme = createTheme({
   labels, steps, nested,
   fixed: { 1: 'red', 'a["ink"]': 42, a: { ink: 'gold' } },
+  probe: { other: { _light: 1, _dark: 2 }, mix: 'a {other}', direct: '{other}', plain: 'fixed' },
   modes: {
     absent: { _light: undefined, _dark: undefined },
     branches: { _light: { ink: 'red' }, _dark: { shade: 'blue' } },
@@ -20,6 +30,11 @@ const theme = createTheme({
   zIndex: { extra: 'auto' },
 } as const);
 const view = theme.toColorMode('dark');
+const direct: 2 = view.get('probe.direct');
+const plain: 'fixed' = view.get('probe.plain');
+const interpolated: string = view.get('probe.mix');
+// @ts-expect-error Interpolation replaces the reference in the source literal.
+const sourceText: 'a {other}' = view.get(['probe', 'mix']);
 const shade: 'blue' = view.get('modes.branches.shade', 42);
 const lightInk: 'red' = view.withColorMode('light').get(['modes', 'branches', 'ink'], 42);
 const missingInk: number = view.get('modes.branches.ink', 42);
