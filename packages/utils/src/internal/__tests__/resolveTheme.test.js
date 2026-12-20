@@ -1,6 +1,20 @@
 import { isPlainObject } from '../../assertion';
 import { resolveTheme } from '../resolveTheme';
 
+test.each([0, false, '', null])('preserves %j in main references and missing modes', value => {
+  const theme = resolveTheme({
+    opacity: {
+      base: { main: value },
+      alias: '{base}',
+      dark: { _dark: value },
+      light: { _light: value },
+      both: { _light: '{dark}', _dark: '{light}' },
+    },
+  });
+  expect(theme.opacity.alias).toBe(value);
+  expect(theme.opacity.both).toEqual({ _dark: value, _light: value });
+});
+
 test('prefers exact color segments and preserves private and mode keys', () => {
   const refs = new WeakMap();
   const theme = resolveTheme({

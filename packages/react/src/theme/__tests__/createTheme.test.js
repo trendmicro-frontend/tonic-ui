@@ -5,6 +5,34 @@ import { TONIC_THEME } from '../constants';
 import createTheme from '../createTheme';
 
 describe('createTheme', () => {
+  it.each(['dark', 'light'])('resolves nested color aliases in a %s shadow', mode => {
+    const theme = createTheme({
+      color: { label: '{text.primary}' },
+      shadow: { custom: '0 1px {color.text.fixed.dark.primary}, 0 2px {color.label}' },
+    });
+    const view = theme.toColorMode(mode);
+    const expected = '0 1px ' + view.get('color.text.fixed.dark.primary') + ', 0 2px ' + view.get('color.text.primary');
+    expect(view.get('shadow.custom')).toBe(expected);
+    expect(theme.cssVariables['--tonic-shadow-custom-' + mode]).toBe(expected);
+  });
+
+  it('resolves embedded semantic colors for each mode and emits matching CSS values', () => {
+    const theme = createTheme({
+      color: { ink: { _dark: 'white', _light: 'black' }, paper: { _dark: 'navy', _light: 'ivory' } },
+      shadow: { custom: '0 1px 4px color-mix(in srgb, {colors.ink} 50%, {color.paper})' },
+    });
+    for (const [mode, expected] of [['dark', 'white 50%, navy'], ['light', 'black 50%, ivory']]) {
+      const shadow = '0 1px 4px color-mix(in srgb, ' + expected + ')';
+      expect(theme.toColorMode(mode).get('shadow.custom')).toBe(shadow);
+      expect(theme.cssVariables['--tonic-shadow-custom-' + mode]).toBe(shadow);
+    }
+  });
+
+  it('keeps a legacy color override separate from the public preset path', () => {
+    const view = createTheme({ colors: { actions: { hovered: 'tomato' } } }).toColorMode('light');
+    expect(view.get('color.actions.hovered')).toBe('tomato');
+    expect(view.get('color.action.hovered')).toBe(createTheme().toColorMode('light').get('color.action.hovered'));
+  });
   const defaultThemeScales = [
     'border',
     'breakpoints',
