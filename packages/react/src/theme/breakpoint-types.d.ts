@@ -144,10 +144,12 @@ type ExactAt<T, Keys extends string[], Missing> = Keys extends [infer Key extend
   ? IndexedMissing<T, Key, Missing> | ExactAt<Property<T, Key>, Rest, Missing> : T;
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
-type IndexFallback<Fallback> = [Fallback] extends [undefined] ? never : undefined;
-type Lookup<T, Path extends string, Fallback> = string extends Path ? unknown
+type ReadValue<T, Fallback, Ambient extends boolean> = Ambient extends true
+  ? [T] extends [undefined] ? unknown : Main<WithFallback<T, Fallback>>
+  : Main<WithFallback<T, Fallback>>;
+type Lookup<T, Path extends string, Fallback, Ambient extends boolean> = string extends Path ? unknown
   : Path extends keyof T ? Main<T[Path]>
-    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>, 'theme', IndexFallback<Fallback>>, Fallback>>;
+    : ReadValue<TokenAt<T, ThemePathKeys<T, Path>, 'theme', undefined>, Fallback, Ambient>;
 
 type LookupScales<Name extends string, T extends Record<string, unknown>> = T & DeprecatedThemeKeys<T> & {
   // Concrete names come from the active values map; dynamic keys can still be absent.
@@ -164,9 +166,9 @@ type ThemeData<Name extends string, T extends Record<string, unknown>> = ThemeSc
   readonly rootSelector: string;
 };
 
-interface ModeSelectors<Name extends string, CSS extends boolean | undefined, T extends Record<string, unknown>> {
-  toColorMode<M extends Mode = 'light'>(mode?: M): ThemeView<Name, CSS, T, M>;
-  withColorMode<M extends Mode>(mode: M): ThemeView<Name, CSS, T, M>;
+interface ModeSelectors<Name extends string, CSS extends boolean | undefined, T extends Record<string, unknown>, Ambient extends boolean = false> {
+  toColorMode<M extends Mode = 'light'>(mode?: M): ThemeView<Name, CSS, T, M, Ambient>;
+  withColorMode<M extends Mode>(mode: M): ThemeView<Name, CSS, T, M, Ambient>;
 }
 
 export type ThemeView<
@@ -174,12 +176,13 @@ export type ThemeView<
   CSS extends boolean | undefined = boolean,
   T extends Record<string, unknown> = Defaults,
   M extends Mode = Mode,
-> = ThemeData<Name, ResolvedScales<T, M>> & ModeSelectors<Name, CSS, T> & {
+  Ambient extends boolean = false,
+> = ThemeData<Name, ResolvedScales<T, M>> & ModeSelectors<Name, CSS, T, Ambient> & {
   readonly useCSSVariables: CSS;
   get<const Path extends PathSegments, Fallback = undefined>(path: Path, defaultValue?: Fallback):
-  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>, IndexFallback<Fallback>>, Fallback>>;
+  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : ReadValue<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>, undefined>, Fallback, Ambient>;
   get<Path extends string, Fallback = undefined>(path: Path, defaultValue?: Fallback): Lookup<
-    LookupScales<Name, ResolvedScales<T, M>>, Path, Fallback
+    LookupScales<Name, ResolvedScales<T, M>>, Path, Fallback, Ambient
   >;
 };
 
@@ -189,7 +192,7 @@ export type CreatedTheme<Options extends readonly unknown[]> = ThemeData<Breakpo
 
 // Accept the provider's created theme or the original breakpoint-name union.
 type Provider = string | { breakpoints: { keys: readonly string[] } };
-type ProviderView<P extends Provider, M extends Mode> = [P] extends [string] ? ThemeView<P & string, boolean, Defaults, M>
+type ProviderView<P extends Provider, M extends Mode> = [P] extends [string] ? ThemeView<P & string, boolean, Defaults, M, true>
   : P extends { breakpoints: { keys: readonly (infer Name extends string)[] } }
     ? ThemeView<Name, boolean, ProviderScales<P>, M> : never;
 

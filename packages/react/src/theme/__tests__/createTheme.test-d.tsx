@@ -4,6 +4,11 @@ import standalonePreset from '@tonic-ui/theme';
 const indexedView = createTheme({ size: { custom: '24px' } }).toColorMode();
 const explicitSize: string = indexedView.get(['size', 'custom'], 0);
 const indexedSize: string | number = indexedView.get('size.notHere', 0);
+const optionalSize: string | undefined = indexedView.get(['size', 'notHere']);
+// @ts-expect-error An open index does not guarantee the size exists.
+indexedView.get('size.notHere').toUpperCase();
+// @ts-expect-error A missing array path returns undefined without a fallback.
+indexedView.get(['size', 'notHere']).toUpperCase();
 // @ts-expect-error An open size map can return the numeric fallback.
 indexedView.get('size.notHere', 0).toUpperCase();
 // @ts-expect-error Array paths have the same missing-key behavior.

@@ -13,6 +13,22 @@ const providerTheme = createTheme({
   flags: { disabled: { main: false }, empty: { main: '' }, nullable: { main: null } },
 } as const);
 
+const customTheme = createTheme({ color: { brandInk: 'gold' }, zIndex: { overlayCard: 42 } } as const);
+
+function useCustomThemeChecks() {
+  const ambient = useTheme();
+  // @ts-expect-error An untyped provider can supply a string instead of the numeric fallback.
+  ambient.get(['color', 'brandInk'], 0).toFixed();
+  // @ts-expect-error Switching modes does not reveal the provider's custom keys.
+  ambient.withColorMode('dark').get('color.brandInk', 0).toFixed();
+  const custom = useTheme<typeof customTheme>();
+  const ink: string = custom.get(['color', 'brandInk'], 0);
+  const layer: number = custom.withColorMode('light').get('zIndex.overlayCard');
+  // @ts-expect-error The explicitly declared layer is numeric.
+  custom.get(['zIndex', 'overlayCard']).toUpperCase();
+  return { ink, layer };
+}
+
 function UseProviderTheme() {
   const current = useTheme<typeof providerTheme>();
   current.breakpoints.only('wide');
@@ -156,7 +172,9 @@ function DeprecatedThemeReads() {
   const font: string = current.fontSize.md;
   const weight: number = current.get('fontWeights.bold');
   const shade: string = current.get('color.red.600');
-  const fallback: number = current.get('missing.key', 0);
+  const fallback: number = useTheme<typeof providerTheme>().get('missing.key', 0);
+  // @ts-expect-error A provider can supply a custom scale not present in the preset.
+  current.get('missing.key', 0).toFixed();
   // @ts-expect-error Numeric theme values are not CSS strings.
   const modal: string = current.get('zIndex.modal');
   // @ts-expect-error Deprecated aliases have no setter.
