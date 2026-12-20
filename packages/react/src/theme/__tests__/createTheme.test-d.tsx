@@ -1,6 +1,17 @@
 import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
+interface Layers {
+  panel: number;
+}
+declare const layers: Layers;
+const baseLayers = createTheme({ zIndex: layers });
+const inheritedModal: number = baseLayers.toColorMode().get('zIndex.modal');
+const extendedLayers = createTheme(baseLayers);
+const inheritedPanel: number = extendedLayers.toColorMode().get('zIndex.panel');
+// @ts-expect-error An inherited layer remains numeric in a fixed mode.
+extendedLayers.withColorMode('dark').get('zIndex.panel').toUpperCase();
+
 const viewportTheme = createTheme();
 
 interface BrandColors {

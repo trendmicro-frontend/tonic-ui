@@ -15,7 +15,7 @@ const expectTokens = async (page) => {
   }
 };
 
-test('separates Theme guides from all design token destinations', async ({ page }) => {
+test('separates Theme guides from all design token destinations', async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('./');
 
@@ -33,10 +33,17 @@ test('separates Theme guides from all design token destinations', async ({ page 
 
   for (const [index, slug] of slugs.entries()) {
     const name = titles[index];
-    const link = sidebar.getByRole('link', { name, exact: true });
+    const path = `theme/design-tokens/${slug}`;
+    const url = new URL(`../${slug}/`, page.url()).href;
+    const response = await request.get(url, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(200);
+    const link = sidebar.locator(`[data-path="${path}"]`);
+    await expect(link).toHaveAccessibleName(name);
+    await expect(link).toHaveRole('link');
     await link.click();
-    await expect(page).toHaveURL(new RegExp(`/theme/design-tokens/${slug}/$`));
+    await expect(page).toHaveURL(url);
     await expect(link).toHaveAttribute('aria-selected', 'true');
+    await expect(link).toHaveAccessibleName(name);
     await expect(main.getByRole('heading', { name, level: 1, exact: true })).toBeVisible();
   }
 
