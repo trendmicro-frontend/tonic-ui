@@ -5,6 +5,39 @@ import { TONIC_THEME } from '../constants';
 import createTheme from '../createTheme';
 
 describe('createTheme', () => {
+  it('warns once per colliding CSS variable only in development', () => {
+    const previous = process.env.NODE_ENV;
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const make = prefix => createTheme({
+      cssVariables: { prefix },
+      color: {
+        'tone["base"]': 'gold',
+        "tone['base']": 'pink',
+        tone: { _dark: 'blue', _light: 'red' },
+        'tone-dark': 'pink',
+        'customProbe.ink': 'gold',
+        customProbe: { ink: 'green' },
+        'customProbe.alias': { main: '{tone-dark}' },
+      },
+    });
+    try {
+      process.env.NODE_ENV = 'production';
+      make('prod');
+      expect(warn).not.toHaveBeenCalled();
+      process.env.NODE_ENV = 'development';
+      createTheme();
+      expect(warn).not.toHaveBeenCalled();
+      make('app');
+      expect(make('app').cssVariables['--app-color-tone__base__']).toBe('pink');
+      expect(warn).toHaveBeenCalledTimes(3);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('"color.tone._dark" and "color.tone-dark"'));
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('"color["customProbe.ink"]" and "color.customProbe.ink"'));
+      expect(warn).toHaveBeenCalledWith(`[Tonic UI] Theme tokens "color.tone["base"]" and "color.tone['base']" generate the same CSS variable "--app-color-tone__base__".`);
+    } finally {
+      process.env.NODE_ENV = previous;
+      warn.mockRestore();
+    }
+  });
   it('warns once per migrated color path only in development', () => {
     const previous = process.env.NODE_ENV;
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});

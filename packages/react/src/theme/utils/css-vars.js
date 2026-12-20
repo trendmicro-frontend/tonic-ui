@@ -9,26 +9,49 @@ const isCSSVariableValue = value => !isNullish(value) && typeof value !== 'boole
 
 // Keep mode metadata private and share it across provider views of the same variable map.
 const bindings = new WeakMap();
+
+let warnedCollisions;
+
+const checkCollision = (sources, variable, path) => {
+  warnedCollisions ??= new Set();
+  const previous = sources.get(variable);
+  if (previous === undefined) {
+    sources.set(variable, path);
+  } else if (previous !== path && !warnedCollisions.has(variable)) {
+    warnedCollisions.add(variable);
+    console.warn(`[Tonic UI] Theme tokens "${previous}" and "${path}" generate the same CSS variable "${variable}".`);
+  }
+};
 export const getModeBindings = variables => bindings.get(variables);
 
 /**
  * Recursively processes theme object and converts _dark/_light structure to variables
  */
-const processColorModeTokens = (obj, path, context) => {
+const processColorModeTokens = (obj, path, context, source = '') => {
   const { prefix, modes, mainReferences, aliases } = context;
   const result = {};
 
   for (const [key, value] of Object.entries(obj)) {
     const currentPath = path ? `${path}.${key}` : key;
 
+    const origin = context.sources && (key.includes('.')
+      ? `${source}[${JSON.stringify(key)}]`
+      : source ? `${source}.${key}` : key);
+
     // Direct references reuse their target. An interpolated main needs its own mode leaves.
     if (key === 'main') {
       const target = mainReferences?.get(obj);
       // Keep scalar fallbacks. A mode pair outside the CSS allowlist needs local leaves.
       if (typeof value !== 'object') {
+        if (context.sources && isCSSVariableValue(value)) {
+          checkCollision(context.sources, toCSSVariable(currentPath, { prefix }), origin);
+        }
         result[currentPath] = value;
       }
       if (target && (typeof value !== 'object' || Object.prototype.hasOwnProperty.call(context.tokens, target.slice(0, target.indexOf('.'))))) {
+        if (context.sources && source !== path) {
+          context.aliasOrigins.set(path, source);
+        }
         aliases.set(path, target);
         continue;
       }
@@ -43,6 +66,13 @@ const processColorModeTokens = (obj, path, context) => {
         // Generate variables with -dark/-light suffixes
         result[`${currentPath}-dark`] = value._dark;
         result[`${currentPath}-light`] = value._light;
+        if (context.sources) {
+          for (const mode of ['dark', 'light']) {
+            if (isCSSVariableValue(value[`_${mode}`])) {
+              checkCollision(context.sources, toCSSVariable(`${currentPath}-${mode}`, { prefix }), `${origin}._${mode}`);
+            }
+          }
+        }
         // Without both leaves, resolve the active mode in JS instead of emitting a dangling var().
         if (!isCSSVariableValue(value._dark) || !isCSSVariableValue(value._light)) {
           continue;
@@ -61,7 +91,7 @@ const processColorModeTokens = (obj, path, context) => {
         //                 --tonic-color-red-600-lighten-80:  #e02439
         //                 --tonic-color-red-600-darken-80:   #cf1025
         //                 --tonic-color-red-600:             var(--tonic-color-red-600-main)  ← alias
-        const nestedResults = processColorModeTokens(value, currentPath, context);
+        const nestedResults = processColorModeTokens(value, currentPath, context, origin);
         Object.assign(result, nestedResults);
         if (!isCSSVariableValue(nestedResults[`${currentPath}.main`])) {
           continue;
@@ -73,12 +103,15 @@ const processColorModeTokens = (obj, path, context) => {
         }
       } else {
         // Recursively process nested objects (not a complete _dark/_light structure)
-        const nestedResults = processColorModeTokens(value, currentPath, context);
+        const nestedResults = processColorModeTokens(value, currentPath, context, origin);
         Object.assign(result, nestedResults);
       }
     } else {
       // Regular value, assign directly
       result[currentPath] = value;
+    }
+    if (context.sources && isCSSVariableValue(result[currentPath])) {
+      checkCollision(context.sources, toCSSVariable(currentPath, { prefix }), origin);
     }
   }
 
@@ -112,7 +145,11 @@ export const mapThemeToCSSVariables = (theme, options) => {
   const tokens = Object.fromEntries(Object.entries(theme).filter(([key]) => key !== 'breakpoints' && key !== 'containerQueries'));
   const modes = {};
   const aliases = new Map();
-  const processedTokens = processColorModeTokens(tokens, '', { tokens, prefix, modes, aliases, mainReferences: options?.mainReferences });
+  const sources = process.env.NODE_ENV === 'development' ? new Map() : undefined;
+  const aliasOrigins = sources && new Map();
+  const processedTokens = processColorModeTokens(tokens, '', {
+    tokens, prefix, modes, aliases, sources, aliasOrigins, mainReferences: options?.mainReferences,
+  });
   const cssVariables = {};
 
   for (const [name, value] of Object.entries(processedTokens)) {
@@ -140,6 +177,11 @@ export const mapThemeToCSSVariables = (theme, options) => {
     }
     const name = toCSSVariable(path, { prefix });
     const main = toCSSVariable(`${path}.main`, { prefix });
+    if (sources) {
+      const origin = aliasOrigins.get(path) ?? path;
+      checkCollision(sources, main, `${origin}.main`);
+      checkCollision(sources, name, origin);
+    }
     cssVariables[main] = `var(${ref})`;
     cssVariables[name] = `var(${main})`;
     if (modes[ref]) {

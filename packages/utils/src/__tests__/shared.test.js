@@ -305,6 +305,18 @@ describe('get', () => {
         [testObject, '[1.5e-3]', 'default'],
         [testObject, '[-1.5e-3]', 'default'],
 
+        // Stop at nullish parents, but preserve explicit leaf values.
+        [{ a: null }, 'a.b', 'default'],
+        [{ a: null }, 'a.b', undefined],
+        [{ a: [null] }, 'a[0].b', 'default'],
+        [{ a: [null] }, ['a', 0, 'b'], 'default'],
+        [{ a: null }, 'a', 'default'],
+        [{ a: [null] }, 'a[0]', 'default'],
+        [{ a: undefined }, 'a', 'default'],
+        [{ a: 0 }, 'a', 'default'],
+        [{ a: false }, 'a', 'default'],
+        [{ a: '' }, 'a', 'default'],
+
         // Array with floating point numbers as keys
         [testArray, '0.1', 'default'],
         [testArray, '1500', 'default'],

@@ -1,5 +1,5 @@
 import { ensureArray, ensureBoolean, ensureString } from 'ensure-type';
-import { isPlainObject } from './assertion';
+import { isNullish, isPlainObject } from './assertion';
 import parsePath from './internal/parsePath';
 
 const _deepClone = (source, seen = new WeakMap()) => {
@@ -80,7 +80,8 @@ export const get = (object, path, defaultValue) => {
   if (!Array.isArray(path)) {
     const pathStr = String(path); // null/undefined → "null"/"undefined"
     if (Object.prototype.hasOwnProperty.call(object, pathStr)) {
-      return object[pathStr];
+      const value = object[pathStr];
+      return value === undefined ? defaultValue : value;
     }
   }
 
@@ -88,20 +89,14 @@ export const get = (object, path, defaultValue) => {
     ? path
     : parsePath(String(path)); // null/undefined → "null"/"undefined"
 
-  // Return default value if no valid keys are resolved
-  if (keys.length === 0) {
-    return defaultValue;
-  }
-
   let current = object;
-  for (const key of keys) {
-    if (current === undefined) {
-      return defaultValue;
-    }
-    current = current[key];
+  let index = 0;
+  while (!isNullish(current) && index < keys.length) {
+    current = current[keys[index]];
+    index++;
   }
 
-  return current === undefined ? defaultValue : current;
+  return index > 0 && index === keys.length && current !== undefined ? current : defaultValue;
 };
 
 export const merge = (target, source, options = { clone: true }) => {
