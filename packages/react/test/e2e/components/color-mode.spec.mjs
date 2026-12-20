@@ -29,6 +29,10 @@ test.describe('System color mode', { tag: ['@color-mode', '@media'] }, () => {
         const down = await scope.getByTestId(`${id}-down`).evaluate(el => getComputedStyle(el).boxShadow);
         expect(down).not.toBe('none');
         await expect(sample).toHaveCSS('box-shadow', down);
+        const embedded = scope.getByTestId(`${id}-embedded`);
+        await expect(embedded).toHaveCSS('box-shadow', `${color} 0px 1px 4px 0px`);
+        await expect(embedded).toHaveCSS('color', color);
+        await expect(embedded).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
       }
       const sample = scope.getByTestId('nested-light');
       await expect(sample).toHaveCSS('font-size', '16px');

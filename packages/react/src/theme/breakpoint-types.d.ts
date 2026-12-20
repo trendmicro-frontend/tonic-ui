@@ -19,7 +19,9 @@ type Defaults = Omit<Preset, 'shadow'> & {
     ? Omit<Preset['shadow'][K], 'main'> & { main: Down }
     : Preset['shadow'][K] };
 };
-type ScaleInput = Record<string, unknown> | readonly unknown[] | string | number | boolean | null;
+// Accept interfaces without an index signature and contextually preserve literal references.
+type TokenObject = object | { [key: string]: `{${string}}` | TokenObject };
+type ScaleInput = TokenObject | string | number | boolean | null;
 type ScaleOptions = Partial<Record<keyof Defaults | 'letterSpacing', ScaleInput>>;
 type DeprecatedInputs = { -readonly [K in keyof DeprecatedThemeKeys<ScaleOptions>]?: DeprecatedThemeKeys<ScaleOptions>[K] };
 export type ThemeOverrides = ThemeScales & ScaleOptions & DeprecatedInputs & {
@@ -27,18 +29,47 @@ export type ThemeOverrides = ThemeScales & ScaleOptions & DeprecatedInputs & {
 };
 
 // Apply the same spelling precedence and layer order as createTheme().
-type Merge<A, B> = Omit<A, keyof B> & {
-  [K in keyof B]: K extends keyof A
-    ? B[K] extends Record<string, unknown> ? A[K] extends Record<string, unknown> ? Merge<A[K], B[K]> : B[K] : B[K]
-    : B[K];
+type Merge<A, B> = A extends readonly unknown[] ? B : B extends readonly unknown[] ? B
+  : A extends object ? B extends object
+    ? Omit<A, keyof B> & { [K in keyof B]: K extends keyof A ? Merge<A[K], B[K]> : B[K] }
+    : B : B;
+// Created themes carry an open index signature and helpers that are not scale overrides.
+type ProviderScales<T> = {
+  [K in keyof T as string extends K ? never : K extends keyof ThemeKeyMap | 'breakpoints' | 'containerQueries' |
+  'cssVariablePrefix' | 'cssVariables' | 'rootSelector' | 'token' | 'useCSSVariables' | 'toColorMode' | 'withColorMode'
+    ? never : K]: T[K];
 };
-type CanonicalLayer<T> = Merge<{
-  [K in keyof T & keyof ThemeKeyMap as ThemeKeyMap[K]]: T[K];
-}, Omit<T, keyof ThemeKeyMap | 'breakpoints' | 'containerQueries' | 'cssVariables'>>;
-type ThemeValues<Options extends readonly unknown[], Prev = Defaults> =
+type LegacyLayer<T> = { [K in keyof T as K extends keyof ThemeKeyMap ? ThemeKeyMap[K] : never]: T[K] };
+type Layer<T> = T extends { toColorMode: unknown } ? ProviderScales<T>
+  : Merge<LegacyLayer<T>, ProviderScales<T>>;
+type ThemeValues<Options extends readonly unknown[], Scales = Defaults> =
   Options extends readonly [infer First, ...infer Rest]
-    ? ThemeValues<Rest, string extends keyof First ? Prev : Merge<Prev, CanonicalLayer<First>>>
-    : Prev;
+    ? ThemeValues<Rest, Merge<Scales, Layer<First>>>
+    : ResolveScales<Scales>;
+
+// Whole-token references preserve the target type. Inline substitutions remain strings.
+// An open scale index does not prove that a cross-scale path exists locally.
+type ExplicitTokens<T> = { [K in keyof T as string extends K ? never : K]: T[K] };
+type LocalReference<T, Domain extends keyof T, Path extends string, Local = ExplicitTokens<T[Domain]>> =
+  Path extends keyof Local ? Local[Path]
+    : TokenAt<Local, PathKeys<Path>, Domain extends 'color' ? 'color' : 'other'>;
+type GlobalReference<T, Keys extends string[], Seen extends string> =
+  Keys extends [infer Head extends string, ...infer Rest extends string[]]
+    ? (Head extends keyof ThemeKeyMap ? ThemeKeyMap[Head] : Head) extends infer Domain
+        ? Domain extends keyof T
+          ? ResolveValue<T, Domain, Main<WithFallback<TokenAt<T, [Domain & string, ...Rest]>, string>>, Seen>
+          : string
+        : never
+    : string;
+type ResolveValue<T, Domain extends keyof T, Value, Seen extends string = never> =
+  Value extends `{${infer Path}}` ? Path extends Seen ? string
+    : LocalReference<T, Domain, Path> extends infer Target
+      ? Target extends undefined ? GlobalReference<T, PathKeys<Path>, Seen | Path>
+        : ResolveValue<T, Domain, Main<Target>, Seen | Path>
+      : never
+    : Value extends readonly unknown[] | ((...args: never[]) => unknown) ? Value
+      : Value extends object ? { [K in keyof Value]: ResolveValue<T, Domain, Value[K], Seen> } : Value;
+type ResolveScales<T> = { [K in keyof T]: ResolveValue<T, K, T[K]> };
 
 type Mode = 'light' | 'dark';
 type Selected<T, M extends Mode> = M extends Mode ? `_${M}` extends keyof T
@@ -123,11 +154,7 @@ export type CreatedTheme<Options extends readonly unknown[]> = ThemeData<Breakpo
 type Provider = string | { breakpoints: { keys: readonly string[] } };
 type ProviderView<P extends Provider, M extends Mode> = [P] extends [string] ? ThemeView<P & string, boolean, Defaults, M>
   : P extends { breakpoints: { keys: readonly (infer Name extends string)[] } }
-    ? ThemeView<Name, boolean, {
-      [K in keyof P as string extends K ? never : K extends keyof ThemeKeyMap | 'breakpoints' | 'containerQueries' |
-      'cssVariablePrefix' | 'cssVariables' | 'rootSelector' | 'token' | 'useCSSVariables' | 'toColorMode' | 'withColorMode'
-        ? never : K]: P[K];
-    }, M> : never;
+    ? ThemeView<Name, boolean, ProviderScales<P>, M> : never;
 
 export interface UseTheme {
   <P extends Provider = DefaultBreakpoint>(options: { colorMode: 'dark' }): ProviderView<P, 'dark'>;

@@ -1,6 +1,14 @@
 import getter from '../getter';
 
 describe('getter', () => {
+  it.each([true, false])('preserves explicit null tokens with useCSSVariables=%s', useCSSVariables => {
+    const options = { props: { theme: { useCSSVariables } } };
+    const scale = { direct: null, wrapped: { main: null }, mode: { _light: null, _dark: 'red' } };
+    expect(getter(scale, 'direct', options)).toBeNull();
+    expect(getter(scale, 'wrapped', options)).toBeNull();
+    expect(getter(scale, 'mode', options)).toBeNull();
+    expect(getter(scale, 'blue', options)).toBe('blue');
+  });
   const theme = {
     color: {
       // flat theme tokens

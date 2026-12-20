@@ -3,6 +3,27 @@ import { Option, OptionGroup, Select, TonicProvider, createTheme } from '@tonic-
 import React from 'react';
 
 describe('Select', () => {
+  it('keeps options and group labels in the disabled text color for multiple selection', () => {
+    const theme = createTheme({
+      color: { text: { primary: { _dark: 'ivory' }, disabled: { _dark: 'silver' } } },
+    });
+    const { getByRole } = render(
+      <TonicProvider theme={theme} colorMode={{ value: 'dark' }} useCSSVariables={false}>
+        <Select multiple disabled defaultValue={['apple']}>
+          <OptionGroup label="Fruit">
+            <Option value="apple">Apple</Option>
+          </OptionGroup>
+        </Select>
+      </TonicProvider>
+    );
+
+    const select = getByRole('listbox');
+    expect(select).toBeDisabled();
+    expect(select).toHaveStyleRule('color', 'silver', { target: /:disabled$/ });
+    expect(select).toHaveStyleRule('color', 'inherit', { target: /:disabled option$/ });
+    expect(select).toHaveStyleRule('color', 'inherit', { target: /:disabled optgroup$/ });
+  });
+
   it('uses the active mode for custom text, option and border colors without CSS variables', () => {
     const theme = createTheme({
       color: {

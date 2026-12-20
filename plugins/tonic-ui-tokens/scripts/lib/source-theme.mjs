@@ -79,6 +79,14 @@ function containsUnresolved(value) {
   return false;
 }
 
+export function resolveInventoryTheme(source, theme) {
+  const mainReferences = new WeakMap();
+  const resolved = source.resolveTheme(theme, mainReferences);
+  const scales = Object.fromEntries(Object.keys(theme).map((key) => [key, resolved[key]]));
+  const cssVariables = source.mapThemeToCSSVariables(scales, { prefix: 'tonic', mainReferences });
+  return { resolved, cssVariables };
+}
+
 export function buildTokenInventory(repoRoot) {
   const source = loadThemeSources(repoRoot);
   const px = source.createTheme('px');
@@ -88,11 +96,10 @@ export function buildTokenInventory(repoRoot) {
   const primitiveTokens = source.createPrimitiveTokens('px');
   const primitive = collectTokens({ ...primitiveTokens, breakpoints: { values: primitiveTokens.breakpoints } });
   const semantic = collectTokens(source.createSemanticTokens('px'));
-  const resolvedPx = source.resolveTheme(px);
+  const { resolved: resolvedPx, cssVariables } = resolveInventoryTheme(source, px);
   const resolvedRem = source.resolveTheme(rem);
   const pxModes = { dark: resolvedPx.toColorMode('dark'), light: resolvedPx.toColorMode('light') };
   const remModes = { dark: resolvedRem.toColorMode('dark'), light: resolvedRem.toColorMode('light') };
-  const cssVariables = source.mapThemeToCSSVariables(resolvedPx, { prefix: 'tonic' });
   const missing = Symbol('missing token');
   // JSON omits named array properties; their alias paths are inventoried separately.
   const serializable = (value) => Array.isArray(value) ? Array.from(value) : value;

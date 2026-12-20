@@ -1,0 +1,33 @@
+{
+  "skill_name": "tonic-ui-theme-review",
+  "evals": [
+    {
+      "id": 0,
+      "name": "binding",
+      "prompt": "A shadow main interpolates a semantic color. Jest passes. Can this merge?",
+      "expected_output": "Checks nested computed shadows with variables on and off, fixed bindings, direct aliases, inventory and committed browser coverage.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "preset",
+      "prompt": "Review a change that restores plural theme names and CSS output.",
+      "expected_output": "Separates deprecated JS lookup from singular CSS. Checks layer order, hidden aliases and the migration guide.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "runtime-types",
+      "prompt": "A numeric token alias compiles as string, and a null color alias fails on render. Review both.",
+      "expected_output": "Traces resolution into declarations and the styled getter. Requests positive and negative consumer type assertions and a rendered null test.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "read-only",
+      "prompt": "Inventory CI is stale. Review the PR without changing files.",
+      "expected_output": "Checks the matching SHA and runtime provenance. Reports the failure without regenerating or publishing.",
+      "files": []
+    }
+  ]
+}

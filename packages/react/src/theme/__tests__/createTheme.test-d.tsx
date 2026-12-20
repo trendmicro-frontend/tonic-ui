@@ -2,6 +2,24 @@ import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
 const viewportTheme = createTheme();
+
+interface BrandColors {
+  ocean: { _light: string; _dark: string };
+}
+declare const palette: BrandColors;
+const branded = createTheme({ color: palette, zIndex: { panel: 42, floating: '{panel}' } });
+const brandedAlias = createTheme({ colors: palette });
+const ocean: string = brandedAlias.color.ocean._light;
+const layered = createTheme(branded, { color: { sand: 'tan' } });
+const oceanDark: string = layered.withColorMode('dark').get('colors.ocean');
+const floating: number = branded.zIndex.floating;
+const crossScale = createTheme({ zIndex: { panel: 42, floating: '{panel}' }, space: { offset: '{zIndex.floating}' } });
+const offset: number = crossScale.space.offset;
+const layeredFloating: number = layered.toColorMode().get('zIndex.floating');
+// @ts-expect-error An extended theme retains custom fields without erasing their types.
+const wrongOcean: number = layered.color.ocean._dark;
+// @ts-expect-error A whole-token reference resolves to the numeric target, not a string.
+const wrongFloating: string = branded.toColorMode().get('zIndex.floating');
 const rawShadow: string = standalonePreset.shadow.low.main;
 const circular: string = standalonePreset.radius.circular;
 const flatColor: string = standalonePreset.color['red:70'];

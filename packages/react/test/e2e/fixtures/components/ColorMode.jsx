@@ -22,6 +22,7 @@ const ColorSample = ({ id }) => {
       }}
     >
       <Box data-testid={`${id}-down`} sx={{ boxShadow: 'low.down' }} />
+      <Box data-testid={`${id}-embedded`} sx={{ boxShadow: 'embedded', color: 'emptyAlias', backgroundColor: 'empty' }} />
     </Box>
   );
 };
@@ -41,7 +42,13 @@ const ColorScopes = ({ mode, useCSSVariables }) => {
   }, [mode]);
   const theme = React.useMemo(() => createTheme({
     cssVariables: { prefix: 'sample', rootSelector: ':root[data-color-scheme]' },
+    shadow: {
+      embedded: { main: '0 1px 4px {color.labelColor}' },
+    },
     color: {
+      empty: null,
+      emptyAlias: '{emptyToken}',
+      emptyToken: { main: null },
       brand: { main: '{labelColor}' },
       labelColor: { _light: '#111', _dark: '#eee' },
       label: '#123', 'label-dark': '#456', 'label-light': '#789',

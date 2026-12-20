@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test, { describe } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadThemeSources, resolveInventoryTheme } from '../lib/source-theme.mjs';
 import { createTokenMatcher } from '../../skills/tonic-ui-tokens/scripts/token-matcher.mjs';
 import { relationSnapshotDigests } from '../../skills/tonic-ui-tokens/scripts/variable-relations.mjs';
 
@@ -46,6 +48,31 @@ const response = (args) => {
 const result = (args) => response(args).results;
 
 describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
+  test('source CSS variables and delivered shadow aliases match React in both units and modes', () => {
+    const require = createRequire(import.meta.url);
+    const createReactTheme = require(join(repoRoot, 'packages/react/dist/cjs/theme/createTheme.js'));
+    const source = loadThemeSources(repoRoot);
+    const tokens = new Map(readAsset('tokens.json').tokens.map((token) => [token.path, token]));
+    for (const unit of ['px', 'rem']) {
+      const preset = source.createTheme(unit);
+      const runtime = createReactTheme(preset);
+      assert.deepEqual(resolveInventoryTheme(source, preset).cssVariables, runtime.cssVariables);
+      for (const level of ['low', 'medium', 'high']) {
+        const alias = tokens.get(`shadow.${level}`);
+        const main = tokens.get(`shadow.${level}.main`);
+        const down = tokens.get(`shadow.${level}.down`);
+        assert.equal(runtime.cssVariables[alias.cssVariable], `var(${main.cssVariable})`);
+        assert.equal(runtime.cssVariables[main.cssVariable], `var(${down.cssVariable})`);
+        for (const mode of ['dark', 'light']) {
+          const value = runtime.toColorMode(mode).get(down.path);
+          for (const token of [alias, main, down]) {
+            assert.equal((token.unitValues?.[unit] ?? token.values)[mode], value, token.path);
+          }
+        }
+      }
+    }
+  });
+
   test('lookup exposes internal focus tokens rather than filtering private namespaces', () => {
     const records = result(['--theme-token', '_component.keyboardFocused.outerFocusRing']);
     assert.equal(records.length, 1);
