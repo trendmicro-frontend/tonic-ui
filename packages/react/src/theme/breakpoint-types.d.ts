@@ -49,13 +49,21 @@ type ThemeValues<Options extends readonly unknown[], Scales = Defaults> =
 
 // Whole-token references preserve the target type. Inline substitutions remain strings.
 // An open scale index does not prove that a cross-scale path exists locally.
-type ExplicitTokens<T> = { [K in keyof T as string extends K ? never : K]: T[K] };
+type ExplicitTokens<T> = { [K in keyof T as string extends K ? never : number extends K ? never : K]: T[K] };
+// Keep a possible miss distinct from undefined even without strictNullChecks.
+interface IndexMiss {
+  readonly missing: unique symbol;
+}
+type IndexedMissing<T, Key extends string, Missing> = Key extends `${infer N extends number}`
+  ? Key extends keyof ExplicitTokens<T> ? never : N extends keyof ExplicitTokens<T> ? never
+    : number extends keyof T ? Missing : string extends keyof T ? Missing : never
+  : string extends keyof T ? Key extends keyof ExplicitTokens<T> ? never : Missing : never;
 type LocalReference<T, Domain extends keyof T, Path extends string, Local = ExplicitTokens<T[Domain]>> =
   Path extends keyof Local ? Local[Path]
     : TokenAt<Local, PathKeys<Path>, Domain extends 'color' ? 'color' : 'other'>;
 type ThemePathKeys<T, Path extends string> = Path extends `${infer Scale}.${infer Key}`
   ? (Scale extends keyof ThemeKeyMap ? ThemeKeyMap[Scale] : Scale) extends infer Domain extends keyof T
-      ? Key extends keyof T[Domain] & `${string}[${string}` ? [Scale, Key] : PathKeys<Path>
+      ? Key extends keyof ExplicitTokens<T[Domain]> & `${string}[${string}` ? [Scale, Key] : PathKeys<Path>
       : PathKeys<Path>
   : PathKeys<Path>;
 type GlobalReference<T, Keys extends string[], Seen extends [PropertyKey, string]> =
@@ -78,11 +86,13 @@ type ResolveScales<T> = { [K in keyof T]: ResolveValue<T, K, T[K]> };
 
 type Mode = 'light' | 'dark';
 type Selected<T, M extends Mode> = M extends Mode ? `_${M}` extends keyof T
-  ? T[`_${M}`] : T[Extract<keyof T, '_light' | '_dark'>] : never;
-type ModeValues<T, M extends Mode> = T extends { _light: unknown } | { _dark: unknown }
-  ? ModeValues<Selected<T, M>, M>
-  : T extends readonly unknown[] | ((...args: never[]) => unknown) ? T
-    : T extends object ? { [K in keyof T]: ModeValues<T[K], M> } : T;
+  ? WithFallback<T[`_${M}`], T[Extract<keyof T, M extends 'dark' ? '_light' : '_dark'>]>
+  : T[Extract<keyof T, '_light' | '_dark'>] : never;
+type ModeValues<T, M extends Mode> = 0 extends (1 & T) ? unknown
+  : T extends { _light: unknown } | { _dark: unknown }
+    ? ModeValues<Selected<T, M>, M>
+    : T extends readonly unknown[] | ((...args: never[]) => unknown) ? T
+      : T extends object ? { [K in keyof T]: ModeValues<T[K], M> } : T;
 
 type ResolvedScales<T, M extends Mode> = { [K in keyof T]: ModeValues<T[K], M> };
 
@@ -132,23 +142,19 @@ type BorderSegment<T, Key extends string, Rest extends string[], Absent> = T ext
     : Key extends 'decorative' ? Rest extends [] ? Absent : T
       : LegacyKey<'border', Key> extends keyof I ? Property<I, LegacyKey<'border', Key>> : Segment<T, 'border', Key, Absent>
   : Segment<T, 'border', Key, Absent>;
-// An index signature describes a present value, not whether the key exists.
-type IndexedMissing<T, Key extends string, Missing> = string extends keyof T
-  ? Key extends keyof ExplicitTokens<T> ? never : Missing
-  : never;
 type TokenAt<T, Keys extends string[], S extends Scope = 'theme', Missing = never, Absent = undefined> =
   Keys extends [infer Key extends string, ...infer Rest extends string[]]
     ? IndexedMissing<T, Key, Missing> | TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest, Absent> : Segment<T, S, Key, Absent>, Rest, ChildScope<S, Key>, Missing, Absent> : T;
 // Array segments are literal keys. Only string paths use color migrations.
 type ExactAt<T, Keys extends string[], Absent> = Keys extends [infer Key extends string, ...infer Rest extends string[]]
-  ? IndexedMissing<T, Key, undefined> | ExactAt<Property<T, Key, Absent>, Rest, Absent> : T;
+  ? IndexedMissing<T, Key, IndexMiss> | ExactAt<Property<T, Key, Absent>, Rest, Absent> : T;
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
-type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
+type WithFallback<T, Fallback> = T extends undefined | IndexMiss ? Fallback : T;
 // An untyped provider can supply a key absent from the preset. Preserve it before unions collapse.
 type AbsentKey<Ambient extends boolean> = Ambient extends true ? unknown : undefined;
 type Lookup<T, Path extends string, Fallback, Ambient extends boolean> = string extends Path ? unknown
   : Path extends keyof T ? Main<T[Path]>
-    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>, 'theme', undefined, AbsentKey<Ambient>>, Fallback>>;
+    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>, 'theme', IndexMiss, AbsentKey<Ambient>>, Fallback>>;
 
 type LookupScales<Name extends string, T extends Record<string, unknown>> = T & DeprecatedThemeKeys<T> & {
   // Concrete names come from the active values map; dynamic keys can still be absent.
