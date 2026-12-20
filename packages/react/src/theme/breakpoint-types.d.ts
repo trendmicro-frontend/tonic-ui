@@ -107,6 +107,8 @@ type PathKeys<Path extends string> = Path extends `${infer Head}[${infer Body}`
   : DotKeys<Path>;
 
 type PathSegments = readonly (string | number)[];
+type DynamicPath<Path extends PathSegments> = number extends Path['length'] | Path[number] ? true
+  : string extends Path[number] ? true : false;
 type SegmentKeys<Path extends PathSegments> = { -readonly [K in keyof Path]: `${Path[K]}` };
 
 type Scope = 'theme' | 'color' | 'nestedColor' | 'border' | 'other';
@@ -170,7 +172,7 @@ export type ThemeView<
 > = ThemeData<Name, ResolvedScales<T, M>> & ModeSelectors<Name, CSS, T> & {
   readonly useCSSVariables: CSS;
   get<const Path extends PathSegments, Fallback = undefined>(path: Path, defaultValue?: Fallback):
-  number extends Path['length'] ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>>, Fallback>>;
+  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>>, Fallback>>;
   get<Path extends string, Fallback = undefined>(path: Path, defaultValue?: Fallback): Lookup<
     LookupScales<Name, ResolvedScales<T, M>>, Path, Fallback
   >;

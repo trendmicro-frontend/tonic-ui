@@ -4,6 +4,12 @@ import standalonePreset from '@tonic-ui/theme';
 const segmentView = createTheme({
   zIndex: { probe: { '1.5': 42, 'a]b': 7, 1: { 5: 'nested' } } },
 }).toColorMode('light');
+declare const dynamicSegment: string;
+declare const dynamicIndex: number;
+// @ts-expect-error A dynamic key can select a number instead of the fallback.
+segmentView.get(['zIndex', 'probe', dynamicSegment], 'missing').toUpperCase();
+// @ts-expect-error A dynamic index can select an object instead of the fallback.
+segmentView.get(['zIndex', 'probe', dynamicIndex], 'missing').toUpperCase();
 const decimalTuple = ['zIndex', 'probe', '1.5'] as const;
 const decimalValue: number = segmentView.get(decimalTuple);
 const decimalBracket: number = segmentView.get('zIndex.probe[1.5]');
