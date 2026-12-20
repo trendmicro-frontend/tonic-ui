@@ -1,6 +1,14 @@
 import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
+const literalView = createTheme({
+  zIndex: { 'card["level"]': 42, card: { level: 'nested' }, alias: '{zIndex.card["level"]}' },
+}).toColorMode('light');
+const bracketLevel: number = literalView.get('zIndex.card["level"]');
+const bracketAlias: number = literalView.get('zIndex.alias');
+// @ts-expect-error The literal key wins over the nested string.
+const nestedLevel: string = literalView.get('zIndex.card["level"]');
+
 interface Layers {
   panel: number;
 }

@@ -1,8 +1,27 @@
-import { isPlainObject } from '../assertion';
+import { isNullish, isPlainObject } from '../assertion';
 import { get } from '../shared';
 import parsePath from './parsePath';
 import { resolveColorPath } from './resolveColorPath';
 import { attachDeprecatedThemeKeys, deprecatedThemeKeys, normalizeThemeKeys } from './themeKeys';
+
+// Match scale-relative lookups before interpreting brackets as nested keys.
+const themePath = (theme, path) => {
+  if (typeof path !== 'string' || Object.prototype.hasOwnProperty.call(theme, path)) {
+    return path;
+  }
+  if (path.includes('[')) {
+    const dot = path.indexOf('.');
+    if (dot > 0 && dot < path.indexOf('[')) {
+      const scale = path.slice(0, dot);
+      const key = path.slice(dot + 1);
+      const tokens = theme[deprecatedThemeKeys[scale] ?? scale];
+      if (!isNullish(tokens) && Object.prototype.hasOwnProperty.call(tokens, key)) {
+        return [scale, key];
+      }
+    }
+  }
+  return resolveColorPath(theme.color, path, true);
+};
 
 const isModePair = value => isPlainObject(value) && (value._dark !== undefined || value._light !== undefined);
 const modeValue = (pair, key) => pair[key] !== undefined ? pair[key] : pair[key === '_dark' ? '_light' : '_dark'];
@@ -54,7 +73,7 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
         resolvedValue = globalTheme[tokenPath];
         targetDomain = tokenPath;
       } else if (!local) {
-        const globalPath = resolveColorPath(globalTheme.color, tokenPath, true);
+        const globalPath = themePath(globalTheme, tokenPath);
         const parts = Array.isArray(globalPath) ? globalPath : parsePath(tokenPath);
         if (Object.prototype.hasOwnProperty.call(deprecatedThemeKeys, parts[0])) {
           parts[0] = deprecatedThemeKeys[parts[0]];
@@ -183,10 +202,7 @@ function applyColorMode(theme, colorMode) {
      * @returns {any} The resolved theme value.
      */
     value: (path, defaultValue) => {
-      const lookup = Object.prototype.hasOwnProperty.call(colorModeTheme, path)
-        ? path
-        : resolveColorPath(colorModeTheme.color, path, true);
-      let value = get(colorModeTheme, lookup, defaultValue);
+      let value = get(colorModeTheme, themePath(colorModeTheme, path), defaultValue);
       if (isPlainObject(value) && value.main !== undefined) {
         value = value.main;
       }

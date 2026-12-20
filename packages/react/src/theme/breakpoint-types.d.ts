@@ -53,6 +53,11 @@ type ExplicitTokens<T> = { [K in keyof T as string extends K ? never : K]: T[K] 
 type LocalReference<T, Domain extends keyof T, Path extends string, Local = ExplicitTokens<T[Domain]>> =
   Path extends keyof Local ? Local[Path]
     : TokenAt<Local, PathKeys<Path>, Domain extends 'color' ? 'color' : 'other'>;
+type ThemePathKeys<T, Path extends string> = Path extends `${infer Scale}.${infer Key}`
+  ? (Scale extends keyof ThemeKeyMap ? ThemeKeyMap[Scale] : Scale) extends infer Domain extends keyof T
+      ? Key extends keyof T[Domain] & `${string}[${string}` ? [Scale, Key] : PathKeys<Path>
+      : PathKeys<Path>
+  : PathKeys<Path>;
 type GlobalReference<T, Keys extends string[], Seen extends [PropertyKey, string]> =
   Keys extends [infer Head extends string, ...infer Rest extends string[]]
     ? (Head extends keyof ThemeKeyMap ? ThemeKeyMap[Head] : Head) extends infer Domain
@@ -64,7 +69,7 @@ type GlobalReference<T, Keys extends string[], Seen extends [PropertyKey, string
 type ResolveValue<T, Domain extends keyof T, Value, Seen extends [PropertyKey, string] = never> =
   Value extends `{${infer Path}}` ? [Domain, Path] extends Seen ? string
     : LocalReference<T, Domain, Path> extends infer Target
-      ? Target extends undefined ? GlobalReference<T, PathKeys<Path>, Seen | [Domain, Path]>
+      ? Target extends undefined ? GlobalReference<T, ThemePathKeys<T, Path>, Seen | [Domain, Path]>
         : ResolveValue<T, Domain, Main<Target>, Seen | [Domain, Path]>
       : never
     : Value extends readonly unknown[] | ((...args: never[]) => unknown) ? Value
@@ -121,7 +126,7 @@ type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : V
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
 type Lookup<T, Path extends string, Fallback> = string extends Path ? unknown
   : Path extends keyof T ? Main<T[Path]>
-    : Main<WithFallback<TokenAt<T, PathKeys<Path>>, Fallback>>;
+    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>>, Fallback>>;
 
 type LookupScales<Name extends string, T extends Record<string, unknown>> = T & DeprecatedThemeKeys<T> & {
   // Concrete names come from the active values map; dynamic keys can still be absent.

@@ -3,6 +3,29 @@ import React from 'react';
 import { ThemeProvider, createTheme, useTheme } from '..';
 
 describe('theme.token', () => {
+  it.each([false, true])('prefers literal bracket keys with CSS variables=%s', useCSSVariables => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      color: {
+        'tone["base"]': 'gold',
+        tone: { base: 'green' },
+        'single["key"]': 'pink',
+        pick: { main: '{color.tone["base"]}' },
+      },
+      shadow: { edge: 'solid {color.tone["base"]}' },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables={useCSSVariables}>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const view = result.current;
+    expect(view.get('color.tone["base"]')).toBe('gold');
+    expect(view.get('color.tone.base')).toBe('green');
+    expect(view.get('color.pick')).toBe('gold');
+    expect(view.get('shadow.edge')).toBe('solid gold');
+    expect(view.cssVariables['--app-color-pick-main']).toBe('var(--app-color-tone__base__)');
+    expect(view.token.color('tone["base"]').css()).toBe(useCSSVariables ? 'var(--app-color-tone__base__)' : 'gold');
+    expect(view.token.color('single["key"]').css()).toBe(useCSSVariables ? 'var(--app-color-single__key__)' : 'pink');
+  });
+
   it('binds bracket paths to the correct ambient and fixed variables', () => {
     const theme = createTheme({
       cssVariables: { prefix: 'app' },
