@@ -10,6 +10,7 @@ import { CONTRIBUTOR_SKILLS, validateSkills } from '../validate-skills.mjs';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const validator = join(repoRoot, 'scripts/skills/validate-skills.mjs');
   const expectedContributors = [
+    'tonic-ui-component-review',
     'tonic-ui-conventions',
     'tonic-ui-icon-design',
     'tonic-ui-plan',

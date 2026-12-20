@@ -4,6 +4,7 @@ These skills support work on the Tonic UI library.
 
 | Skill | Use it for |
 | --- | --- |
+| [tonic-ui-component-review](tonic-ui-component-review/SKILL.md) | Review component APIs, behavior, compatibility, examples and tests against a pinned baseline |
 | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
 | [tonic-ui-icon-design](tonic-ui-icon-design/SKILL.md) | Design and review SVG icons against active Tonic UI icon families |
 | [tonic-ui-plan](tonic-ui-plan/SKILL.md) | Planning library changes, acceptance tests, PR preparation, and delivery |

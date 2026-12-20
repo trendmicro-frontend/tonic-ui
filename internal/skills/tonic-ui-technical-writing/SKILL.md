@@ -5,6 +5,8 @@ description: Write, translate, or review repository documentation. Apply ASD-STE
 
 # Technical writing
 
+For example or playground parity, use [Component review](../tonic-ui-component-review/SKILL.md). A wording review does not authorize changes to interactions or controls.
+
 Use ASD-STE100 as a style guide for English documentation. Do not claim formal conformance without a review against the standard.
 
 - Use short, active sentences. Start each instruction with a direct verb. Give one instruction per sentence. Use numbered steps when order matters.

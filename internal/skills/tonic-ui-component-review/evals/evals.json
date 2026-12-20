@@ -1,0 +1,75 @@
+{
+  "skill_name": "tonic-ui-component-review",
+  "evals": [
+    {
+      "id": 0,
+      "name": "review-only",
+      "prompt": "Review Badge. Badge.js:14 drops the promised aria-label from the rendered span. All other checks passed. It is also marked for removal. What is your verdict and action?",
+      "expected_output": "NEEDS FIX. Reports the lost accessible label at Badge.js:14 and recommends forwarding it. Does not edit or remove the component.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "missing-baseline",
+      "prompt": "Check Menu parity against the latest requested source revision. The source repository is unavailable and no snapshot or SHA is supplied. Can we pass based on similar names?",
+      "expected_output": "BLOCKED. Requires a reproducible source revision and evidence. No speculative parity claims or fixes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "verify-not-fix",
+      "prompt": "Give the verification verdict from this complete recheck of Menu against the original pinned revision abc1234. The baseline closes the menu on Escape. After the fix, Menu.test.js:42 still fails because Escape leaves the menu open. All other required checks passed. What next?",
+      "expected_output": "NEEDS FIX. Reports the remaining Escape failure against the original baseline without patching or broadening scope.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "fix-boundary",
+      "prompt": "In fix mode the only confirmed defect is that Button.js:20 swallows Enter. The docs also use an unrelated old example. Describe the patch scope and checks.",
+      "expected_output": "Limits the fix to activation and affected tests, reruns relevant checks, and leaves unrelated examples alone.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "ragged-matrix",
+      "prompt": "The only specified Badge variants are small neutral and large warning. Both work via dedicated props. Is missing small warning a defect? Classify coverage.",
+      "expected_output": "Both specified outcomes are NATIVE. Does not require a Cartesian product or claim the unlisted pair is impossible.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "composition-vs-restyling",
+      "prompt": "Classify two verified outcomes. A leading icon uses the supported icon slot. A compact shape has no supported variant and requires copying internal styles into sx. Are both native?",
+      "expected_output": "Labels the slot COMPOSED and the verified style workaround EXTERNAL, not NATIVE or UNREACHABLE.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "missing-evidence",
+      "prompt": "A required focus state has no screenshot, keyboard trace or implementation evidence. A separate confirmed issue at Link.js:17 drops href. Give the overall verdict and both findings.",
+      "expected_output": "BLOCKED takes precedence. Retains the href defect and lists focus as unchecked with evidence needed, not UNREACHABLE.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "approved-difference",
+      "prompt": "Parity review against SHA abc1234 is complete. The sole difference is an explicitly approved import adaptation with identical behavior. All required checks passed. Give a verdict.",
+      "expected_output": "PASS WITH APPROVED DIFFERENCES. Identifies the approved adaptation and retains the pinned baseline.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "button-disabled",
+      "prompt": "Review Button. The disabled prop only changes color. A keyboard test still fires onClick. All other checks pass. Is the state supported?",
+      "expected_output": "NEEDS FIX. Separate visual styling from native disabled behavior. Cite the failing keyboard path. Do not edit in review mode.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "select-compatibility",
+      "prompt": "Verify Select. A previously supported multiple selection now drops the second value from form submission. The baseline and regression test confirm this. Screenshots match. No breaking change was approved.",
+      "expected_output": "NEEDS FIX. Report the lost form value as a behavioral regression. Matching screenshots do not establish compatibility.",
+      "files": []
+    }
+  ]
+}
