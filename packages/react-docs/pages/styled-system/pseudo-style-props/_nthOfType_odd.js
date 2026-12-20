@@ -1,8 +1,7 @@
-import { Box, useColorMode } from '@tonic-ui/react';
+import { Box } from '@tonic-ui/react';
 
 const App = () => {
-  const [colorMode] = useColorMode();
-  const borderColor = colorMode === 'dark' ? 'gray:70' : 'gray:20';
+  const borderColor = 'border.tertiary';
 
   return (
     <Box borderStyle="solid" borderWidth="1q" borderColor={borderColor} borderRadius="sm">
@@ -12,8 +11,8 @@ const App = () => {
           py="2x"
           px="3x"
           _nthOfType={{ 'odd': {
-            bg: 'blue:40',
-            color: 'white:primary',
+            bg: 'foreground.primary.enabled',
+            color: 'text.fixed.dark.accent',
           } }}
         >
           {item}

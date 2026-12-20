@@ -2,12 +2,12 @@ import { Badge, Grid, Skeleton } from '@tonic-ui/react';
 
 const App = () => {
   const colors = {
-    'error.icon': 'text._fixed.dark.accent',
-    'warning.icon': 'text._fixed.light.accent',
-    'minorWarning.icon': 'text._fixed.light.accent',
-    'success.icon': 'text._fixed.light.accent',
+    'error.icon': 'text.fixed.dark.accent',
+    'warning.icon': 'text.fixed.light.accent',
+    'minorWarning.icon': 'text.fixed.light.accent',
+    'success.icon': 'text.fixed.light.accent',
     'info.icon': 'text.accent',
-    'neutral.icon': 'text._fixed.light.accent',
+    'neutral.icon': 'text.fixed.light.accent',
   }
 
   return (

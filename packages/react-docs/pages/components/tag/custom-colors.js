@@ -1,199 +1,111 @@
-import { Stack, Tag, useColorMode } from '@tonic-ui/react';
+import { Stack, Tag } from '@tonic-ui/react';
+
+const solidColors = [
+  {
+    label: 'Light gray',
+    backgroundColor: 'component.tags.foreground.gray',
+    color: 'component.tags.onForeground.gray',
+  },
+  {
+    label: 'Red',
+    backgroundColor: 'error.overlay',
+    color: 'error.onOverlay.text',
+  },
+  {
+    label: 'Magenta',
+    backgroundColor: 'component.tags.foreground.magenta',
+    color: 'component.tags.onForeground.magenta',
+  },
+  {
+    label: 'Purple',
+    backgroundColor: 'component.tags.foreground.purple',
+    color: 'component.tags.onForeground.purple',
+  },
+  {
+    label: 'Blue',
+    backgroundColor: 'component.tags.foreground.blue',
+    color: 'component.tags.onForeground.blue',
+  },
+  {
+    label: 'Green',
+    backgroundColor: 'component.tags.foreground.green',
+    color: 'component.tags.onForeground.green',
+  },
+  {
+    label: 'Teal',
+    backgroundColor: 'component.tags.foreground.teal',
+    color: 'component.tags.onForeground.teal',
+  },
+  {
+    label: 'Cyan',
+    backgroundColor: 'component.tags.foreground.cyan',
+    color: 'component.tags.onForeground.cyan',
+  },
+];
+
+const outlineColors = [
+  {
+    label: 'Light gray',
+    borderColor: 'component.tags.border.gray',
+    color: 'component.tags.onBackground.gray',
+  },
+  {
+    label: 'Red',
+    borderColor: 'error.border',
+    color: 'error.text',
+  },
+  {
+    label: 'Magenta',
+    borderColor: 'component.tags.border.magenta',
+    color: 'component.tags.onBackground.magenta',
+  },
+  {
+    label: 'Purple',
+    borderColor: 'component.tags.border.purple',
+    color: 'component.tags.onBackground.purple',
+  },
+  {
+    label: 'Blue',
+    borderColor: 'component.tags.border.blue',
+    color: 'component.tags.onBackground.blue',
+  },
+  {
+    label: 'Green',
+    borderColor: 'component.tags.border.green',
+    color: 'component.tags.onBackground.green',
+  },
+  {
+    label: 'Teal',
+    borderColor: 'component.tags.border.teal',
+    color: 'component.tags.onBackground.teal',
+  },
+  {
+    label: 'Cyan',
+    borderColor: 'component.tags.border.cyan',
+    color: 'component.tags.onBackground.cyan',
+  },
+];
 
 const App = () => {
-  const [colorMode] = useColorMode();
-  const solidColors = {
-    dark: [
-      {
-        label: 'Light gray',
-        backgroundColor: 'gray:70',
-        color: 'gray:20'
-      },
-      {
-        label: 'Red',
-        backgroundColor: 'red:80',
-        color: 'red:20'
-      },
-      {
-        label: 'Magenta',
-        backgroundColor: 'magenta:80',
-        color: 'magenta:20'
-      },
-      {
-        label: 'Purple',
-        backgroundColor: 'purple:80',
-        color: 'purple:20'
-      },
-      {
-        label: 'Blue',
-        backgroundColor: 'blue:80',
-        color: 'blue:20'
-      },
-      {
-        label: 'Green',
-        backgroundColor: 'green:70',
-        color: 'green:20'
-      },
-      {
-        label: 'Teal',
-        backgroundColor: 'teal:70',
-        color: 'teal:20'
-      },
-      {
-        label: 'Cyan',
-        backgroundColor: 'cyan:70',
-        color: 'cyan:20'
-      },
-    ],
-    light: [
-      {
-        label: 'Light gray',
-        backgroundColor: 'gray:20',
-        color: 'black:emphasis'
-      },
-      {
-        label: 'Red',
-        backgroundColor: 'red:20',
-        color: 'red:100'
-      },
-      {
-        label: 'Magenta',
-        backgroundColor: 'magenta:20',
-        color: 'magenta:100'
-      },
-      {
-        label: 'Purple',
-        backgroundColor: 'purple:20',
-        color: 'purple:100'
-      },
-      {
-        label: 'Blue',
-        backgroundColor: 'blue:20',
-        color: 'blue:100'
-      },
-      {
-        label: 'Green',
-        backgroundColor: 'green:20',
-        color: 'green:100'
-      },
-      {
-        label: 'Teal',
-        backgroundColor: 'teal:20',
-        color: 'teal:100'
-      },
-      {
-        label: 'Cyan',
-        backgroundColor: 'cyan:20',
-        color: 'cyan:100'
-      },
-    ]
-  }[colorMode];
-  const outlineColors = {
-    dark: [
-      {
-        label: 'Light gray',
-        borderColor: 'gray:40',
-        color: 'gray:40'
-      },
-      {
-        label: 'Red',
-        borderColor: 'red:50',
-        color: 'red:50'
-      },
-      {
-        label: 'Magenta',
-        borderColor: 'magenta:50',
-        color: 'magenta:50'
-      },
-      {
-        label: 'Purple',
-        borderColor: 'purple:50',
-        color: 'purple:50'
-      },
-      {
-        label: 'Blue',
-        borderColor: 'blue:50',
-        color: 'blue:50'
-      },
-      {
-        label: 'Green',
-        borderColor: 'green:50',
-        color: 'green:50'
-      },
-      {
-        label: 'Teal',
-        borderColor: 'teal:50',
-        color: 'teal:50'
-      },
-      {
-        label: 'Cyan',
-        borderColor: 'cyan:50',
-        color: 'cyan:50'
-      },
-    ],
-    light: [
-      {
-        label: 'Light gray',
-        borderColor: 'gray:60',
-        color: 'gray:60'
-      },
-      {
-        label: 'Red',
-        borderColor: 'red:60',
-        color: 'red:60'
-      },
-      {
-        label: 'Magenta',
-        borderColor: 'magenta:60',
-        color: 'magenta:60'
-      },
-      {
-        label: 'Purple',
-        borderColor: 'purple:50',
-        color: 'purple:50'
-      },
-      {
-        label: 'Blue',
-        borderColor: 'blue:60',
-        color: 'blue:60'
-      },
-      {
-        label: 'Green',
-        borderColor: 'green:60',
-        color: 'green:60'
-      },
-      {
-        label: 'Teal',
-        borderColor: 'teal:60',
-        color: 'teal:60'
-      },
-      {
-        label: 'Cyan',
-        borderColor: 'cyan:60',
-        color: 'cyan:60'
-      },
-    ]
-  }[colorMode];
-
   return (
     <Stack spacing="4x">
       <Stack direction="row" spacing="2x" shouldWrapChildren>
-        {solidColors.map(({ backgroundColor, color, label }, index) => (
+        {solidColors.map(({ backgroundColor, color, label }) => (
           <Tag key={label} backgroundColor={backgroundColor} color={color} variant="solid">{label}</Tag>
         ))}
       </Stack>
       <Stack direction="row" spacing="2x" shouldWrapChildren>
-        {solidColors.map(({ backgroundColor, color, label }, index) => (
+        {solidColors.map(({ backgroundColor, color, label }) => (
           <Tag key={label} backgroundColor={backgroundColor} color={color} variant="solid" borderRadius="lg">{label}</Tag>
         ))}
       </Stack>
       <Stack direction="row" spacing="2x" shouldWrapChildren>
-        {outlineColors.map(({ borderColor, color, label }, index) => (
+        {outlineColors.map(({ borderColor, color, label }) => (
           <Tag key={label} borderColor={borderColor} color={color} variant="outline">{label}</Tag>
         ))}
       </Stack>
       <Stack direction="row" spacing="2x" shouldWrapChildren>
-        {outlineColors.map(({ borderColor, color, label }, index) => (
+        {outlineColors.map(({ borderColor, color, label }) => (
           <Tag key={label} borderColor={borderColor} color={color} variant="outline" borderRadius="lg">{label}</Tag>
         ))}
       </Stack>

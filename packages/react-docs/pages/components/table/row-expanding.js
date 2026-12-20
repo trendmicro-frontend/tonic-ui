@@ -86,32 +86,6 @@ const App = () => {
     );
   };
 
-  /*
-  const renderExpandedRow = ({ row }) => {
-    const tableBorderColor = {
-      dark: 'gray:70',
-      light: 'gray:30',
-    }[colorMode];
-    const dividerColor = {
-      dark: 'gray:60',
-      light: 'gray:30',
-    }[colorMode];
-
-    return (
-      <Flex
-        borderBottomStyle="solid"
-        borderBottomWidth="1q"
-        borderBottomColor={tableBorderColor}
-      >
-        <Box width="12x" borderRight={2} borderRightColor={dividerColor} />
-        <Box as="pre" fontFamily="mono" m={0} px="3x" py="2x">
-          {JSON.stringify(row.original, null, 2)}
-        </Box>
-      </Flex>
-    );
-  };
-  */
-
   const columns = useMemo(() => [
     {
       id: 'expand',
@@ -207,10 +181,10 @@ const App = () => {
             <TableRow
               data-selected={dataAttr(row.getIsExpanded())}
               _hover={{
-                backgroundColor: 'actions.hovered',
+                backgroundColor: 'action.hovered',
               }}
               _selected={{
-                backgroundColor: 'actions.selected',
+                backgroundColor: 'action.selected',
               }}
             >
               {row.getVisibleCells().map(cell => {

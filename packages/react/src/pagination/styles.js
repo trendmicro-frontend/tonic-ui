@@ -6,7 +6,7 @@ const usePaginationStyle = () => {
 };
 
 const usePaginationItemStyle = ({ type }) => {
-  const selectedBackgroundColor = '_foreground.subtle.selected';
+  const selectedBackgroundColor = 'foreground.subtle.selected';
   const sizeStyle = (({ type }) => {
     // page button
     if (type === 'page') {

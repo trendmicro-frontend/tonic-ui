@@ -7,18 +7,18 @@ const config = {
   textDecoration: true,
   textDecorationColor: {
     property: 'textDecorationColor',
-    scale: 'colors',
+    scale: 'color',
   },
   textDecorationLine: true,
   textDecorationStyle: true,
   textDecorationThickness: {
     property: 'textDecorationThickness',
-    scale: 'sizes',
+    scale: 'size',
   },
   textOrientation: true,
   textShadow: {
     property: 'textShadow',
-    scale: 'shadows',
+    scale: 'shadow',
   },
   textUnderlineOffset: {
     property: 'textUnderlineOffset',

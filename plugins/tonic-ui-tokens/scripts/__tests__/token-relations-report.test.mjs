@@ -40,14 +40,14 @@ function fixture() {
     meta: { sourcePath: '/private-fixture-path/never-print' },
     tokens: [
       token('spaces.unreviewed', 'spaces', 'primitive'),
-      token('colors.unreviewedZ', 'colors'),
-      token('colors.mapped', 'colors'),
-      token('fontSizes.solo', 'fontSizes', 'primitive'),
-      token('colors.changed', 'colors'),
-      token('colors.unreviewedA', 'colors', 'semantic', 'private'),
-      token('colors.second', 'colors'),
-      token('colors.staleShared', 'colors'),
-      token('colors.missingVariable', 'colors'),
+      token('color.unreviewedZ', 'color'),
+      token('color.mapped', 'color'),
+      token('fontSize.solo', 'fontSize', 'primitive'),
+      token('color.changed', 'color'),
+      token('color.unreviewedA', 'color', 'semantic', 'private'),
+      token('color.second', 'color'),
+      token('color.staleShared', 'color'),
+      token('color.missingVariable', 'color'),
     ],
   };
   const libraries = [
@@ -101,19 +101,19 @@ function fixture() {
     return result;
   };
   const endpoint = (key) => ({ library: 'semantic', key });
-  const alpha = review('mapped', endpoint('semantic-a'), 'colors.mapped', 'Line one | reviewer\\note\nLine two');
-  const secondTheme = review('mapped', endpoint('semantic-a'), 'colors.second', 'Second theme match');
-  const secondVariable = review('mapped', endpoint('semantic-b'), 'colors.mapped', 'Second Figma match');
-  const staleShared = review('mapped', endpoint('semantic-a'), 'colors.staleShared', 'Snapshot differs');
+  const alpha = review('mapped', endpoint('semantic-a'), 'color.mapped', 'Line one | reviewer\\note\nLine two');
+  const secondTheme = review('mapped', endpoint('semantic-a'), 'color.second', 'Second theme match');
+  const secondVariable = review('mapped', endpoint('semantic-b'), 'color.mapped', 'Second Figma match');
+  const staleShared = review('mapped', endpoint('semantic-a'), 'color.staleShared', 'Snapshot differs');
   staleShared.evidence.snapshots.figma = 'f'.repeat(64);
-  const changed = review('mapped', endpoint('semantic-g'), 'colors.changed', 'Changed token');
-  const missingVariable = review('mapped', endpoint('missing-variable-key'), 'colors.missingVariable', 'Removed variable');
+  const changed = review('mapped', endpoint('semantic-g'), 'color.changed', 'Changed token');
+  const missingVariable = review('mapped', endpoint('missing-variable-key'), 'color.missingVariable', 'Removed variable');
   const missingTheme = review('mapped', endpoint('semantic-missing-theme'), 'missing.deleted', 'Removed theme');
 
   // Pin absence reviews against the final inventories; only earlier mapped reviews go stale.
-  inventory.tokens.find((entry) => entry.path === 'colors.changed').values.light = 'CHANGED_THEME_VALUE';
+  inventory.tokens.find((entry) => entry.path === 'color.changed').values.light = 'CHANGED_THEME_VALUE';
   const figmaOnly = review('figma-only', endpoint('semantic-only'), null, 'Explicit Figma-only review');
-  const themeOnly = review('theme-only', null, 'fontSizes.solo', 'Explicit theme-only review');
+  const themeOnly = review('theme-only', null, 'fontSize.solo', 'Explicit theme-only review');
   for (const absence of [figmaOnly, themeOnly]) {
     absence.evidence.snapshots = relationSnapshotDigests(absence, inventory, libraries);
   }
@@ -214,22 +214,22 @@ describe('plugins/tonic-ui-tokens / Classified relation report', () => {
     assert.match(report, /unreviewed does not mean a counterpart is absent/i);
     assert.match(report, /rows, not unique endpoints/i);
     assertSection(bySection.get('Mapped'), [
-      row(alpha, 'colors.mapped', 'mapped', 'current', modes, date, escapedReason),
-      row(alpha, 'colors.second', 'mapped', 'current', modes, date, 'Second theme match'),
-      row('semantic:Color/text/beta', 'colors.mapped', 'mapped', 'current', modes, date, 'Second Figma match'),
+      row(alpha, 'color.mapped', 'mapped', 'current', modes, date, escapedReason),
+      row(alpha, 'color.second', 'mapped', 'current', modes, date, 'Second theme match'),
+      row('semantic:Color/text/beta', 'color.mapped', 'mapped', 'current', modes, date, 'Second Figma match'),
     ], ['semantic / Color']);
     assertSection(bySection.get('Stale reviews'), [
-      row(alpha, 'colors.staleShared', 'mapped', 'stale', modes, date, 'Snapshot differs'),
-      row('semantic:Color/text/gamma', 'colors.changed', 'mapped', 'stale', modes, date, 'Changed token'),
+      row(alpha, 'color.staleShared', 'mapped', 'stale', modes, date, 'Snapshot differs'),
+      row('semantic:Color/text/gamma', 'color.changed', 'mapped', 'stale', modes, date, 'Changed token'),
       row('semantic:Shadow/missing-theme', 'missing.deleted (missing)', 'mapped', 'stale', modes, date, 'Removed theme'),
-      row('semantic:missing-variable-key (missing)', 'colors.missingVariable', 'mapped', 'stale', modes, date, 'Removed variable'),
+      row('semantic:missing-variable-key (missing)', 'color.missingVariable', 'mapped', 'stale', modes, date, 'Removed variable'),
     ], ['semantic / Color', 'semantic / Shadow', 'semantic / missing endpoint']);
     assertSection(bySection.get('Reviewed Figma-only'), [
       row('semantic:Color/text/figma-only', '—', 'figma-only', 'current', '—', date, 'Explicit Figma-only review'),
     ], ['semantic / Color']);
     assertSection(bySection.get('Reviewed theme-only'), [
-      row('—', 'fontSizes.solo', 'theme-only', 'current', '—', date, 'Explicit theme-only review'),
-    ], ['fontSizes']);
+      row('—', 'fontSize.solo', 'theme-only', 'current', '—', date, 'Explicit theme-only review'),
+    ], ['fontSize']);
     assertSection(bySection.get('Unreviewed Figma variables'), [
       row(String.raw`foundations:A\|Group\\Part<br>Next/one`),
       row('foundations:Palette/alpha'),
@@ -237,12 +237,12 @@ describe('plugins/tonic-ui-tokens / Classified relation report', () => {
       row('semantic:Color/text/unreviewed'),
     ], [String.raw`foundations / A\|Group\\Part<br>Next`, 'foundations / Palette', 'semantic / Color']);
     assertSection(bySection.get('Unreviewed theme tokens'), [
-      row('colors.unreviewedA', 'semantic', 'private'),
-      row('colors.unreviewedZ', 'semantic', 'public'),
+      row('color.unreviewedA', 'semantic', 'private'),
+      row('color.unreviewedZ', 'semantic', 'public'),
       row('spaces.unreviewed', 'primitive', 'public'),
-    ], ['colors', 'spaces']);
+    ], ['color', 'spaces']);
 
-    const changed = relations.variableRelations.find((entry) => entry.themePath === 'colors.changed');
+    const changed = relations.variableRelations.find((entry) => entry.themePath === 'color.changed');
     assert.notEqual(relationSnapshotDigests(changed, inventory, libraries).theme, changed.evidence.snapshots.theme);
     const absence = relations.variableRelations.find((entry) => entry.status === 'figma-only');
     assert.deepEqual(relationSnapshotDigests(absence, inventory, libraries), absence.evidence.snapshots);
@@ -324,20 +324,20 @@ describe('plugins/tonic-ui-tokens / Classified relation report', () => {
 
   test('stale absence reviews are neither current absences nor unreviewed endpoints', () => {
     const { inventory, libraries, relations } = fixture();
-    inventory.tokens.find((entry) => entry.path === 'colors.unreviewedA').values.dark = 'UPDATED_SCOPE';
+    inventory.tokens.find((entry) => entry.path === 'color.unreviewedA').values.dark = 'UPDATED_SCOPE';
     const bySection = sections(renderTokenRelations(inventory, libraries, relations));
     const staleRows = tableRows(bySection.get('Stale reviews'));
     assert.ok(staleRows.includes(row('semantic:Color/text/figma-only', '—', 'figma-only', 'stale', '—', '2026-01-02', 'Explicit Figma-only review')));
-    assert.ok(staleRows.includes(row('—', 'fontSizes.solo', 'theme-only', 'stale', '—', '2026-01-02', 'Explicit theme-only review')));
+    assert.ok(staleRows.includes(row('—', 'fontSize.solo', 'theme-only', 'stale', '—', '2026-01-02', 'Explicit theme-only review')));
     assertSection(bySection.get('Reviewed Figma-only'), [], []);
     assertSection(bySection.get('Reviewed theme-only'), [], []);
     assert.ok(!tableRows(bySection.get('Unreviewed Figma variables')).includes(row('semantic:Color/text/figma-only')));
-    assert.ok(!tableRows(bySection.get('Unreviewed theme tokens')).some((entry) => entry.startsWith('| fontSizes.solo |')));
+    assert.ok(!tableRows(bySection.get('Unreviewed theme tokens')).some((entry) => entry.startsWith('| fontSize.solo |')));
   });
 
   test('rejects a duplicate mapped pair instead of silently dropping a review', () => {
     const { inventory, libraries, relations } = fixture();
-    const duplicate = relations.variableRelations.find((entry) => entry.status === 'mapped' && entry.themePath === 'colors.mapped');
+    const duplicate = relations.variableRelations.find((entry) => entry.status === 'mapped' && entry.themePath === 'color.mapped');
     relations.variableRelations.push(structuredClone(duplicate));
     assert.throws(() => renderTokenRelations(inventory, libraries, relations), /duplicate mapped pair/i);
   });
@@ -430,7 +430,7 @@ describe('plugins/tonic-ui-tokens / Classified relation report', () => {
         assert.match(help.stdout, /Markdown.*stdout/i);
         for (const name of sectionNames) assert.ok(help.stdout.includes(name), `Help must describe ${name}.`);
       }
-      for (const args of [['--unknown'], ['unexpected'], ['--help', '--unknown'], ['--help', '--help'], ['--theme-token', 'colors.*']]) {
+      for (const args of [['--unknown'], ['unexpected'], ['--help', '--unknown'], ['--help', '--help'], ['--theme-token', 'color.*']]) {
         const result = run([script, ...args]);
         assert.notEqual(result.status, 0);
         assert.equal(result.stdout, '');

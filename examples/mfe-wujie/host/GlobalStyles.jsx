@@ -8,15 +8,10 @@ function GlobalStyles() {
   const [colorMode] = useColorMode();
   const theme = useTheme();
 
-  const scrollbarTrackColor = colorMode === 'dark'
-    ? theme.get('colors.gray:70')
-    : theme.get('colors.gray:30');
-  const scrollbarThumbColor = colorMode === 'dark'
-    ? theme.get('colors.white:disabled')
-    : theme.get('colors.black:disabled');
-  const scrollbarThumbHoverColor = colorMode === 'dark'
-    ? theme.get('colors.white:tertiary')
-    : theme.get('colors.black:tertiary');
+  const scrollbarTrackColor = theme.get('color.component.scrollbar.track.enabled');
+  const scrollbarTrackHoverColor = theme.get('color.component.scrollbar.track.hovered');
+  const scrollbarThumbColor = theme.get('color.component.scrollbar.thumb.enabled');
+  const scrollbarThumbHoverColor = theme.get('color.component.scrollbar.thumb.hovered');
 
   return (
     <Global
@@ -31,8 +26,8 @@ function GlobalStyles() {
           outline: none;
         }
         body {
-          font-size: ${theme.get('fontSizes.sm')};
-          line-height: ${theme.get('lineHeights.sm')};
+          font-size: ${theme.get('fontSize.sm')};
+          line-height: ${theme.get('lineHeight.sm')};
         }
 
         ::-webkit-scrollbar {
@@ -43,7 +38,7 @@ function GlobalStyles() {
           background-color: ${scrollbarTrackColor};
         }
         ::-webkit-scrollbar-track:hover {
-          background-color: ${scrollbarTrackColor};
+          background-color: ${scrollbarTrackHoverColor};
         }
         ::-webkit-scrollbar-thumb {
           background-color: ${scrollbarThumbColor};

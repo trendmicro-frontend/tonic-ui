@@ -1,14 +1,8 @@
-import { Box, Button, ButtonGroup, Divider, Flex, Icon, TextLabel, useColorMode } from '@tonic-ui/react';
+import { Box, Button, ButtonGroup, Divider, Flex, Icon, TextLabel } from '@tonic-ui/react';
 import { ChartBarIcon, ChartLineIcon, ChartPieIcon, ChartTableIcon } from '@tonic-ui/react-icons';
 import { Fragment, useState } from 'react';
 
 const App = () => {
-  const [colorMode] = useColorMode();
-  const defaultDividerColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
-  }[colorMode];
-
   const icons = [
     ['chart-pie', ChartPieIcon],
     ['chart-line', ChartLineIcon],
@@ -50,7 +44,7 @@ const App = () => {
                 <Icon as={icon} />
               </Button>
               {(index !== lastIconIndex) && (
-                <Divider orientation="vertical" color={defaultDividerColor} />
+                <Divider orientation="vertical" />
               )}
             </Fragment>
           ))}

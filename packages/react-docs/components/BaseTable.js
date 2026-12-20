@@ -16,7 +16,6 @@ import {
   TableScrollbar,
   Text,
   TextLabel,
-  useColorMode,
   useTheme,
 } from '@tonic-ui/react';
 import { dataAttr } from '@tonic-ui/utils';
@@ -86,25 +85,10 @@ const BaseTable = forwardRef((
   },
   ref,
 ) => {
-  const [colorMode] = useColorMode();
   const theme = useTheme();
-  const hoverBackgroundColor = {
-    dark: 'rgba(255, 255, 255, 0.12)',
-    light: 'rgba(0, 0, 0, 0.12)',
-  }[colorMode];
-  const selectedBackgroundColor = {
-    dark: 'rgba(255, 255, 255, 0.08)',
-    light: 'rgba(0, 0, 0, 0.08)',
-  }[colorMode];
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
+  const selectedBackgroundColor = 'overlay.thinner';
   const renderExpandedRow = ({ row }) => {
-    const tableBorderColor = {
-      dark: 'gray:70',
-      light: 'gray:30',
-    }[colorMode];
-    const dividerColor = {
-      dark: 'gray:60',
-      light: 'gray:30',
-    }[colorMode];
     const entries = Object.entries(row.original);
     const renderValue = (value) => {
       if (Array.isArray(value)) {
@@ -122,9 +106,9 @@ const BaseTable = forwardRef((
       <Flex
         borderBottomStyle="solid"
         borderBottomWidth="1q"
-        borderBottomColor={tableBorderColor}
+        borderBottomColor="border.tertiary"
       >
-        <Box width="12x" borderRight={2} borderRightColor={dividerColor} />
+        <Box width="12x" borderRight={2} borderRightColor="border.secondary" />
         <Box as="pre" fontFamily="mono" m={0} px="3x" py="2x">
           <Grid
             templateColumns="auto auto"
@@ -169,9 +153,9 @@ const BaseTable = forwardRef((
 
     const gutterWidth = 12 + 12; // 12px padding on each side of the cell
     const tableHeaderCellFont = [
-      theme.fontWeights.semibold,
-      theme.fontSizes.sm,
-      theme.fonts.base,
+      theme.fontWeight.semibold,
+      theme.fontSize.sm,
+      theme.fontFamily.base,
     ].join(' '); // => '600 14px "Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif'
 
     // Fixed columns are columns with a fixed size (e.g. 100 or '10%')

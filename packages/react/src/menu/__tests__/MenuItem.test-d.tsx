@@ -17,7 +17,7 @@ import { MenuItem } from '@tonic-ui/react';
 </MenuItem>;
 
 // StyleProps
-<MenuItem padding="2x" margin="1x" color="blue:60">
+<MenuItem padding="2x" margin="1x" color="blue.600">
   Styled Item
 </MenuItem>;
 

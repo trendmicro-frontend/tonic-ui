@@ -10,7 +10,6 @@ import {
   TreeItemToggle,
   TreeItemToggleIcon,
   Tree,
-  useColorMode,
 } from '@tonic-ui/react';
 import {
   useConst,
@@ -106,7 +105,6 @@ const TreeItemRender = ({
 };
 
 const App = () => {
-  const [colorMode] = useColorMode();
   const treeNodes = useConst(() => buildTreeNodes());
   const treeMap = useMemo(() => buildTreeMap(treeNodes), [treeNodes]);
   const expandableNodeIds = useMemo(() => findExpandableNodeIds(treeNodes), [treeNodes]);
@@ -115,14 +113,8 @@ const App = () => {
   const [isResizing, setIsResizing] = useState(false);
   const containerRef = useRef();
   const resizableRef = useRef();
-  const dividerColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
-  }[colorMode];
-  const highlightedDividerColor = {
-    dark: 'gray:50',
-    light: 'gray:50',
-  }[colorMode];
+  const dividerColor = 'border.tertiary';
+  const highlightedDividerColor = 'border.primary';
 
   const handleSelect = useCallback((nodeIds) => {
     const nodeId = nodeIds[0];

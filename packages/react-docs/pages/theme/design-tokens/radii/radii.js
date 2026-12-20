@@ -52,17 +52,17 @@ const App = () => {
       >
         <Flex
           {...styleProps}
-          borderRadius="50%"
+          borderRadius="circular"
         >
-          50%
+          circular
         </Flex>
         <Flex
           {...styleProps}
-          borderRadius="calc(infinity * 1px)"
+          borderRadius="circular"
           height="8x"
           flex="auto"
         >
-          calc(infinity * 1px)
+          circular
         </Flex>
       </Flex>
     </Stack>

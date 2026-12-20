@@ -20,7 +20,7 @@ import { Icon } from '@tonic-ui/react';
 </Icon>;
 
 // StyleProps
-<Icon color="blue:50" width="24px" height="24px" />;
+<Icon color="blue.500" width="24px" height="24px" />;
 
 // Ref
 const iconRef = createRef<SVGSVGElement>();

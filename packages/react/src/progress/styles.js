@@ -32,7 +32,7 @@ const circularProgressRootKeyframe = keyframes`
 `;
 
 const useLinearProgressRootStyle = () => {
-  const backgroundColor = '_overlay.thin';
+  const backgroundColor = 'overlay.thin';
 
   return {
     position: 'relative',
@@ -48,7 +48,7 @@ const useLinearProgressBarStyle = ({
 }) => {
   const theme = useTheme();
   const colors = ensureArray(color)
-    .map(c => theme.get(`colors.${c}`) ?? c);
+    .map(c => theme.get(`color.${c}`) ?? c);
 
   if (variant === 'determinate') {
     return {
@@ -123,7 +123,7 @@ const useCircularProgressTrackStyle = ({
   thickness,
   trackColor: deprecatedTrackColor, // deprecated
 }) => {
-  const color = deprecatedTrackColor ?? '_overlay.thin';
+  const color = deprecatedTrackColor ?? 'overlay.thin';
   const radius = (size - thickness) / 2;
   const baseStyle = {
     color,

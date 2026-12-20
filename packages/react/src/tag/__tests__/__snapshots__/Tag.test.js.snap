@@ -6,44 +6,44 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-_component-tags-border-gray);
+  border-color: var(--tonic-color-component-tags-border-gray);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  min-height: var(--tonic-sizes-8x);
-  padding-top: calc(var(--tonic-space-1x) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1x) - var(--tonic-sizes-1q));
-  color: var(--tonic-colors-_component-tags-onBackground-gray);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  min-height: var(--tonic-size-8x);
+  padding-top: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
+  color: var(--tonic-color-component-tags-onBackground-gray);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-primary);
-  border-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -53,9 +53,9 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
-  border-color: var(--tonic-colors-_foreground-tertiary-disabled);
+  border-color: var(--tonic-color-foreground-tertiary-disabled);
 }
 
 .emotion-2 {
@@ -81,24 +81,24 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  color: var(--tonic-colors-text-secondary);
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
-  background-color: var(--tonic-colors-transparent);
+  color: var(--tonic-color-text-secondary);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
+  background-color: var(--tonic-color-transparent);
   margin-left: var(--tonic-space-2x);
 }
 
 .emotion-2:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1q);
+  outline-width: var(--tonic-size-1q);
 }
 
 .emotion-2:hover,
 .emotion-2[data-hover] {
-  background-color: var(--tonic-colors-_foreground-subtle-hovered);
-  color: var(--tonic-colors-text-accent);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
+  color: var(--tonic-color-text-accent);
 }
 
 .emotion-2:disabled,
@@ -108,8 +108,8 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
 .emotion-2[aria-disabled=true]:focus,
 .emotion-2[aria-disabled=true]:hover,
 .emotion-2[data-disabled] {
-  background-color: var(--tonic-colors-transparent);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-transparent);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -121,8 +121,8 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -159,45 +159,45 @@ exports[`Tag should render correctly 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -207,8 +207,8 @@ exports[`Tag should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -226,43 +226,43 @@ exports[`Tag should render with different sizes 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
   line-height: 1;
-  min-height: var(--tonic-sizes-4x);
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  min-height: var(--tonic-size-4x);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -272,8 +272,8 @@ exports[`Tag should render with different sizes 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -291,45 +291,45 @@ exports[`Tag should render with different sizes 2`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -339,8 +339,8 @@ exports[`Tag should render with different sizes 2`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -358,45 +358,45 @@ exports[`Tag should render with different sizes 3`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  min-height: var(--tonic-sizes-8x);
-  padding-top: calc(var(--tonic-space-1x) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1x) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  min-height: var(--tonic-size-8x);
+  padding-top: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -406,8 +406,8 @@ exports[`Tag should render with different sizes 3`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -425,45 +425,45 @@ exports[`Tag should render with different variants 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -473,8 +473,8 @@ exports[`Tag should render with different variants 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -492,44 +492,44 @@ exports[`Tag should render with different variants 2`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-_component-tags-border-gray);
+  border-color: var(--tonic-color-component-tags-border-gray);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  color: var(--tonic-colors-_component-tags-onBackground-gray);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  color: var(--tonic-color-component-tags-onBackground-gray);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-primary);
-  border-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -539,9 +539,9 @@ exports[`Tag should render with different variants 2`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
-  border-color: var(--tonic-colors-_foreground-tertiary-disabled);
+  border-color: var(--tonic-color-foreground-tertiary-disabled);
 }
 
 <div
@@ -558,45 +558,45 @@ exports[`Tag should render with disabled state 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -606,8 +606,8 @@ exports[`Tag should render with disabled state 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -626,45 +626,45 @@ exports[`Tag should render with error state 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -674,8 +674,8 @@ exports[`Tag should render with error state 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -694,45 +694,45 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-colors-transparent);
+  border-color: var(--tonic-color-transparent);
   border-radius: calc(infinity * 1px);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
+  border-width: var(--tonic-size-1q);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-sizes-1q));
-  font-size: var(--tonic-fontSizes-xs);
-  line-height: var(--tonic-lineHeights-xs);
-  min-height: var(--tonic-sizes-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-sizes-1q));
-  background-color: var(--tonic-colors-_component-tags-foreground-gray);
-  color: var(--tonic-colors-text-primary);
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  font-size: var(--tonic-fontSize-xs);
+  line-height: var(--tonic-lineHeight-xs);
+  min-height: var(--tonic-size-6x);
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  background-color: var(--tonic-color-component-tags-foreground-gray);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
-  color: var(--tonic-colors-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-colors-text-_fixed-dark-accent);
-  background-color: var(--tonic-colors-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -742,8 +742,8 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-colors-_foreground-tertiary-disabled);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -770,24 +770,24 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  color: var(--tonic-colors-text-secondary);
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
-  background-color: var(--tonic-colors-transparent);
+  color: var(--tonic-color-text-secondary);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
+  background-color: var(--tonic-color-transparent);
   margin-left: var(--tonic-space-2x);
 }
 
 .emotion-2:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1q);
+  outline-width: var(--tonic-size-1q);
 }
 
 .emotion-2:hover,
 .emotion-2[data-hover] {
-  background-color: var(--tonic-colors-_foreground-subtle-hovered);
-  color: var(--tonic-colors-text-accent);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
+  color: var(--tonic-color-text-accent);
 }
 
 .emotion-2:disabled,
@@ -797,8 +797,8 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
 .emotion-2[aria-disabled=true]:focus,
 .emotion-2[aria-disabled=true]:hover,
 .emotion-2[data-disabled] {
-  background-color: var(--tonic-colors-transparent);
-  color: var(--tonic-colors-text-disabled);
+  background-color: var(--tonic-color-transparent);
+  color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
@@ -810,8 +810,8 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 

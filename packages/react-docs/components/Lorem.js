@@ -1,8 +1,5 @@
 import styled from '@emotion/styled';
-import {
-  Box,
-  useColorMode,
-} from '@tonic-ui/react';
+import { Box } from '@tonic-ui/react';
 import { loremIpsum } from 'lorem-ipsum';
 import { forwardRef } from 'react';
 
@@ -14,7 +11,6 @@ const Lorem = forwardRef((
   },
   ref,
 ) => {
-  const [colorMode] = useColorMode();
   const html = loremIpsum({
     count,
     units: 'paragraphs',
@@ -30,10 +26,7 @@ const Lorem = forwardRef((
     outline: {
       borderStyle: 'solid',
       borderWidth: '1q',
-      borderColor: {
-        light: 'gray:20',
-        dark: 'gray:70',
-      }[colorMode],
+      borderColor: 'border.tertiary',
     },
   }[variant];
 

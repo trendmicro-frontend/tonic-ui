@@ -190,6 +190,17 @@ describe('get', () => {
 
     it('matches lodash.get result', () => {
       const testCases = [
+        // Empty segments and escaped characters in quoted keys
+        [{ a: { '': { b: 1 } } }, 'a..b', 'default'],
+        [{ '': { a: 2 } }, '.a', 'default'],
+        [{ a: { '': 3 } }, 'a.', 'default'],
+        [{ a: { '': { b: 4 } } }, 'a[].b', 'default'],
+        [{ a: { '': { '': 5 } } }, 'a[][]', 'default'],
+        [{ a: { 'x"y': 6 } }, 'a["x\\"y"]', 'default'],
+        [{ a: { "x'y": 7 } }, "a['x\\'y']", 'default'],
+        [{ a: { 'x\\y': 8 } }, 'a["x\\\\y"]', 'default'],
+        [{ 'a..b': 9, a: { '': { b: 10 } } }, 'a..b', 'default'],
+
         // Basic property access
         [testObject, 'foo', undefined],
         [testObject, 'nested.deep.value', undefined],
@@ -304,6 +315,18 @@ describe('get', () => {
         [testObject, '[-1.5E+3]', 'default'],
         [testObject, '[1.5e-3]', 'default'],
         [testObject, '[-1.5e-3]', 'default'],
+
+        // Stop at nullish parents, but preserve explicit leaf values.
+        [{ a: null }, 'a.b', 'default'],
+        [{ a: null }, 'a.b', undefined],
+        [{ a: [null] }, 'a[0].b', 'default'],
+        [{ a: [null] }, ['a', 0, 'b'], 'default'],
+        [{ a: null }, 'a', 'default'],
+        [{ a: [null] }, 'a[0]', 'default'],
+        [{ a: undefined }, 'a', 'default'],
+        [{ a: 0 }, 'a', 'default'],
+        [{ a: false }, 'a', 'default'],
+        [{ a: '' }, 'a', 'default'],
 
         // Array with floating point numbers as keys
         [testArray, '0.1', 'default'],

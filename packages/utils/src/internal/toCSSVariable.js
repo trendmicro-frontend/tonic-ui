@@ -2,14 +2,14 @@
  * Returns a CSS variable name formatted from the given name and options.
  *
  * Semantic separator strategy:
- * - Hyphens (-): Object hierarchy (colors.white → colors-white)
+ * - Hyphens (-): Object hierarchy (color.white → color-white)
  * - Underscores (_): Within-token separators (colons, spaces, special chars)
  *
  * Examples:
- *   colors: { white: { primary: '#fff' } }           → colors-white-primary
- *   colors: { 'white:primary': '#fff' }              → colors-white_primary
- *   colors: { 'light gray': '#eee' }                 → colors-light_gray
- *   colors: { 'blue-50': '#abc' }                    → colors-blue-50 (preserved)
+ *   color: { white: { primary: '#fff' } }           → color-white-primary
+ *   color: { 'white:primary': '#fff' }              → color-white_primary
+ *   color: { 'light gray': '#eee' }                 → color-light_gray
+ *   color: { 'blue-50': '#abc' }                    → color-blue-50 (preserved)
  *
  * @param {string} name - The name of the variable.
  * @param {object} [options] - The options object.

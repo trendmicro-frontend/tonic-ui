@@ -45,7 +45,7 @@ const useAutocompleteItemStyle = ({ tabIndex, disabled }) => {
     ...menuItemStyle,
     // The `[data-highlighted]` selector extends the hover state to support keyboard-driven highlighting (the hook applies this attribute via `getItemProps`)
     '&[data-highlighted]': {
-      backgroundColor: 'actions.hovered',
+      backgroundColor: 'action.hovered',
     },
     // The `disabled` flag enforces the disabled palette, cursor, and pointer-events lockout
     ...(disabled && {

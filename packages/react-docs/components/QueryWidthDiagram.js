@@ -42,12 +42,12 @@ const QueryWidthDiagram = () => (
         width: '100%',
         color: 'border.primary',
         '& .diagram-screen': { color: 'text.secondary' },
-        '& .diagram-bezel': { fill: 'var(--tonic-colors-gray-900)' },
-        '& .diagram-display': { fill: 'var(--tonic-colors-background-medium)' },
-        '& .diagram-viewport': { color: '_link.enabled' },
+        '& .diagram-bezel': { fill: 'var(--tonic-color-gray-900)' },
+        '& .diagram-display': { fill: 'var(--tonic-color-background-medium)' },
+        '& .diagram-viewport': { color: 'link.enabled' },
         '& .diagram-container': { color: 'success.icon' },
-        '& .diagram-toolbar': { fill: 'var(--tonic-colors-_foreground-secondary-enabled)' },
-        '& .diagram-pane': { fill: 'var(--tonic-colors-_foreground-secondary-enabled)' },
+        '& .diagram-toolbar': { fill: 'var(--tonic-color-foreground-secondary-enabled)' },
+        '& .diagram-pane': { fill: 'var(--tonic-color-foreground-secondary-enabled)' },
         '& .diagram-close': { color: 'error.icon' },
         '& .diagram-hardware': { color: 'gray.500' },
         '& .diagram-minimize': { color: 'warning.icon' },
@@ -88,14 +88,14 @@ const QueryWidthDiagram = () => (
       <Box>
         <Text sx={{ fontSize: 'md', fontWeight: 'semibold', mb: '1x' }}>Media query (viewport size)</Text>
         <Text sx={{ mb: '3x' }}>Measures the app viewport, not the whole device screen.</Text>
-        <Box as="pre" sx={{ ...exampleStyle, bg: 'info._overlay', borderColor: 'info.border' }}>
+        <Box as="pre" sx={{ ...exampleStyle, bg: 'info.overlay', borderColor: 'info.border' }}>
           <Box as="code">{mediaExample}</Box>
         </Box>
       </Box>
       <Box>
         <Text sx={{ fontSize: 'md', fontWeight: 'semibold', mb: '1x' }}>Container query (container size)</Text>
         <Text sx={{ mb: '3x' }}>Measures the Main container outlined in green, not the whole viewport.</Text>
-        <Box as="pre" sx={{ ...exampleStyle, bg: 'success._overlay', borderColor: 'success.border' }}>
+        <Box as="pre" sx={{ ...exampleStyle, bg: 'success.overlay', borderColor: 'success.border' }}>
           <Box as="code">{containerExample}</Box>
         </Box>
       </Box>

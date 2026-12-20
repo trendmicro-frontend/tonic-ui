@@ -7,11 +7,11 @@ test('returns text styles', () => {
         '1x': '.25rem',
         '2x': '.5rem',
       },
-      sizes: {
+      size: {
         '1x': '.25rem',
         '2x': '.5rem',
       },
-      shadows: {
+      shadow: {
         small: '0 -1px rgba(255, 255, 255, .25)',
       },
     },

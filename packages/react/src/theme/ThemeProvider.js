@@ -3,6 +3,7 @@ import {
 } from '@emotion/react';
 import React, { useMemo } from 'react';
 import { isNullish } from '@tonic-ui/utils';
+import { attachDeprecatedThemeKeys } from '@tonic-ui/utils/internal';
 import { DefaultPropsProvider } from '../default-props';
 import { TONIC_THEME } from './constants';
 import createTheme from './createTheme';
@@ -44,6 +45,7 @@ const ThemeProvider = ({
           return Reflect.has(target, key) ? Reflect.get(target, key, receiver) : resolved[key];
         },
       });
+      descriptors.toColorMode = { value: toColorMode };
       descriptors.withColorMode = { value: withColorMode };
       descriptors.token = { value: createThemeToken(view, fixedMode) };
       Object.defineProperties(view, descriptors);
@@ -51,12 +53,24 @@ const ThemeProvider = ({
       return view;
     };
 
-    return { ...baseTheme, useCSSVariables, toColorMode, withColorMode };
+    // Emotion spreads object themes, which drops the aliases and query descriptors.
+    // Use its callback form to carry the descriptors through the final shallow merge.
+    const descriptors = {
+      breakpoints: Object.getOwnPropertyDescriptor(baseTheme, 'breakpoints'),
+      containerQueries: Object.getOwnPropertyDescriptor(baseTheme, 'containerQueries'),
+      withColorMode: { value: withColorMode },
+      token: { value: toColorMode().token },
+    };
+    return outer => {
+      const merged = { ...outer, ...baseTheme, useCSSVariables, toColorMode };
+      Object.defineProperties(merged, descriptors);
+      return attachDeprecatedThemeKeys(merged);
+    };
   }, [baseTheme, useCSSVariables]);
 
   return (
     <StyledEngineThemeProvider theme={theme}>
-      <DefaultPropsProvider value={theme?.components}>
+      <DefaultPropsProvider value={baseTheme.components}>
         {children}
       </DefaultPropsProvider>
     </StyledEngineThemeProvider>

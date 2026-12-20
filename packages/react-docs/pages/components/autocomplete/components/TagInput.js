@@ -64,7 +64,7 @@ const TagInput = forwardRef((props, ref) => {
         pr={showClearButton ? '8x' : '3x'}
         borderStyle="solid"
         borderWidth="1q"
-        borderColor="border._primary.enabled"
+        borderColor="border.interactive.primary.enabled"
         borderRadius="sm"
         fontSize="sm"
         lineHeight="sm"
@@ -72,10 +72,10 @@ const TagInput = forwardRef((props, ref) => {
         columnGap="1x"
         transition={createTransitionStyle('border-color', { duration: 200 })}
         _hover={{
-          borderColor: 'border._primary.hovered',
+          borderColor: 'border.interactive.primary.hovered',
         }}
         _focusWithin={{
-          borderColor: 'border._primary.focused',
+          borderColor: 'border.interactive.primary.focused',
         }}
       >
         {tags.map((tag, index) => (

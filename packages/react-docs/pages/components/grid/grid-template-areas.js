@@ -2,7 +2,7 @@ import { Box, Button, Grid, Stack } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const GridItem = (props) => (
-  <Grid bg="teal:50" borderStyle="solid" borderWidth="1q" borderColor="teal:60" p="3x" {...props} />
+  <Grid bg="teal.500" color="text.fixed.light.accent" borderStyle="solid" borderWidth="1q" borderColor="teal.600" p="3x" {...props} />
 );
 
 const App = () => {
@@ -41,12 +41,12 @@ const App = () => {
         templateRows="repeat(3,minmax(3rem,auto))"
         templateColumns="1fr 1fr 1fr"
         gap="2x"
-        bg="gray:10"
+        bg="white.300"
         p="4x"
       >
-        <GridItem area="a" bg="blue:50" borderColor="blue:60">One (a)</GridItem>
-        <GridItem area="b" bg="red:50" borderColor="red:60">Two (b)</GridItem>
-        <GridItem area="c" bg="teal:50" borderColor="teal:60">Three (c)</GridItem>
+        <GridItem area="a" bg="blue.500" borderColor="blue.600">One (a)</GridItem>
+        <GridItem area="b" bg="red.500" borderColor="red.600">Two (b)</GridItem>
+        <GridItem area="c" bg="teal.500" borderColor="teal.600">Three (c)</GridItem>
       </Grid>
     </>
   );

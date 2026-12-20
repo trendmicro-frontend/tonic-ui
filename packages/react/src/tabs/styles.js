@@ -21,9 +21,9 @@ const useTabStyle = ({
   if (variant === 'default') {
     // border color
     const disabledBorderColor = 'transparent';
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-    const hoverBorderColor = 'border._primary.hovered';
-    const selectedBorderColor = 'border._primary.selected';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
+    const hoverBorderColor = 'border.interactive.primary.hovered';
+    const selectedBorderColor = 'border.interactive.primary.selected';
 
     // color
     const color = 'text.secondary';
@@ -134,26 +134,26 @@ const useTabStyle = ({
 
   if (variant === 'filled') {
     // background color
-    const backgroundColor = '_foreground.subtle.enabled';
-    const disabledBackgroundColor = '_foreground.subtle.disabled';
-    const focusBackgroundColor = '_foreground.subtle.enabled';
-    const hoverBackgroundColor = '_foreground.subtle.hovered';
-    const selectedBackgroundColor = '_foreground.subtle.selected';
+    const backgroundColor = 'foreground.subtle.enabled';
+    const disabledBackgroundColor = 'foreground.subtle.disabled';
+    const focusBackgroundColor = 'foreground.subtle.enabled';
+    const hoverBackgroundColor = 'foreground.subtle.hovered';
+    const selectedBackgroundColor = 'foreground.subtle.selected';
 
     const $borderWidth = token.size('1q').scale(1.5);
     const hoveredSelectedBorderWidth = '2q';
 
     // border color
     const borderColor = 'border.tertiary';
-    const disabledBorderColor = 'border._primary.disabled';
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+    const disabledBorderColor = 'border.interactive.primary.disabled';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
     const hoverBorderColor = 'border.tertiary';
     const selectedBorderColor = 'border.tertiary';
 
     // border top
-    const disabledBorderTopColor = 'border._primary.disabled';
-    const hoverBorderTopColor = 'border._primary.hovered';
-    const selectedBorderTopColor = 'border._primary.selected';
+    const disabledBorderTopColor = 'border.interactive.primary.disabled';
+    const hoverBorderTopColor = 'border.interactive.primary.hovered';
+    const selectedBorderTopColor = 'border.interactive.primary.selected';
 
     // color
     const color = 'text.secondary';

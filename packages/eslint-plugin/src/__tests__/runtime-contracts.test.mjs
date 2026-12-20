@@ -43,7 +43,7 @@ ruleTester.run('no-responsive-style-arrays', noResponsiveStyleArrays, {
       `),
     },
     { code: withBox('<Box sx={theme => { if (theme.dark) return [base, { color: "white" }]; return { color: "black" }; }} />') },
-    { code: withBox('<Box sx={{ width: dynamicWidth, ...otherStyles, _hover: getHoverStyles(), color: theme => theme.colors.text }} />') },
+    { code: withBox('<Box sx={{ width: dynamicWidth, ...otherStyles, _hover: getHoverStyles(), color: theme => theme.color.text }} />') },
     { code: withBox('<Box sx={{ width: getWidth(["100%", "50%"]) }} />') },
     { code: withBox('<Box {...props} {...{ sx: consumerStyles, __sx: internalStyles }} />') },
     { code: withBox('<Box sx={{ width: false && ["100%"], height: ["ignored"] && "auto", opacity: true ? 1 : [0] }} />') },

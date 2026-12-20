@@ -58,8 +58,8 @@ const Component = ({
   const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle({ colorMode });
   const theme = useTheme();
-  const hoverBackgroundColor = 'actions.hovered';
-  const selectedBackgroundColor = 'actions.selected';
+  const hoverBackgroundColor = 'action.hovered';
+  const selectedBackgroundColor = 'action.selected';
 
   const nodeLabel = node.label;
 
@@ -180,9 +180,9 @@ const Component = ({
 
     const gutterWidth = 12 + 12; // 12px padding on each side of the cell
     const tableHeaderCellFont = [
-      theme.fontWeights.semibold,
-      theme.fontSizes.sm,
-      theme.fonts.base,
+      theme.fontWeight.semibold,
+      theme.fontSize.sm,
+      theme.fontFamily.base,
     ].join(' '); // => '600 14px "Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif'
 
     // Fixed columns are columns with a fixed size (e.g. 100 or '10%')

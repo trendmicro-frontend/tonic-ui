@@ -30,10 +30,10 @@ function SideMenuItem({ item, isActive, onSelect }) {
         cursor: 'pointer',
         textAlign: 'left',
         fontSize: 'sm',
-        backgroundColor: isActive ? 'actions.selected' : 'transparent',
+        backgroundColor: isActive ? 'action.selected' : 'transparent',
         color: isActive ? 'text.accent' : 'text.secondary',
         _hover: {
-          backgroundColor: isActive ? 'actions.selectedHovered' : 'actions.hovered',
+          backgroundColor: isActive ? 'action.selectedHovered' : 'action.hovered',
         },
       }}
       onClick={() => onSelect(item.key)}

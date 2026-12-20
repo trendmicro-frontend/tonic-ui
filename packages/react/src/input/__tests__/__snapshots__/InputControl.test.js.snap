@@ -14,66 +14,66 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-6x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-6x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:has(> input:focus:invalid),
 .emotion-0:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-0:hover:has(> input:invalid),
 .emotion-0:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0:hover:has(> input:focus:invalid),
 .emotion-0:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-0::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-0:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-0::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-0:focus,
 .emotion-0[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -84,94 +84,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-0:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-0:disabled::placeholder,
@@ -181,7 +181,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus::placeholder,
 .emotion-0[aria-disabled=true]:hover::placeholder,
 .emotion-0[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-2 {
@@ -195,10 +195,10 @@ exports[`InputControl should render correctly 1`] = `
   outline: 0;
   padding: 0;
   width: 100%;
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
 }
 
 .emotion-4 {
@@ -214,68 +214,68 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-6x);
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-6x);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-4:has(> input:focus:invalid),
 .emotion-4:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:hover:has(> input:invalid),
 .emotion-4:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4:hover:has(> input:focus:invalid),
 .emotion-4:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4:focus,
 .emotion-4[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
 }
 
 .emotion-4:disabled,
@@ -285,94 +285,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:focus,
 .emotion-4[aria-disabled=true]:hover,
 .emotion-4[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-4:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled::placeholder,
@@ -382,7 +382,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:focus::placeholder,
 .emotion-4[aria-disabled=true]:hover::placeholder,
 .emotion-4[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8 {
@@ -398,65 +398,65 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-6x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-6x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-sizes-1q);
-  border-bottom-color: var(--tonic-colors-border-_primary-enabled);
-  color: var(--tonic-colors-text-primary);
+  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-8:has(> input:focus:invalid),
 .emotion-8:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-8:hover:has(> input:invalid),
 .emotion-8:hover:has(> input[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-8:hover:has(> input:focus:invalid),
 .emotion-8:hover:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-8:invalid,
 .emotion-8[aria-invalid=true] {
-  border-bottom-color: var(--tonic-colors-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-8::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-8::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-8:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-8::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-8:focus,
 .emotion-8[data-focus] {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-8:hover,
 .emotion-8[data-hover] {
-  border-bottom-color: var(--tonic-colors-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -467,94 +467,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-8[aria-disabled=true]:focus,
 .emotion-8[aria-disabled=true]:hover,
 .emotion-8[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-8:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8:disabled::placeholder,
@@ -564,7 +564,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-8[aria-disabled=true]:focus::placeholder,
 .emotion-8[aria-disabled=true]:hover::placeholder,
 .emotion-8[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-10 {
@@ -578,8 +578,8 @@ exports[`InputControl should render correctly 1`] = `
   outline: 0;
   padding: 0;
   width: 100%;
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
 }
 
 .emotion-12 {
@@ -595,11 +595,11 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: 0;
-  color: var(--tonic-colors-text-primary);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-16 {
@@ -615,66 +615,66 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-8x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-8x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-16:has(> input:focus:invalid),
 .emotion-16:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-16:hover:has(> input:invalid),
 .emotion-16:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-16:hover:has(> input:focus:invalid),
 .emotion-16:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-16:invalid,
 .emotion-16[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-16::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-16::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-16:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-16::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-16:focus,
 .emotion-16[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-16:hover,
 .emotion-16[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -685,94 +685,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-16[aria-disabled=true]:focus,
 .emotion-16[aria-disabled=true]:hover,
 .emotion-16[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-16:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-16:disabled::placeholder,
@@ -782,7 +782,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-16[aria-disabled=true]:focus::placeholder,
 .emotion-16[aria-disabled=true]:hover::placeholder,
 .emotion-16[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20 {
@@ -798,68 +798,68 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-8x);
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-8x);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-20:has(> input:focus:invalid),
 .emotion-20:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-20:hover:has(> input:invalid),
 .emotion-20:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-20:hover:has(> input:focus:invalid),
 .emotion-20:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-20:invalid,
 .emotion-20[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-20::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-20::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-20:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-20::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-20:focus,
 .emotion-20[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-20:hover,
 .emotion-20[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
 }
 
 .emotion-20:disabled,
@@ -869,94 +869,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-20[aria-disabled=true]:focus,
 .emotion-20[aria-disabled=true]:hover,
 .emotion-20[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-20:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-20:disabled::placeholder,
@@ -966,7 +966,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-20[aria-disabled=true]:focus::placeholder,
 .emotion-20[aria-disabled=true]:hover::placeholder,
 .emotion-20[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24 {
@@ -982,65 +982,65 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-8x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-8x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-sizes-1q);
-  border-bottom-color: var(--tonic-colors-border-_primary-enabled);
-  color: var(--tonic-colors-text-primary);
+  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-24:has(> input:focus:invalid),
 .emotion-24:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-24:hover:has(> input:invalid),
 .emotion-24:hover:has(> input[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-24:hover:has(> input:focus:invalid),
 .emotion-24:hover:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-24:invalid,
 .emotion-24[aria-invalid=true] {
-  border-bottom-color: var(--tonic-colors-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-24::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-24::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-24:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-24::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-24:focus,
 .emotion-24[data-focus] {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-24:hover,
 .emotion-24[data-hover] {
-  border-bottom-color: var(--tonic-colors-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1051,94 +1051,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-24[aria-disabled=true]:focus,
 .emotion-24[aria-disabled=true]:hover,
 .emotion-24[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-24:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-24:disabled::placeholder,
@@ -1148,7 +1148,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-24[aria-disabled=true]:focus::placeholder,
 .emotion-24[aria-disabled=true]:hover::placeholder,
 .emotion-24[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32 {
@@ -1164,66 +1164,66 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  height: var(--tonic-sizes-10x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  height: var(--tonic-size-10x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-32:has(> input:focus:invalid),
 .emotion-32:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-32:hover:has(> input:invalid),
 .emotion-32:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-32:hover:has(> input:focus:invalid),
 .emotion-32:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-32:invalid,
 .emotion-32[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-32::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-32::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-32:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-32::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-32:focus,
 .emotion-32[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-32:hover,
 .emotion-32[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1234,94 +1234,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-32[aria-disabled=true]:focus,
 .emotion-32[aria-disabled=true]:hover,
 .emotion-32[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-32:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-32:disabled::placeholder,
@@ -1331,7 +1331,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-32[aria-disabled=true]:focus::placeholder,
 .emotion-32[aria-disabled=true]:hover::placeholder,
 .emotion-32[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-34 {
@@ -1345,10 +1345,10 @@ exports[`InputControl should render correctly 1`] = `
   outline: 0;
   padding: 0;
   width: 100%;
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
 }
 
 .emotion-36 {
@@ -1364,68 +1364,68 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  height: var(--tonic-sizes-10x);
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  height: var(--tonic-size-10x);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-36:has(> input:focus:invalid),
 .emotion-36:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-36:hover:has(> input:invalid),
 .emotion-36:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-36:hover:has(> input:focus:invalid),
 .emotion-36:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-36:invalid,
 .emotion-36[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-36::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-36::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-36:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-36::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-36:focus,
 .emotion-36[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-36:hover,
 .emotion-36[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
-  background-color: var(--tonic-colors-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
 }
 
 .emotion-36:disabled,
@@ -1435,94 +1435,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-36[aria-disabled=true]:focus,
 .emotion-36[aria-disabled=true]:hover,
 .emotion-36[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-36:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-36:disabled::placeholder,
@@ -1532,7 +1532,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-36[aria-disabled=true]:focus::placeholder,
 .emotion-36[aria-disabled=true]:hover::placeholder,
 .emotion-36[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40 {
@@ -1548,65 +1548,65 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  height: var(--tonic-sizes-10x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  height: var(--tonic-size-10x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-sizes-1q);
-  border-bottom-color: var(--tonic-colors-border-_primary-enabled);
-  color: var(--tonic-colors-text-primary);
+  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
+  color: var(--tonic-color-text-primary);
 }
 
 .emotion-40:has(> input:focus:invalid),
 .emotion-40:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-40:hover:has(> input:invalid),
 .emotion-40:hover:has(> input[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-40:hover:has(> input:focus:invalid),
 .emotion-40:hover:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-40:invalid,
 .emotion-40[aria-invalid=true] {
-  border-bottom-color: var(--tonic-colors-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-40::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-40::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-40:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-40::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-40:focus,
 .emotion-40[data-focus] {
-  border-bottom-color: var(--tonic-colors-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-40:hover,
 .emotion-40[data-hover] {
-  border-bottom-color: var(--tonic-colors-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1617,94 +1617,94 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-40[aria-disabled=true]:focus,
 .emotion-40[aria-disabled=true]:hover,
 .emotion-40[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-40:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-40:disabled::placeholder,
@@ -1714,7 +1714,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-40[aria-disabled=true]:focus::placeholder,
 .emotion-40[aria-disabled=true]:hover::placeholder,
 .emotion-40[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-42 {
@@ -1728,8 +1728,8 @@ exports[`InputControl should render correctly 1`] = `
   outline: 0;
   padding: 0;
   width: 100%;
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
 }
 
 .emotion-44 {
@@ -1745,11 +1745,11 @@ exports[`InputControl should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-md);
-  line-height: var(--tonic-lineHeights-md);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-md);
+  line-height: var(--tonic-lineHeight-md);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: 0;
-  color: var(--tonic-colors-text-primary);
+  color: var(--tonic-color-text-primary);
 }
 
 <div>

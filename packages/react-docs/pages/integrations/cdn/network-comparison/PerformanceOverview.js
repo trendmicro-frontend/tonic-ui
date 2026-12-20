@@ -46,10 +46,10 @@ const bucketOf = (file) => {
 
 // Category identity: same colours for every configuration, in this order.
 const CATEGORIES = [
-  { id: 'react', label: 'React', colorKey: 'colors._chart.categorical.unpredictable.chart-8' },
-  { id: 'emotion', label: 'Emotion', colorKey: 'colors._chart.categorical.unpredictable.chart-1' },
-  { id: 'tonic', label: 'Tonic UI', colorKey: 'colors._chart.categorical.unpredictable.chart-4' },
-  { id: 'other', label: 'Others', colorKey: 'colors._chart.categorical.unpredictable.chart-7' },
+  { id: 'react', label: 'React', colorKey: 'color.chart.categorical.unpredictable.chart-8' },
+  { id: 'emotion', label: 'Emotion', colorKey: 'color.chart.categorical.unpredictable.chart-1' },
+  { id: 'tonic', label: 'Tonic UI', colorKey: 'color.chart.categorical.unpredictable.chart-4' },
+  { id: 'other', label: 'Others', colorKey: 'color.chart.categorical.unpredictable.chart-7' },
 ];
 
 const ListRow = ({ left, right }) => {
@@ -76,7 +76,7 @@ const ListRow = ({ left, right }) => {
           fontSize: 'md',
           lineHeight: 1.6,
           overflowWrap: 'anywhere',
-          fontFamily: theme.get('fonts.mono'),
+          fontFamily: theme.get('fontFamily.mono'),
         }}
       >
         {left}
@@ -114,7 +114,7 @@ const GroupHeading = ({ label, count }) => (
 const FilterChip = ({ selected, children, onClick }) => {
   const theme = useTheme();
   const { border, muted, ink } = getComparisonTokens(theme);
-  const accent = theme.get('colors.blue:60');
+  const accent = 'foreground.primary.enabled';
 
   return (
     <ButtonBase
@@ -128,14 +128,14 @@ const FilterChip = ({ selected, children, onClick }) => {
         border: '1px solid',
         borderColor: selected ? accent : border,
         background: selected ? accent : 'transparent',
-        color: selected ? theme.get('colors.white:emphasis') : muted,
+        color: selected ? 'white.100' : muted,
         fontSize: 'md',
         fontWeight: selected ? 'semibold' : 'normal',
         lineHeight: 1.4,
         whiteSpace: 'nowrap',
         transition: 'background-color 120ms ease, border-color 120ms ease, color 120ms ease',
         _hover: selected
-          ? { background: accent, color: theme.get('colors.white:emphasis') }
+          ? { background: accent, color: 'white.100' }
           : { borderColor: accent, color: ink },
       }}
     >
@@ -186,7 +186,7 @@ const CompositionRow = ({ label, size }) => (
   </Flex>
 );
 
-const APP_COLOR_KEY = 'colors._chart.categorical.unpredictable.chartOther';
+const APP_COLOR_KEY = 'color.chart.categorical.unpredictable.chartOther';
 const LEGEND = [...CATEGORIES, { id: 'app', label: 'App bundle', colorKey: APP_COLOR_KEY }];
 
 const groupByCategory = (files) => ({
@@ -407,7 +407,7 @@ export default function PerformanceOverview() {
               sx={{
                 background: recess,
                 border: `1px solid ${border}`,
-                borderLeft: `4px solid ${theme.get('colors.blue:60')}`,
+                borderLeft: `4px solid ${theme.get('color.foreground.primary.enabled')}`,
                 borderRadius: '2q',
                 px: '3x',
                 py: '3x',
@@ -479,7 +479,7 @@ export default function PerformanceOverview() {
                           borderBottom: '1px dotted',
                           borderColor: 'text.tertiary',
                           cursor: 'pointer',
-                          _hover: { color: 'blue:60', borderColor: 'blue:60' },
+                          _hover: { color: 'link.hovered', borderColor: 'border.interactive.primary.hovered' },
                         }}
                       >
                         {num(config.requests)}

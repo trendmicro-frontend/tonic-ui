@@ -26,7 +26,7 @@ describe('ThemeProvider', () => {
   });
 
   it('should normalize a plain object theme via createTheme()', () => {
-    const plainTheme = { colors: { brand: 'red' } };
+    const plainTheme = { color: { brand: 'red' } };
     const wrapper = ({ children }) => (
       <ThemeProvider theme={plainTheme}>{children}</ThemeProvider>
     );

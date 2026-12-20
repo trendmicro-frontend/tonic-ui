@@ -118,7 +118,7 @@ const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
       // button above overlapping siblings): a z-index on the focused pill would
       // paint the pill above the close button overlay and hide it.
       _focusVisible: {
-        borderColor: '_component.keyboardFocused.outerFocusRing',
+        borderColor: 'component.keyboardFocused.outerFocusRing',
         boxShadow: getFocusRingShadow(token),
         outline: 'none',
       },

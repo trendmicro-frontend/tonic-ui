@@ -1,0 +1,218 @@
+# Migrating to singular theme keys
+
+**Breaking CSS change:** Update your CSS custom properties and the packages that emit them in the same deployment. Tonic UI emits only the new names. Old declarations no longer override the theme. Reads of old names can silently use a fallback or invalidate a declaration.
+
+The v3 theme keeps 92 flat v2 colors for applications. It drops two [radius and shadow defaults](#removed-defaults).
+
+If you already use singular scales, check the [semantic color paths](#rename-semantic-color-paths) too. This change also applies between v3 prereleases. Compare the installed and target presets before you edit the application.
+
+## Rename CSS variables and theme keys
+
+First change the scale name. Keep the component prop, custom prefix, root selector and color mode selectors. These examples use the default prefix.
+
+| Old key | New key | Old CSS property | New CSS property |
+| :-- | :-- | :-- | :-- |
+| `colors` | `color` | `--tonic-colors-text-primary-dark` | `--tonic-color-text-primary-dark` |
+| `colors` | `color` | `--tonic-colors-red_70` | `--tonic-color-red_70` |
+| `fonts` | `fontFamily` | `--tonic-fonts-base` | `--tonic-fontFamily-base` |
+| `fontSizes` | `fontSize` | `--tonic-fontSizes-md` | `--tonic-fontSize-md` |
+| `fontWeights` | `fontWeight` | `--tonic-fontWeights-bold` | `--tonic-fontWeight-bold` |
+| `lineHeights` | `lineHeight` | `--tonic-lineHeights-md` | `--tonic-lineHeight-md` |
+| `sizes` | `size` | `--tonic-sizes-1q` | `--tonic-size-1q` |
+| `borders` | `border` | `--tonic-borders-1-borderWidth` | `--tonic-border-1-borderWidth` |
+| `outlines` | `outline` | `--tonic-outlines-1-outlineWidth` | `--tonic-outline-1-outlineWidth` |
+| `shadows` | `shadow` | `--tonic-shadows-low-down` | `--tonic-shadow-low-down` |
+| `radii` | `radius` | `--tonic-radii-md` | `--tonic-radius-md` |
+| `zIndices` | `zIndex` | `--tonic-zIndices-modal` | `--tonic-zIndex-modal` |
+
+Keep `space` unchanged, including `--tonic-space-1x`. Keep `breakpoints` and `containerQueries`. Border and outline presets contain style and width keys. A width such as `1q` comes from `size`, not a separate `borderWidths` scale. The `width`, `borderRadius` and `boxShadow` props keep their names. If you supply a custom `letterSpacings` scale, rename it to `letterSpacing`. The default theme does not emit custom properties for this scale.
+
+Preserve camelCase and hierarchy hyphens. Colons and spaces in keys become underscores. For example, a custom `brand:accent` color produces `--tonic-color-brand_accent`. Keep the `-main`, `-dark` and `-light` suffixes. The unsuffixed `--tonic-color-text-primary` variable selects the active mode. If your prefix is `app`, change `--app-fontSizes-md` to `--app-fontSize-md`. Keep your configured `rootSelector` and `[data-color-scheme]` selectors.
+
+```css
+/* Before */
+.card {
+  --tonic-zIndices-modal: 1600;
+  z-index: var(--tonic-zIndices-modal, 1500);
+  color: var(--tonic-colors-text-primary, var(--tonic-colors-gray-100));
+}
+
+/* After */
+.card {
+  --tonic-zIndex-modal: 1600;
+  z-index: var(--tonic-zIndex-modal, 1500);
+  color: var(--tonic-color-text-primary, var(--tonic-color-gray-100));
+}
+```
+
+Update CSS-in-JS strings, inline styles, DOM reads and writes too.
+
+```js
+// Before
+const oldStyle = { fontSize: 'var(--tonic-fontSizes-md, 1rem)' };
+const oldSize = getComputedStyle(element).getPropertyValue('--tonic-fontSizes-md');
+element.style.setProperty('--tonic-fontSizes-md', '18px');
+
+// After
+const style = { fontSize: 'var(--tonic-fontSize-md, 1rem)' };
+const size = getComputedStyle(element).getPropertyValue('--tonic-fontSize-md');
+element.style.setProperty('--tonic-fontSize-md', '18px');
+```
+
+## Rename semantic color paths
+
+**Keep existing token lookups.** For this rename, you do not need to rewrite working calls to `theme.get()` or `theme.token.color()`, style props, `sx`, or token references. The preset resolves the old paths without storing duplicate colors. This compatibility does **not** rename direct object reads, override keys, or CSS variables.
+
+### Separate decorative borders from control states
+
+Keep decorative colors directly under `color.border`: `accent`, `primary`, `secondary`, `tertiary`, `subtle`, `fixed`, and `inverse`. Remove the leading underscore from `_fixed` and `_inverse`. Keep their descendants. The separate `border` scale for widths and styles does not change.
+
+Move control states under `color.border.interactive`. The paths below are relative to `color`.
+
+| Previous color | Current color | Current CSS variable |
+| :-- | :-- | :-- |
+| `border.decorative.primary` | `border.primary` | `--tonic-color-border-primary` |
+| `border._primary.selected` or `border.primary.selected` | `border.interactive.primary.selected` | `--tonic-color-border-interactive-primary-selected` |
+| `border._negative.hovered` or `border.negative.hovered` | `border.interactive.negative.hovered` | `--tonic-color-border-interactive-negative-hovered` |
+| `border._promotion.enabled` or `border.promotion.enabled` | `border.interactive.promotion.enabled` | `--tonic-color-border-interactive-promotion-enabled` |
+
+**Check direct reads and overrides.** Earlier state paths and `border.decorative.*` still work in `theme.get()`, `theme.token.color()`, style props, `sx`, and token references. The preset does not add aliases to theme data or CSS. Use the current paths for direct reads, overrides, and new code. For example, `theme.color.border.primary` is a color, not a group of states.
+
+```js
+// In createTheme options, keep decorative colors and control states separate.
+const overrides = {
+  color: {
+    border: {
+      primary: { _light: '#555', _dark: '#ccc' },
+      interactive: { primary: { selected: { _light: '#046', _dark: '#acf' } } },
+    },
+    panelEdge: '{border.primary}',
+  },
+};
+```
+
+### Update other semantic colors and CSS
+
+Rename `actions` to `action`. For built-in semantic colors only, remove the leading underscore from each formerly private segment at every depth. Keep `_dark` and `_light` as mode selectors. Do not change application keys, pseudo props such as `_hover`, or the responsive base key `_`.
+
+- Use `foreground`, `link`, `overlay`, `shadow`, `component`, `chart`, and `highlight`. Use `fixed` and `inverse` where available.
+- Keep nested names such as `overlay`, `onOverlay`, and `gradient` in their original positions. For example, use `severity.critical.onOverlay.text`, `riskLevel.high.gradient.opaque`, and `chart.categorical.unpredictable.overlay.chart-1.thin`.
+
+Update both CSS declarations and reads. Remove the old leading underscore from each renamed segment, not underscores inside keys such as `red_70`. Keep the mode suffix. For example, the old `--tonic-colors-border-primary-dark` becomes `--tonic-color-border-primary-dark`.
+
+| Current color | CSS variable |
+| :-- | :-- |
+| `action.hovered` (formerly `actions.hovered`) | `--tonic-color-action-hovered` (formerly `--tonic-color-actions-hovered`) |
+| `border.interactive.primary.selected` | `--tonic-color-border-interactive-primary-selected` |
+| `component.keyboardFocused.outerFocusRing` | `--tonic-color-component-keyboardFocused-outerFocusRing` |
+| `severity.critical.onOverlay.text` | `--tonic-color-severity-critical-onOverlay-text` |
+| `riskLevel.high.gradient.opaque` | `--tonic-color-riskLevel-high-gradient-opaque` |
+
+## Update JavaScript and TypeScript
+
+Use the React factory for overrides. The factory in `@tonic-ui/theme` takes a unit (`px` or `rem`), not an options object.
+
+```js
+import { createTheme } from '@tonic-ui/react';
+
+// Before
+const oldTheme = createTheme({
+  fontSizes: { card: '1rem' },
+  colors: {
+    panel: '{colors.gray.100}',
+    tint: 'color-mix(in srgb, {colors.gray.100} 20%, transparent)',
+  },
+});
+const oldCard = oldTheme.fontSizes.card;
+const oldPrimary = oldTheme.toColorMode('dark').get('colors.text.primary');
+
+// After
+const theme = createTheme({
+  fontSize: { card: '1rem' },
+  color: {
+    panel: '{color.gray.100}',
+    tint: 'color-mix(in srgb, {color.gray.100} 20%, transparent)',
+  },
+});
+const card = theme.fontSize.card;
+const primary = theme.toColorMode('dark').get('color.text.primary');
+```
+
+In components, use the resolved theme from `useTheme()`. Use a full path with `theme.get('color.border.primary')` and a short path with `theme.token.color('border.primary').css()`. Keep same-scale references such as `{low.down}`. The resolver checks the current scale before it translates a global reference. Do not rename unrelated keys inside an extension.
+
+- The old **top-level scale names** still work for override objects, direct reads, destructuring, and resolved `get()` paths. Each old key can trigger one development warning.
+- Within one override, singular values win conflicts and both maps contribute distinct entries. Across overrides, the last value wins, even if it uses the old spelling. Rename any unrelated custom top-level keys that now collide with a scale such as `color` or `size`.
+- Each old name is a read-only, non-enumerable getter for the same scale. Do not reassign an old scale. Spread, `Object.assign` and JSON do not copy the getters. Read the singular keys from copies. Build a new theme from the original options instead of changing the returned object.
+- The named `createTheme` export and the default package theme are unchanged. Object getters cannot rename imports. If you import internal primitive or semantic modules directly, switch to the singular named exports or use the package root.
+
+## Compatible v2 colors
+
+Applications can keep `theme.color['red:70']`, `theme.get('color.red:70')`, and `color="red:70"` while migrating one color at a time. Rename `--tonic-colors-red_70` to `--tonic-color-red_70` when you upgrade. Its value is still `#d71920`. Do not convert `red:70` to `red.700` by multiplying the shade number. The values differ.
+
+Built-in components use v3 tokens. Overriding a flat color does not change its nested counterpart. For example, to customize a Switch with `variantColor="brand"`, define `color.brand` with shades `500`, `600`, and `700`. See [Migrating color tokens](../migrating-color-tokens-from-v2-to-v3).
+
+## Find deprecated keys
+
+In development, a successful fallback for an old color path logs the replacement once per path per module instance. Direct object reads do not use this fallback.
+
+The ESLint plugin's recommended configuration enables `@tonic-ui/no-deprecated-theme-keys` as a warning. Review each static match. For example, replace `border._primary.selected` with `border.interactive.primary.selected`. Check custom overrides before changing a path. Review flat colors and circle shapes manually. Search standalone stylesheets, custom prefixes, and dynamically constructed paths separately.
+
+## Deprecated circle radius
+
+The v3 preset still supports `borderRadius="circle"`, `theme.radius.circle`, and `{radius.circle}`. The deprecated token keeps its `50%` value. You do not need to change the prop before you upgrade.
+
+**Required CSS change:** Replace `var(--tonic-radii-circle)` with `var(--tonic-radius-circle)`. Update declarations too. The old CSS name is not an alias.
+
+For new code, use `borderRadius="circular"` for a circle on a square or a pill on a rectangle. Its value is `9999px` or `624.9375rem`. Use `borderRadius="50%"` to keep an ellipse on a rectangle.
+
+## Square corners
+
+Use `borderRadius="none"` for square corners. Rename `radii.none` to `radius.none` and `--tonic-radii-none` to `--tonic-radius-none`. The value is numeric `0` in both px and rem themes.
+
+## Removed defaults
+
+| Removed path | Former value | What to use |
+| :-- | :-- | :-- |
+
+| `shadows.none` | `none` | Use the CSS value `none`. |
+
+To preserve a specific shape or color, define an application token:
+
+```js
+const theme = createTheme({
+  color: { brand: '#d71920' },
+  radius: { avatar: '50%', square: 0 },
+});
+```
+
+## Prepare components before the package upgrade
+
+Check CSS strings in `sx`, including gradients. A single missing variable can invalidate the entire gradient. If your current v3 theme includes these shades, read them inside the component instead of hard-coding CSS variable names:
+
+```jsx
+const theme = useTheme();
+const start = theme.get('colors.purple.600');
+const end = theme.get('colors.blue.500');
+
+return (
+  <Box
+    sx={{
+      border: '1px solid transparent',
+      borderImageSource: `linear-gradient(90deg, ${start}, ${end})`,
+      borderImageSlice: 1,
+    }}
+  >
+    Gradient border
+  </Box>
+);
+```
+
+Use `colors` only while the component must run on both versions. After the upgrade, use `color.purple.600` and `color.blue.500`. In both modes, check that the computed `border-image-source` is not `none` and the computed `border-radius` preserves the intended shape.
+
+## Roll out and roll back
+
+1. **Inventory each consumer.** Search application code, shared styles, templates, generated bundles, and snapshots for the old scales, removed defaults, and color paths. Include bracket access, destructuring, custom prefixes, dynamic names, nested fallbacks, and DOM calls. Record the current lockfile, bundles, and computed styles.
+2. **Try the target packages without source edits.** In an isolated build, check existing lookups first. For this rename, leave lookup-only consumers unchanged. If a lookup fails, stop and investigate compatibility. Do not hide the failure with a bulk replacement.
+3. **Prepare one matching bundle.** If required, update direct reads, overrides, declarations, and CSS reads together with the Tonic UI packages and lockfile. Rebuild client and server assets. If a consumer must remain unchanged and needs these edits, block the rollout.
+4. **Compare with the baseline.** Check types, rendered colors, and interactions in light and dark modes with CSS variables on and off. Compare dividers, selected and disabled controls, focus rings, overlays, and gradients. Check active variables and fallbacks, nested providers, both unit presets, responsive layouts, server rendering, and hydration.
+5. **Stage the rollout.** Deploy the matching assets to a test environment first. Repeat the checks against served files before expanding the rollout. If any required check fails, a variable is missing, or appearance or behavior changes unexpectedly, restore the previous packages, lockfile, application, and styles together. Invalidate cached pages and assets and repeat the baseline checks.

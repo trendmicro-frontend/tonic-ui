@@ -1,4 +1,4 @@
-import { Box, Code, Flex, ResizeHandle, Scrollbar, useColorMode, useColorStyle } from '@tonic-ui/react';
+import { Box, Code, Flex, ResizeHandle, Scrollbar, useColorStyle } from '@tonic-ui/react';
 import { FileArrowOIcon } from '@tonic-ui/react-icons';
 import {
   useConst,
@@ -72,16 +72,9 @@ const App = () => {
   }, [treeNodes]);
   const refresh = useRefresh();
   const [isResizing, setIsResizing] = useState(false);
-  const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle();
-  const dividerColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
-  }[colorMode];
-  const highlightedDividerColor = {
-    dark: 'gray:50',
-    light: 'gray:50',
-  }[colorMode];
+  const dividerColor = 'border.tertiary';
+  const highlightedDividerColor = 'border.primary';
   const containerRef = useRef();
   const resizableRef = useRef();
   const [selectedNodeId, setSelectedNodeId] = useState(ensureArray(treeNodes)[0]?.id);

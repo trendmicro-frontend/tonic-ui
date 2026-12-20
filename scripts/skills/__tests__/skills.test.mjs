@@ -10,6 +10,7 @@ import { CONTRIBUTOR_SKILLS, validateSkills } from '../validate-skills.mjs';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const validator = join(repoRoot, 'scripts/skills/validate-skills.mjs');
   const expectedContributors = [
+    'tonic-ui-component-review',
     'tonic-ui-conventions',
     'tonic-ui-icon-design',
     'tonic-ui-plan',
@@ -17,6 +18,7 @@ const validator = join(repoRoot, 'scripts/skills/validate-skills.mjs');
   'tonic-ui-slots',
   'tonic-ui-sx',
   'tonic-ui-technical-writing',
+  'tonic-ui-theme-review',
   'tonic-ui-tokens-maintenance',
   'tonic-ui-types',
   'tonic-ui-version',
@@ -56,7 +58,7 @@ describe('scripts/skills / Skill content', () => {
   test('repository contributor and bundled plugin skills pass standalone', () => {
     assert.deepEqual(CONTRIBUTOR_SKILLS, expectedContributors);
     const result = validateSkills(repoRoot);
-    assert.equal(result.contributorSkills, 10);
+    assert.equal(result.contributorSkills, expectedContributors.length);
     assert.equal(result.pluginSkills, 3);
     assert.equal(result.adapters, 'canonical-relative-links');
     const execution = spawnSync(process.execPath, [validator], { cwd: repoRoot, encoding: 'utf8' });

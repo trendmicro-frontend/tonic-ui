@@ -1,4 +1,4 @@
-export const colors = {
+export const color = {
   transparent: 'transparent',
   current: 'currentColor',
   red: {

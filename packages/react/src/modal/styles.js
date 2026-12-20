@@ -18,7 +18,7 @@ const useModalContainerStyle = () => {
 };
 
 const useModalOverlayStyle = () => {
-  const backgroundColor = '_overlay._fixed.light.thicker';
+  const backgroundColor = 'overlay.fixed.light.thicker';
 
   return {
     position: 'absolute',
@@ -120,16 +120,16 @@ const useModalContentStyle = ({
 };
 
 const useModalCloseButtonStyle = () => {
-  const { sizes } = useTheme();
+  const theme = useTheme();
   const color = 'text.secondary';
   const size = '8x';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const iconButtonStyle = useIconButtonStyle({ color, size });
-  const parentBorderWidth = sizes['1q'];
-  const top = `calc(${sizes['2x']} - ${parentBorderWidth})`;
-  const right = `calc(${sizes['2x']} - ${parentBorderWidth})`;
+  const parentBorderWidth = theme.get('size.1q');
+  const top = `calc(${theme.get('size.2x')} - ${parentBorderWidth})`;
+  const right = `calc(${theme.get('size.2x')} - ${parentBorderWidth})`;
 
   return {
     ...iconButtonStyle,
@@ -170,7 +170,7 @@ const useModalHeaderStyle = ({
 const useModalBodyStyle = ({
   scrollBehavior, // No default value if not specified
 }) => {
-  const { sizes, lineHeights } = useTheme();
+  const theme = useTheme();
 
   return {
     px: '6x',
@@ -181,13 +181,13 @@ const useModalBodyStyle = ({
     _firstOfType: {
       // Sets the margin area on the top if it is the first child
       // 4x (padding-top) + xl (line-height) + 3x (padding-bottom)
-      marginTop: `calc(${pixelize(sizes['4x'])} + ${pixelize(lineHeights['xl'])} + ${pixelize(sizes['3x'])})`, // eslint-disable-line dot-notation
+      marginTop: `calc(${pixelize(theme.get('size.4x'))} + ${pixelize(theme.get('lineHeight.xl'))} + ${pixelize(theme.get('size.3x'))})`,
     },
   };
 };
 
 const useModalFooterStyle = () => {
-  const { sizes, lineHeights } = useTheme();
+  const theme = useTheme();
   const borderColor = 'border.subtle';
 
   return {
@@ -200,7 +200,7 @@ const useModalFooterStyle = () => {
     _firstOfType: {
       // Sets the margin area on the top if it is the first child
       // 4x (padding-top) + xl (line-height) + 3x (padding-bottom)
-      marginTop: `calc(${pixelize(sizes['4x'])} + ${pixelize(lineHeights['xl'])} + ${pixelize(sizes['3x'])})`, // eslint-disable-line dot-notation
+      marginTop: `calc(${pixelize(theme.get('size.4x'))} + ${pixelize(theme.get('lineHeight.xl'))} + ${pixelize(theme.get('size.3x'))})`,
     },
   };
 };

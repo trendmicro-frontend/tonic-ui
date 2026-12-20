@@ -300,10 +300,10 @@ const App = () => {
                     data-selected={dataAttr(isOver)}
                     sx={{
                       _hover: {
-                        backgroundColor: isDragging ? 'actions.dragged' : 'actions.hovered',
+                        backgroundColor: isDragging ? 'action.dragged' : 'action.hovered',
                       },
                       _selected: {
-                        backgroundColor: isDragging ? 'actions.dragged' : 'actions.selected',
+                        backgroundColor: isDragging ? 'action.dragged' : 'action.selected',
                       },
                     }}
                   >

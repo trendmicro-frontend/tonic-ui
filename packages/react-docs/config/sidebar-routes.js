@@ -18,6 +18,7 @@ import {
   WorkspaceIcon,
 } from '@tonic-ui/react-icons';
 import { MutedText } from '../experiments/muted-text';
+import { designTokenPages } from './design-token-pages.mjs';
 
 export const routes = [
   {
@@ -145,6 +146,10 @@ export const routes = [
       <MigrateSuccessIcon size="4x" {...props} />
     ),
     routes: [
+      {
+        title: 'Migrating to singular theme keys',
+        path: 'migrations/migrating-to-singular-theme-keys',
+      },
       {
         title: 'Migrating color tokens from v2 to v3',
         path: 'migrations/migrating-color-tokens-from-v2-to-v3',
@@ -554,7 +559,7 @@ export const routes = [
         title: 'useOutsideClick',
         path: 'hooks/useOutsideClick',
         render: () => (
-          <MutedText fontSize="xs" color="yellow:50">deprecated</MutedText>
+          <MutedText fontSize="xs" color="minorWarning.icon">deprecated</MutedText>
         ),
       },
       { title: 'usePrevious', path: 'hooks/usePrevious' },
@@ -594,19 +599,7 @@ export const routes = [
       { title: 'Container queries', path: 'theme/container-queries' },
 
       { title: 'DESIGN TOKENS', heading: true },
-      { title: 'borders', path: 'theme/design-tokens/borders' },
-      { title: 'breakpoints', path: 'theme/design-tokens/breakpoints' },
-      { title: 'colors', path: 'theme/design-tokens/colors' },
-      { title: 'fonts', path: 'theme/design-tokens/fonts' },
-      { title: 'fontSizes', path: 'theme/design-tokens/fontSizes' },
-      { title: 'fontWeights', path: 'theme/design-tokens/fontWeights' },
-      { title: 'lineHeights', path: 'theme/design-tokens/lineHeights' },
-      { title: 'outlines', path: 'theme/design-tokens/outlines' },
-      { title: 'radii', path: 'theme/design-tokens/radii' },
-      { title: 'shadows', path: 'theme/design-tokens/shadows' },
-      { title: 'sizes', path: 'theme/design-tokens/sizes' },
-      { title: 'space', path: 'theme/design-tokens/space' },
-      { title: 'zIndices', path: 'theme/design-tokens/zIndices' },
+      ...Object.entries(designTokenPages).map(([title, path]) => ({ title, path })),
     ],
   },
   {

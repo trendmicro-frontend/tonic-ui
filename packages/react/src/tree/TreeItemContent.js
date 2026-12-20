@@ -23,7 +23,7 @@ const TreeItemContent = forwardRef((inProps, ref) => {
     style: styleProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TreeItemContent' });
-  const { sizes } = useTheme();
+  const theme = useTheme();
   const {
     multiSelect,
   } = useTree();
@@ -69,7 +69,7 @@ const TreeItemContent = forwardRef((inProps, ref) => {
   }, [isDisabled]);
 
   const style = {
-    paddingLeft: `calc(${nodeDepth} * ${sizes['6x']} + ${sizes['3x']})`,
+    paddingLeft: `calc(${nodeDepth} * ${theme.get('size.6x')} + ${theme.get('size.3x')})`,
     ...styleProp,
   };
   const tabIndex = -1;

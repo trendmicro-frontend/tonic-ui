@@ -31,7 +31,7 @@ const MermaidDiagram = ({ source }) => {
     renderAsync(source, {
       fontSize: 16,
       padding: 8,
-      fontFamily: theme.get('fonts.base'),
+      fontFamily: theme.get('fontFamily.base'),
     })
       .then(({ svg }) => {
         if (active) {
@@ -56,14 +56,14 @@ const MermaidDiagram = ({ source }) => {
         overflowX: 'auto',
         // Pele themes the SVG through CSS variables; map them to Tonic tokens so
         // the diagram follows the page's colour mode.
-        '--pele-bg': theme.get('colors.background.highest'),
-        '--pele-fg': theme.get('colors.text.primary'),
-        '--pele-muted': theme.get('colors.text.secondary'),
-        '--pele-line': theme.get('colors.text.secondary'),
-        '--pele-surface': theme.get('colors.background.high'),
-        '--pele-surface-alt': theme.get('colors.background.highest'),
-        '--pele-border': theme.get('colors.border.subtle'),
-        '--pele-accent': theme.get('colors.blue:60'),
+        '--pele-bg': theme.get('color.background.highest'),
+        '--pele-fg': theme.get('color.text.primary'),
+        '--pele-muted': theme.get('color.text.secondary'),
+        '--pele-line': theme.get('color.text.secondary'),
+        '--pele-surface': theme.get('color.background.high'),
+        '--pele-surface-alt': theme.get('color.background.highest'),
+        '--pele-border': theme.get('color.border.subtle'),
+        '--pele-accent': theme.get('color.blue.600'),
         '& svg': {
           display: 'block',
           width: '100%',

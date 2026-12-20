@@ -8,10 +8,10 @@ test('applies inherited gap styles and resolves responsive size tokens', () => {
   );
 
   const grid = screen.getByTestId('grid');
-  expect(grid).toHaveStyleRule('gap', 'var(--tonic-sizes-4x)');
-  expect(grid).toHaveStyleRule('row-gap', 'var(--tonic-sizes-2x)');
-  expect(grid).toHaveStyleRule('row-gap', 'var(--tonic-sizes-3x)', { media: '(width >= 40rem)' });
-  expect(grid).toHaveStyleRule('column-gap', 'var(--tonic-sizes-1x)');
+  expect(grid).toHaveStyleRule('gap', 'var(--tonic-size-4x)');
+  expect(grid).toHaveStyleRule('row-gap', 'var(--tonic-size-2x)');
+  expect(grid).toHaveStyleRule('row-gap', 'var(--tonic-size-3x)', { media: '(width >= 40rem)' });
+  expect(grid).toHaveStyleRule('column-gap', 'var(--tonic-size-1x)');
 });
 
 test('applies deprecated grid gap props with responsive size tokens', () => {
@@ -22,10 +22,10 @@ test('applies deprecated grid gap props with responsive size tokens', () => {
     );
 
     const grid = screen.getByTestId('grid');
-    expect(grid).toHaveStyleRule('grid-gap', 'var(--tonic-sizes-4x)');
-    expect(grid).toHaveStyleRule('grid-row-gap', 'var(--tonic-sizes-2x)');
-    expect(grid).toHaveStyleRule('grid-row-gap', 'var(--tonic-sizes-3x)', { media: '(width >= 40rem)' });
-    expect(grid).toHaveStyleRule('grid-column-gap', 'var(--tonic-sizes-1x)');
+    expect(grid).toHaveStyleRule('grid-gap', 'var(--tonic-size-4x)');
+    expect(grid).toHaveStyleRule('grid-row-gap', 'var(--tonic-size-2x)');
+    expect(grid).toHaveStyleRule('grid-row-gap', 'var(--tonic-size-3x)', { media: '(width >= 40rem)' });
+    expect(grid).toHaveStyleRule('grid-column-gap', 'var(--tonic-size-1x)');
     expect(warning).toHaveBeenCalledTimes(3);
     expect(warning).toHaveBeenCalledWith(expect.stringContaining("'gridGap' is deprecated"));
     expect(warning).toHaveBeenCalledWith(expect.stringContaining("'gridRowGap' is deprecated"));

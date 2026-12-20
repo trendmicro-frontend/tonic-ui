@@ -137,8 +137,8 @@ function GlobalStyles() {
           outline: none;
         }
         body {
-          font-size: ${theme.get('fontSizes.sm')};
-          line-height: ${theme.get('lineHeights.sm')};
+          font-size: ${theme.get('fontSize.sm')};
+          line-height: ${theme.get('lineHeight.sm')};
         }
 
         ::-webkit-scrollbar {
@@ -146,16 +146,16 @@ function GlobalStyles() {
           height: 8px;
         }
         ::-webkit-scrollbar-track {
-          background-color: ${theme.get('colors._component.scrollbar.track.enabled')};
+          background-color: ${theme.get('color.component.scrollbar.track.enabled')};
         }
         ::-webkit-scrollbar-track:hover {
-          background-color: ${theme.get('colors._component.scrollbar.track.hovered')};
+          background-color: ${theme.get('color.component.scrollbar.track.hovered')};
         }
         ::-webkit-scrollbar-thumb {
-          background-color: ${theme.get('colors._component.scrollbar.thumb.enabled')};
+          background-color: ${theme.get('color.component.scrollbar.thumb.enabled')};
         }
         ::-webkit-scrollbar-thumb:hover {
-          background-color: ${theme.get('colors._component.scrollbar.thumb.hovered')};
+          background-color: ${theme.get('color.component.scrollbar.thumb.hovered')};
         }
       `}
     />
@@ -201,23 +201,23 @@ When this is enabled, Tonic UI will automatically generate CSS variables for the
 
 ```css
 :root {
-  --tonic-colors-gray-100: #fafafa;
-  --tonic-colors-gray-200: #f7f7f7;
-  --tonic-colors-gray-800: #1a1a1a;
-  --tonic-colors-background-high-light: var(--tonic-colors-gray-100);
-  --tonic-colors-background-high-dark: var(--tonic-colors-gray-800);
-  --tonic-colors-text-primary-light: var(--tonic-colors-gray-800);
-  --tonic-colors-text-primary-dark: var(--tonic-colors-gray-100);
+  --tonic-color-gray-100: #fafafa;
+  --tonic-color-gray-200: #f7f7f7;
+  --tonic-color-gray-800: #1a1a1a;
+  --tonic-color-background-high-light: var(--tonic-color-gray-100);
+  --tonic-color-background-high-dark: var(--tonic-color-gray-800);
+  --tonic-color-text-primary-light: var(--tonic-color-gray-800);
+  --tonic-color-text-primary-dark: var(--tonic-color-gray-100);
 }
 
 [data-color-scheme="dark"] {
-  --tonic-colors-background-high: var(--tonic-colors-background-high-dark);
-  --tonic-colors-text-primary: var(--tonic-colors-text-primary-dark);
+  --tonic-color-background-high: var(--tonic-color-background-high-dark);
+  --tonic-color-text-primary: var(--tonic-color-text-primary-dark);
 }
 
 [data-color-scheme="light"] {
-  --tonic-colors-background-high: var(--tonic-colors-background-high-light);
-  --tonic-colors-text-primary: var(--tonic-colors-text-primary-light);
+  --tonic-color-background-high: var(--tonic-color-background-high-light);
+  --tonic-color-text-primary: var(--tonic-color-text-primary-light);
 }
 ```
 
@@ -328,7 +328,7 @@ You can create a custom theme with primitive tokens, semantic tokens, and other 
 import { createTheme } from '@tonic-ui/react';
 
 const customTheme = createTheme({
-  colors: {
+  color: {
     // Primitive tokens
     gray: {
       100: '#fafafa',
@@ -387,20 +387,20 @@ function MyComponent() {
   const theme = useTheme();
 
   // Resolve a semantic color token
-  const focusRingColor = theme.get('colors._component.keyboardFocused.innerFocusRing');
+  const focusRingColor = theme.get('color.component.keyboardFocused.innerFocusRing');
 
   // Resolve a primitive color — automatically extracts `main` from nested objects
   // Both return '#1362fc' (the main value of blue.600)
-  const blue600 = theme.get('colors.blue.600');
+  const blue600 = theme.get('color.blue.600');
 
   // Access lighten/darken variants directly
-  const blue600Darken80 = theme.get('colors.blue.600.darken.80');
+  const blue600Darken80 = theme.get('color.blue.600.darken.80');
 
   // Supports default values for missing paths
-  const fallback = theme.get('colors.nonexistent', '#000000');
+  const fallback = theme.get('color.nonexistent', '#000000');
 
   // Non-color values work too
-  const size = theme.get('sizes.4x');
+  const size = theme.get('size.4x');
 
   // ...
 }
@@ -411,7 +411,7 @@ To resolve tokens for a specific color mode regardless of the current context, p
 ```jsx
 // Always resolves tokens for light mode, regardless of the active color mode
 const theme = useTheme({ colorMode: 'light' });
-const lightBackground = theme.get('colors.background.high');
+const lightBackground = theme.get('color.background.high');
 ```
 
 Use `theme.withColorMode('light')` or `theme.withColorMode('dark')` to read another color mode from the same theme.

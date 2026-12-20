@@ -26,8 +26,8 @@ const alerts = [
       <Light2OIcon />
     ),
     sx: {
-      background: 'linear-gradient(90deg, var(--tonic-colors-purple-60) 0%, var(--tonic-colors-blue-50) 100%)',
-      color: 'white:emphasis',
+      background: 'linear-gradient(90deg, var(--tonic-color-purple-600) 0%, var(--tonic-color-blue-500) 100%)',
+      color: 'white.100',
     },
     message: 'This is a promotion message.',
   },
@@ -88,12 +88,12 @@ const CollapseToggle = ({
 const IconButton = forwardRef((props, ref) => {
   const theme = useTheme();
   const size = '8x';
-  const color = 'black:secondary';
-  const disabledColor = 'black:disabled';
-  const activeColor = 'black:primary';
-  const focusBorderColor = 'blue:60';
-  const focusColor = 'black:primary';
-  const hoverColor = 'black:primary';
+  const color = 'text.fixed.light.secondary';
+  const disabledColor = 'text.fixed.light.disabled';
+  const activeColor = 'text.fixed.light.primary';
+  const focusBorderColor = 'border.interactive.primary.focused';
+  const focusColor = 'text.fixed.light.primary';
+  const hoverColor = 'text.fixed.light.primary';
   const styleProps = {
     display: 'flex',
     alignItems: 'center',
@@ -111,7 +111,7 @@ const IconButton = forwardRef((props, ref) => {
     _focus: {
       ':not(:active)': {
         borderColor: focusBorderColor,
-        boxShadow: `inset 0 0 0 1px ${theme.colors[focusBorderColor]}`,
+        boxShadow: `inset 0 0 0 1px ${theme.get(`color.${focusBorderColor}`)}`,
         color: focusColor,
       },
     },
@@ -150,7 +150,7 @@ const AlertPagination = forwardRef((
     >
       <AngleUpIcon />
     </IconButton>
-    <Text color="black:primary">
+    <Text color="text.fixed.light.primary">
       {page}/{count}
     </Text>
     <IconButton
@@ -169,17 +169,17 @@ const AlertSolidActionButton = forwardRef((props, ref) => (
     size="sm"
     variant="secondary"
     sx={{
-      borderColor: 'black:primary',
-      color: 'black:primary',
+      borderColor: 'text.fixed.light.primary',
+      color: 'text.fixed.light.primary',
       ':active': {
-        color: 'black:primary',
+        color: 'text.fixed.light.primary',
       },
       ':focus': {
-        color: 'black:primary',
+        color: 'text.fixed.light.primary',
       },
       ':hover': {
         background: 'rgba(0, 0, 0, 0.12)',
-        color: 'black:primary',
+        color: 'text.fixed.light.primary',
       },
       ':hover:not(:focus)': {
         boxShadow: 'none',
@@ -308,13 +308,8 @@ const NavItem = (props) => {
 };
 
 const NavItemDivider = (props) => {
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    dark: 'gray:100',
-    light: 'gray:20',
-  }[colorMode];
   const styleProps = {
-    borderColor,
+    borderLeftColor: 'border.tertiary',
     height: '100%',
   };
 

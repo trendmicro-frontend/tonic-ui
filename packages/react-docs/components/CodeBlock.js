@@ -19,12 +19,12 @@ const CodeBlock = ({ code: codeProp, language, ...rest }) => {
   const liveProviderTheme = {
     dark: merge(themes.vsDark, {
       plain: {
-        backgroundColor: theme.colors.background._fixed.dark.high,
+        backgroundColor: theme.color.background.fixed.dark.high,
       },
     }),
     light: merge(themes.vsLight, {
       plain: {
-        backgroundColor: theme.colors.background._fixed.light.high,
+        backgroundColor: theme.color.background.fixed.light.high,
       },
     }),
   }[colorMode];

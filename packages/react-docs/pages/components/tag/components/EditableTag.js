@@ -81,7 +81,7 @@ const EditableTag = forwardRef((
 
   const theme = useTheme();
   const limitWidthStyle = {
-    maxWidth: `calc(${labelMaxWidth}px - ${isClosable ? theme?.sizes?.['5x'] : 0})`,
+    maxWidth: `calc(${labelMaxWidth}px - ${isClosable ? theme?.size?.['5x'] : 0})`,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',

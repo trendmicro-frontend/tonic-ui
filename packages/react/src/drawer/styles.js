@@ -47,7 +47,7 @@ const useDrawerContainerStyle = ({
 };
 
 const useDrawerOverlayStyle = () => {
-  const backgroundColor = '_overlay._fixed.light.thicker';
+  const backgroundColor = 'overlay.fixed.light.thicker';
 
   return {
     position: 'absolute',
@@ -78,7 +78,7 @@ const useDrawerContentStyle = ({
     borderWidth: '1q',
     borderStyle: 'solid',
     boxShadow: 'medium',
-    borderColor: 'border._fixed.dark.subtle',
+    borderColor: 'border.fixed.dark.subtle',
   };
   const placementStyle = {
     // https://stackoverflow.com/questions/33454533/cant-scroll-to-top-of-flex-item-that-is-overflowing-container
@@ -141,16 +141,16 @@ const useDrawerContentStyle = ({
 };
 
 const useDrawerCloseButtonStyle = () => {
-  const { sizes } = useTheme();
+  const theme = useTheme();
   const color = 'text.secondary';
   const size = '8x';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const iconButtonStyle = useIconButtonStyle({ color, size });
-  const parentBorderWidth = sizes['1q'];
-  const top = `calc(${sizes['2x']} - ${parentBorderWidth})`;
-  const right = `calc(${sizes['2x']} - ${parentBorderWidth})`;
+  const parentBorderWidth = theme.get('size.1q');
+  const top = `calc(${theme.get('size.2x')} - ${parentBorderWidth})`;
+  const right = `calc(${theme.get('size.2x')} - ${parentBorderWidth})`;
 
   return {
     ...iconButtonStyle,
@@ -190,7 +190,7 @@ const useDrawerHeaderStyle = ({
 const useDrawerBodyStyle = ({
   scrollBehavior, // No default value if not specified
 }) => {
-  const { sizes, lineHeights } = useTheme();
+  const theme = useTheme();
 
   return {
     px: '4x',
@@ -201,7 +201,7 @@ const useDrawerBodyStyle = ({
     _firstOfType: {
       // Sets the margin area on the top if it is the first child
       // 4x (padding-top) + xl (line-height) + 3x (padding-bottom)
-      marginTop: `calc(${pixelize(sizes['4x'])} + ${pixelize(lineHeights['xl'])} + ${pixelize(sizes['3x'])})`, // eslint-disable-line dot-notation
+      marginTop: `calc(${pixelize(theme.get('size.4x'))} + ${pixelize(theme.get('lineHeight.xl'))} + ${pixelize(theme.get('size.3x'))})`,
     },
   };
 };
@@ -209,7 +209,7 @@ const useDrawerBodyStyle = ({
 const useDrawerFooterStyle = ({
   placement = defaultPlacement,
 }) => {
-  const { sizes, lineHeights } = useTheme();
+  const theme = useTheme();
 
   return {
     display: 'flex',
@@ -222,7 +222,7 @@ const useDrawerFooterStyle = ({
     _firstOfType: {
       // Sets the margin area on the top if it is the first child
       // 4x (padding-top) + xl (line-height) + 3x (padding-bottom)
-      marginTop: `calc(${pixelize(sizes['4x'])} + ${pixelize(lineHeights['xl'])} + ${pixelize(sizes['3x'])})`, // eslint-disable-line dot-notation
+      marginTop: `calc(${pixelize(theme.get('size.4x'))} + ${pixelize(theme.get('lineHeight.xl'))} + ${pixelize(theme.get('size.3x'))})`,
     },
   };
 };

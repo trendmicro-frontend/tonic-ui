@@ -14,6 +14,7 @@ Read the root `AGENTS.md` policy before PR or changeset work. Use the styling sk
 when authoring Box-based styles; examples here describe component structure, not
 an alternative to the `sx` / `__sx` precedence rules.
 
+For a component audit, parity comparison or fix verification, use [Component review](../tonic-ui-component-review/SKILL.md).
 To write or review documentation, use [tonic-ui-technical-writing](../tonic-ui-technical-writing/SKILL.md).
 
 ## Border-aware padding

@@ -1,4 +1,5 @@
 import { multilineSxArray } from './rules/multiline-sx-array.mjs';
+import { noDeprecatedThemeKeys } from './rules/no-deprecated-theme-keys.mjs';
 import { noFlatStyleProps } from './rules/no-flat-style-props.mjs';
 import { noInlineStyle } from './rules/no-inline-style.mjs';
 import { noRawHtmlElements } from './rules/no-raw-html-elements.mjs';
@@ -16,6 +17,7 @@ const plugin = {
   },
   rules: {
     'multiline-sx-array': multilineSxArray,
+    'no-deprecated-theme-keys': noDeprecatedThemeKeys,
     'no-flat-style-props': noFlatStyleProps,
     'no-inline-style': noInlineStyle,
     'no-raw-html-elements': noRawHtmlElements,
@@ -36,6 +38,7 @@ plugin.configs = {
       '@tonic-ui': plugin,
     },
     rules: {
+      '@tonic-ui/no-deprecated-theme-keys': 'warn',
       '@tonic-ui/no-flat-style-props': 'error',
       ...runtimeRules,
     },

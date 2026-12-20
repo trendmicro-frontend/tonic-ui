@@ -1,4 +1,4 @@
-export const fontWeights = {
+export const fontWeight = {
   thin: 100,
   extralight: 200,
   light: 300,

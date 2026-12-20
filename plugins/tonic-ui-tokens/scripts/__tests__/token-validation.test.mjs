@@ -45,9 +45,9 @@ const reviewedAssets = () => {
   const fixture = readRelationAssets();
   const { inventory, relations, libraries } = fixture;
   relations.variableRelations = [
-    syntheticRelation(inventory, libraries, 'colors.text.primary'),
-    syntheticRelation(inventory, libraries, 'colors.text.accent', 'Color/text/accent'),
-    syntheticRelation(inventory, libraries, 'colors.text.accent', 'Color/icon/accent'),
+    syntheticRelation(inventory, libraries, 'color.text.primary'),
+    syntheticRelation(inventory, libraries, 'color.text.accent', 'Color/text/accent'),
+    syntheticRelation(inventory, libraries, 'color.text.accent', 'Color/icon/accent'),
   ];
   return fixture;
 };
@@ -75,20 +75,20 @@ const run = (script, args = [], cwd = repoRoot) => spawnSync(process.execPath, [
   maxBuffer: 8 * 1024 * 1024,
 });
 describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
-  test('coverage validation rejects omission of a private token from a real source inventory', () => {
+  test('coverage validation rejects omission of a public focus token from a real source inventory', () => {
     const directory = mkdtempSync(join(tmpdir(), 'tonic-token-coverage-'));
     try {
       const file = join(directory, 'tokens.json');
       const generated = run(generator, ['--output', file]);
       assert.equal(generated.status, 0, generated.stderr);
       const inventory = JSON.parse(readFileSync(file, 'utf8'));
-      const missingPath = 'colors._component.keyboardFocused.outerFocusRing';
+      const missingPath = 'color.component.keyboardFocused.outerFocusRing';
       assert.ok(inventory.tokens.some((entry) => entry.path === missingPath));
       inventory.tokens = inventory.tokens.filter((entry) => entry.path !== missingPath);
       writeFileSync(file, `${JSON.stringify(inventory)}\n`);
       const execution = run(validator, ['--inventory', file]);
       assert.notEqual(execution.status, 0);
-      assert.match(execution.stderr, /missing.*colors\._component\.keyboardFocused\.outerFocusRing/i);
+      assert.match(execution.stderr, /missing.*color\.component\.keyboardFocused\.outerFocusRing/i);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
@@ -189,14 +189,14 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
     try {
       const file = join(directory, 'relations.json');
       const { relations } = reviewedAssets();
-      const relation = relations.variableRelations.find((entry) => entry.themePath === 'colors.text.primary');
+      const relation = relations.variableRelations.find((entry) => entry.themePath === 'color.text.primary');
       relation.evidence.snapshots.theme = '0'.repeat(64);
       const bytes = JSON.stringify(relations);
       writeFileSync(file, bytes);
       const execution = run(validator, ['--relations', file]);
       assert.notEqual(execution.status, 0);
       assert.match(execution.stderr, /stale/i);
-      assert.match(execution.stderr, /colors\.text\.primary/);
+      assert.match(execution.stderr, /color\.text\.primary/);
       assert.equal(readFileSync(file, 'utf8'), bytes);
     } finally {
       rmSync(directory, { recursive: true, force: true });
@@ -257,7 +257,7 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
       ['both endpoints null', (relation) => { relation.figma = null; relation.themePath = null; }],
       ['unknown library', (relation) => { relation.figma.library = 'missing'; }],
       ['unknown variable', (relation) => { relation.figma.key = 'missing'; }],
-      ['unknown theme token', (relation) => { relation.themePath = 'colors.missing'; }],
+      ['unknown theme token', (relation) => { relation.themePath = 'color.missing'; }],
       ['empty mode map', (relation) => { relation.modeMap = {}; }],
       ['empty mapped mode list', (relation) => { relation.modeMap['v4 (Dark) Tonic One'] = []; }],
       ['unknown Figma mode', (relation) => { relation.modeMap['missing mode'] = ['dark']; }],
@@ -285,7 +285,7 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
     ];
     for (const [name, mutate] of cases) {
       const modified = structuredClone(relations);
-      const relation = modified.variableRelations.find((entry) => entry.themePath === 'colors.text.primary');
+      const relation = modified.variableRelations.find((entry) => entry.themePath === 'color.text.primary');
       mutate(relation, modified.variableRelations);
       assert.throws(() => validateVariableRelations(inventory, modified, libraries), Error, name);
     }
@@ -293,7 +293,7 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
 
   test('historical citations are structural evidence, not active aliases or digest inputs', () => {
     const { inventory, relations, libraries } = reviewedAssets();
-    const relation = relations.variableRelations.find((entry) => entry.themePath === 'colors.text.primary');
+    const relation = relations.variableRelations.find((entry) => entry.themePath === 'color.text.primary');
     const originalDigests = relationSnapshotDigests(relation, inventory, libraries);
     relation.evidence.sourceRows = [
       { figma: '$retired.no.active.mapping', contentId: 123, version: 7, row: 8 },
@@ -301,7 +301,7 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
     ];
     assert.deepEqual(relationSnapshotDigests(relation, inventory, libraries), originalDigests);
     assert.deepEqual(relation.evidence.snapshots, originalDigests);
-    const [record] = matcher(inventory, relations, libraries).matchThemeTokens('colors.text.primary').results;
+    const [record] = matcher(inventory, relations, libraries).matchThemeTokens('color.text.primary').results;
     assert.equal(record.correspondence.status, 'mapped');
     assert.equal(record.correspondence.relations[0].freshness, 'current');
     assert.deepEqual(record.correspondence.relations[0].evidence.sourceRows, relation.evidence.sourceRows);
@@ -310,12 +310,12 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
 
   test('positive review freshness depends on its endpoints, not unrelated changes or capture metadata', () => {
     const { inventory, relations, libraries } = reviewedAssets();
-    const relation = relations.variableRelations.find((entry) => entry.themePath === 'colors.text.primary');
+    const relation = relations.variableRelations.find((entry) => entry.themePath === 'color.text.primary');
     const originalDigests = relationSnapshotDigests(relation, inventory, libraries);
     assert.deepEqual(originalDigests, relation.evidence.snapshots);
 
     const unrelatedInventory = structuredClone(inventory);
-    unrelatedInventory.tokens.find((token) => token.path === 'colors.text.secondary').values.dark = 'different';
+    unrelatedInventory.tokens.find((token) => token.path === 'color.text.secondary').values.dark = 'different';
     const unrelatedLibraries = structuredClone(libraries);
     unrelatedLibraries[1].meta.exportedAt = '2030-01-01T00:00:00.000Z';
     unrelatedLibraries[1].meta.capturedAt = '2030-01-01T00:00:00.000Z';
@@ -338,7 +338,7 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
   test('stale and current reviews remain visible but only current links are returned', () => {
     const { inventory, relations, libraries } = reviewedAssets();
     libraries[1].variables.find((variable) => variable.path === 'Color/text/accent').description = 'Changed endpoint';
-    const accent = matcher(inventory, relations, libraries).matchThemeTokens('colors.text.accent').results[0];
+    const accent = matcher(inventory, relations, libraries).matchThemeTokens('color.text.accent').results[0];
     assert.equal(accent.correspondence.status, 'stale');
     assert.deepEqual(accent.correspondence.relations.map((entry) => entry.freshness).sort(), ['current', 'stale']);
     assert.deepEqual(accent.figmaVariables.map((variable) => variable.path), ['Color/icon/accent']);
@@ -355,9 +355,9 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
     assert.throws(() => validateVariableRelations(inventory, relations, libraries), /stale.*variable mode v4 \(Dark\) Tonic One is missing/i);
 
     const completeLibraries = readRelationAssets().libraries;
-    const relation = relations.variableRelations.find((entry) => entry.themePath === 'colors.text.primary');
+    const relation = relations.variableRelations.find((entry) => entry.themePath === 'color.text.primary');
     const missingTheme = structuredClone(inventory);
-    missingTheme.tokens = missingTheme.tokens.filter((token) => token.path !== 'colors.text.primary');
+    missingTheme.tokens = missingTheme.tokens.filter((token) => token.path !== 'color.text.primary');
     assert.equal(relationSnapshotDigests(relation, missingTheme, completeLibraries).theme, null);
     const withoutEndpoint = matcher(missingTheme, relations, completeLibraries).matchFigmaVariables('semantic:Color/text/primary').results[0];
     assert.equal(withoutEndpoint.correspondence.status, 'stale');
@@ -369,13 +369,13 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
     const { inventory, relations, libraries } = readRelationAssets();
     const variable = libraries[1].variables.find((entry) => entry.path === 'Color/text/secondary');
     const figmaOnly = absenceRelation('figma-only', { library: 'semantic', key: variable.figmaKey }, null, inventory, libraries);
-    const themeOnly = absenceRelation('theme-only', null, 'colors.text.secondary', inventory, libraries);
+    const themeOnly = absenceRelation('theme-only', null, 'color.text.secondary', inventory, libraries);
     const reviewed = { ...relations, variableRelations: [figmaOnly, themeOnly] };
     assert.doesNotThrow(() => validateVariableRelations(inventory, reviewed, libraries));
     const figmaReview = matcher(inventory, reviewed, libraries).matchFigmaVariables(`semantic:${variable.figmaKey}`).results[0];
     assert.equal(figmaReview.correspondence.status, 'figma-only');
     assert.deepEqual(figmaReview.themeTokens, []);
-    const themeReview = matcher(inventory, reviewed, libraries).matchThemeTokens('colors.text.secondary').results[0];
+    const themeReview = matcher(inventory, reviewed, libraries).matchThemeTokens('color.text.secondary').results[0];
     assert.equal(themeReview.correspondence.status, 'theme-only');
     assert.deepEqual(themeReview.figmaVariables, []);
 
@@ -400,13 +400,13 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
     assert.throws(() => validateVariableRelations(inventory, reviewed, expandedLibraries), /stale.*semantic snapshot digest changed/i);
 
     const expandedInventory = structuredClone(inventory);
-    const addedToken = structuredClone(expandedInventory.tokens.find((token) => token.path === 'colors.text.primary'));
-    addedToken.path = 'colors.newVariableReview';
+    const addedToken = structuredClone(expandedInventory.tokens.find((token) => token.path === 'color.text.primary'));
+    addedToken.path = 'color.newVariableReview';
     addedToken.token = 'newVariableReview';
-    addedToken.cssVariable = '--tonic-colors-newVariableReview';
+    addedToken.cssVariable = '--tonic-color-newVariableReview';
     expandedInventory.tokens.push(addedToken);
     expandedInventory.meta.counts.total += 1;
-    const staleToken = matcher(expandedInventory, reviewed, libraries).matchThemeTokens('colors.text.secondary').results[0];
+    const staleToken = matcher(expandedInventory, reviewed, libraries).matchThemeTokens('color.text.secondary').results[0];
     assert.equal(staleToken.correspondence.status, 'stale');
     assert.deepEqual(staleToken.figmaVariables, []);
     assert.throws(() => validateVariableRelations(expandedInventory, reviewed, libraries), /stale.*theme snapshot digest changed/i);
@@ -420,18 +420,18 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
       appendFileSync(join(plugin, 'skills/tonic-ui-tokens/SKILL.md'),
         '\nLibrary releases belong to the repository-side tonic-ui-version skill, not this plugin.\n');
       const result = validatePluginIsolation(plugin);
-      assert.equal(result.token.path, 'colors._component.keyboardFocused.outerFocusRing');
-      assert.equal(result.fontSize.path, 'fontSizes.sm');
+      assert.equal(result.token.path, 'color.component.keyboardFocused.outerFocusRing');
+      assert.equal(result.fontSize.path, 'fontSize.sm');
       assert.equal(result.variable.source, 'figma-variable');
       assert.equal(result.variable.variable.path, 'Color/text/primary');
       assert.equal(result.variable.variable.library, 'semantic');
       assert.equal(result.variable.correspondence.status, 'unreviewed');
       assert.deepEqual(result.variable.themeTokens, []);
-      assert.equal(result.accent.path, 'colors.text.accent');
+      assert.equal(result.accent.path, 'color.text.accent');
       assert.equal(result.accent.correspondence.status, 'unreviewed');
       assert.deepEqual(result.accent.figmaVariables, []);
       const expectedThemePaths = readAsset('tokens.json').tokens
-        .filter((entry) => /^colors\.text\.[^.]+$/.test(entry.path))
+        .filter((entry) => /^color\.text\.[^.]+$/.test(entry.path))
         .map((entry) => entry.path).sort();
       const expectedVariablePaths = readAsset('figma-variables/semantic.json').variables
         .filter((entry) => /^Color\/text\/[^/]+$/.test(entry.path))
@@ -453,11 +453,11 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
       cpSync(join(repoRoot, 'plugins/tonic-ui-tokens'), plugin, { recursive: true });
       const file = join(plugin, 'skills/tonic-ui-tokens/assets/token-relations.json');
       const { inventory, relations, libraries } = readRelationAssets();
-      relations.variableRelations = [syntheticRelation(inventory, libraries, 'colors.text.primary')];
+      relations.variableRelations = [syntheticRelation(inventory, libraries, 'color.text.primary')];
       writeFileSync(file, JSON.stringify(relations));
       assert.throws(() => validatePluginIsolation(plugin), /Standalone variable lookup.*text primary/i);
 
-      relations.variableRelations = [syntheticRelation(inventory, libraries, 'colors.text.accent', 'Color/icon/accent')];
+      relations.variableRelations = [syntheticRelation(inventory, libraries, 'color.text.accent', 'Color/icon/accent')];
       writeFileSync(file, JSON.stringify(relations));
       assert.throws(() => validatePluginIsolation(plugin), /Standalone token lookup.*accent/i);
     } finally {

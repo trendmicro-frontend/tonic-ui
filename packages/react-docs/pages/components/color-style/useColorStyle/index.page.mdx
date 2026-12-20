@@ -23,9 +23,9 @@ console.log(colorStyle.color.primary);
 // => 'text.primary._dark' / 'text.primary._light'
 console.log(colorStyle.background.primary);
 // => 'background.low._dark' / 'background.low._light'
-console.log(theme.get('colors.' + colorStyle.color.primary));
+console.log(theme.get('color.' + colorStyle.color.primary));
 // => 'rgba(255, 255, 255, .92)' / 'rgba(0, 0, 0, .92)'
-console.log(theme.get('colors.' + colorStyle.background.primary));
+console.log(theme.get('color.' + colorStyle.background.primary));
 // => '#151515' / '#ffffff'
 ```
 

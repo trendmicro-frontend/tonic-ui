@@ -15,7 +15,7 @@ declare global {
    *
    * @example
    * // The sx prop for custom styles with theme access
-   * <Box sx={{ ':hover': { backgroundColor: 'blue:50' } }} />
+   * <Box sx={{ ':hover': { backgroundColor: 'blue.500' } }} />
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   type StyleProps = Record<string, any>;

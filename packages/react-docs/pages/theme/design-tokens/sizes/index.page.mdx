@@ -1,6 +1,6 @@
 import { Box, Flex, Stack, Text } from "@tonic-ui/react";
 import ThemeTokens from "@/components/ThemeTokens";
-import { sizes as primitiveSizes } from "@tonic-ui/theme/src/v3/primitive/sizes";
+import { size as primitiveSizes } from "@tonic-ui/theme/src/v3/primitive/sizes";
 
 export const SizesTable = () => {
   const entries = [
@@ -25,7 +25,7 @@ export const SizesTable = () => {
             <td style={{ textAlign: 'left' }}>
               <Flex columnGap="4x">
                 <Text minWidth="10x">{key}</Text>
-                <Box bg="teal:50" h="4x" w={key === '0' ? 0 : key} />
+                <Box bg="teal.500" h="4x" w={key === '0' ? 0 : key} />
               </Flex>
             </td>
             <td style={{ textAlign: 'right' }}>{rem}</td>
@@ -37,7 +37,7 @@ export const SizesTable = () => {
   );
 };
 
-# sizes
+# size
 
 By default, the values are proportional. Therefore, a `1x` spacing unit is equal to `0.25rem`, which translates to `4px` by default in common browsers.
 
@@ -45,13 +45,9 @@ By default, the values are proportional. Therefore, a `1x` spacing unit is equal
 
 ## Design tokens
 
-### Primitive tokens (v3)
+### Primitive tokens
 
-<ThemeTokens type="primitive" scales={[{ name: 'sizes', defaultIsExpanded: true }]} />
-
-### Primitive tokens (v2)
-
-<ThemeTokens type="legacy" scales={[{ name: 'sizes', defaultIsExpanded: true }]} />
+<ThemeTokens type="primitive" scales={[{ name: 'size', defaultIsExpanded: true }]} />
 
 ## Examples
 

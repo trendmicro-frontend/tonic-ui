@@ -5,9 +5,9 @@ const useTooltipArrowStyle = ({
   arrowHeight: arrowHeightProp,
   arrowWidth: arrowWidthProp,
 }) => {
-  const { sizes } = useTheme();
-  const arrowHeight = sizes[arrowHeightProp] ?? pixelize(arrowHeightProp);
-  const arrowWidth = sizes[arrowWidthProp] ?? pixelize(arrowWidthProp);
+  const { size } = useTheme();
+  const arrowHeight = size[arrowHeightProp] ?? pixelize(arrowHeightProp);
+  const arrowWidth = size[arrowWidthProp] ?? pixelize(arrowWidthProp);
   const boxShadow = 'high';
 
   return {

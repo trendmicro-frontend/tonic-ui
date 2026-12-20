@@ -1,4 +1,4 @@
-export const _component = {
+export const component = {
   scrollbar: {
     thumb: {
       enabled: {
@@ -16,16 +16,16 @@ export const _component = {
     },
     track: {
       enabled: {
-        _dark: 'color-mix(in srgb, {colors.gray.100} 0%, transparent)',
-        _light: 'color-mix(in srgb, {colors.gray.1000} 0%, transparent)'
+        _dark: 'color-mix(in srgb, {color.gray.100} 0%, transparent)',
+        _light: 'color-mix(in srgb, {color.gray.1000} 0%, transparent)'
       },
       hovered: {
-        _dark: 'color-mix(in srgb, {colors.gray.100} 8%, transparent)',
-        _light: 'color-mix(in srgb, {colors.gray.1000} 8%, transparent)'
+        _dark: 'color-mix(in srgb, {color.gray.100} 8%, transparent)',
+        _light: 'color-mix(in srgb, {color.gray.1000} 8%, transparent)'
       },
       active: {
-        _dark: 'color-mix(in srgb, {colors.gray.100} 8%, transparent)',
-        _light: 'color-mix(in srgb, {colors.gray.1000} 8%, transparent)'
+        _dark: 'color-mix(in srgb, {color.gray.100} 8%, transparent)',
+        _light: 'color-mix(in srgb, {color.gray.1000} 8%, transparent)'
       }
     }
   },
@@ -122,8 +122,8 @@ export const _component = {
     },
     border: {
       gray: {
-        _dark: '{border._primary.enabled}',
-        _light: '{border._primary.enabled}'
+        _dark: '{border.interactive.primary.enabled}',
+        _light: '{border.interactive.primary.enabled}'
       },
       green: {
         _dark: '{green.400}',

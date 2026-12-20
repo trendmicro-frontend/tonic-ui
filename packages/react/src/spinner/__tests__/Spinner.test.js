@@ -71,7 +71,7 @@ describe('Spinner', () => {
 
   describe('deprecated props', () => {
     it('should show warning when using lineColor prop', () => {
-      render(<Spinner lineColor="red:60" />);
+      render(<Spinner lineColor="red.600" />);
 
       expect(warnDeprecatedProps).toHaveBeenCalledWith('lineColor', {
         prefix: 'Spinner:',
@@ -135,7 +135,7 @@ describe('Spinner', () => {
     it('should use default color', () => {
       const { container } = render(<Spinner />);
       const indicator = container.querySelector('svg circle:last-of-type');
-      expect(indicator).toHaveStyleRule('color', 'var(--tonic-colors-_foreground-primary-active)');
+      expect(indicator).toHaveStyleRule('color', 'var(--tonic-color-foreground-primary-active)');
     });
   });
 });

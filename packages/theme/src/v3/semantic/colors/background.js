@@ -15,7 +15,7 @@ export const background = {
     _dark: '{black.500}',
     _light: '{white.350}'
   },
-  _fixed: {
+  fixed: {
     dark: {
       highest: {
         _dark: '{background.highest}',
@@ -53,22 +53,22 @@ export const background = {
       }
     }
   },
-  _inverse: {
+  inverse: {
     highest: {
-      _dark: '{background._fixed.light.highest}',
-      _light: '{background._fixed.dark.highest}'
+      _dark: '{background.fixed.light.highest}',
+      _light: '{background.fixed.dark.highest}'
     },
     high: {
-      _dark: '{background._fixed.light.high}',
-      _light: '{background._fixed.dark.high}'
+      _dark: '{background.fixed.light.high}',
+      _light: '{background.fixed.dark.high}'
     },
     medium: {
-      _dark: '{background._fixed.light.medium}',
-      _light: '{background._fixed.dark.medium}'
+      _dark: '{background.fixed.light.medium}',
+      _light: '{background.fixed.dark.medium}'
     },
     low: {
-      _dark: '{background._fixed.light.low}',
-      _light: '{background._fixed.dark.low}'
+      _dark: '{background.fixed.light.low}',
+      _light: '{background.fixed.dark.low}'
     }
   }
 };

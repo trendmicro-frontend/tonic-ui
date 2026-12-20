@@ -1,111 +1,7 @@
-import {
-  useColorMode,
-} from '@tonic-ui/react';
-
-const getSolidEditableTagStyle = ({
-  colorMode,
-}) => {
-  // Hover
-  const hoverBackgroundColor = {
-    dark: 'gray:60',
-    light: 'gray:10',
-  }[colorMode];
-  // Invalid
-  const invalidBackgroundColor = {
-    dark: 'red:60',
-    light: 'red:20',
-  }[colorMode];
-  const hoverInvalidBackgroundColor = {
-    dark: 'red:50',
-    light: 'red:10',
-  }[colorMode];
-  const invalidColor = {
-    dark: 'white:emphasis',
-    light: 'red:100',
-  }[colorMode];
-
-  return {
-    _hover: {
-      '&:not([disabled])': {
-        backgroundColor: hoverBackgroundColor,
-      },
-    },
-    _invalid: {
-      backgroundColor: invalidBackgroundColor,
-      color: invalidColor,
-      '&:not([disabled]):hover': {
-        backgroundColor: hoverInvalidBackgroundColor,
-        color: invalidColor,
-      },
-    },
-  };
-};
-
-const getOutlineEditableTagStyle = ({
-  colorMode,
-}) => {
-  // Focus
-  const focusColor = {
-    dark: 'blue:60',
-    light: 'blue:60',
-  }[colorMode];
-  // Hover
-  const hoverBorderColor = {
-    dark: 'gray:30',
-    light: 'gray:50',
-  }[colorMode];
-  const hoverColor = {
-    dark: 'gray:30',
-    light: 'gray:50',
-  }[colorMode];
-  // Invalid
-  const invalidBackgroundColor = {
-    dark: 'red:60',
-    light: 'red:20',
-  }[colorMode];
-  const hoverInvalidBackgroundColor = {
-    dark: 'red:50',
-    light: 'red:10',
-  }[colorMode];
-  const invalidColor = {
-    dark: 'white:emphasis',
-    light: 'red:100',
-  }[colorMode];
-
-  return {
-    _hover: {
-      '&:not([disabled])': {
-        borderColor: hoverBorderColor,
-        color: hoverColor,
-      },
-    },
-    _focus: {
-      '&:hover:not([disabled])': {
-        borderColor: focusColor,
-        color: hoverColor,
-      },
-    },
-    _invalid: {
-      borderColor: invalidBackgroundColor,
-      backgroundColor: invalidBackgroundColor,
-      color: invalidColor,
-      '&:not([disabled]):hover': {
-        borderColor: hoverInvalidBackgroundColor,
-        backgroundColor: hoverInvalidBackgroundColor,
-        color: invalidColor,
-      },
-      '&:not([disabled]):focus:hover': {
-        color: invalidColor,
-      },
-    },
-  };
-};
-
 const useEditableTagStyle = ({
   size,
   variant,
 }) => {
-  const [colorMode] = useColorMode();
   const baseStyle = {
     alignItems: 'center',
     borderColor: 'transparent',
@@ -137,13 +33,52 @@ const useEditableTagStyle = ({
       py: '1x',
     },
   }[size];
+  const invalidBackgroundColor = 'foreground.negative.enabled';
+  const hoverInvalidBackgroundColor = 'foreground.negative.hovered';
+  const invalidColor = 'text.fixed.dark.accent';
   const variantStyle = {
-    'solid': getSolidEditableTagStyle({
-      colorMode,
-    }),
-    'outline': getOutlineEditableTagStyle({
-      colorMode,
-    }),
+    solid: {
+      _hover: {
+        '&:not([disabled])': {
+          backgroundColor: 'foreground.secondary.hovered',
+        },
+      },
+      _invalid: {
+        backgroundColor: invalidBackgroundColor,
+        color: invalidColor,
+        '&:not([disabled]):hover': {
+          backgroundColor: hoverInvalidBackgroundColor,
+          color: invalidColor,
+        },
+      },
+    },
+    outline: {
+      _hover: {
+        '&:not([disabled])': {
+          borderColor: 'border.primary',
+          color: 'text.primary',
+        },
+      },
+      _focus: {
+        '&:hover:not([disabled])': {
+          borderColor: 'border.interactive.primary.focused',
+          color: 'text.primary',
+        },
+      },
+      _invalid: {
+        borderColor: invalidBackgroundColor,
+        backgroundColor: invalidBackgroundColor,
+        color: invalidColor,
+        '&:not([disabled]):hover': {
+          borderColor: hoverInvalidBackgroundColor,
+          backgroundColor: hoverInvalidBackgroundColor,
+          color: invalidColor,
+        },
+        '&:not([disabled]):focus:hover': {
+          color: invalidColor,
+        },
+      },
+    },
   }[variant];
 
   return {

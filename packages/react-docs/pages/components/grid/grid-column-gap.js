@@ -2,7 +2,7 @@ import { Button, Grid, Stack } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const GridItem = (props) => (
-  <Grid bg="teal:50" borderStyle="solid" borderWidth="1q" borderColor="teal:60" p="3x" {...props} />
+  <Grid bg="teal.500" color="text.fixed.light.accent" borderStyle="solid" borderWidth="1q" borderColor="teal.600" p="3x" {...props} />
 );
 
 const App = () => {
@@ -23,7 +23,7 @@ const App = () => {
         data-testid="grid-column-gap-example"
         columnGap={value}
         templateColumns="1fr 1fr"
-        bg="gray:10"
+        bg="white.300"
         p="4x"
         transition="all .3s ease-in"
       >

@@ -2,25 +2,25 @@ import border from '../border';
 
 test.each([true, false])('adds units to numeric border width tokens with useCSSVariables=%s', (useCSSVariables) => {
   const theme = {
-    sizes: { '1q': 2, zero: 0, '2q': '0.5rem' },
+    size: { '1q': 2, zero: 0, '2q': '0.5rem' },
     useCSSVariables,
     cssVariablePrefix: 'local',
-    cssVariables: { '--local-sizes-1q': 2, '--local-sizes-zero': 0, '--local-sizes-2q': '0.5rem' },
+    cssVariables: { '--local-size-1q': 2, '--local-size-zero': 0, '--local-size-2q': '0.5rem' },
   };
   expect(border({ theme, borderWidth: '1q' }).borderWidth).toBe('2px');
   for (const side of ['Top', 'Right', 'Bottom', 'Left', 'Block', 'BlockStart', 'BlockEnd', 'Inline', 'InlineStart', 'InlineEnd']) {
     const property = `border${side}Width`;
     expect(border({ theme, [property]: '1q' })[property]).toBe('2px');
-    expect(border({ theme, [property]: '2q' })[property]).toBe(useCSSVariables ? 'var(--local-sizes-2q)' : '0.5rem');
+    expect(border({ theme, [property]: '2q' })[property]).toBe(useCSSVariables ? 'var(--local-size-2q)' : '0.5rem');
   }
   expect(border({ theme, borderWidth: 'zero' }).borderWidth).toBe('0px');
-  expect(border({ theme, borderWidth: '2q' }).borderWidth).toBe(useCSSVariables ? 'var(--local-sizes-2q)' : '0.5rem');
+  expect(border({ theme, borderWidth: '2q' }).borderWidth).toBe(useCSSVariables ? 'var(--local-size-2q)' : '0.5rem');
 });
 
 test('returns border styles', () => {
   const style = border({
     theme: {
-      sizes: {
+      size: {
         '1q': '.0625rem',
         '1h': '.125rem',
         '1x': '.25rem',
@@ -30,10 +30,10 @@ test('returns border styles', () => {
         '1h': '.125rem',
         '1x': '.25rem',
       },
-      colors: {
+      color: {
         primary: 'red',
       },
-      radii: {
+      radius: {
         small: 5,
       },
     },

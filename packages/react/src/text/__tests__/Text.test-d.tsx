@@ -15,7 +15,7 @@ import { Text } from '@tonic-ui/react';
 <Text size="4xl">4XL</Text>;
 
 // StyleProps
-<Text color="gray:50" fontWeight="bold">Styled</Text>;
+<Text color="gray.500" fontWeight="bold">Styled</Text>;
 
 // Ref
 const textRef = createRef<HTMLDivElement>();

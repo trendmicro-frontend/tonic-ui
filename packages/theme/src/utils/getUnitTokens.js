@@ -35,6 +35,7 @@ const definition = {
   },
 };
 
+/** @param {'px'|'rem'} unit @returns {Record<string, string>} */
 const getUnitTokens = (unit) => {
   const config = {
     'px': definition.px,

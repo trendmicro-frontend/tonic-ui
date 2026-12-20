@@ -6,7 +6,7 @@ const createOutlines = () => ({
   5: { outlineStyle: 'solid', outlineWidth: '5q' },
 });
 
-export const outlines = {
+export const outline = {
   rem: createOutlines(),
   px: createOutlines(),
 };

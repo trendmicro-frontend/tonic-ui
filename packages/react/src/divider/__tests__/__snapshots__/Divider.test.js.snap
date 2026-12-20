@@ -9,25 +9,25 @@ exports[`Divider should render correctly 1`] = `
   -webkit-flex-direction: column;
   -ms-flex-direction: column;
   flex-direction: column;
-  row-gap: var(--tonic-sizes-4x);
+  row-gap: var(--tonic-size-4x);
 }
 
 .emotion-2 {
   border-top-style: solid;
-  border-top-width: var(--tonic-sizes-1q);
-  border-top-color: var(--tonic-colors-border-tertiary);
+  border-top-width: var(--tonic-size-1q);
+  border-top-color: var(--tonic-color-border-tertiary);
 }
 
 .emotion-4 {
   border-top-style: dashed;
-  border-top-width: var(--tonic-sizes-1q);
-  border-top-color: var(--tonic-colors-border-tertiary);
+  border-top-width: var(--tonic-size-1q);
+  border-top-color: var(--tonic-color-border-tertiary);
 }
 
 .emotion-6 {
   border-top-style: dotted;
-  border-top-width: var(--tonic-sizes-1q);
-  border-top-color: var(--tonic-colors-border-tertiary);
+  border-top-width: var(--tonic-size-1q);
+  border-top-color: var(--tonic-color-border-tertiary);
 }
 
 .emotion-8 {
@@ -38,27 +38,27 @@ exports[`Divider should render correctly 1`] = `
   -webkit-flex-direction: row;
   -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-column-gap: var(--tonic-sizes-4x);
-  column-gap: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  -webkit-column-gap: var(--tonic-size-4x);
+  column-gap: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
 }
 
 .emotion-10 {
   border-left-style: solid;
-  border-left-width: var(--tonic-sizes-1q);
-  border-left-color: var(--tonic-colors-border-tertiary);
+  border-left-width: var(--tonic-size-1q);
+  border-left-color: var(--tonic-color-border-tertiary);
 }
 
 .emotion-12 {
   border-left-style: dashed;
-  border-left-width: var(--tonic-sizes-1q);
-  border-left-color: var(--tonic-colors-border-tertiary);
+  border-left-width: var(--tonic-size-1q);
+  border-left-color: var(--tonic-color-border-tertiary);
 }
 
 .emotion-14 {
   border-left-style: dotted;
-  border-left-width: var(--tonic-sizes-1q);
-  border-left-color: var(--tonic-colors-border-tertiary);
+  border-left-width: var(--tonic-size-1q);
+  border-left-color: var(--tonic-color-border-tertiary);
 }
 
 <div>

@@ -24,7 +24,7 @@ import { Link } from '@tonic-ui/react';
 </Link>;
 
 // StyleProps
-<Link href="/" padding="2x" color="blue:50">Styled</Link>;
+<Link href="/" padding="2x" color="blue.500">Styled</Link>;
 
 // Ref
 const anchorRef = createRef<HTMLAnchorElement>();

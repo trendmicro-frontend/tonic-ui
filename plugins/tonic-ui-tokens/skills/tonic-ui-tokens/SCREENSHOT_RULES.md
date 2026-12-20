@@ -10,7 +10,7 @@ candidate is plausible, not proof of the original variable.
 1. Establish the target library version, color mode, component and part, surface,
    interaction state and platform. State unknown context rather than assuming it.
 2. Narrow candidates by the known role and query actual paths with a theme pattern, for
-   example `--theme-token 'colors.text.*'` or `--theme-token 'colors.**.hovered'`.
+   example `--theme-token 'color.text.*'` or `--theme-token 'color.**.hovered'`.
    Use returned values and CSS names rather than inventing candidates. The matcher is
    case-sensitive and has no free-text or alias search.
 3. If an exact captured variable label or key is available, query it with
@@ -36,7 +36,7 @@ candidate is plausible, not proof of the original variable.
 
 ## Mode and compositing pitfalls
 
-- Compare both modes where relevant. `_fixed` and `_inverse` variants may not follow the
+- Compare both modes where relevant. `fixed` and `inverse` variants may not follow the
   surrounding mode.
 - Translucent colors and state layers composite over the actual parent surface. A sampled
   pixel is not necessarily the underlying token value.

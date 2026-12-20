@@ -3,6 +3,7 @@ import { captureColorModes } from '../../../../../../../test/e2e/screenshots.mjs
 import { breakpoints } from '../../../../../utils/default-breakpoints.js';
 import { formatBreakpoint } from '../../../../../utils/convert-breakpoint-width.mjs';
 
+const titles = ['border', 'breakpoints', 'color', 'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'outline', 'radius', 'shadow', 'size', 'space', 'zIndex'];
 const slugs = ['borders', 'breakpoints', 'colors', 'fonts', 'fontSizes', 'fontWeights', 'lineHeights', 'outlines', 'radii', 'shadows', 'sizes', 'space', 'zIndices'];
 
 const expectTokens = async (page) => {
@@ -14,7 +15,7 @@ const expectTokens = async (page) => {
   }
 };
 
-test('separates Theme guides from all design token destinations', async ({ page }) => {
+test('separates Theme guides from all design token destinations', async ({ page, request }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('./');
 
@@ -24,18 +25,26 @@ test('separates Theme guides from all design token destinations', async ({ page 
   const guide = theme.getByRole('link', { name: 'Media queries', exact: true });
   const token = sidebar.getByRole('link', { name: 'breakpoints', exact: true });
   const order = theme.locator('[data-path="theme"], [data-path="theme/media-queries"], [data-path="theme/container-queries"], [data-path^="theme/design-tokens/"], :text-is("DESIGN TOKENS")');
-  await expect(order).toHaveText(['Getting started', 'Media queries', 'Container queries', 'DESIGN TOKENS', ...slugs]);
+  await expect(order).toHaveText(['Getting started', 'Media queries', 'Container queries', 'DESIGN TOKENS', ...titles]);
   await expect(token).toHaveAttribute('aria-selected', 'true');
   await expect(guide).toHaveAttribute('aria-selected', 'false');
   await expect(main.getByRole('heading', { name: 'API', exact: true })).toHaveCount(0);
   await expectTokens(page);
 
-  for (const slug of slugs) {
-    const link = sidebar.getByRole('link', { name: slug, exact: true });
+  for (const [index, slug] of slugs.entries()) {
+    const name = titles[index];
+    const path = `theme/design-tokens/${slug}`;
+    const url = new URL(`../${slug}/`, page.url()).href;
+    const response = await request.get(url, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(200);
+    const link = sidebar.locator(`[data-path="${path}"]`);
+    await expect(link).toHaveAccessibleName(name);
+    await expect(link).toHaveRole('link');
     await link.click();
-    await expect(page).toHaveURL(new RegExp(`/theme/design-tokens/${slug}/$`));
+    await expect(page).toHaveURL(url);
     await expect(link).toHaveAttribute('aria-selected', 'true');
-    await expect(main.getByRole('heading', { name: slug, level: 1, exact: true })).toBeVisible();
+    await expect(link).toHaveAccessibleName(name);
+    await expect(main.getByRole('heading', { name, level: 1, exact: true })).toBeVisible();
   }
 
   await token.click();
@@ -63,11 +72,11 @@ test('links to the new token routes from authored and generated references', asy
   await expect(main.locator('#semantic-tokens')).toHaveCount(1);
 
   await page.goto('../../../styled-system/style-props/');
-  const fontSizes = main.getByRole('link', { name: 'fontSizes', exact: true }).first();
-  await expect(fontSizes).toHaveAttribute('href', /theme\/design-tokens\/fontSizes\/?$/);
-  await fontSizes.click();
+  const fontSize = main.getByRole('link', { name: 'fontSize', exact: true }).first();
+  await expect(fontSize).toHaveAttribute('href', /theme\/design-tokens\/fontSizes\/?$/);
+  await fontSize.click();
   await expect(page).toHaveURL(/\/theme\/design-tokens\/fontSizes\/$/);
-  await expect(main.getByRole('heading', { name: 'fontSizes', level: 1, exact: true })).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'fontSize', level: 1, exact: true })).toBeVisible();
 });
 
 for (const [name, route] of [['tokens', './'], ['guide', '../../media-queries/']]) {

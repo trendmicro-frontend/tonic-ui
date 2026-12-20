@@ -12,7 +12,7 @@ describe('Tabs', () => {
   ])('scales filled %s tab borders with CSS variables enabled: %s', (orientation, useCSSVariables) => {
     const theme = createTheme({
       space: { '4x': '28px', '10q': '16px' },
-      sizes: { '1q': '2px', '2q': '5px' },
+      size: { '1q': '2px', '2q': '5px' },
     });
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
@@ -22,11 +22,11 @@ describe('Tabs', () => {
       </TonicProvider>
     );
     const tab = getByRole('tab', { name: 'Filled Tab' });
-    const size = useCSSVariables ? 'var(--tonic-sizes-1q)' : '2px';
+    const size = useCSSVariables ? 'var(--tonic-size-1q)' : '2px';
     const horizontalSpacing = useCSSVariables ? 'var(--tonic-space-4x)' : '28px';
     const verticalSpacing = useCSSVariables ? 'var(--tonic-space-10q)' : '16px';
     const border = `calc(${size} * 1.5)`;
-    const hoverBorder = useCSSVariables ? 'var(--tonic-sizes-2q)' : '5px';
+    const hoverBorder = useCSSVariables ? 'var(--tonic-size-2q)' : '5px';
     expect(tab).toHaveStyleRule('border-width', border);
     expect(tab).toHaveStyleRule('padding-right', `calc(${horizontalSpacing} - ${border})`);
     expect(tab).toHaveStyleRule('padding-bottom', `calc(${verticalSpacing} - ${border})`);
@@ -46,7 +46,7 @@ describe('Tabs', () => {
   });
 
   it('does not resolve a quarter-millimeter border as a second size token', () => {
-    const theme = createTheme({ sizes: { '1q': '2px', '2q': '1q' }, space: { '10q': '16px' } });
+    const theme = createTheme({ size: { '1q': '2px', '2q': '1q' }, space: { '10q': '16px' } });
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables={false}>
         <Tabs variant="filled">

@@ -15,7 +15,7 @@ import { LinearProgress } from '@tonic-ui/react';
 <LinearProgress variant="indeterminate" />;
 
 // With color
-<LinearProgress color="blue:50" />;
+<LinearProgress color="blue.500" />;
 
 // With height
 <LinearProgress height={4} />;

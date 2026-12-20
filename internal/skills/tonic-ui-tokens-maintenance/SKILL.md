@@ -79,10 +79,12 @@ review is also authorized.
 Use only when explicitly asked to regenerate the inventory after a theme or CSS-variable
 change. Inspect the source change, run
 `node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs`, then validate tokens
-and affected suites as described in `scripts/README.md`. Unchanged source-derived content
-retains `meta.sourceRevision`; a moved HEAD alone does not change it. This route never
-rewrites `token-relations.json` or uses the release snapshot updater. If a relation becomes
-stale, report it; do not repin without separate review authorization.
+and affected suites as described in `scripts/README.md`. Check that semantic colors are
+public and that only canonical paths and CSS names appear in the inventory. Unchanged
+source-derived content retains `meta.sourceRevision`; a moved HEAD alone does not
+change it. This route never rewrites `token-relations.json` or uses the release snapshot
+updater. If a relation becomes stale, report it; do not repin without separate review
+authorization.
 
 Consult the manual delivery version policy in `scripts/README.md`. If a version bump or
 catalog sync is needed, report it; perform it only with separate authorization.

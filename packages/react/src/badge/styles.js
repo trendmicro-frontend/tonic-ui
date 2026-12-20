@@ -2,11 +2,11 @@ import { useTheme } from '../theme';
 
 const getSolidBadgeContentStyle = (theme) => {
   const backgroundColor = 'error.icon';
-  const boxShadowSpreadRadius = theme?.sizes?.['1q'];
-  const boxShadowColor = theme.get('colors._component.keyboardFocused.innerFocusRing');
+  const boxShadowSpreadRadius = theme?.size?.['1q'];
+  const boxShadowColor = theme.get('color.component.keyboardFocused.innerFocusRing');
   const boxShadow = `0 0 0 ${boxShadowSpreadRadius} ${boxShadowColor}`;
-  const color = 'text._fixed.dark.accent';
-  const size = theme?.sizes?.['4x'];
+  const color = 'text.fixed.dark.accent';
+  const size = theme?.size?.['4x'];
 
   return {
     backgroundColor,
@@ -24,12 +24,12 @@ const getSolidBadgeContentStyle = (theme) => {
 const getDotBadgeContentStyle = (theme) => {
   const backgroundColor = 'error.icon';
   const borderRadius = '50%';
-  const boxShadowSpreadRadius = theme?.sizes?.['1q'];
-  const boxShadowColor = theme.get('colors._component.keyboardFocused.innerFocusRing');
+  const boxShadowSpreadRadius = theme?.size?.['1q'];
+  const boxShadowColor = theme.get('color.component.keyboardFocused.innerFocusRing');
   const boxShadow = `0 0 0 ${boxShadowSpreadRadius} ${boxShadowColor}`;
   const color = 'text.accent';
-  const height = theme?.sizes?.['2x'];
-  const width = theme?.sizes?.['2x'];
+  const height = theme?.size?.['2x'];
+  const width = theme?.size?.['2x'];
 
   return {
     backgroundColor,

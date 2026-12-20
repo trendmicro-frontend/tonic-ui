@@ -11,8 +11,8 @@
  *     source-order decides. These tests assert that CSS rule ordering.
  *
  * Token → CSS-variable mapping (dark mode, useCSSVariables):
- *   text.accent   → var(--tonic-colors-text-accent)
- *   text.primary  → var(--tonic-colors-text-primary)
+ *   text.accent   → var(--tonic-color-text-accent)
+ *   text.primary  → var(--tonic-color-text-primary)
  */
 import React from 'react';
 import { render } from '@tonic-ui/react/test-utils/render';
@@ -23,8 +23,8 @@ import {
   MenuItem,
 } from '@tonic-ui/react/src';
 
-const textAccentVar = 'var(--tonic-colors-text-accent)';
-const textPrimaryVar = 'var(--tonic-colors-text-primary)';
+const textAccentVar = 'var(--tonic-color-text-accent)';
+const textPrimaryVar = 'var(--tonic-color-text-primary)';
 
 /**
  * Collect all CSS text rules from all emotion <style data-emotion> sheets,

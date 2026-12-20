@@ -9,21 +9,18 @@ import {
   Stack,
   Text,
   TextLabel,
-  useColorMode,
 } from '@tonic-ui/react';
 import { useToggle } from '@tonic-ui/react-hooks';
 import { useState } from 'react';
 
 const Item = (props) => {
-  const [colorMode] = useColorMode();
   const boxShadow = 'down.high';
-  const borderColor = colorMode === 'dark' ? 'gray:70' : 'gray:20';
   return (
     <Flex
       boxShadow={boxShadow}
       borderStyle="solid"
       borderWidth="1q"
-      borderColor={borderColor}
+      borderColor="border.tertiary"
       alignItems="center"
       justifyContent="center"
       p="2x"

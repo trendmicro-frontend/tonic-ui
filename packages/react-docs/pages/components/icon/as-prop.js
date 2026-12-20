@@ -5,9 +5,9 @@ const App = () => {
   return (
     <Flex columnGap="4x" alignItems="center">
       <Icon as={FaceSmileOIcon} />
-      <Icon as={FaceSmileOIcon} size="6x" color="red:50" />
-      <Icon as={FaceSmileOIcon} size="8x" color="yellow:50" />
-      <Icon as={FaceSmileOIcon} size="12x" color="teal:40" />
+      <Icon as={FaceSmileOIcon} size="6x" color="red.500" />
+      <Icon as={FaceSmileOIcon} size="8x" color="yellow.300" />
+      <Icon as={FaceSmileOIcon} size="12x" color="teal.400" />
     </Flex>
   );
 };

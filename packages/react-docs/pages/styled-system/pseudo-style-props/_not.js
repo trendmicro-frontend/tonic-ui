@@ -7,7 +7,7 @@ const ListItem = (props) => (
     as="li"
     _not={{
       ':first-of-type, :last-of-type': {
-        color: 'red:50',
+        color: 'red.500',
       },
     }}
     {...props}

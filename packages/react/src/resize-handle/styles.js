@@ -1,5 +1,5 @@
 const useResizeHandleStyle = ({ isResizing }) => {
-  const translucentBackgroundColor = '_overlay.thin';
+  const translucentBackgroundColor = 'overlay.thin';
   const hoverableWidth = '2x';
   const translucentWidth = '1x';
 

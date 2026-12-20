@@ -23,7 +23,7 @@ import { ExternalLink } from '@tonic-ui/react';
 </ExternalLink>;
 
 // StyleProps
-<ExternalLink href="https://example.com" padding="2x" color="blue:50">Styled</ExternalLink>;
+<ExternalLink href="https://example.com" padding="2x" color="blue.500">Styled</ExternalLink>;
 
 // Ref
 const anchorRef = createRef<HTMLAnchorElement>();

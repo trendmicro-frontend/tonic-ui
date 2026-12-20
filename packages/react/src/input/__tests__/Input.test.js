@@ -12,7 +12,7 @@ describe('Input', () => {
     ['flush', '0'],
     ['unstyled', '0'],
   ])('overlaps only the shared side borders of %s groups', (variant, overlap) => {
-    const theme = createTheme({ sizes: { '1q': 2 } });
+    const theme = createTheme({ size: { '1q': 2 } });
     render(
       <TonicProvider theme={theme} useCSSVariables>
         <InputGroup variant={variant}>
@@ -106,9 +106,9 @@ describe('Input', () => {
       <Input data-testid="input" />
     );
     const input = screen.getByTestId('input');
-    const defaultBorderColor = 'var(--tonic-colors-border-_primary-enabled)';
-    const focusBorderColor = 'var(--tonic-colors-border-_primary-focused)';
-    const hoverBorderColor = 'var(--tonic-colors-border-_primary-hovered)';
+    const defaultBorderColor = 'var(--tonic-color-border-interactive-primary-enabled)';
+    const focusBorderColor = 'var(--tonic-color-border-interactive-primary-focused)';
+    const hoverBorderColor = 'var(--tonic-color-border-interactive-primary-hovered)';
 
     expect(input).toBeValid();
     expect(document.body).toHaveFocus();

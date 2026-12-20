@@ -28,4 +28,14 @@ test('applies gap, rowGap, and columnGap in the Grid demos', { tag: ['@docs', '@
     await gap.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(gap).toBeInViewport();
   });
+
+  const fill = 'rgb(12, 171, 152)';
+  const edge = 'rgb(8, 92, 78)';
+  await gap.evaluate((element, colors) => {
+    element.style.setProperty('--tonic-color-teal-500', colors.fill);
+    element.style.setProperty('--tonic-color-teal-600', colors.edge);
+  }, { fill, edge });
+  const item = gap.getByText('One', { exact: true });
+  await expect(item).toHaveCSS('background-color', fill);
+  await expect(item).toHaveCSS('border-top-color', edge);
 });

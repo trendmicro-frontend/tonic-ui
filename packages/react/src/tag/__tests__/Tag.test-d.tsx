@@ -25,7 +25,7 @@ import { Tag } from '@tonic-ui/react';
 </Tag>;
 
 // StyleProps
-<Tag padding="2x" backgroundColor="blue:50">Styled</Tag>;
+<Tag padding="2x" backgroundColor="blue.500">Styled</Tag>;
 
 // Ref
 const tagRef = createRef<HTMLDivElement>();

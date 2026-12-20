@@ -9,10 +9,6 @@ import {
 const App = () => {
   const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle({ colorMode });
-  const invertedPrimaryColor = {
-    dark: 'black:primary',
-    light: 'white:primary',
-  }[colorMode];
 
   return (
     <Stack spacing="4x" fontFamily="mono">
@@ -34,7 +30,7 @@ const App = () => {
         <Box backgroundColor={colorStyle.background.tertiary}>
           colorStyle.background.tertiary
         </Box>
-        <Box backgroundColor={colorStyle.background.inverted} color={invertedPrimaryColor}>
+        <Box backgroundColor={colorStyle.background.inverted} color="text.inverse.primary">
           colorStyle.background.inverted
         </Box>
         <Box backgroundColor={colorStyle.background.highlighted}>

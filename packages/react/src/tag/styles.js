@@ -5,17 +5,17 @@ const getSolidTagStyle = ({
   theme,
 }) => {
   // Normal
-  const backgroundColor = '_component.tags.foreground.gray';
+  const backgroundColor = 'component.tags.foreground.gray';
   const color = 'text.primary';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
   // Disable
-  const disabledBackgroundColor = '_foreground.tertiary.disabled';
+  const disabledBackgroundColor = 'foreground.tertiary.disabled';
   const disabledColor = 'text.disabled';
 
   // Invalid
-  const invalidBackgroundColor = '_foreground.negative.enabled';
-  const invalidColor = 'text._fixed.dark.accent';
+  const invalidBackgroundColor = 'foreground.negative.enabled';
+  const invalidColor = 'text.fixed.dark.accent';
 
   return {
     backgroundColor,
@@ -46,16 +46,16 @@ const getOutlineTagStyle = ({
   theme,
 }) => {
   // Normal
-  const borderColor = '_component.tags.border.gray';
-  const color = '_component.tags.onBackground.gray';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const borderColor = 'component.tags.border.gray';
+  const color = 'component.tags.onBackground.gray';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
   // Disable
   const disabledColor = 'text.disabled';
-  const disabledBorderColor = '_foreground.tertiary.disabled';
+  const disabledBorderColor = 'foreground.tertiary.disabled';
   // Invalid
-  const invalidBorderColor = '_foreground.negative.enabled';
-  const invalidColor = 'text._fixed.dark.primary';
+  const invalidBorderColor = 'foreground.negative.enabled';
+  const invalidColor = 'text.fixed.dark.primary';
 
   return {
     borderColor,
@@ -137,8 +137,8 @@ const useTagCloseButtonStyle = ({
 }) => {
   const color = 'text.secondary';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const disabledColor = 'text.disabled';
   const size = '4x';
   const iconButtonStyle = useIconButtonStyle({ color, size });

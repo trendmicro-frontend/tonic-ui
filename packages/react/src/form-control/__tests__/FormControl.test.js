@@ -42,8 +42,8 @@ describe('Form Control ', () => {
     );
 
     const form = screen.getByTestId('horizontal-form');
-    expect(form).toHaveStyleRule('row-gap', 'var(--tonic-sizes-1x)');
-    expect(form).toHaveStyleRule('column-gap', 'var(--tonic-sizes-3x)');
+    expect(form).toHaveStyleRule('row-gap', 'var(--tonic-size-1x)');
+    expect(form).toHaveStyleRule('column-gap', 'var(--tonic-size-3x)');
   });
 
   describe('Form Label', () => {

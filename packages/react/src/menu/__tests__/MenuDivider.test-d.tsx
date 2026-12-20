@@ -5,7 +5,7 @@ import { MenuDivider } from '@tonic-ui/react';
 <MenuDivider />;
 
 // StyleProps
-<MenuDivider margin="2x" borderColor="gray:30" />;
+<MenuDivider margin="2x" borderColor="gray.300" />;
 
 // Ref
 const dividerRef = createRef<HTMLHRElement>();

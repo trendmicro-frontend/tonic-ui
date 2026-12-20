@@ -22,15 +22,15 @@ exports[`DatePicker should render correctly 1`] = `
   position: relative;
   -webkit-transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  height: var(--tonic-sizes-8x);
-  background-color: var(--tonic-colors-_foreground-subtle-enabled);
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  height: var(--tonic-size-8x);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  border-color: var(--tonic-colors-border-_primary-enabled);
-  border-radius: var(--tonic-radii-sm);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
+  border-radius: var(--tonic-radius-sm);
+  color: var(--tonic-color-text-primary);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
@@ -39,53 +39,53 @@ exports[`DatePicker should render correctly 1`] = `
 
 .emotion-4:has(> input:focus:invalid),
 .emotion-4:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:hover:has(> input:invalid),
 .emotion-4:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4:hover:has(> input:focus:invalid),
 .emotion-4:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
-  border-color: var(--tonic-colors-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4::-moz-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4:-ms-input-placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4::placeholder {
-  color: var(--tonic-colors-text-tertiary);
+  color: var(--tonic-color-text-tertiary);
   opacity: 1;
 }
 
 .emotion-4:focus,
 .emotion-4[data-focus] {
-  border-color: var(--tonic-colors-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  border-color: var(--tonic-colors-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -96,94 +96,94 @@ exports[`DatePicker should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:focus,
 .emotion-4[aria-disabled=true]:hover,
 .emotion-4[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
-  background-color: var(--tonic-colors-_foreground-subtle-disabled);
-  border-color: var(--tonic-colors-border-_primary-disabled);
+  color: var(--tonic-color-text-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
 .emotion-4:disabled::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:focus::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:focus::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:focus:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:hover::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:hover::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[aria-disabled=true]:hover:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[data-disabled]::-webkit-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[data-disabled]::-moz-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4[data-disabled]:-ms-input-placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-4:disabled::placeholder,
@@ -193,7 +193,7 @@ exports[`DatePicker should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:focus::placeholder,
 .emotion-4[aria-disabled=true]:hover::placeholder,
 .emotion-4[data-disabled]::placeholder {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-6 {
@@ -202,7 +202,7 @@ exports[`DatePicker should render correctly 1`] = `
   flex: none;
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
-  color: var(--tonic-colors-text-secondary);
+  color: var(--tonic-color-text-secondary);
 }
 
 .emotion-8 {
@@ -213,8 +213,8 @@ exports[`DatePicker should render correctly 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 
@@ -229,9 +229,9 @@ exports[`DatePicker should render correctly 1`] = `
   outline: 0;
   padding: 0;
   width: 100%;
-  font-size: var(--tonic-fontSizes-sm);
-  line-height: var(--tonic-lineHeights-sm);
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  font-size: var(--tonic-fontSize-sm);
+  line-height: var(--tonic-lineHeight-sm);
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
 }
 
 <div>

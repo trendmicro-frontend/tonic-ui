@@ -33,9 +33,8 @@ an unresolved source value is not made usable by a current relation.
 
 ## Claim discipline
 
-- `visibility: private` means an `_`-prefixed path segment. Private tokens are implemented
-  but unpublished and not stable public API. Distinguish primitive, semantic and legacy
-  `kind` values.
+- Semantic colors have `visibility: public`. Distinguish primitive, semantic and legacy
+  `kind` values. Runtime lookup aliases are not additional inventory paths or CSS names.
 - Missing matches return an empty result; they do not establish that a design concept or
   token is absent everywhere. `unreviewed` means no relation review, not a reviewed
   absence. `figma-only` and `theme-only` require an explicit current scoped review.

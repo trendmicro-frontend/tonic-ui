@@ -13,7 +13,7 @@ external system automatically.
 - **Design input:** <exact variable/style label, stable key, export, or screenshot only>
 - **Captured variable:** <library and path/key | not captured | unconfirmed>
 - **Implemented candidates:**
-  - `<real theme path>` — resolution `<verified|unresolved-source>`, visibility `<public|private>`, values `<…>`, CSS `<…|none>`
+  - `<real theme path>` — resolution `<verified|unresolved-source>`, kind `<primitive|semantic|legacy>`, values `<…>`, CSS `<…|none>`
 - **Correspondence:** <mapped | figma-only | theme-only | unreviewed | stale>, review/modes/freshness `<…|none>`
 - **Missing evidence / decision:** <label | reviewed counterpart | state | line height | other>
 - **Snapshot evidence:** <theme version/revision; variable library and capture time>
@@ -28,12 +28,12 @@ external system automatically.
    absence and never justifies a fabricated CSS variable or nearest-color substitute.
 2. `unreviewed` is not an absence review. Report `figma-only` or `theme-only` only for an
    explicit current review and its captured scope. Stale reviews are not current edges.
-3. State the mode and state. `_fixed` and `_inverse` variants may differ from the surrounding
+3. State the mode and state. `fixed` and `inverse` variants may differ from the surrounding
    mode. Treat every missing token, state or typography attribute as a separate decision.
 4. Cite the snapshot and any actually observed label/export. Captured Tonic One v4
    variables have unverified applicability to Tonic UI v3 and do not include every
    prototype or text style; a screenshot color cannot identify a token.
-5. Continue confirmed work elsewhere; preserve private/legacy and unresolved-source
+5. Continue confirmed work elsewhere; preserve legacy and unresolved-source
    qualifications rather than promoting candidates to confirmed choices.
 
 See [screenshot rules](SCREENSHOT_RULES.md) for evidence grades and

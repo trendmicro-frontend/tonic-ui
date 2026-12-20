@@ -191,14 +191,14 @@ See [CSS theme variables](../../customization/css-theme-variables) for details.
 ```jsx
 const theme = useTheme();
 
-theme.get('colors.text.primary'); // resolved for the current color mode
+theme.get('color.text.primary'); // resolved for the current color mode
 ```
 
 You can also resolve against a specific color mode:
 
 ```jsx
 const theme = useTheme({ colorMode: 'dark' });
-theme.get('colors.text.primary'); // always uses the `_dark` value
+theme.get('color.text.primary'); // always uses the `_dark` value
 ```
 
 ### CSS token expressions (optional)
@@ -374,20 +374,20 @@ v3 adds `Dropdown`, `DropdownButton`, `DropdownChip`, and `DropdownToggle`. See 
 
 ## Theme changes
 
-The v3 theme is **layered**: the v2 token set is kept as a deprecated base layer, v3 primitive tokens override name collisions, and semantic tokens layer on top. The v2 colon-notation keys (`red:100`, `gray:10`, `white:primary`) still resolve, so you can upgrade without changing token references.
+**Update CSS custom properties and theme keys together.** V3 uses its own primitives and semantic tokens. See [Migrating to singular theme keys](../migrating-to-singular-theme-keys) for the complete list of renamed scales, removed defaults, and rollout steps.
 
 > <TextLabel><Flex alignItems="center" columnGap="2x" mb="2x"><AlertIcon /> IMPORTANT NOTICE</Flex></TextLabel>
 > Where a v3 token collides with a v2 token name, the **value** changes silently. The keys below resolve as before, but render differently.
 
 | Scale | v2 value | v3 value |
 | :-- | :-- | :-- |
-| `radii.sm` | `0.1875rem` | `0.25rem` |
-| `radii.md` | `0.375rem` | `0.375rem` (unchanged) |
-| `radii.lg` | `0.75rem` | `0.5rem` |
-| `fonts.base` | `"Segoe UI", …` | `Inter, …` |
-| `fonts.mono` | `"Segoe UI Mono", …` | `"DM Mono", …` |
+| `radii.sm` → `radius.sm` | `0.1875rem` | `0.25rem` |
+| `radii.md` → `radius.md` | `0.375rem` | `0.375rem` (unchanged) |
+| `radii.lg` → `radius.lg` | `0.75rem` | `0.5rem` |
+| `fonts.base` → `fontFamily.base` | `"Segoe UI", …` | `Inter, …` |
+| `fonts.mono` → `fontFamily.mono` | `"Segoe UI Mono", …` | `"DM Mono", …` |
 
-`radii.circle` and `radii.none` are v2-only keys; they are preserved.
+The deprecated `borderRadius="circle"` still resolves to `50%`. Rename `--tonic-radii-circle` to `--tonic-radius-circle`. Use `radius.none` (unitless `0`) and rename `--tonic-radii-none` to `--tonic-radius-none`. Use `borderRadius="circular"` for a pill on a rectangle.
 
 ### Breakpoints
 
@@ -440,14 +440,14 @@ If a query helper call uses a nonzero number, use a breakpoint name when the thr
 
 Use `borderStyle="solid"` and a size token such as `borderWidth="1q"` to specify the border style and width separately.
 
-`Table` now uses `sizes['2q']` for the header divider and `sizes['1q']` for body and footer dividers. Overrides of `borders[2]` and `borders[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. Keywords such as `thin` keep the full padding because CSS cannot subtract them.
+`Table` now uses `size['2q']` for the header divider and `size['1q']` for body and footer dividers. Overrides of `border[2]` and `border[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. Keywords such as `thin` keep the full padding because CSS cannot subtract them.
 
 ### Other scales
 
-- `borders` — v3 adds `0.5` and `6`–`10`; keys `1`–`5` are unchanged in meaning.
-- `radii` — v3 adds `xs` alongside `sm` / `md` / `lg`.
-- `shadows` — v3 adds semantic `low` / `medium` / `high` shadows (each with `main` / `down` / `up` / `left` / `right` and dark/light variants). `shadows.none` is preserved.
-- `fontSizes`, `lineHeights`, `outlines`, `sizes`, `space`, `zIndices` — unchanged.
+- `border` — v3 provides solid border presets `1` through `5` in both px and rem themes.
+- `radius` — v3 adds `xs` alongside `sm` / `md` / `lg`.
+- `shadow` — v3 adds semantic `low` / `medium` / `high` shadows (each with `main` / `down` / `up` / `left` / `right` and dark/light variants). Use the CSS value `none` instead of `shadows.none`.
+- Use `fontSize`, `lineHeight`, `outline`, `size`, `space`, and `zIndex` for the other scales.
 
 See [Theme](../../theme) for the full token list.
 
@@ -476,7 +476,7 @@ See [Theme](../../theme) for the full token list.
 - [ ] Review array-form `sx` usages that relied on a later item replacing a nested selector.
 - [ ] Re-check `borderRadius` usages on `sm` / `lg` — the values changed.
 - [ ] Recheck responsive layouts at the new breakpoint widths; replace responsive value arrays, custom breakpoint arrays, and direct breakpoint aliases.
-- [ ] Load the `Inter` and `DM Mono` fonts if you rely on the default `fonts.base` / `fonts.mono`.
+- [ ] Load the `Inter` and `DM Mono` fonts if you rely on the default `fonts.base` → `fontFamily.base` / `fonts.mono` → `fontFamily.mono`.
 
 ### Color tokens
 

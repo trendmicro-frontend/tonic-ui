@@ -26,7 +26,7 @@ const alerts = [
       <Light2OIcon />
     ),
     sx: {
-      borderImageSource: 'linear-gradient(90deg, var(--tonic-colors-purple-60) 0%, var(--tonic-colors-blue-50) 100%)',
+      borderImageSource: 'linear-gradient(90deg, var(--tonic-color-purple-600) 0%, var(--tonic-color-blue-500) 100%)',
       borderImageSlice: 1,
     },
     message: 'This is a promotion message.',
@@ -90,12 +90,12 @@ const CollapseToggle = ({
 const IconButton = forwardRef((props, ref) => {
   const theme = useTheme();
   const size = '8x';
-  const color = 'black:secondary';
-  const disabledColor = 'black:disabled';
-  const activeColor = 'black:primary';
-  const focusBorderColor = 'blue:60';
-  const focusColor = 'black:primary';
-  const hoverColor = 'black:primary';
+  const color = 'text.fixed.light.secondary';
+  const disabledColor = 'text.fixed.light.disabled';
+  const activeColor = 'text.fixed.light.primary';
+  const focusBorderColor = 'border.interactive.primary.focused';
+  const focusColor = 'text.fixed.light.primary';
+  const hoverColor = 'text.fixed.light.primary';
   const styleProps = {
     display: 'flex',
     alignItems: 'center',
@@ -113,7 +113,7 @@ const IconButton = forwardRef((props, ref) => {
     _focus: {
       ':not(:active)': {
         borderColor: focusBorderColor,
-        boxShadow: `inset 0 0 0 1px ${theme.colors[focusBorderColor]}`,
+        boxShadow: `inset 0 0 0 1px ${theme.get(`color.${focusBorderColor}`)}`,
         color: focusColor,
       },
     },
@@ -256,13 +256,8 @@ const NavItem = (props) => {
 };
 
 const NavItemDivider = (props) => {
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    dark: 'gray:100',
-    light: 'gray:20',
-  }[colorMode];
   const styleProps = {
-    borderColor,
+    borderLeftColor: 'border.tertiary',
     height: '100%',
   };
 

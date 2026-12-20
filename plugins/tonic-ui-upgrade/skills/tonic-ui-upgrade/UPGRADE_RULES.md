@@ -36,7 +36,7 @@ There is no evidence for "pin every package to one beta/alpha suffix". Prereleas
 **P4 · Align Emotion — check the peer and the guide.**
 The manifest peer range is `^11.0.0` (`packages/react/package.json`, `packages/react-base/package.json`), and the migration guide also says to install `@emotion/react@^11.0.0` / `@emotion/styled@^11.0.0`. They agree here. Practical guidance: install a single `@emotion/react` / `@emotion/styled` major and confirm `npm ls @emotion/react` shows no duplicates, since duplicate Emotion instances break context/theme. Classification: **NEC if the app resolves multiple Emotion majors; otherwise OPT once verified.**
 
-**P5 · Every legacy token must be rewritten before upgrading — false.** See group T; v2 tokens remain supported. Not a prerequisite.
+**P5 · You can migrate retained flat colors incrementally.** See T1 for required changes to CSS and theme keys.
 
 ---
 
@@ -58,7 +58,7 @@ The migration guide marks both "intended for standalone applications only"; in a
 Create the theme once with `createTheme()` and pass a stable reference. v3 warns in development when the theme was not created with `createTheme()` and would re-run theme creation on every render. Evidence: `packages/react/src/provider/TonicProvider.js`; guide, "Pass a stable theme".
 
 **S6 · Global-style token indexing must be checked — NEC when flat indexing receives semantic paths.**
-v2 globally spread `colorStyle.color.*` and indexed a flat `colors` map, e.g. `colors[colorStyle.color.disabled]`. The v3 default `colorStyle.color.disabled` now holds the semantic path `"text.disabled"` (`packages/react/src/color-style/color-style.js`), and semantic colors nest (`packages/theme/src/v3/semantic/colors/index.js`); the resolver preserves that nesting (`packages/utils/src/internal/resolveTheme.js`). So old flat indexing can silently yield `undefined` and drop CSS — check each global style, then resolve by path with `useTheme().get('colors.text.disabled')` or `theme.get('fontSizes.sm')` (`.../migrating-from-v2-to-v3/index.page.mdx`). Keeping the legacy v2 token key itself is optional; the resolution expression is the functional risk.
+v2 globally spread `colorStyle.color.*` and indexed a flat `colors` map, e.g. `colors[colorStyle.color.disabled]`. The v3 default `colorStyle.color.disabled` now holds the semantic path `"text.disabled"` (`packages/react/src/color-style/color-style.js`). Colors nest in `packages/theme/src/v3/semantic/colors/index.js`; `packages/utils/src/internal/resolveTheme.js` preserves that nesting. Flat indexing can silently yield `undefined` and drop CSS. Check each global style. On a singular target, use `useTheme().get('color.text.disabled')` or `theme.get('fontSize.sm')`. Keeping the legacy v2 token key itself is optional; the resolution expression is the functional risk.
 
 **S7 · Scope global CSS deliberately — MAN.**
 `Global` styles from a widget can leak into the host document. Decide per app: standalone (own CSS baseline, variables, root attribute) vs. embedded widget (none of them). Not a compile requirement either way.
@@ -138,14 +138,39 @@ Available on `Popper`, `Menu`, `Autocomplete`, `Dropdown`; sizes the popper to t
 There is no `@tonic-ui/react-data-grid` package under `packages/`. Do not invent a DataGrid version, peer floor, `heightMode` prop or behavior rule for Tonic UI. Upstream source material may describe a separate data-grid package; that is **source-only** and must not be presented as a Tonic UI package or as evidence about this target. A Tonic UI v3 upgrade does not remove or rewrite a separately owned DataGrid package. If the app separately depends on a data-grid package, read that package's own `package.json`, changelog and source and label the findings as app/package-specific.
 
 **D2 · No chart package is present in this repository — NOT_APPLICABLE / source-only.**
-There is no chart package under `packages/`. The theme still exports private `_chart` tokens (`packages/theme/src/v3/semantic/colors/_chart.js`), but that is theme data, not a chart package, default palette or `globalConfig` contract. Do not claim a Tonic UI chart package, chart peer (`echarts`), or default palette. If the app uses an external chart package, verify that package's own metadata and configuration.
+There is no chart package under `packages/`. The `color.chart` tokens (`packages/theme/src/v3/semantic/colors/index.js`) are theme data, not a chart package, default palette or `globalConfig` contract. Do not claim a Tonic UI chart package, chart peer (`echarts`), or default palette. If the app uses an external chart package, verify that package's own metadata and configuration.
 
 ---
 
 ## T. Color style and tokens
 
-**T1 · v2 color tokens remain fully backward compatible in v3 — NEC (do not force a rewrite).**
-The token guide states: "The v2 tokens remain fully backward compatible in v3. You can upgrade without changing any token references and migrate at your own pace. V2 and v3 tokens can coexist, enabling incremental adoption." So `color="blue:60"` is **not** automatically a migration failure — verify it still resolves and looks right, then leave it or adopt v3 syntax (**OPT**). A blanket "rewrite every legacy token first" is unsupported. Evidence: `.../migrating-color-tokens-from-v2-to-v3/index.page.mdx`; layered v3 theme in `packages/theme/src/v3/index.js`.
+**T1 · Check for singular theme keys, including between prereleases.**
+
+Compare the installed and target presets and generated CSS. Apply these rules only if the target uses singular keys. Do not infer support from the version number alone.
+
+- **NEC — CSS.** Search stylesheets, inline styles, `sx`, gradients, and dynamically constructed variable names. Update declarations and reads together, including custom prefixes and fallbacks. For example, replace `--tonic-colors-purple-600` with `--tonic-color-purple-600`. One missing variable can invalidate a whole gradient. If both versions expose the shades, a component can first use `const theme = useTheme()` and interpolate `theme.get('colors.purple.600')` and `theme.get('colors.blue.500')`. After the upgrade, use singular paths.
+- **Deprecated, still supported — circle.** Keep `borderRadius="circle"` and `radius.circle` (`50%`) during the upgrade. Rename CSS declarations and reads from `--tonic-radii-circle` to `--tonic-radius-circle` (**NEC**). For new code, use `circular` for round or pill shapes. A rectangle changes from an ellipse to a pill, so confirm the intended shape before replacing `circle` (**MAN**).
+- **Deprecated, still supported — plural scales.** Check overrides such as `sizes` and `zIndices` and reads such as `theme.colors`. Supported aliases are not CSS aliases. Object spread and JSON omit hidden getters. Use singular keys on copies. Check nested colors separately (T1a).
+- **Verify.** Compare the same app components before and after the upgrade in light and dark modes, with CSS variables on and off where supported. Check visible gradient borders, computed `border-image-source`, slider and badge radii, custom dimensions, and stacking order. Review control colors separately (**MAN**). Report unresolved paths on both versions as pre-existing, not new regressions.
+
+The v3 preset retains 92 flat v2 colors, not the entire theme. Migrating retained colors to semantic tokens is **OPT**. See `packages/react-docs/pages/migrations/migrating-to-singular-theme-keys/index.page.mdx` for the full migration plan.
+
+**T1a · Check semantic colors independently of singular scales.**
+
+Compare `packages/theme/src/v3/semantic/colors/`, `packages/utils/src/internal/resolveColorPath.js`, and the target's generated CSS with the installed revision. A singular scale alone does not prove support for `color.border.interactive`. Apply only the changes present in the target. Map **built-in color paths**, not arbitrary strings:
+
+| Old path relative to `color` | Target |
+| --- | --- |
+| `border.decorative.*` | Remove `decorative`. Keep `border.accent`, `border.primary`, `border.secondary`, `border.tertiary`, `border.subtle`, `border.fixed.*`, and `border.inverse.*` unchanged. |
+| `border._fixed.*`, `border._inverse.*` | `border.fixed.*`, `border.inverse.*` (keep all descendants) |
+| `border._primary.*`, `border._negative.*`, `border._promotion.*` and state paths without the underscore | `border.interactive.primary.*`, `border.interactive.negative.*`, `border.interactive.promotion.*` |
+| `actions.*` | `action.*` |
+| Other formerly private segments at any depth | Remove the leading underscore from each, e.g. `_component.keyboardFocused.outerFocusRing` → `component.keyboardFocused.outerFocusRing`, `_chart.categorical.unpredictable._overlay.chart-1.thin` → `chart.categorical.unpredictable.overlay.chart-1.thin`, `_highlight` → `highlight`, `severity.critical._onOverlay.text` → `severity.critical.onOverlay.text`, `riskLevel.high._gradient.opaque` → `riskLevel.high.gradient.opaque` |
+
+- **OPT — compatible lookups.** Leave working `theme.get('color.border.primary')`, `theme.token.color('border.primary').css()`, style props, `sx` token values, and local/global references (`{border.primary}`, `{color.border.primary}`) unchanged. Compare `border.decorative.primary` with `border.primary` and both `border._primary.selected` and `border.primary.selected` with `border.interactive.primary.selected`. Use current paths in new code.
+- **NEC — direct access and overrides.** Inspect dot/bracket access, destructuring, theme extensions, and serialized options. Keep `theme.color.border.primary` for the color. Move control states to `color.border.interactive`, e.g. `color.border.interactive.primary.selected`. Review custom collisions manually (**MAN**). Preserve `_dark`, `_light`, `_hover`, `_`, unrelated custom keys, and the separate `border` scale.
+- **NEC — raw CSS.** The preset emits only current names. Replace `--tonic-color-border-decorative-primary` → `--tonic-color-border-primary`, `--tonic-color-border-_primary-selected` or `--tonic-color-border-primary-selected` → `--tonic-color-border-interactive-primary-selected`, and `--tonic-color-actions-hovered` → `--tonic-color-action-hovered`. Map whole paths, not substrings. Preserve prefixes, selector scope, mode suffixes, and internal underscores. Check declarations, `var()` in `sx`, fallbacks, generated assets, and DOM reads/writes.
+- **Gate per consumer.** First compare unchanged source against both package sets in isolation. Exercise decorative and state borders, overlays, focus, and app-specific colors in light and dark with CSS variables on and off. Compare computed values and behavior, not just CSS strings. If edits are forbidden, block on any required edit. Otherwise stage only authorized fixes with matching packages, lockfile, JS, and CSS. On regression stop expansion, restore the previous set together, invalidate caches, and recheck. Never deploy as part of a plan.
 
 **T2 · Primitive token values are NOT equivalent between v2 and v3 — MAN.**
 The dot-notation scale is renumbered (`gray:10` = `#f2f2f2` while `gray.100` = `#ffffff`). Blindly converting `x:NN` → `x.NN` changes appearance. Adopt semantic tokens (`background.low`, `text.primary`) rather than mechanical primitive renames. Evidence: the color migration guide; `packages/theme/src/v2/colors.js` vs `packages/theme/src/v3/primitive/colors.js`.
@@ -157,7 +182,7 @@ The dot-notation scale is renumbered (`gray:10` = `#f2f2f2` while `gray.100` = `
 The v3 default (`packages/react/src/color-style/color-style.js`) contains only `background`, `color`, `divider`, `text` and `shadow`. Reading another entry from the **default** style yields `undefined`. A **custom** `colorStyle` passed to `TonicProvider` is preserved because the provider uses the supplied value/defaultValue. This repository does not establish which extra entries a given v2 default exposed, so do not claim a specific entry was removed; compare the app's v2 colorStyle with the v3 default and report the actual difference. Evidence: `packages/react/src/color-style/color-style.js`, `ColorStyleProvider.js`.
 
 **T5 · Custom severity/risk mappings must be preserved — NEC (preserve intent).**
-If the app merges a custom `colorStyle` (`merge(colorStyle, {...})`) and passes it to `TonicProvider`, that object is what the provider uses (`ColorStyleProvider` → `value`/`defaultValue`). Port the mapping so its values reference v3 semantic tokens; do not drop the custom entry. The theme implements `severity.*` and `riskLevel.*` semantic families (`packages/theme/src/v3/semantic/colors/alert.js`), including `.text`, `.chart`, `._overlay` and `._onOverlay.*`. Watch key renames when the design row uses them — for example the design/code distinction between `info` and `informational` (`severity.informational.text`). A custom mapping's **keys and intent** are the app's decision; changing token syntax alone is **OPT**, while a value that no longer resolves is **NEC**.
+If the app merges a custom `colorStyle` (`merge(colorStyle, {...})`) and passes it to `TonicProvider`, that object is what the provider uses (`ColorStyleProvider` → `value`/`defaultValue`). Port the mapping so its values reference v3 semantic tokens; do not drop the custom entry. The theme implements `severity.*` and `riskLevel.*` semantic families (`packages/theme/src/v3/semantic/colors/alert.js`), including `.text`, `.chart`, `.overlay` and `.onOverlay.text`. Watch key renames when the design row uses them — for example the design/code distinction between `info` and `informational` (`severity.informational.text`). A custom mapping's **keys and intent** are the app's decision; changing token syntax alone is **OPT**, while a value that no longer resolves is **NEC**.
 
 **T6 · The default `colorStyle` API itself is unchanged — DEP/OPT.**
 `colorStyle` values now map to semantic tokens, but the shape (`background.primary`, `color.primary`, …) is the same (`packages/react/src/color-style/color-style.js`); `useColorStyle` is unchanged. Migrating consumers from `colorStyle.*` to direct semantic tokens is **OPT**.
@@ -168,10 +193,10 @@ Replace responsive value arrays in flat style props and individual `sx` / `__sx`
 Flat style props remain supported in Tonic UI. Breakpoint objects use viewport widths. For container widths, use an explicit `@container` key in `sx` or `__sx`, either written as native CSS or generated by `theme.containerQueries`.
 
 **T8 · Some v3 scale values collide with v2 names — MAN.**
-The guide's collision table: `radii.sm` `0.1875rem` → `0.25rem`, `radii.lg` `0.75rem` → `0.5rem`, `fonts.base` changes to Inter, `fonts.mono` changes to DM Mono. `radii.circle` and `radii.none` are v2-only and preserved. Re-check border radius and font loading. Evidence: guide, "Theme changes".
+Review `radius.sm` (`0.1875rem` → `0.25rem`), `radius.lg` (`0.75rem` → `0.5rem`), `fontFamily.base` (Inter) and `fontFamily.mono` (DM Mono). Use `radius.none` (unitless `0`) and rename `--tonic-radii-none` to `--tonic-radius-none`. Replace `shadows.none` with CSS `none` (**NEC**). See "Removed defaults" in the singular theme key guide.
 
-**T9 · Other scales are additive — OPT/verify.**
-`borders` adds `0.5`, `1.5`, and `6`–`10`; `radii` adds `xs`; `shadows` adds semantic `low`/`medium`/`high` with direction and dark/light variants; `fontSizes`, `lineHeights`, `outlines`, `sizes`, `space`, `zIndices` are unchanged. Verify only the scales the app uses. Evidence: guide, "Other scales".
+**T9 · Adopting new scale values is optional — OPT/verify.**
+`border` adds `0.5`, `1.5`, and `6`–`10`; `radius` adds `xs`; `shadow` adds semantic `low`/`medium`/`high` with direction and dark/light variants. Check the singular theme key guide for required CSS renames even when values are unchanged.
 
 **T10 · For exact token paths/values, use the `tonic-ui-tokens` skill.**
 Its `assets/tokens.json` inventory and `scripts/lookup-tokens.mjs` (both relative to that skill's root) resolve an implemented token path, visibility and CSS variable. Do not duplicate that data here, and do not treat it as a prerequisite for the upgrade.

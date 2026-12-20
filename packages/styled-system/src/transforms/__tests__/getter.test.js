@@ -1,8 +1,27 @@
 import getter from '../getter';
 
 describe('getter', () => {
+  it('uses the resolved path instead of a colliding bracket spelling', () => {
+    const theme = {
+      useCSSVariables: true,
+      cssVariablePrefix: 'app',
+      cssVariables: { '--app-color-custom-ink': 'red', '--app-color-custom__ink__': 'lime' },
+    };
+    const options = { context: { scale: 'color' }, props: { theme } };
+    const color = { custom: { ink: 'red' } };
+    expect(getter(color, 'custom["ink"]', options)).toBe('var(--app-color-custom-ink)');
+    expect(getter({ ...color, 'custom["ink"]': 'lime' }, 'custom["ink"]', options)).toBe('var(--app-color-custom__ink__)');
+  });
+  it.each([true, false])('preserves explicit null tokens with useCSSVariables=%s', useCSSVariables => {
+    const options = { props: { theme: { useCSSVariables } } };
+    const scale = { direct: null, wrapped: { main: null }, mode: { _light: null, _dark: 'red' } };
+    expect(getter(scale, 'direct', options)).toBeNull();
+    expect(getter(scale, 'wrapped', options)).toBeNull();
+    expect(getter(scale, 'mode', options)).toBeNull();
+    expect(getter(scale, 'blue', options)).toBe('blue');
+  });
   const theme = {
-    colors: {
+    color: {
       // flat theme tokens
       'white:primary': 'rgba(255, 255, 255, .92)',
       'white:secondary': 'rgba(255, 255, 255, .60)',
@@ -30,22 +49,22 @@ describe('getter', () => {
   };
 
   it('should resolve flat color tokens', () => {
-    expect(getter(theme.colors, 'white:primary')).toBe('rgba(255, 255, 255, .92)');
-    expect(getter(theme.colors, 'white:secondary')).toBe('rgba(255, 255, 255, .60)');
-    expect(getter(theme.colors, 'black:primary')).toBe('rgba(0, 0, 0, .92)');
-    expect(getter(theme.colors, 'black:secondary')).toBe('rgba(0, 0, 0, .65)');
+    expect(getter(theme.color, 'white:primary')).toBe('rgba(255, 255, 255, .92)');
+    expect(getter(theme.color, 'white:secondary')).toBe('rgba(255, 255, 255, .60)');
+    expect(getter(theme.color, 'black:primary')).toBe('rgba(0, 0, 0, .92)');
+    expect(getter(theme.color, 'black:secondary')).toBe('rgba(0, 0, 0, .65)');
   });
 
   it('should resolve nested color tokens with dot notation', () => {
-    expect(getter(theme.colors, 'white.primary')).toBe('rgba(255, 255, 255, .92)');
-    expect(getter(theme.colors, 'white.secondary')).toBe('rgba(255, 255, 255, .60)');
-    expect(getter(theme.colors, 'black.primary')).toBe('rgba(0, 0, 0, .92)');
-    expect(getter(theme.colors, 'black.secondary')).toBe('rgba(0, 0, 0, .65)');
+    expect(getter(theme.color, 'white.primary')).toBe('rgba(255, 255, 255, .92)');
+    expect(getter(theme.color, 'white.secondary')).toBe('rgba(255, 255, 255, .60)');
+    expect(getter(theme.color, 'black.primary')).toBe('rgba(0, 0, 0, .92)');
+    expect(getter(theme.color, 'black.secondary')).toBe('rgba(0, 0, 0, .65)');
   });
 
   it('should fallback to original value when token path does not exist', () => {
-    expect(getter(theme.colors, 'white')).toBe('white');
-    expect(getter(theme.colors, 'nonexistent')).toBe('nonexistent');
+    expect(getter(theme.color, 'white')).toBe('white');
+    expect(getter(theme.color, 'nonexistent')).toBe('nonexistent');
   });
 
   it('should handle undefined theme values', () => {
@@ -54,19 +73,19 @@ describe('getter', () => {
 
   it('should handle nested objects without value property', () => {
     const customTheme = {
-      colors: {
+      color: {
         custom: {
           primary: 'rgb(100, 100, 100)',
         },
       },
     };
-    const result = getter(customTheme.colors, 'custom.primary');
+    const result = getter(customTheme.color, 'custom.primary');
     expect(result).toBe('rgb(100, 100, 100)');
   });
 
   describe('v3 theme structure (deprecated flat tokens)', () => {
     const v3Theme = {
-      colors: {
+      color: {
         // v3 flat tokens with colon notation
         'red:100': '#6e0002',
         'red:90': '#9d0003',
@@ -84,23 +103,23 @@ describe('getter', () => {
     };
 
     it('should resolve v3 flat color tokens with colon notation', () => {
-      expect(getter(v3Theme.colors, 'red:100')).toBe('#6e0002');
-      expect(getter(v3Theme.colors, 'red:50')).toBe('#f24c4f');
-      expect(getter(v3Theme.colors, 'blue:100')).toBe('#002a7e');
-      expect(getter(v3Theme.colors, 'gray:50')).toBe('#727272');
+      expect(getter(v3Theme.color, 'red:100')).toBe('#6e0002');
+      expect(getter(v3Theme.color, 'red:50')).toBe('#f24c4f');
+      expect(getter(v3Theme.color, 'blue:100')).toBe('#002a7e');
+      expect(getter(v3Theme.color, 'gray:50')).toBe('#727272');
     });
 
     it('should resolve v3 semantic tokens with colon notation', () => {
-      expect(getter(v3Theme.colors, 'white:primary')).toBe('rgba(255, 255, 255, .92)');
-      expect(getter(v3Theme.colors, 'white:secondary')).toBe('rgba(255, 255, 255, .60)');
-      expect(getter(v3Theme.colors, 'black:primary')).toBe('rgba(0, 0, 0, .92)');
-      expect(getter(v3Theme.colors, 'black:secondary')).toBe('rgba(0, 0, 0, .65)');
+      expect(getter(v3Theme.color, 'white:primary')).toBe('rgba(255, 255, 255, .92)');
+      expect(getter(v3Theme.color, 'white:secondary')).toBe('rgba(255, 255, 255, .60)');
+      expect(getter(v3Theme.color, 'black:primary')).toBe('rgba(0, 0, 0, .92)');
+      expect(getter(v3Theme.color, 'black:secondary')).toBe('rgba(0, 0, 0, .65)');
     });
   });
 
   describe('v4 theme structure (primitives)', () => {
     const v4PrimitivesTheme = {
-      colors: {
+      color: {
         // v4 nested primitive tokens
         red: {
           100: { value: '#6e0002' },
@@ -130,22 +149,22 @@ describe('getter', () => {
     };
 
     it('should resolve v4 nested primitive tokens with dot notation', () => {
-      expect(getter(v4PrimitivesTheme.colors, 'red.100')).toBe('#6e0002');
-      expect(getter(v4PrimitivesTheme.colors, 'red.600')).toBe('#f24c4f');
-      expect(getter(v4PrimitivesTheme.colors, 'blue.100')).toBe('#002a7e');
-      expect(getter(v4PrimitivesTheme.colors, 'blue.600')).toBe('#578aef');
-      expect(getter(v4PrimitivesTheme.colors, 'gray.500')).toBe('#727272');
+      expect(getter(v4PrimitivesTheme.color, 'red.100')).toBe('#6e0002');
+      expect(getter(v4PrimitivesTheme.color, 'red.600')).toBe('#f24c4f');
+      expect(getter(v4PrimitivesTheme.color, 'blue.100')).toBe('#002a7e');
+      expect(getter(v4PrimitivesTheme.color, 'blue.600')).toBe('#578aef');
+      expect(getter(v4PrimitivesTheme.color, 'gray.500')).toBe('#727272');
     });
 
     it('should resolve v4 lightness variant tokens', () => {
-      expect(getter(v4PrimitivesTheme.colors, 'blue.600-L-80')).toBe('#d5e3fb');
-      expect(getter(v4PrimitivesTheme.colors, 'red.600-L-60')).toBe('#f9aeb0');
+      expect(getter(v4PrimitivesTheme.color, 'blue.600-L-80')).toBe('#d5e3fb');
+      expect(getter(v4PrimitivesTheme.color, 'red.600-L-60')).toBe('#f9aeb0');
     });
   });
 
   describe('v4 theme structure (semantic tokens with color mode)', () => {
     const v4SemanticTheme = {
-      colors: {
+      color: {
         // v4 semantic tokens with _dark/_light structure
         text: {
           primary: {
@@ -209,25 +228,25 @@ describe('getter', () => {
       };
 
       it('should resolve dark mode text tokens', () => {
-        expect(getter(v4SemanticTheme.colors, 'text.primary', options)).toBe('rgba(255, 255, 255, 0.92)');
-        expect(getter(v4SemanticTheme.colors, 'text.secondary', options)).toBe('rgba(255, 255, 255, 0.60)');
-        expect(getter(v4SemanticTheme.colors, 'text.disabled', options)).toBe('rgba(255, 255, 255, 0.28)');
-        expect(getter(v4SemanticTheme.colors, 'text.accent', options)).toBe('#578aef');
+        expect(getter(v4SemanticTheme.color, 'text.primary', options)).toBe('rgba(255, 255, 255, 0.92)');
+        expect(getter(v4SemanticTheme.color, 'text.secondary', options)).toBe('rgba(255, 255, 255, 0.60)');
+        expect(getter(v4SemanticTheme.color, 'text.disabled', options)).toBe('rgba(255, 255, 255, 0.28)');
+        expect(getter(v4SemanticTheme.color, 'text.accent', options)).toBe('#578aef');
       });
 
       it('should resolve dark mode background tokens', () => {
-        expect(getter(v4SemanticTheme.colors, 'background.primary', options)).toBe('#151515');
-        expect(getter(v4SemanticTheme.colors, 'background.secondary', options)).toBe('#212121');
-        expect(getter(v4SemanticTheme.colors, 'background.tertiary', options)).toBe('#2d2d2d');
+        expect(getter(v4SemanticTheme.color, 'background.primary', options)).toBe('#151515');
+        expect(getter(v4SemanticTheme.color, 'background.secondary', options)).toBe('#212121');
+        expect(getter(v4SemanticTheme.color, 'background.tertiary', options)).toBe('#2d2d2d');
       });
 
       it('should resolve dark mode border tokens', () => {
-        expect(getter(v4SemanticTheme.colors, 'border.primary', options)).toBe('rgba(255, 255, 255, 0.12)');
-        expect(getter(v4SemanticTheme.colors, 'border.secondary', options)).toBe('rgba(255, 255, 255, 0.08)');
+        expect(getter(v4SemanticTheme.color, 'border.primary', options)).toBe('rgba(255, 255, 255, 0.12)');
+        expect(getter(v4SemanticTheme.color, 'border.secondary', options)).toBe('rgba(255, 255, 255, 0.08)');
       });
 
       it('should resolve special semantic tokens with underscore prefix', () => {
-        expect(getter(v4SemanticTheme.colors, '_component.keyboardFocused.outerFocusRing', options)).toBe('#ffffff');
+        expect(getter(v4SemanticTheme.color, '_component.keyboardFocused.outerFocusRing', options)).toBe('#ffffff');
       });
     });
 
@@ -239,40 +258,40 @@ describe('getter', () => {
       };
 
       it('should resolve light mode text tokens', () => {
-        expect(getter(v4SemanticTheme.colors, 'text.primary', options)).toBe('rgba(0, 0, 0, 0.92)');
-        expect(getter(v4SemanticTheme.colors, 'text.secondary', options)).toBe('rgba(0, 0, 0, 0.60)');
-        expect(getter(v4SemanticTheme.colors, 'text.disabled', options)).toBe('rgba(0, 0, 0, 0.28)');
-        expect(getter(v4SemanticTheme.colors, 'text.accent', options)).toBe('#1e5ede');
+        expect(getter(v4SemanticTheme.color, 'text.primary', options)).toBe('rgba(0, 0, 0, 0.92)');
+        expect(getter(v4SemanticTheme.color, 'text.secondary', options)).toBe('rgba(0, 0, 0, 0.60)');
+        expect(getter(v4SemanticTheme.color, 'text.disabled', options)).toBe('rgba(0, 0, 0, 0.28)');
+        expect(getter(v4SemanticTheme.color, 'text.accent', options)).toBe('#1e5ede');
       });
 
       it('should resolve light mode background tokens', () => {
-        expect(getter(v4SemanticTheme.colors, 'background.primary', options)).toBe('#ffffff');
-        expect(getter(v4SemanticTheme.colors, 'background.secondary', options)).toBe('#f7f7f7');
-        expect(getter(v4SemanticTheme.colors, 'background.tertiary', options)).toBe('#eeeeee');
+        expect(getter(v4SemanticTheme.color, 'background.primary', options)).toBe('#ffffff');
+        expect(getter(v4SemanticTheme.color, 'background.secondary', options)).toBe('#f7f7f7');
+        expect(getter(v4SemanticTheme.color, 'background.tertiary', options)).toBe('#eeeeee');
       });
 
       it('should resolve light mode border tokens', () => {
-        expect(getter(v4SemanticTheme.colors, 'border.primary', options)).toBe('rgba(0, 0, 0, 0.12)');
-        expect(getter(v4SemanticTheme.colors, 'border.secondary', options)).toBe('rgba(0, 0, 0, 0.08)');
+        expect(getter(v4SemanticTheme.color, 'border.primary', options)).toBe('rgba(0, 0, 0, 0.12)');
+        expect(getter(v4SemanticTheme.color, 'border.secondary', options)).toBe('rgba(0, 0, 0, 0.08)');
       });
 
       it('should resolve special semantic tokens with underscore prefix', () => {
-        expect(getter(v4SemanticTheme.colors, '_component.keyboardFocused.outerFocusRing', options)).toBe('#000000');
+        expect(getter(v4SemanticTheme.color, '_component.keyboardFocused.outerFocusRing', options)).toBe('#000000');
       });
     });
 
     describe('without colorMode (should fallback to _light)', () => {
       it('should default to light mode when colorMode is not provided', () => {
-        expect(getter(v4SemanticTheme.colors, 'text.primary')).toBe('rgba(0, 0, 0, 0.92)');
-        expect(getter(v4SemanticTheme.colors, 'background.primary')).toBe('#ffffff');
-        expect(getter(v4SemanticTheme.colors, 'border.primary')).toBe('rgba(0, 0, 0, 0.12)');
+        expect(getter(v4SemanticTheme.color, 'text.primary')).toBe('rgba(0, 0, 0, 0.92)');
+        expect(getter(v4SemanticTheme.color, 'background.primary')).toBe('#ffffff');
+        expect(getter(v4SemanticTheme.color, 'border.primary')).toBe('rgba(0, 0, 0, 0.12)');
       });
     });
   });
 
   describe('v4 theme structure (merged - all three layers)', () => {
     const v4MergedTheme = {
-      colors: {
+      color: {
         // Layer 1: v3 deprecated tokens (flat)
         'red:50': '#f24c4f',
         'blue:50': '#578aef',
@@ -315,16 +334,16 @@ describe('getter', () => {
       };
 
       // v3 layer (deprecated)
-      expect(getter(v4MergedTheme.colors, 'red:50')).toBe('#f24c4f');
-      expect(getter(v4MergedTheme.colors, 'white:primary')).toBe('rgba(255, 255, 255, .92)');
+      expect(getter(v4MergedTheme.color, 'red:50')).toBe('#f24c4f');
+      expect(getter(v4MergedTheme.color, 'white:primary')).toBe('rgba(255, 255, 255, .92)');
 
       // v4 primitives layer
-      expect(getter(v4MergedTheme.colors, 'red.600')).toBe('#f24c4f');
-      expect(getter(v4MergedTheme.colors, 'blue.600')).toBe('#578aef');
+      expect(getter(v4MergedTheme.color, 'red.600')).toBe('#f24c4f');
+      expect(getter(v4MergedTheme.color, 'blue.600')).toBe('#578aef');
 
       // v4 semantic layer (with color mode)
-      expect(getter(v4MergedTheme.colors, 'text.primary', darkOptions)).toBe('rgba(255, 255, 255, 0.92)');
-      expect(getter(v4MergedTheme.colors, 'background.primary', darkOptions)).toBe('#151515');
+      expect(getter(v4MergedTheme.color, 'text.primary', darkOptions)).toBe('rgba(255, 255, 255, 0.92)');
+      expect(getter(v4MergedTheme.color, 'background.primary', darkOptions)).toBe('#151515');
     });
 
     it('should handle color mode switching for semantic tokens', () => {
@@ -341,11 +360,11 @@ describe('getter', () => {
       };
 
       // Same token path, different values based on color mode
-      expect(getter(v4MergedTheme.colors, 'text.primary', darkOptions)).toBe('rgba(255, 255, 255, 0.92)');
-      expect(getter(v4MergedTheme.colors, 'text.primary', lightOptions)).toBe('rgba(0, 0, 0, 0.92)');
+      expect(getter(v4MergedTheme.color, 'text.primary', darkOptions)).toBe('rgba(255, 255, 255, 0.92)');
+      expect(getter(v4MergedTheme.color, 'text.primary', lightOptions)).toBe('rgba(0, 0, 0, 0.92)');
 
-      expect(getter(v4MergedTheme.colors, 'background.primary', darkOptions)).toBe('#151515');
-      expect(getter(v4MergedTheme.colors, 'background.primary', lightOptions)).toBe('#ffffff');
+      expect(getter(v4MergedTheme.color, 'background.primary', darkOptions)).toBe('#151515');
+      expect(getter(v4MergedTheme.color, 'background.primary', lightOptions)).toBe('#ffffff');
     });
   });
 
@@ -372,7 +391,7 @@ describe('getter', () => {
 
     it('should return original path when token does not exist in any layer', () => {
       const mixedTheme = {
-        colors: {
+        color: {
           'red:50': '#f24c4f',
           blue: {
             600: { value: '#578aef' },
@@ -380,13 +399,13 @@ describe('getter', () => {
         },
       };
 
-      expect(getter(mixedTheme.colors, 'nonexistent:token')).toBe('nonexistent:token');
-      expect(getter(mixedTheme.colors, 'nonexistent.path')).toBe('nonexistent.path');
+      expect(getter(mixedTheme.color, 'nonexistent:token')).toBe('nonexistent:token');
+      expect(getter(mixedTheme.color, 'nonexistent.path')).toBe('nonexistent.path');
     });
 
     it('should handle mixed notation in the same theme', () => {
       const mixedTheme = {
-        colors: {
+        color: {
           // v3 colon notation
           'red:50': '#f24c4f',
           // v4 dot notation
@@ -396,13 +415,13 @@ describe('getter', () => {
         },
       };
 
-      expect(getter(mixedTheme.colors, 'red:50')).toBe('#f24c4f');
-      expect(getter(mixedTheme.colors, 'blue.600')).toBe('#578aef');
+      expect(getter(mixedTheme.color, 'red:50')).toBe('#f24c4f');
+      expect(getter(mixedTheme.color, 'blue.600')).toBe('#578aef');
     });
 
     it('should handle tokens with both value property and _dark/_light', () => {
       const semanticTheme = {
-        colors: {
+        color: {
           text: {
             primary: {
               value: 'rgba(255, 255, 255, 0.92)', // Has value but also has _dark/_light
@@ -426,8 +445,8 @@ describe('getter', () => {
       };
 
       // Should use _dark/_light instead of value when colorMode is present
-      expect(getter(semanticTheme.colors, 'text.primary', darkOptions)).toBe('rgba(255, 255, 255, 0.92)');
-      expect(getter(semanticTheme.colors, 'text.primary', lightOptions)).toBe('rgba(0, 0, 0, 0.92)');
+      expect(getter(semanticTheme.color, 'text.primary', darkOptions)).toBe('rgba(255, 255, 255, 0.92)');
+      expect(getter(semanticTheme.color, 'text.primary', lightOptions)).toBe('rgba(0, 0, 0, 0.92)');
     });
   });
 });

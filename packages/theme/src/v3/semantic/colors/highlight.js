@@ -1,4 +1,4 @@
-export const _highlight = {
+export const highlight = {
   _dark: '{yellow.100}',
   _light: '{yellow.100}'
 };

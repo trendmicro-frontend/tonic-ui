@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test, { describe } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadThemeSources, resolveInventoryTheme } from '../lib/source-theme.mjs';
 import { createTokenMatcher } from '../../skills/tonic-ui-tokens/scripts/token-matcher.mjs';
 import { relationSnapshotDigests } from '../../skills/tonic-ui-tokens/scripts/variable-relations.mjs';
 
@@ -46,12 +48,55 @@ const response = (args) => {
 const result = (args) => response(args).results;
 
 describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
-  test('lookup exposes internal focus tokens rather than filtering private namespaces', () => {
-    const records = result(['--theme-token', '_component.keyboardFocused.outerFocusRing']);
+  test('source CSS variables and delivered shadow aliases match React in both units and modes', () => {
+    const require = createRequire(import.meta.url);
+    const createReactTheme = require(join(repoRoot, 'packages/react/dist/cjs/theme/createTheme.js'));
+    const source = loadThemeSources(repoRoot);
+    const tokens = new Map(readAsset('tokens.json').tokens.map((token) => [token.path, token]));
+    for (const unit of ['px', 'rem']) {
+      const preset = source.createTheme(unit);
+      const runtime = createReactTheme(preset);
+      assert.deepEqual(resolveInventoryTheme(source, preset).cssVariables, runtime.cssVariables);
+      for (const level of ['low', 'medium', 'high']) {
+        const alias = tokens.get(`shadow.${level}`);
+        const main = tokens.get(`shadow.${level}.main`);
+        const down = tokens.get(`shadow.${level}.down`);
+        assert.equal(runtime.cssVariables[alias.cssVariable], `var(${main.cssVariable})`);
+        assert.equal(runtime.cssVariables[main.cssVariable], `var(${down.cssVariable})`);
+        for (const mode of ['dark', 'light']) {
+          const value = runtime.toColorMode(mode).get(down.path);
+          for (const token of [alias, main, down]) {
+            assert.equal((token.unitValues?.[unit] ?? token.values)[mode], value, token.path);
+          }
+        }
+      }
+    }
+  });
+
+  test('lookup exposes the public focus token and canonical CSS name', () => {
+    const records = result(['--theme-token', 'component.keyboardFocused.outerFocusRing']);
     assert.equal(records.length, 1);
-    assert.equal(records[0].path, 'colors._component.keyboardFocused.outerFocusRing');
-    assert.equal(records[0].visibility, 'private');
-    assert.equal(records[0].cssVariable, '--tonic-colors-_component-keyboardFocused-outerFocusRing');
+    assert.equal(records[0].path, 'color.component.keyboardFocused.outerFocusRing');
+    assert.equal(records[0].visibility, 'public');
+    assert.equal(records[0].cssVariable, '--tonic-color-component-keyboardFocused-outerFocusRing');
+  });
+
+  test('public inventory separates decorative borders from control states without listing lookup aliases', () => {
+    const inventory = readAsset('tokens.json');
+    const instance = createTokenMatcher({ inventory });
+    assert.equal(inventory.meta.counts.private, 0);
+    for (const { path, visibility } of inventory.tokens) {
+      assert.doesNotMatch(path, /(^|\.)_/);
+      assert.equal(visibility, 'public', path);
+    }
+    for (const name of ['primary', 'fixed.dark.primary', 'inverse.primary',
+      'interactive.primary.enabled', 'interactive.negative.enabled', 'interactive.promotion.enabled']) {
+      const [record] = instance.matchThemeTokens(`border.${name}`).results;
+      assert.equal(record.path, `color.border.${name}`);
+      assert.equal(record.cssVariable, `--tonic-color-border-${name.replaceAll('.', '-')}`);
+    }
+    assert.deepEqual(instance.matchThemeTokens('color.border.decorative.**').results, []);
+    assert.deepEqual(instance.matchThemeTokens('color.border.primary.enabled').results, []);
   });
 
   test('variable selector exposes unreviewed captured modes and redacted source metadata', () => {
@@ -91,7 +136,7 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     assert.equal(secondary.correspondence.status, 'unreviewed');
     assert.deepEqual(secondary.correspondence.relations, []);
     assert.deepEqual(secondary.themeTokens, []);
-    for (const path of ['colors.text.secondary', 'colors.text.accent']) {
+    for (const path of ['color.text.secondary', 'color.text.accent']) {
       const [token] = result(['--theme-token', path]);
       assert.equal(token.path, path);
       assert.equal(token.correspondence.status, 'unreviewed');
@@ -104,12 +149,12 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
   });
 
   test('CLI matches exact and wildcard selectors across the bundled libraries', () => {
-    assert.deepEqual(result(['--theme-token', 'colors.text.primary']).map((entry) => entry.path), ['colors.text.primary']);
-    const paths = result(['--theme-token', 'colors.text.*']).map((entry) => entry.path);
+    assert.deepEqual(result(['--theme-token', 'color.text.primary']).map((entry) => entry.path), ['color.text.primary']);
+    const paths = result(['--theme-token', 'color.text.*']).map((entry) => entry.path);
     assert.ok(paths.length > 1);
-    assert.ok(paths.includes('colors.text.primary'));
-    assert.ok(paths.includes('colors.text.accent'));
-    assert.ok(paths.every((path) => /^colors\.text\.[^.]+$/.test(path)));
+    assert.ok(paths.includes('color.text.primary'));
+    assert.ok(paths.includes('color.text.accent'));
+    assert.ok(paths.every((path) => /^color\.text\.[^.]+$/.test(path)));
     assert.deepEqual(paths, [...paths].sort());
 
     const variables = result(['--figma-variable', 'semantic:Color/text/*']);
@@ -131,7 +176,7 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
 
   test('CLI returns an empty envelope for unmatched and wrong-case selectors', () => {
     for (const args of [
-      ['--theme-token', '_component.nonexistent.token'],
+      ['--theme-token', 'component.nonexistent.token'],
       ['--theme-token', 'missing.**'],
       ['--figma-variable', 'semantic:not-a-variable'],
       ['--figma-variable', 'semantic:color/text/*'],
@@ -150,16 +195,16 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
       [['--figma-variable'], /argument|value|selector/i],
       [['--theme-token', ''], /exactly one/i],
       [['--figma-variable='], /exactly one/i],
-      [['--theme-token', 'colors.text.primary', '--figma-variable', 'semantic:Color/text/primary'], /exactly one/i],
-      [['--theme-token', 'colors.text.primary', '--theme-token', 'colors.text.accent'], /exactly one/i],
-      [['--theme-token=colors.text.primary', '--theme-token=colors.text.accent'], /exactly one/i],
+      [['--theme-token', 'color.text.primary', '--figma-variable', 'semantic:Color/text/primary'], /exactly one/i],
+      [['--theme-token', 'color.text.primary', '--theme-token', 'color.text.accent'], /exactly one/i],
+      [['--theme-token=color.text.primary', '--theme-token=color.text.accent'], /exactly one/i],
       [['--figma-variable', 'semantic:Color/text/primary', '--figma-variable', 'semantic:Color/text/accent'], /exactly one/i],
       [['--figma-variable=semantic:Color/text/primary', '--figma-variable=semantic:Color/text/accent'], /exactly one/i],
-      [['--help', '--theme-token', 'colors.text.primary'], /exactly one|help/i],
-      [['--theme-token', 'colors.text.primary', 'unexpected'], /argument|positional|unexpected/i],
+      [['--help', '--theme-token', 'color.text.primary'], /exactly one|help/i],
+      [['--theme-token', 'color.text.primary', 'unexpected'], /argument|positional|unexpected/i],
       [['--unknown', 'value'], /unknown|option/i],
-      [['--theme-token', 'colors..text'], /Invalid selector pattern/i],
-      [['--theme-token', 'colors.***'], /Invalid selector pattern/i],
+      [['--theme-token', 'color..text'], /Invalid selector pattern/i],
+      [['--theme-token', 'color.***'], /Invalid selector pattern/i],
       [['--figma-variable', 'semantic:Color//text'], /Invalid selector pattern/i],
       [['--figma-variable', 'unknown:Color/text/primary'], /Unknown Figma variable library/i],
       ...['--token', '--variable', '--figma', '--family', '--query']
@@ -198,7 +243,7 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     try {
       const link = join(directory, 'lookup.mjs');
       symlinkSync(lookup, link);
-      const args = ['--theme-token', 'colors.text.primary'];
+      const args = ['--theme-token', 'color.text.primary'];
       const direct = run(lookup, args);
       assert.equal(direct.status, 0, direct.stderr);
       for (const execution of [run(link, args), run('--preserve-symlinks-main', [link, ...args])]) {
@@ -215,19 +260,19 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     const fixture = relationAssets();
     const { inventory, relations, libraries } = fixture;
     relations.variableRelations = [
-      syntheticRelation(inventory, libraries, 'colors.text.primary'),
-      syntheticRelation(inventory, libraries, 'colors.text.secondary'),
+      syntheticRelation(inventory, libraries, 'color.text.primary'),
+      syntheticRelation(inventory, libraries, 'color.text.secondary'),
     ];
     const [record] = matcher(fixture).matchFigmaVariables('semantic:Color/text/primary').results;
     assert.equal(record.correspondence.status, 'mapped');
-    assert.deepEqual(record.themeTokens.map((entry) => entry.path), ['colors.text.primary', 'colors.text.secondary']);
+    assert.deepEqual(record.themeTokens.map((entry) => entry.path), ['color.text.primary', 'color.text.secondary']);
     assert.equal(record.correspondence.relations.length, 2);
   });
 
   test('a reviewed variable relation cannot resolve an unresolved theme value', () => {
     const fixture = relationAssets();
     const { inventory, relations, libraries } = fixture;
-    const gradient = inventory.tokens.find((entry) => entry.path === 'colors.riskLevel.high._gradient.opaque');
+    const gradient = inventory.tokens.find((entry) => entry.path === 'color.riskLevel.high.gradient.opaque');
     gradient.raw = { _dark: '{missing.chart}', _light: '{missing.chart}' };
     gradient.values = { dark: '{missing.chart}', light: '{missing.chart}' };
     gradient.resolutionStatus = 'unresolved-source';
@@ -244,12 +289,12 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     assert.equal(token.figmaVariables[0].path, 'Color/text/primary');
   });
 
-  test('legacy CSS variables and composite border keys preserve source values', () => {
-    const [legacy] = result(['--theme-token', 'blue:60']);
-    assert.equal(legacy.kind, 'legacy');
-    assert.equal(legacy.cssVariable, '--tonic-colors-blue_60');
-    const borders = result(['--theme-token', 'borders.*.borderWidth']);
-    assert.equal(borders.find((entry) => entry.path === 'borders.1.borderWidth').values.dark, '1q');
+  test('uses singular CSS names for flat colors and preserves composite border values', () => {
+    const [blue] = result(['--theme-token', 'color.blue:60']);
+    assert.equal(blue.cssVariable, '--tonic-color-blue_60');
+    assert.equal(blue.values.dark, '#1e5ede');
+    const borders = result(['--theme-token', 'border.*.borderWidth']);
+    assert.equal(borders.find((entry) => entry.path === 'border.1.borderWidth').values.dark, '1q');
   });
 
   test('generated inventory round-trips breakpoint values through JSON checks', () => {
@@ -304,10 +349,10 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
       const execution = run(generator, ['--output', file]);
       assert.equal(execution.status, 0, execution.stderr);
       const inventory = JSON.parse(readFileSync(file, 'utf8'));
-      const token = inventory.tokens.find((entry) => entry.path === 'borders.1.borderWidth');
+      const token = inventory.tokens.find((entry) => entry.path === 'border.1.borderWidth');
       assert.equal(token.values.dark, '1q');
       assert.equal(token.values.light, '1q');
-      assert.equal(token.cssVariable, '--tonic-borders-1-borderWidth');
+      assert.equal(token.cssVariable, '--tonic-border-1-borderWidth');
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

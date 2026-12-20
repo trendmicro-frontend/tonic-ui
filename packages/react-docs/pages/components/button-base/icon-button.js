@@ -28,21 +28,21 @@ const useIconButtonStyle = ({ size = '8x' }) => {
     transition: createTransitionStyle(['border-color', 'box-shadow', 'color'], { duration: 200 }),
     _hover: {
       color: hoverColor,
-      backgroundColor: '_foreground.subtle.hovered',
+      backgroundColor: 'foreground.subtle.hovered',
     },
     _active: {
       color: activeColor,
     },
     _focus: {
-      borderColor: '_component.keyboardFocused.outerFocusRing',
-      boxShadow: `inset 0 0 0 1px ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
+      borderColor: 'component.keyboardFocused.outerFocusRing',
+      boxShadow: `inset 0 0 0 1px ${theme.get('color.component.keyboardFocused.outerFocusRing')}`,
       color: focusColor,
       '&:hover': {
         color: focusHoverColor,
       },
       '&:active': {
-        borderColor: '_component.keyboardFocused.outerFocusRing',
-        boxShadow: `inset 0 0 0 1px ${theme.get('colors._component.keyboardFocused.outerFocusRing')}`,
+        borderColor: 'component.keyboardFocused.outerFocusRing',
+        boxShadow: `inset 0 0 0 1px ${theme.get('color.component.keyboardFocused.outerFocusRing')}`,
         color: focusActiveColor,
       },
     },

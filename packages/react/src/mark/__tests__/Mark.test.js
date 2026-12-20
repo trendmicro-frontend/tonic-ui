@@ -23,8 +23,8 @@ describe('Mark', () => {
       <Mark variant="highlight">Hello World</Mark>
     );
 
-    expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-colors-_highlight)');
-    expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-colors-text-_fixed-light-accent)');
+    expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-color-highlight)');
+    expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-color-text-fixed-light-accent)');
   });
 
   it('should render with "emphasis" variant', () => {
@@ -32,7 +32,7 @@ describe('Mark', () => {
       <Mark variant="emphasis">Hello World</Mark>
     );
 
-    expect(container.firstChild).toHaveStyleRule('font-weight', 'var(--tonic-fontWeights-semibold)');
+    expect(container.firstChild).toHaveStyleRule('font-weight', 'var(--tonic-fontWeight-semibold)');
   });
 
   it('should render Mark with custom background and text colors', () => {
@@ -47,7 +47,7 @@ describe('Mark', () => {
       </Mark>
     );
 
-    expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-colors-background-medium)');
-    expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-colors-text-accent)');
+    expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-color-background-medium)');
+    expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-color-text-accent)');
   });
 });

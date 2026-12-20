@@ -12,7 +12,7 @@ import { useState } from 'react';
 import SkeletonBlock from '@/components/SkeletonBlock';
 
 const App = () => {
-  const borderColor = '_overlay.thinner';
+  const borderColor = 'overlay.thinner';
   const [expandedItem, setExpandedItem] = useState(null);
   const handleToggle = item => ({ isExpanded }) => {
     setExpandedItem(isExpanded ? item : null);
@@ -54,7 +54,7 @@ const App = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      backgroundColor: '_overlay.thinner',
+      backgroundColor: 'overlay.thinner',
       color: 'text.primary',
       px: '4x',
       minHeight: '12x',

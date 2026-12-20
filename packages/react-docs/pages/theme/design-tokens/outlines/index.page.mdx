@@ -1,22 +1,18 @@
 import ThemeTokens from "@/components/ThemeTokens";
 
-# outlines
+# outline
 
 ## Design tokens
 
-### Primitive tokens (v3)
+### Primitive tokens
 
-<ThemeTokens type="primitive" scales={[{ name: 'outlines', defaultIsExpanded: true }]} />
-
-### Primitive tokens (v2)
-
-<ThemeTokens type="legacy" scales={[{ name: 'outlines', defaultIsExpanded: true }]} />
+<ThemeTokens type="primitive" scales={[{ name: 'outline', defaultIsExpanded: true }]} />
 
 ## Examples
 
 ### Composite tokens
 
-`theme.outlines[1]` contains `{ outlineStyle: 'solid', outlineWidth: '1q' }`. Pass the key to `outline` to set both properties without changing the color.
+`theme.outline[1]` contains `{ outlineStyle: 'solid', outlineWidth: '1q' }`. Pass the key to `outline` to set both properties without changing the color.
 
 An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
 

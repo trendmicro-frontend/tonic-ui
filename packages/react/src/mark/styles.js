@@ -22,8 +22,8 @@ const useMarkStyle = ({ variant }) => {
       fontWeight: 'semibold',
     },
     [VARIANT_HIGHLIGHT]: {
-      backgroundColor: '_highlight',
-      color: 'text._fixed.light.accent',
+      backgroundColor: 'highlight',
+      color: 'text.fixed.light.accent',
     },
   }[variant];
 

@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 
 const ColorPalette = ({ hue }) => {
   const theme = useTheme();
-  const colorTokens = useMemo(() => theme.colors?.[hue] || {}, [theme.colors, hue]);
+  const colorTokens = useMemo(() => theme.color?.[hue] || {}, [theme.color, hue]);
   const [expandedShade, setExpandedShade] = useState(null);
 
   // Build shade entries, detecting objects with { main, lighten, darken }
@@ -78,7 +78,7 @@ const ColorPalette = ({ hue }) => {
           left="0"
           right="0"
           bottom="0"
-          backgroundColor="_overlay.fixed.light.thicker"
+          backgroundColor="overlay.fixed.light.thicker"
           zIndex={15}
           onClick={() => setExpandedShade(null)}
         />

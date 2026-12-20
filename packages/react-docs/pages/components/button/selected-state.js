@@ -3,8 +3,8 @@ import {
 } from '@tonic-ui/react';
 
 const App = () => {
-  const selectedBackgroundColor = '_foreground.tertiary.selected';
-  const selectedColor = 'text._inverse.accent';
+  const selectedBackgroundColor = 'foreground.tertiary.selected';
+  const selectedColor = 'text.inverse.accent';
 
   return (
     <Button

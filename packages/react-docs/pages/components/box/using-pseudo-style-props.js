@@ -3,19 +3,19 @@ import { Box } from '@tonic-ui/react';
 const App = () => (
   <Box
     as="button"
-    backgroundColor="blue:60"
+    backgroundColor="foreground.primary.enabled"
     border="none"
     borderRadius="sm"
-    color="white:primary"
+    color="text.fixed.dark.accent"
     cursor="pointer"
     display="inline-flex"
     px="3x"
     py="2x"
     _hover={{
-      backgroundColor: 'blue:50',
+      backgroundColor: 'foreground.primary.hovered',
     }}
     _active={{
-      backgroundColor: 'blue:70',
+      backgroundColor: 'foreground.primary.active',
     }}
   >
     Button

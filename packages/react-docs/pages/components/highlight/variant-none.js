@@ -7,8 +7,8 @@ const App = () => (
     slotProps={{
       mark: {
         sx: {
-          color: 'white:primary',
-          backgroundColor: 'blue:60',
+          color: 'text.fixed.dark.accent',
+          backgroundColor: 'foreground.primary.enabled',
           fontWeight: 'semibold',
           px: '1x',
         },

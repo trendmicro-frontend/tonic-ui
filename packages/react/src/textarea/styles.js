@@ -4,27 +4,27 @@ import { useTheme } from '../theme';
 
 const getOutlinedStyle = () => {
   // Normal
-  const backgroundColor = '_foreground.subtle.enabled';
-  const borderColor = 'border._primary.enabled';
+  const backgroundColor = 'foreground.subtle.enabled';
+  const borderColor = 'border.interactive.primary.enabled';
   const color = 'text.primary';
   const placeholderColor = 'text.tertiary';
 
   // Hover
-  const hoverBorderColor = 'border._primary.hovered';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBorderColor = 'border.interactive.primary.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
 
   // Focus
-  const focusBorderColor = 'border._primary.focused';
-  const focusBackgroundColor = '_foreground.subtle.active';
+  const focusBorderColor = 'border.interactive.primary.focused';
+  const focusBackgroundColor = 'foreground.subtle.active';
 
   // Disabled
   const disabledColor = 'text.disabled';
-  const disabledBackgroundColor = '_foreground.subtle.disabled';
-  const disabledBorderColor = 'border._primary.disabled';
+  const disabledBackgroundColor = 'foreground.subtle.disabled';
+  const disabledBorderColor = 'border.interactive.primary.disabled';
   const disabledPlaceholderColor = disabledColor;
 
   // Invalid
-  const invalidBorderColor = 'border._negative.enabled';
+  const invalidBorderColor = 'border.interactive.negative.enabled';
 
   return {
     backgroundColor,
@@ -99,10 +99,10 @@ const getUnstyledStyle = colorMode => {
 const useTextareaStyle = ({
   variant,
 }) => {
-  const { sizes } = useTheme();
+  const theme = useTheme();
   const [colorMode] = useColorMode();
   const sizeStyle = (() => {
-    const borderWidth = sizes['1q'];
+    const borderWidth = theme.get('size.1q');
     const defaultSize = 'md';
     const style = {
       'md': {
@@ -111,8 +111,8 @@ const useTextareaStyle = ({
         lineHeight: 'sm',
         minHeight: '9x', // 6px (top) + 20px + 10px (bottom) = 36px
         px: '3x',
-        pt: `calc(${sizes['3h']} - ${borderWidth})`, // 6px - 1px
-        pb: `calc(${sizes['5h']} - ${borderWidth})`, // 10px - 1px
+        pt: `calc(${theme.get('size.3h')} - ${borderWidth})`, // 6px - 1px
+        pb: `calc(${theme.get('size.5h')} - ${borderWidth})`, // 10px - 1px
         width: '100%',
       },
     }[defaultSize];

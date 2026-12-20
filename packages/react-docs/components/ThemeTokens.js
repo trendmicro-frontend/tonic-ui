@@ -35,37 +35,8 @@ import { isNullish, isPlainObject } from '@tonic-ui/utils';
 import ColorPreview from './ColorPreview';
 import { useMemo, useState, useTransition } from 'react';
 
-// Import v3 primitive tokens
-import { borders as primitiveBorders } from '@tonic-ui/theme/src/v3/primitive/borders';
-import { colors as primitiveColors } from '@tonic-ui/theme/src/v3/primitive/colors';
-import { fonts as primitiveFonts } from '@tonic-ui/theme/src/v3/primitive/fonts';
-import { fontSizes as primitiveFontSizes } from '@tonic-ui/theme/src/v3/primitive/fontSizes';
-import { fontWeights as primitiveFontWeights } from '@tonic-ui/theme/src/v3/primitive/fontWeights';
-import { lineHeights as primitiveLineHeights } from '@tonic-ui/theme/src/v3/primitive/lineHeights';
-import { outlines as primitiveOutlines } from '@tonic-ui/theme/src/v3/primitive/outlines';
-import { radii as primitiveRadii } from '@tonic-ui/theme/src/v3/primitive/radii';
-import { sizes as primitiveSizes } from '@tonic-ui/theme/src/v3/primitive/sizes';
-import { space as primitiveSpace } from '@tonic-ui/theme/src/v3/primitive/space';
-import { zIndices as primitiveZIndices } from '@tonic-ui/theme/src/v3/primitive/zIndices';
-
-// Import v3 semantic tokens
-import { colors as semanticColors } from '@tonic-ui/theme/src/v3/semantic/colors/index';
-import { shadows as semanticShadows } from '@tonic-ui/theme/src/v3/semantic/shadows/shadows';
-
-// Import v2 legacy tokens
-import v2Borders from '@tonic-ui/theme/src/v2/borders';
-import v2Colors from '@tonic-ui/theme/src/v2/colors';
-import v2Fonts from '@tonic-ui/theme/src/v2/fonts';
-import v2FontSizes from '@tonic-ui/theme/src/v2/fontSizes';
-import v2FontWeights from '@tonic-ui/theme/src/v2/fontWeights';
-import v2LineHeights from '@tonic-ui/theme/src/v2/lineHeights';
-import v2Outlines from '@tonic-ui/theme/src/v2/outlines';
-import v2Radii from '@tonic-ui/theme/src/v2/radii';
-import v2Shadows from '@tonic-ui/theme/src/v2/shadows';
-import v2Sizes from '@tonic-ui/theme/src/v2/sizes';
-import v2Space from '@tonic-ui/theme/src/v2/space';
-import v2ZIndices from '@tonic-ui/theme/src/v2/zIndices';
-
+import { color as primitiveColors, createPrimitiveTokens } from '@tonic-ui/theme/src/v3/primitive';
+import { color as semanticColors, createSemanticTokens } from '@tonic-ui/theme/src/v3/semantic';
 import { convertBreakpointWidth, DEFAULT_INITIAL_FONT_SIZE_PX } from '../utils/convert-breakpoint-width.mjs';
 
 // Walk an object by a dot-separated path
@@ -96,7 +67,7 @@ const resolveTokenPath = (path, mode = '_dark', depth = 0) => {
     return primitive.main;
   }
 
-  // Try semantic colors (e.g. "_foreground.secondary.enabled")
+  // Try semantic colors (e.g. "foreground.secondary.enabled")
   let semantic = walkPath(semanticColors, path);
 
   // If not found, strip first segment and retry (e.g. "alert.riskLevel.x" → "riskLevel.x")
@@ -127,7 +98,7 @@ const resolveTokenPath = (path, mode = '_dark', depth = 0) => {
 };
 
 // Resolve a token value string to a displayable CSS color
-// Handles references like {gray.600}, {colors.gray.600}, and {_foreground.primary.enabled}
+// Handles references like {gray.600}, {color.gray.600}, and {foreground.primary.enabled}
 const resolveTokenValue = (value, mode = '_dark', depth = 0) => {
   if (typeof value !== 'string' || depth > 5) {
     return null;
@@ -146,14 +117,14 @@ const resolveTokenValue = (value, mode = '_dark', depth = 0) => {
 
   // color-mix — resolve embedded references
   if (/^color-mix\(/.test(value)) {
-    return value.replace(/\{(?:colors\.)?([^}]+)\}/g, (match, path) => {
+    return value.replace(/\{(?:color\.)?([^}]+)\}/g, (match, path) => {
       return resolveTokenPath(path, mode, depth + 1) ?? match;
     });
   }
 
-  // Token reference like {gray.600} or {_foreground.primary.enabled}
-  if (/^\{(?:colors\.)?([^}]+)\}$/.test(value)) {
-    const path = value.slice(1, -1).replace(/^colors\./, '');
+  // Token reference like {gray.600} or {foreground.primary.enabled}
+  if (/^\{(?:color\.)?([^}]+)\}$/.test(value)) {
+    const path = value.slice(1, -1).replace(/^color\./, '');
     return resolveTokenPath(path, mode, depth + 1);
   }
 
@@ -339,13 +310,13 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
   });
 
   const getAccordionToggleProps = () => {
-    const backgroundColor = '_overlay.thinner';
-    const borderWidth = theme.get('sizes.1q');
+    const backgroundColor = 'overlay.thinner';
+    const borderWidth = theme.get('size.1q');
     const color = 'text.primary';
     const disabledColor = 'text.disabled';
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-    const px = theme.get('sizes.4x');
-    const py = `calc(${theme.get('sizes.3x')} - ${borderWidth})`;
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
+    const px = theme.get('size.4x');
+    const py = `calc(${theme.get('size.3x')} - ${borderWidth})`;
 
     return {
       display: 'flex',
@@ -443,7 +414,7 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
                         cursor: 'pointer',
                         userSelect: 'none',
                         _hover: {
-                          backgroundColor: 'actions.hovered',
+                          backgroundColor: 'action.hovered',
                         },
                       };
                     }
@@ -479,7 +450,7 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
                 <TableRow
                   key={row.id}
                   _hover={{
-                    backgroundColor: 'actions.hovered',
+                    backgroundColor: 'action.hovered',
                   }}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -501,51 +472,12 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
   );
 };
 
-const getTokenData = (type, breakpointValues) => {
-  if (type === 'primitive') {
-    return {
-      borders: primitiveBorders.rem,
-      breakpoints: breakpointValues,
-      colors: primitiveColors,
-      fonts: primitiveFonts,
-      fontSizes: primitiveFontSizes.rem,
-      fontWeights: primitiveFontWeights,
-      lineHeights: primitiveLineHeights.rem,
-      outlines: primitiveOutlines.rem,
-      radii: primitiveRadii.rem,
-      sizes: primitiveSizes.rem,
-      space: primitiveSpace.rem,
-      zIndices: primitiveZIndices,
-    };
-  }
-  if (type === 'semantic') {
-    return {
-      colors: semanticColors,
-      shadows: semanticShadows,
-    };
-  }
-  if (type === 'legacy') {
-    return {
-      borders: v2Borders.rem,
-      colors: v2Colors,
-      fonts: v2Fonts,
-      fontSizes: v2FontSizes.rem,
-      fontWeights: v2FontWeights,
-      lineHeights: v2LineHeights.rem,
-      outlines: v2Outlines.rem,
-      radii: v2Radii.rem,
-      shadows: v2Shadows,
-      sizes: v2Sizes.rem,
-      space: v2Space.rem,
-      zIndices: v2ZIndices,
-    };
-  }
-  return {};
-};
+const primitiveTokens = createPrimitiveTokens('rem');
+const semanticTokens = createSemanticTokens('rem');
 
 const ThemeTokens = ({ type, scales }) => {
   const { breakpoints } = useTheme();
-  const data = getTokenData(type, breakpoints.values);
+  const data = type === 'primitive' ? { ...primitiveTokens, breakpoints: breakpoints.values } : semanticTokens;
   const entries = (() => {
     if (!scales) {
       return Object.entries(data).map(([scale, tokens]) => ({

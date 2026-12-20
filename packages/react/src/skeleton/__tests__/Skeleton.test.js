@@ -55,7 +55,7 @@ describe('Skeleton', () => {
     expect(container).toMatchSnapshot();
 
     { // Dark mode
-      const expectedBackgroundColor = 'var(--tonic-colors-_overlay-thinner)';
+      const expectedBackgroundColor = 'var(--tonic-color-overlay-thinner)';
 
       // text
       expect(screen.getByTestId('dark:text')).toHaveStyle({
@@ -77,7 +77,7 @@ describe('Skeleton', () => {
     }
 
     { // Light mode
-      const expectedBackgroundColor = 'var(--tonic-colors-_overlay-thinner)';
+      const expectedBackgroundColor = 'var(--tonic-color-overlay-thinner)';
 
       // text
       expect(screen.getByTestId('light:text')).toHaveStyle({

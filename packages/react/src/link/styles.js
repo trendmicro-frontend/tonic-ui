@@ -4,13 +4,13 @@ const useLinkStyle = ({
   disabled,
   variant,
 }) => {
-  const color = '_link.enabled';
+  const color = 'link.enabled';
   const secondaryColor = 'text.secondary';
-  const hoverColor = '_link.hovered';
-  const activeColor = '_link.active';
-  const visitedColor = '_link.visited';
-  const disabledColor = '_link.disabled';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const hoverColor = 'link.hovered';
+  const activeColor = 'link.active';
+  const visitedColor = 'link.visited';
+  const disabledColor = 'link.disabled';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
   const baseStyle = {
     display: 'inline-flex',

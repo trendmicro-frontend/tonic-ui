@@ -3,29 +3,29 @@ import { useTheme } from '../theme';
 
 const getSolidSuccessStyle = () => {
   return {
-    backgroundColor: 'success._overlay',
-    color: 'success._onOverlay.text',
+    backgroundColor: 'success.overlay',
+    color: 'success.onOverlay.text',
   };
 };
 
 const getSolidInfoStyle = () => {
   return {
-    backgroundColor: 'info._overlay',
-    color: 'info._onOverlay.text'
+    backgroundColor: 'info.overlay',
+    color: 'info.onOverlay.text'
   };
 };
 
 const getSolidWarningStyle = () => {
   return {
-    backgroundColor: 'minorWarning._overlay',
-    color: 'minorWarning._onOverlay.text',
+    backgroundColor: 'minorWarning.overlay',
+    color: 'minorWarning.onOverlay.text',
   };
 };
 
 const getSolidErrorStyle = () => {
   return {
-    backgroundColor: 'error._overlay',
-    color: 'error._onOverlay.text',
+    backgroundColor: 'error.overlay',
+    color: 'error.onOverlay.text',
   };
 };
 
@@ -302,7 +302,7 @@ const useAlertCloseButtonStyle = ({
   const { token, space } = useTheme();
   const color = 'text.secondary';
   const size = '8x';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.accent';
   const iconButtonStyle = useIconButtonStyle({ color, size });
 

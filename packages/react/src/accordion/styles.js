@@ -9,11 +9,11 @@ const useAccordionStyle = () => {
 
 const useAccordionHeaderStyle = () => {
   const theme = useTheme();
-  const backgroundColor = '_overlay.thinner';
+  const backgroundColor = 'overlay.thinner';
   const borderWidth = '1q';
   const color = 'text.primary';
   const disabledColor = 'text.disabled';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const py = '3x';
 
   return {

@@ -4,7 +4,6 @@ import {
   Highlight,
   Image,
   Link,
-  useColorMode,
   useColorStyle,
 } from '@tonic-ui/react';
 import { ensureString } from 'ensure-type';
@@ -162,16 +161,8 @@ const H6Component = props => {
 };
 
 const BlockquoteComponent = props => {
-  const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle();
-  const backgroundColor = {
-    light: 'white',
-    dark: 'gray:80',
-  }[colorMode];
-  const borderColor = {
-    light: 'gray:20',
-    dark: 'gray:60',
-  }[colorMode];
+  const backgroundColor = 'background.highest';
 
   return (
     <Box
@@ -180,7 +171,7 @@ const BlockquoteComponent = props => {
       lineHeight="lg"
       backgroundColor={backgroundColor}
       borderLeft={4}
-      borderLeftColor={borderColor}
+      borderLeftColor="border.secondary"
       boxShadow={colorStyle.shadow.thin}
       color={colorStyle.color.primary}
       mx={0}
@@ -271,12 +262,6 @@ const TRComponent = props => (
 );
 
 const THComponent = ({ align, ...props }) => {
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    light: 'gray:40',
-    dark: 'gray:70',
-  }[colorMode];
-
   return (
     <Box
       as="th"
@@ -287,7 +272,7 @@ const THComponent = ({ align, ...props }) => {
       borderStyle="solid"
       borderWidth="1q"
       borderBottom={2}
-      borderColor={borderColor}
+      borderColor="border.tertiary"
       textAlign={align}
       {...props}
     />
@@ -295,12 +280,6 @@ const THComponent = ({ align, ...props }) => {
 };
 
 const TDComponent = ({ align, ...props }) => {
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    light: 'gray:40',
-    dark: 'gray:70',
-  }[colorMode];
-
   return (
     <Box
       as="td"
@@ -308,7 +287,7 @@ const TDComponent = ({ align, ...props }) => {
       py="2x"
       borderStyle="solid"
       borderWidth="1q"
-      borderColor={borderColor}
+      borderColor="border.tertiary"
       textAlign={align}
       {...props}
     />

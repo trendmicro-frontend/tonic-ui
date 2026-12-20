@@ -34,15 +34,6 @@ const ColorStyleBlock = ({
   const secondaryTextColor = resolveColorValue(colorStyle?.color?.secondary);
   const blockStyle = (() => {
     const style = {};
-    const containerBackgroundColor = {
-      dark: 'gray:100',
-      light: 'white:emphasis',
-    }[colorMode];
-    const borderColor = {
-      dark: 'gray:70',
-      light: 'gray:20',
-    }[colorMode];
-
     if (colorType === 'gradient') {
       const [from, to] = colorValues;
       style.background = `linear-gradient(45deg, ${from}, ${to})`;
@@ -50,19 +41,16 @@ const ColorStyleBlock = ({
     }
 
     if (colorType === 'shadow') {
-      style.backgroundColor = {
-        dark: 'gray:90',
-        light: 'white',
-      }[colorMode];
+      style.backgroundColor = 'background.highest';
       style.boxShadow = colorValues[0];
       return style;
     }
 
     style.backgroundColor = colorValues[0];
-    if (containerBackgroundColor === colorTokens[0]) {
+    if (colorTokens[0] === 'background.high') {
       style.borderStyle = 'solid';
       style.borderWidth = '1q';
-      style.borderColor = borderColor;
+      style.borderColor = 'border.tertiary';
     }
 
     return style;

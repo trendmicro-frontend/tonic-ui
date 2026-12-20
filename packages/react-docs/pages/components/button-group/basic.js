@@ -2,22 +2,15 @@ import {
   Button,
   ButtonGroup,
   Divider,
-  useColorMode,
 } from '@tonic-ui/react';
 
 const App = () => {
-  const [colorMode] = useColorMode();
-  const dividerColor = {
-    dark: 'gray:70',
-    light: 'gray:30',
-  }[colorMode];
-
   return (
     <ButtonGroup>
       <Button>One</Button>
-      <Divider orientation="vertical" color={dividerColor} />
+      <Divider orientation="vertical" />
       <Button>Two</Button>
-      <Divider orientation="vertical" color={dividerColor} />
+      <Divider orientation="vertical" />
       <Button>Three</Button>
     </ButtonGroup>
   );

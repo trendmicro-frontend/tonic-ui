@@ -5,12 +5,12 @@ const group = 'outline';
 const config = {
   outline: {
     property: 'outline',
-    scale: 'outlines',
+    scale: 'outline',
     composite: true,
   },
   outlineColor: {
     property: 'outlineColor',
-    scale: 'colors',
+    scale: 'color',
   },
   outlineOffset: {
     property: 'outlineOffset',
@@ -19,7 +19,7 @@ const config = {
   },
   outlineWidth: {
     property: 'outlineWidth',
-    scale: 'sizes',
+    scale: 'size',
   },
   outlineStyle: true,
 };

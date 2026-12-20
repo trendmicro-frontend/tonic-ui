@@ -35,24 +35,24 @@ exports[`Accordion should render correctly 1`] = `
   -webkit-box-pack: justify;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  -webkit-column-gap: var(--tonic-sizes-4x);
-  column-gap: var(--tonic-sizes-4x);
-  background-color: var(--tonic-colors-_overlay-thinner);
-  border-color: var(--tonic-colors-transparent);
+  -webkit-column-gap: var(--tonic-size-4x);
+  column-gap: var(--tonic-size-4x);
+  background-color: var(--tonic-color-overlay-thinner);
+  border-color: var(--tonic-color-transparent);
   border-style: solid;
-  border-width: var(--tonic-sizes-1q);
-  color: var(--tonic-colors-text-primary);
+  border-width: var(--tonic-size-1q);
+  color: var(--tonic-color-text-primary);
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
-  padding-bottom: calc(var(--tonic-space-3x) - var(--tonic-sizes-1q));
+  padding-top: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
 }
 
 .emotion-4:focus-visible {
-  outline-color: var(--tonic-colors-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-sizes-1h);
+  outline-width: var(--tonic-size-1h);
 }
 
 .emotion-4:disabled,
@@ -62,7 +62,7 @@ exports[`Accordion should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:focus,
 .emotion-4[aria-disabled=true]:hover,
 .emotion-4[data-disabled] {
-  color: var(--tonic-colors-text-disabled);
+  color: var(--tonic-color-text-disabled);
 }
 
 .emotion-8 {
@@ -90,8 +90,8 @@ exports[`Accordion should render correctly 1`] = `
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
-  width: var(--tonic-sizes-4x);
-  height: var(--tonic-sizes-4x);
+  width: var(--tonic-size-4x);
+  height: var(--tonic-size-4x);
   vertical-align: middle;
 }
 

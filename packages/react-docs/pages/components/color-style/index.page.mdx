@@ -31,9 +31,9 @@ Starting in Tonic UI v4, the color style system is backed by [semantic tokens](.
 | <ColorPreview value="background.low" /> `background.low` | `colorStyle.background.primary` |
 | <ColorPreview value="background.high" /> `background.high` | `colorStyle.background.secondary` |
 | <ColorPreview value="background.highest" /> `background.highest` | `colorStyle.background.tertiary` |
-| <ColorPreview value="background._inverse.low" /> `background._inverse.low` | `colorStyle.background.inverted` |
-| <ColorPreview value="actions.hovered" /> `actions.hovered` | `colorStyle.background.highlighted` |
-| <ColorPreview value="actions.selected" /> `actions.selected` | `colorStyle.background.selected` |
+| <ColorPreview value="background.inverse.low" /> `background.inverse.low` | `colorStyle.background.inverted` |
+| <ColorPreview value="action.hovered" /> `action.hovered` | `colorStyle.background.highlighted` |
+| <ColorPreview value="action.selected" /> `action.selected` | `colorStyle.background.selected` |
 | <ColorPreview value="text.accent" /> `text.accent` | `colorStyle.color.emphasis` |
 | <ColorPreview value="text.primary" /> `text.primary` | `colorStyle.color.primary` |
 | <ColorPreview value="text.secondary" /> `text.secondary` | `colorStyle.color.secondary` |
@@ -44,8 +44,8 @@ Starting in Tonic UI v4, the color style system is backed by [semantic tokens](.
 | <ColorPreview value="warning.icon" /> `warning.icon` | `colorStyle.color.warning` |
 | <ColorPreview value="error.icon" /> `error.icon` | `colorStyle.color.error` |
 | <ColorPreview value="border.tertiary" /> `border.tertiary` | `colorStyle.divider` |
-| <ColorPreview value="_foreground.primary.enabled" /> `_foreground.primary.enabled` | `colorStyle.text.selection` |
-| <ColorPreview value="_highlight" /> `_highlight` | `colorStyle.text.highlight` |
+| <ColorPreview value="foreground.primary.enabled" /> `foreground.primary.enabled` | `colorStyle.text.selection` |
+| <ColorPreview value="highlight" /> `highlight` | `colorStyle.text.highlight` |
 | <ColorPreview value="background.high" boxShadow="high" /> `high` | `colorStyle.shadow.thin` |
 | <ColorPreview value="background.high" boxShadow="medium" /> `medium` | `colorStyle.shadow.medium` |
 | <ColorPreview value="background.high" boxShadow="low" /> `low` | `colorStyle.shadow.thick` |
@@ -163,7 +163,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <MoonIcon size="6x" color="yellow:50" />
+          <MoonIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Dark Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -175,7 +175,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <SunIcon size="6x" color="yellow:50" />
+          <SunIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Light Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -192,7 +192,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <MoonIcon size="6x" color="yellow:50" />
+          <MoonIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Dark Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -204,7 +204,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <SunIcon size="6x" color="yellow:50" />
+          <SunIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Light Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -221,7 +221,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <MoonIcon size="6x" color="yellow:50" />
+          <MoonIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Dark Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -233,7 +233,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <SunIcon size="6x" color="yellow:50" />
+          <SunIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Light Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -250,7 +250,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <MoonIcon size="6x" color="yellow:50" />
+          <MoonIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Dark Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -262,7 +262,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <SunIcon size="6x" color="yellow:50" />
+          <SunIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Light Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -279,7 +279,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <MoonIcon size="6x" color="yellow:50" />
+          <MoonIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Dark Mode</Text>
         </Flex>
         <Divider my="2x" />
@@ -294,7 +294,7 @@ const App = () => (
     <ColorStyleContent>
       <ColorStyleHeader>
         <Flex alignItems="center" columnGap="2x">
-          <SunIcon size="6x" color="yellow:50" />
+          <SunIcon size="6x" color="yellow.300" />
           <Text fontSize="lg" lineHeight="lg">Light Mode</Text>
         </Flex>
         <Divider my="2x" />

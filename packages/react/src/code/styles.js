@@ -1,6 +1,6 @@
 const useCodeStyle = () => {
   return {
-    backgroundColor: '_overlay.thinner',
+    backgroundColor: 'overlay.thinner',
     borderRadius: 'md',
     color: 'text.accent',
     fontFamily: 'mono',

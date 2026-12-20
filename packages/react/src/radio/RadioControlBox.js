@@ -26,8 +26,8 @@ const RadioControlBox = forwardRef((inProps, ref) => {
     md: '4x',
     sm: '3x',
   }[size];
-  const iconWidth = `calc(${theme?.sizes?.[width]} * .375)`;
-  const iconHeight = `calc(${theme?.sizes?.[height]} * .375)`;
+  const iconWidth = `calc(${theme?.size?.[width]} * .375)`;
+  const iconHeight = `calc(${theme?.size?.[height]} * .375)`;
   const inputType = 'radio';
   const getRadioControlBoxSelector = (pseudos) => {
     return `input[type="${inputType}"]` + ensureString(pseudos) + ' + &';
@@ -35,27 +35,27 @@ const RadioControlBox = forwardRef((inProps, ref) => {
   const getDeterminateStyle = ({ variantColor }) => {
     // icon color
     const color = 'transparent';
-    const checkedColor = 'text._fixed.dark.primary';
+    const checkedColor = 'text.fixed.dark.primary';
     const checkedAndDisabledColor = 'text.disabled';
 
     // background color
     const backgroundColor = 'transparent';
-    const hoverBackgroundColor = '_foreground.subtle.hovered';
-    const disabledBackgroundColor = '_foreground.subtle.disabled';
-    const checkedBackgroundColor = variantColor === defaultVariantColor ? '_foreground.primaryVariant.selected' : `${variantColor}.600`;
-    const checkedAndCoveredBackgroundColor = variantColor === defaultVariantColor ? '_foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
-    const checkedAndDisabledBackgroundColor = '_foreground.primaryVariant.selectedDisabled';
+    const hoverBackgroundColor = 'foreground.subtle.hovered';
+    const disabledBackgroundColor = 'foreground.subtle.disabled';
+    const checkedBackgroundColor = variantColor === defaultVariantColor ? 'foreground.primaryVariant.selected' : `${variantColor}.600`;
+    const checkedAndCoveredBackgroundColor = variantColor === defaultVariantColor ? 'foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
+    const checkedAndDisabledBackgroundColor = 'foreground.primaryVariant.selectedDisabled';
 
     // border color
-    const borderColor = 'border._primary.enabled';
-    const hoverBorderColor = variantColor === defaultVariantColor ? 'border._primary.hovered' : `${variantColor}.500`;
-    const disabledBorderColor = 'border._primary.disabled';
+    const borderColor = 'border.interactive.primary.enabled';
+    const hoverBorderColor = variantColor === defaultVariantColor ? 'border.interactive.primary.hovered' : `${variantColor}.500`;
+    const disabledBorderColor = 'border.interactive.primary.disabled';
     const checkedBorderColor = checkedBackgroundColor;
     const checkedAndHoverBorderColor = checkedAndCoveredBackgroundColor;
     const checkedAndDisabledBorderColor = 'transparent';
 
     // focus color
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
     return {
       borderColor: borderColor,

@@ -12,7 +12,7 @@ import { Code } from '@tonic-ui/react';
 </Code>;
 
 // StyleProps
-<Code padding="2x" backgroundColor="gray:80" borderRadius="sm">
+<Code padding="2x" backgroundColor="gray.800.darken.160" borderRadius="sm">
   npm install
 </Code>;
 

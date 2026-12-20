@@ -3,7 +3,7 @@ import gap from '../gap';
 test('returns gap styles', () => {
   const style = gap({
     theme: {
-      sizes: {
+      size: {
         '1x': '.25rem',
         '2x': '.5rem',
         '3x': '.75rem',

@@ -1,4 +1,4 @@
-export const _chart = {
+export const chart = {
   categorical: {
     unpredictable: {
       'chart-1': {
@@ -62,278 +62,278 @@ export const _chart = {
         _light: '{gray.600}'
       },
       chartEmpty: {
-        _dark: 'color-mix(in srgb, {colors.gray.600} 16%, transparent)',
-        _light: 'color-mix(in srgb, {colors.gray.600} 16%, transparent)'
+        _dark: 'color-mix(in srgb, {color.gray.600} 16%, transparent)',
+        _light: 'color-mix(in srgb, {color.gray.600} 16%, transparent)'
       },
-      _overlay: {
+      overlay: {
         'chart-1': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.purple.600} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.650} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.600} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.650} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.purple.600} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.650} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.600} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.650} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.purple.600} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.650} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.600} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.650} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.purple.600} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.650} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.600} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.650} 64%, transparent)'
           }
         },
         'chart-2': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.cyan.400} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.500} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.400} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.500} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.cyan.400} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.500} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.400} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.500} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.cyan.400} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.500} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.400} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.500} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.cyan.400} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.500} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.400} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.500} 64%, transparent)'
           }
         },
         'chart-3': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.teal.600} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.550} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.600} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.550} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.teal.600} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.550} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.600} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.550} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.teal.600} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.550} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.600} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.550} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.teal.600} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.550} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.600} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.550} 64%, transparent)'
           }
         },
         'chart-4': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.magenta.400} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.500} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.400} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.500} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.magenta.400} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.500} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.400} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.500} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.magenta.400} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.500} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.400} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.500} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.magenta.400} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.500} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.400} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.500} 64%, transparent)'
           }
         },
         'chart-5': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.red.500} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.550} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.500} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.550} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.red.500} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.550} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.500} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.550} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.red.500} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.550} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.500} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.550} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.red.500} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.550} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.500} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.550} 64%, transparent)'
           }
         },
         'chart-6': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.red.100} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.800} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.100} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.800} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.red.100} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.800} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.100} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.800} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.red.100} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.800} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.100} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.800} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.red.100} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.red.800} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.red.100} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.red.800} 64%, transparent)'
           }
         },
         'chart-7': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.green.300} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.green.550} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.green.300} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.green.550} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.green.300} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.green.550} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.green.300} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.green.550} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.green.300} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.green.550} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.green.300} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.green.550} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.green.300} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.green.550} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.green.300} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.green.550} 64%, transparent)'
           }
         },
         'chart-8': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.blue.500} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.blue.550} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.blue.500} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.blue.550} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.blue.500} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.blue.550} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.blue.500} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.blue.550} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.blue.500} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.blue.550} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.blue.500} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.blue.550} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.blue.500} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.blue.550} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.blue.500} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.blue.550} 64%, transparent)'
           }
         },
         'chart-9': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.magenta.600} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.600} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.600} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.600} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.magenta.600} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.600} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.600} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.600} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.magenta.600} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.600} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.600} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.600} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.magenta.600} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.magenta.600} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.magenta.600} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.magenta.600} 64%, transparent)'
           }
         },
         'chart-10': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.purple.300} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.500} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.300} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.500} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.purple.300} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.500} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.300} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.500} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.purple.300} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.500} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.300} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.500} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.purple.300} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.purple.500} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.purple.300} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.purple.500} 64%, transparent)'
           }
         },
         'chart-11': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.yellow.400} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.yellow.500} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.yellow.400} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.yellow.500} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.yellow.400} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.yellow.500} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.yellow.400} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.yellow.500} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.yellow.400} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.yellow.500} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.yellow.400} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.yellow.500} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.yellow.400} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.yellow.500} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.yellow.400} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.yellow.500} 64%, transparent)'
           }
         },
         'chart-12': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.cyan.200} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.700} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.200} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.700} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.cyan.200} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.700} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.200} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.700} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.cyan.200} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.700} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.200} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.700} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.cyan.200} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.cyan.700} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.cyan.200} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.cyan.700} 64%, transparent)'
           }
         },
         'chart-13': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.teal.400} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.500} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.400} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.500} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.teal.400} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.500} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.400} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.500} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.teal.400} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.500} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.400} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.500} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.teal.400} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.teal.500} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.teal.400} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.teal.500} 64%, transparent)'
           }
         },
         'chart-14': {
           none: {
-            _dark: 'color-mix(in srgb, {colors.orange.400} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.orange.500} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.orange.400} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.orange.500} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.orange.400} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.orange.500} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.orange.400} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.orange.500} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.orange.400} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.orange.500} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.orange.400} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.orange.500} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.orange.400} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.orange.500} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.orange.400} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.orange.500} 64%, transparent)'
           }
         },
         chartOther: {
           none: {
-            _dark: 'color-mix(in srgb, {colors.gray.500} 0%, transparent)',
-            _light: 'color-mix(in srgb, {colors.gray.600} 0%, transparent)'
+            _dark: 'color-mix(in srgb, {color.gray.500} 0%, transparent)',
+            _light: 'color-mix(in srgb, {color.gray.600} 0%, transparent)'
           },
           thin: {
-            _dark: 'color-mix(in srgb, {colors.gray.500} 16%, transparent)',
-            _light: 'color-mix(in srgb, {colors.gray.600} 16%, transparent)'
+            _dark: 'color-mix(in srgb, {color.gray.500} 16%, transparent)',
+            _light: 'color-mix(in srgb, {color.gray.600} 16%, transparent)'
           },
           medium: {
-            _dark: 'color-mix(in srgb, {colors.gray.500} 40%, transparent)',
-            _light: 'color-mix(in srgb, {colors.gray.600} 40%, transparent)'
+            _dark: 'color-mix(in srgb, {color.gray.500} 40%, transparent)',
+            _light: 'color-mix(in srgb, {color.gray.600} 40%, transparent)'
           },
           thick: {
-            _dark: 'color-mix(in srgb, {colors.gray.500} 64%, transparent)',
-            _light: 'color-mix(in srgb, {colors.gray.600} 64%, transparent)'
+            _dark: 'color-mix(in srgb, {color.gray.500} 64%, transparent)',
+            _light: 'color-mix(in srgb, {color.gray.600} 64%, transparent)'
           }
         }
       }

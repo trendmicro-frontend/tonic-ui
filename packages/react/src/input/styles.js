@@ -10,15 +10,15 @@ import {
 
 const color = 'text.primary';
 const disabledColor = 'text.disabled';
-const borderColor = 'border._primary.enabled';
-const hoverBorderColor = 'border._primary.hovered';
-const focusBorderColor = 'border._primary.focused';
-const disabledBorderColor = 'border._primary.disabled';
-const invalidBorderColor = 'border._negative.enabled';
+const borderColor = 'border.interactive.primary.enabled';
+const hoverBorderColor = 'border.interactive.primary.hovered';
+const focusBorderColor = 'border.interactive.primary.focused';
+const disabledBorderColor = 'border.interactive.primary.disabled';
+const invalidBorderColor = 'border.interactive.negative.enabled';
 
-const backgroundColor = '_foreground.subtle.enabled';
-const hoverBackgroundColor = '_foreground.subtle.hovered';
-const disabledBackgroundColor = '_foreground.subtle.disabled';
+const backgroundColor = 'foreground.subtle.enabled';
+const hoverBackgroundColor = 'foreground.subtle.hovered';
+const disabledBackgroundColor = 'foreground.subtle.disabled';
 
 const placeholderColor = 'text.tertiary';
 
@@ -85,7 +85,7 @@ const getInputOutlineStyle = () => {
 
 const getInputFilledStyle = () => {
   const outlineStyle = getInputOutlineStyle();
-  const backgroundColor = '_foreground.secondary.enabled';
+  const backgroundColor = 'foreground.secondary.enabled';
 
   return {
     ...outlineStyle,
@@ -261,7 +261,7 @@ const getInputControlOutlineStyle = inputState => {
 
 const getInputControlFilledStyle = inputState => {
   const outlineStyle = getInputControlOutlineStyle(inputState);
-  const backgroundColor = '_foreground.secondary.enabled';
+  const backgroundColor = 'foreground.secondary.enabled';
 
   return {
     ...outlineStyle,
@@ -393,7 +393,7 @@ const getInputGroupAddonOutlineStyle = () => {
 };
 
 const getInputGroupAddonFilledStyle = () => {
-  const backgroundColor = '_foreground.secondary.enabled';
+  const backgroundColor = 'foreground.secondary.enabled';
 
   return {
     ...getInputGroupAddonOutlineStyle(),

@@ -7,11 +7,11 @@ export const neutral = {
     _dark: '{gray.350}',
     _light: '{gray.600}'
   },
-  _overlay: {
-    _dark: 'color-mix(in srgb, {colors.gray.600} 24%, transparent)',
-    _light: 'color-mix(in srgb, {colors.gray.300} 28%, transparent)'
+  overlay: {
+    _dark: 'color-mix(in srgb, {color.gray.600} 24%, transparent)',
+    _light: 'color-mix(in srgb, {color.gray.300} 28%, transparent)'
   },
-  _onOverlay: {
+  onOverlay: {
     text: {
       _dark: '{gray.200}',
       _light: '{gray.700}'

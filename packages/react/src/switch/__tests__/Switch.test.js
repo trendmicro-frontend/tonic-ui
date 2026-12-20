@@ -1,9 +1,27 @@
 import { testA11y } from '@tonic-ui/react/test-utils/accessibility';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Switch } from '@tonic-ui/react/src';
+import { Switch, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import React, { useEffect, useRef } from 'react';
 
 describe('Switch', () => {
+  it.each([
+    ['red', 'light', '#dd1128', '#a9071b'],
+    ['red', 'dark', '#dd1128', '#fe4648'],
+    ['green', 'light', '#078032', '#096025'],
+    ['green', 'dark', '#078032', '#1fa246'],
+    ['brand', 'light', 'navy', 'teal'],
+  ])('resolves checked and hovered %s shades in %s mode', (variantColor, mode, checked, hovered) => {
+    const theme = createTheme({ color: { brand: { 500: 'teal', 600: 'navy' } } });
+    const { container } = render(
+      <TonicProvider theme={theme} colorMode={{ value: mode }}>
+        <Switch variantColor={variantColor} defaultChecked />
+      </TonicProvider>
+    );
+    const control = container.querySelector('input + div');
+    expect(control).toHaveStyleRule('fill', checked, { target: /:checked\+.*\[data-switch-track\]$/ });
+    expect(control).toHaveStyleRule('fill', hovered, { target: /:checked:hover:.*\[data-switch-track\]$/ });
+  });
+
   it('should render a check icon inside the thumb group', () => {
     const { container } = render(<Switch defaultChecked />);
     const check = container.querySelector('[data-switch-check]');
@@ -117,7 +135,7 @@ describe('Switch', () => {
   it('should keep accent label color when readOnly (not disabled)', () => {
     const { container } = render(<Switch readOnly>Label</Switch>);
     const labelText = container.querySelector('label > div:last-child');
-    expect(labelText).toHaveStyleRule('color', 'var(--tonic-colors-text-accent)');
+    expect(labelText).toHaveStyleRule('color', 'var(--tonic-color-text-accent)');
   });
 
   it('should declare the checked icon opacity when readOnly', () => {

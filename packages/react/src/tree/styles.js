@@ -10,11 +10,11 @@ const useTreeItemContentStyle = ({
   tabIndex,
 }) => {
   const color = 'text.primary';
-  const hoverBackgroundColor = 'actions.hovered';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-  const disabledColor = 'actions.disabled';
-  const defaultBackgroundColor = 'actions.enabled';
-  const selectedBackgroundColor = 'actions.selected';
+  const hoverBackgroundColor = 'action.hovered';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
+  const disabledColor = 'action.disabled';
+  const defaultBackgroundColor = 'action.enabled';
+  const selectedBackgroundColor = 'action.selected';
 
   return {
     backgroundColor: isSelected ? selectedBackgroundColor : defaultBackgroundColor,

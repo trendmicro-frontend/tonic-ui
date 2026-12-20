@@ -1,0 +1,160 @@
+export const foreground = {
+  primary: {
+    enabled: {
+      _dark: '{blue.650}',
+      _light: '{blue.600}'
+    },
+    hovered: {
+      _dark: '{blue.650.lighten.160}',
+      _light: '{blue.600.darken.160}'
+    },
+    active: {
+      _dark: '{blue.650.darken.80}',
+      _light: '{blue.600.darken.320}'
+    },
+    disabled: {
+      _dark: 'color-mix(in srgb, {color.gray.800} 48%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.250} 48%, transparent)'
+    }
+  },
+  primaryVariant: {
+    enabled: {
+      _dark: '{foreground.secondary.enabled}',
+      _light: '{foreground.secondary.enabled}'
+    },
+    hovered: {
+      _dark: '{foreground.secondary.hovered}',
+      _light: '{foreground.secondary.hovered}'
+    },
+    disabled: {
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
+    },
+    selected: {
+      _dark: '{foreground.primary.enabled}',
+      _light: '{foreground.primary.enabled}'
+    },
+    selectedHovered: {
+      _dark: '{foreground.primary.hovered}',
+      _light: '{foreground.primary.hovered}'
+    },
+    selectedDisabled: {
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
+    }
+  },
+  secondary: {
+    enabled: {
+      _dark: '{gray.800}',
+      _light: '{gray.250}'
+    },
+    hovered: {
+      _dark: '{gray.800.lighten.160}',
+      _light: '{gray.250.darken.80}'
+    },
+    active: {
+      _dark: '{gray.800.darken.80}',
+      _light: '{gray.250.darken.160}'
+    },
+    disabled: {
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
+    }
+  },
+  tertiary: {
+    enabled: {
+      _dark: 'color-mix(in srgb, {color.gray.500} 16%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.500} 16%, transparent)'
+    },
+    hovered: {
+      _dark: 'color-mix(in srgb, {color.gray.500} 28%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.500} 28%, transparent)'
+    },
+    active: {
+      _dark: 'color-mix(in srgb, {color.gray.500} 20%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.500} 20%, transparent)'
+    },
+    disabled: {
+      _dark: 'color-mix(in srgb, {color.gray.500} 8%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.500} 8%, transparent)'
+    },
+    selected: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 72%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.800} 68%, transparent)'
+    },
+    selectedHovered: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 80%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.800} 76%, transparent)'
+    },
+    selectedDisabled: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 12%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.800} 24%, transparent)'
+    }
+  },
+  subtle: {
+    enabled: {
+      _dark: 'color-mix(in srgb, {color.gray.1000} 0%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.100} 0%, transparent)'
+    },
+    hovered: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 12%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.600} 12%, transparent)'
+    },
+    active: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 4%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.600} 4%, transparent)'
+    },
+    disabled: {
+      _dark: 'color-mix(in srgb, {color.gray.1000} 0%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.100} 0%, transparent)'
+    },
+    selected: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 12%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.600} 20%, transparent)'
+    },
+    selectedHovered: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 16%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.600} 24%, transparent)'
+    },
+    selectedDisabled: {
+      _dark: 'color-mix(in srgb, {color.gray.100} 4%, transparent)',
+      _light: 'color-mix(in srgb, {color.gray.600} 8%, transparent)'
+    }
+  },
+  negative: {
+    enabled: {
+      _dark: '{red.650}',
+      _light: '{red.650}'
+    },
+    hovered: {
+      _dark: '{red.650.lighten.160}',
+      _light: '{red.650.darken.160}'
+    },
+    active: {
+      _dark: '{red.650.darken.160}',
+      _light: '{red.650.darken.320}'
+    },
+    disabled: {
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
+    }
+  },
+  promotion: {
+    enabled: {
+      _dark: '{purple.650}',
+      _light: '{purple.600}'
+    },
+    hovered: {
+      _dark: '{purple.650.lighten.160}',
+      _light: '{purple.600.darken.160}'
+    },
+    active: {
+      _dark: '{purple.650.darken.160}',
+      _light: '{purple.600.darken.320}'
+    },
+    disabled: {
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
+    }
+  }
+};

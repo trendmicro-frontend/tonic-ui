@@ -129,11 +129,11 @@ describe('Link', () => {
     expect(link).toHaveStyleRule('text-decoration', 'none');
 
     // :hover
-    expect(link).toHaveStyleRule('color', 'var(--tonic-colors-_link-hovered)', { target: ':hover' });
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-hovered)', { target: ':hover' });
     expect(link).toHaveStyleRule('text-decoration', 'underline', { target: ':hover' });
 
     // :active
-    expect(link).toHaveStyleRule('color', 'var(--tonic-colors-_link-active)', { target: ':active' });
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-active)', { target: ':active' });
     expect(link).toHaveStyleRule('text-decoration', 'underline', { target: ':active' });
   });
 
@@ -150,11 +150,11 @@ describe('Link', () => {
     expect(link).toHaveStyleRule('text-decoration', 'underline');
 
     // :hover
-    expect(link).toHaveStyleRule('color', 'var(--tonic-colors-_link-hovered)', { target: ':hover' });
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-hovered)', { target: ':hover' });
     expect(link).toHaveStyleRule('text-decoration', 'none', { target: ':hover' });
 
     // :active
-    expect(link).toHaveStyleRule('color', 'var(--tonic-colors-_link-active)', { target: ':active' });
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-active)', { target: ':active' });
     expect(link).toHaveStyleRule('text-decoration', 'none', { target: ':active' });
   });
 
@@ -171,11 +171,11 @@ describe('Link', () => {
     expect(link).toHaveStyleRule('text-decoration', 'underline');
 
     // :hover
-    expect(link).toHaveStyleRule('color', 'var(--tonic-colors-_link-hovered)', { target: ':hover' });
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-hovered)', { target: ':hover' });
     expect(link).toHaveStyleRule('text-decoration', 'underline', { target: ':hover' });
 
     // :active
-    expect(link).toHaveStyleRule('color', 'var(--tonic-colors-_link-active)', { target: ':active' });
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-active)', { target: ':active' });
     expect(link).toHaveStyleRule('text-decoration', 'underline', { target: ':active' });
   });
 

@@ -8,10 +8,10 @@ const Paragraph = (props) => (
         fontWeight: 'bold'
       },
       '2n+1': {
-        color: 'red:40',
+        color: 'red.400',
       },
       '2n': {
-        color: 'blue:40',
+        color: 'blue.400',
       }
     }}
     {...props}

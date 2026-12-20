@@ -29,7 +29,29 @@ test.describe('System color mode', { tag: ['@color-mode', '@media'] }, () => {
         const down = await scope.getByTestId(`${id}-down`).evaluate(el => getComputedStyle(el).boxShadow);
         expect(down).not.toBe('none');
         await expect(sample).toHaveCSS('box-shadow', down);
+        const embedded = scope.getByTestId(`${id}-embedded`);
+        await expect(embedded).toHaveCSS('box-shadow', `${color} 0px 1px 4px 0px`);
+        await expect(embedded).toHaveCSS('color', color);
+        await expect(embedded).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        const aliases = scope.getByTestId(`${id}-aliases`);
+        await expect(aliases).toHaveCSS('color', color);
+        await expect(aliases).toHaveCSS('background-color', id === 'dark' ? 'rgb(255, 0, 0)' : 'rgba(0, 0, 0, 0)');
       }
+      const sample = scope.getByTestId('nested-light');
+      await expect(sample).toHaveCSS('font-size', '16px');
+      await expect(sample).toHaveCSS('padding', '4px');
+      await expect(sample).toHaveCSS('border-top-left-radius', '4px');
+      await expect(sample).toHaveCSS('border-bottom-right-radius', '6px');
+      await expect(sample).toHaveCSS('z-index', '1500');
+      for (const [width, expected] of [[640, '64px'], [960, '128px']]) {
+        await page.setViewportSize({ width, height: 720 });
+        await expect(sample).toHaveCSS('width', expected);
+      }
+      const vars = await sample.evaluate(el => {
+        const css = getComputedStyle(el);
+        return ['fontSize', 'fontSizes'].map(name => css.getPropertyValue(`--sample-${name}-md`).trim());
+      });
+      expect(vars).toEqual([useCSSVariables ? '1rem' : '', '']);
       const lightShadow = await scope.getByTestId('light').evaluate(el => getComputedStyle(el).boxShadow);
       await expect(scope.getByTestId('dark')).not.toHaveCSS('box-shadow', lightShadow);
     });

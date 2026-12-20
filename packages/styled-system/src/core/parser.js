@@ -1,5 +1,6 @@
 import { get, merge } from '@tonic-ui/utils';
 import { createBreakpoints } from '@tonic-ui/utils/internal';
+import normalizeStyleTheme from './normalizeStyleTheme';
 
 const defaultBreakpoints = createBreakpoints();
 
@@ -37,7 +38,9 @@ const parser = config => {
     let styles = {};
     let breakpoints;
     let mediaQueries;
-    const isCacheDisabled = props.theme && props.theme.disableStyledSystemCache;
+    const theme = normalizeStyleTheme(props.theme);
+    const styleProps = theme === props.theme ? props : { ...props, theme };
+    const isCacheDisabled = theme && theme.disableStyledSystemCache;
 
     for (const key in props) {
       if (!config[key]) {
@@ -46,14 +49,14 @@ const parser = config => {
 
       const sx = config[key];
       const raw = props[key];
-      const scale = get(props.theme, sx.scale, sx.defaultScale);
+      const scale = get(theme, sx.scale, sx.defaultScale);
       if (Array.isArray(raw)) {
         throw new TypeError(`Responsive array values are not supported for style prop "${key}". Use a breakpoint object with scalar values instead.`);
       }
 
       if (typeof raw === 'object' && raw !== null) {
         if (!mediaQueries) {
-          breakpoints = get(props.theme, 'breakpoints', defaultBreakpoints);
+          breakpoints = get(theme, 'breakpoints', defaultBreakpoints);
           if (!isCacheDisabled && cache.breakpoints === breakpoints && cache.media) {
             mediaQueries = cache.media;
           } else {
@@ -65,7 +68,7 @@ const parser = config => {
           }
         }
 
-        const responsiveStyles = parseResponsiveObject(breakpoints, sx, scale, raw, props, key, styles);
+        const responsiveStyles = parseResponsiveObject(breakpoints, sx, scale, raw, styleProps, key, styles);
         styles = merge(styles, responsiveStyles);
         continue;
       }
@@ -74,7 +77,7 @@ const parser = config => {
         continue;
       }
 
-      Object.assign(styles, sx(scale, raw, props, styles));
+      Object.assign(styles, sx(scale, raw, styleProps, styles));
     }
 
     if (mediaQueries) {

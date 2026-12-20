@@ -63,8 +63,8 @@ Deprecated `gridGap`, `gridRowGap`, and `gridColumnGap` props on `Grid` are repo
 If a possible responsive value stays flat, the transform keeps other props in the same CSS group flat. For example, moving only `w` alongside `width`, or `rowGap` alongside `gap`, can change which value wins because `sx` has higher priority. Unrelated props such as `color` can still move.
 
 ```diff
--<Button variant="primary" width="8x" height="8x" borderRadius="circle">
-+<Button variant="primary" sx={{ width: '8x', height: '8x', borderRadius: 'circle' }}>
+-<Button variant="primary" width="8x" height="8x" borderRadius="circular">
++<Button variant="primary" sx={{ width: '8x', height: '8x', borderRadius: 'circular' }}>
    Save
  </Button>
 ```
