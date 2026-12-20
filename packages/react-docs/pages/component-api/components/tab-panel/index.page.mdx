@@ -1,0 +1,20 @@
+# TabPanel API
+
+## Demos
+
+- [Tabs](../../../components/tabs/)
+
+## Import
+
+```js
+import { TabPanel } from '@tonic-ui/react';
+```
+
+## Props
+
+### TabPanel
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode \| `({ getTabPanelProps, index, isSelected }) => ReactNode` | | A function child can be used intead of a React element. This function is called with the following props:<br />• The `getTabPanelProps` function returns the props for the tab panel.<br />• The `index` prop is the index of the tab panel.<br />• The `isSelected` prop is a boolean value indicating whether the corresponding tab is selected. |
+| index | number \| string | | The index of the tab panel. An index number starting from 0 will be provided if not specified. |

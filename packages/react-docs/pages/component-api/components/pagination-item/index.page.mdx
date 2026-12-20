@@ -1,0 +1,24 @@
+# PaginationItem API
+
+## Demos
+
+- [Pagination](../../../components/pagination/)
+
+## Import
+
+```js
+import { PaginationItem } from '@tonic-ui/react';
+```
+
+## Props
+
+### PaginationItem
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| disabled | boolean | false | If `true`, the component is disabled. |
+| page | number | | The current page number. |
+| selected | boolean | false | If `true`, the pagination item is selected. |
+| slot | `{ 'start-ellipsis'?: ReactNode, 'end-ellipsis'?: ReactNode, first?: ReactNode, previous?: ReactNode, next?: ReactNode, last?: ReactNode }` | `{ 'start-ellipsis': <MoreHorizIcon />, 'end-ellipsis': <MoreHorizIcon />, first: <CollapseLeftIcon />, previous: <AngleLeftIcon />, next: <AngleRightIcon />, last: <CollapseRightIcon /> }` | |
+| type | string | 'page' | The type of the pagination item. |
+| variant | string | 'ghost' | The variant to use. |

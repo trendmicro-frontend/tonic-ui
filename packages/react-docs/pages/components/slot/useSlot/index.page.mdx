@@ -25,22 +25,12 @@ const [RootSlot, rootSlotProps] = useSlot({
 <RootSlot {...rootSlotProps} />
 ```
 
-### Parameters
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| name | string | | Slot name used in dev-mode warnings (e.g. `'root'`). |
-| ownerName | string | | Component displayName used in dev-mode warnings. |
-| props | object | | Internal props set by the component. `slotProps` wins on conflict. Pass `ref` here. |
-| slot | ElementType | | Resolved element type for this slot. |
-| slotProps | object | | User-supplied props; wins over `props` on conflict. |
-
-### Returns
-
-Returns `[ElementType, mergedProps]` — spread `mergedProps` onto `ElementType` in JSX.
-
 ## Demos
 
 ### ToggleTip
 
 {render('./toggle-tip')}
+
+## API
+
+- [`useSlot()`](../../../component-api/hooks/use-slot/)

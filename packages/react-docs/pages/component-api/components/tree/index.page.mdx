@@ -1,0 +1,29 @@
+# Tree API
+
+## Demos
+
+- [Tree](../../../components/tree/)
+
+## Import
+
+```js
+import { Tree } from '@tonic-ui/react';
+```
+
+## Props
+
+### Tree
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| defaultExpanded | array | [] | An array of expanded node ids for initial state (uncontrolled). |
+| defaultSelected | array | [] | An array of selected node ids for initial state (uncontrolled). |
+| expanded | array | | An array of expanded node ids for controlled state. |
+| id | string | | The `id` prop used for accessibility purpose. If not provided, a random id will be generated. |
+| isSelectable | bool | false | Determines if the tree allows node selection. |
+| isUnselectable | bool | false | Determines if the tree allows node unselection. |
+| multiSelect | bool | false | If true, `ctrl` and `shift` will trigger multiselect. |
+| onNodeFocus | function | | A callback function invoked when a tree node is focused.<pre>`function(nodeId: string) => void`<br /> • `nodeId` The id of the focused node.</pre> |
+| onNodeSelect | function | | A callback function triggered when tree nodes are selected/unselected.<pre>`function(nodeIds: Array<string>) => void`<br /> • `nodeIds` An array of selected node ids.</pre> |
+| onNodeToggle | function | | A callback function triggered when tree nodes are expanded/collapsed.<pre>`function(nodeIds: Array<string>) => void`<br /> • `nodeIds` An array of expanded node ids.</pre> |
+| selected | array | | An array of selected node ids for controlled state. |

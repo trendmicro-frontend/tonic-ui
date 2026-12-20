@@ -1,0 +1,25 @@
+# Toast API
+
+## Demos
+
+- [Toast](../../../components/toast/)
+
+## Import
+
+```js
+import { Toast } from '@tonic-ui/react';
+```
+
+## Props
+
+### Toast
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode | | |
+| slots | object | `{}` | The slot components. Available slots: `closeButton`. |
+| slotProps | object | `{}` | The props for each slot. Available slots: `closeButton`. |
+| isClosable | boolean | | If `true`, a close button will appear on the right side. |
+| onClose | function | | A callback called when the close button is clicked. |
+| appearance | string | 'none' | One of: 'none', 'success', 'info', 'warning', 'error' |
+| icon | ReactNode \| boolean \| string | | Override the icon displayed before the children. Unless provided, the icon is mapped to the value of the `appearance` prop. |

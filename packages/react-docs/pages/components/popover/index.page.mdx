@@ -236,79 +236,12 @@ The `Popover` component includes several accessibility features to ensure that i
 
 * The trigger has `aria-expanded` set to `true` or `false` depending on the open/closed state of the popover.
 
-## Props
+## API
 
-### Popover
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| arrow | boolean | true | If `true`, adds an arrow to the popover. |
-| children | ReactNode \| `(context) => ReactNode` | | |
-| closeOnInteractOutside | boolean | true | If `true`, closes the popover when clicking outside its trigger and content. Only applies to `trigger="click"`. Moving focus alone does not close it. |
-| closeOnEsc | boolean | true | If `true`, the popover will close when you press the `Esc` key. |
-| defaultIsOpen | boolean | false | Whether the popover will be open by default. |
-| disabled | boolean | | If `true`, the popover will not display. |
-| enterDelay | number | 100 | The number of milliseconds to wait before showing the popover if `trigger` is hover. |
-| followCursor | boolean | | If `true`, the popover will follow the cursor. |
-| initialFocusRef | RefObject | | The `ref` of the element that will be focused when the popover opens. |
-| isOpen | boolean | | If `true`, the popover will be open. |
-| leaveDelay | number | 0 | The number of milliseconds to wait before hiding the popover if `trigger` is hover. |
-| nextToCursor | boolean | | If `true`, the popover will be positioned next to the cursor. |
-| offset | [skidding, distance] | [0, 12] | The skidding and distance of the popover. |
-| onClose | () => void | | Callback when the popover is closed. |
-| onInteractOutside | `(event: Event) => void` | | Called during document capture when clicking outside an open, enabled click-triggered popover, even when `closeOnInteractOutside` is `false`. Call `event.preventDefault()` here to prevent closing; target and bubbling `onClick` handlers run after this decision. Automatic closing runs after click handlers; unmounting cancels a pending close. |
-| onOpen | () => void | | Callback when the popover is opened. |
-| placement | string | 'bottom' | The preferred placement of the popover; Popper.js may choose a different placement when the `flip` modifier is enabled. One of: 'top', 'bottom', 'right', 'left', 'top-start', 'top-end', 'bottom-start', 'bottom-end', 'right-start', 'right-end', 'left-start', 'left-end' |
-| portalled | boolean | false | If `true`, renders the popover in a portal. |
-| returnFocusOnClose | boolean | true | If `true`, the popover will return the focus to the trigger element when closing. Otherwise, it will leave focus unchanged. |
-| trigger | string | 'click' | The type of trigger. One of: 'click', 'hover' |
-
-### PopoverArrow
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| arrowHeight | number \| string | 8 | The height of the arrow in pixels or other CSS units. |
-| arrowWidth | number \| string | 12 | The width of the arrow in pixels or other CSS units. |
-
-### PopoverTrigger
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode \| `({ getPopoverTriggerProps }) => ReactNode` | | |
-
-### PopoverContent
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `arrow`, `popper`, `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `arrow`, `popper`, `transition`. |
-| PopoverArrowComponent | ElementType | PopoverArrow | **Deprecated.** Use `slots.arrow` instead. |
-| PopoverArrowProps | object | | **Deprecated.** Use `slotProps.arrow` instead. |
-| PopperComponent | ElementType | Popper | **Deprecated.** Use `slots.popper` instead. |
-| PopperProps | object | | **Deprecated.** Use `slotProps.popper` instead. |
-| TransitionComponent | ElementType | Grow | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-| onBlur | `(event: FocusEvent) => void` | | A callback called when the popover loses focus. |
-| onFocus | `(event: FocusEvent) => void` | | A callback called when the popover gains focus. |
-| onKeyDown | `(event: KeyboardEvent) => void` | | A callback called when the popover is pressed with any key. |
-| onMouseEnter | `(event: MouseEvent) => void` | | A callback called when the mouse enters the popover. |
-| onMouseLeave | `(event: MouseEvent) => void` | | A callback called when the mouse leaves the popover. |
-
-### PopoverHeader
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### PopoverBody
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### PopoverFooter
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
+- [`<Popover />`](../../component-api/components/popover/)
+- [`<PopoverArrow />`](../../component-api/components/popover-arrow/)
+- [`<PopoverTrigger />`](../../component-api/components/popover-trigger/)
+- [`<PopoverContent />`](../../component-api/components/popover-content/)
+- [`<PopoverHeader />`](../../component-api/components/popover-header/)
+- [`<PopoverBody />`](../../component-api/components/popover-body/)
+- [`<PopoverFooter />`](../../component-api/components/popover-footer/)

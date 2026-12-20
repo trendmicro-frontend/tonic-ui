@@ -107,40 +107,10 @@ FormControl automatically manages the following ARIA attributes:
 - `aria-disabled`: Automatically set when `disabled={true}`.
 - `aria-readonly`: Automatically set when `readOnly={true}`.
 
-## Props
+## API
 
-### FormControl
-
-| Prop        | Type                       | Default    | Description                                                        |
-| ----------- | -------------------------- | ---------- | ------------------------------------------------------------------ |
-| error       | boolean                    | false      | If `true`, passes error state to child form elements that support the error prop (e.g., `FormInput`, `FormTextarea`), and displays `FormErrorMessage`. |
-| disabled    | boolean                    | false      | If `true`, passes disabled state to child form elements that support the disabled prop (e.g., `FormInput`, `FormTextarea`). |
-| readOnly    | boolean                    | false      | If `true`, passes read-only state to child form elements that support the readOnly prop (e.g., `FormInput`, `FormTextarea`). |
-| orientation | 'horizontal' \| 'vertical' | 'vertical' | The layout orientation of the form                                 |
-| children    | ReactNode                  | -          | Child component content                                            |
-
-### FormLabel
-
-| Prop     | Type      | Default | Description                                              |
-| -------- | --------- | ------- | -------------------------------------------------------- |
-| required | boolean   | false   | Whether to display the required indicator (red asterisk) |
-| children | ReactNode | -       | Label text content                                       |
-
-### FormHelperText
-
-| Prop     | Type      | Default | Description         |
-| -------- | --------- | ------- | ------------------- |
-| children | ReactNode | -       | Helper text content |
-
-### FormErrorMessage
-
-| Prop   | Type                     | Default | Description                                     |
-| ------ | ------------------------ | ------- | ----------------------------------------------- |
-| errors | ReactNode[] \| ReactNode | []      | Error messages, supports string or string array |
-
-### FormCharacterCount
-
-| Prop     | Type   | Default | Description                      |
-| -------- | ------ | ------- | -------------------------------- |
-| count    | number | 0       | Current input character count.   |
-| maxCount | number | 0       | Maximum allowed character count. |
+- [`<FormControl />`](../../component-api/components/form-control/)
+- [`<FormLabel />`](../../component-api/components/form-label/)
+- [`<FormHelperText />`](../../component-api/components/form-helper-text/)
+- [`<FormErrorMessage />`](../../component-api/components/form-error-message/)
+- [`<FormCharacterCount />`](../../component-api/components/form-character-count/)

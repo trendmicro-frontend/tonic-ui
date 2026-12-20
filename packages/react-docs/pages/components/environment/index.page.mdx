@@ -151,27 +151,13 @@ const { getRootNode, getDocument, getWindow } = useEnvironment();
 | `getDocument()` | `document` | `shadowRoot.ownerDocument` | `iframe.contentDocument` |
 | `getWindow()` | `window` | `shadowRoot.ownerDocument.defaultView` | `iframe.contentWindow` |
 
-## Props
-
-### EnvironmentProvider
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | The content of the component. |
-| value | RootNode \| (() => RootNode) | `document` | The root node or a function that returns the root node. Can be a `Document`, `ShadowRoot`, or any `Node`. Use a function when the node might not be available during initial render. |
-
-### useEnvironment
-
-The `useEnvironment` hook returns an object with the following methods:
-
-| Method | Return Type | Description |
-| :----- | :---------- | :---------- |
-| getRootNode | () => RootNode | Returns the configured root node — `document` in a standard browser, `ShadowRoot` in a shadow DOM, or `iframe.contentDocument` in an iframe. |
-| getDocument | () => Document | Returns the `Document` for the current environment — `document` in a standard browser, `shadowRoot.ownerDocument` in a shadow DOM, or `iframe.contentDocument` in an iframe. |
-| getWindow | () => Window | Returns the `Window` for the current environment — `window` in a standard browser, `shadowRoot.ownerDocument.defaultView` in a shadow DOM, or `iframe.contentWindow` in an iframe. |
-
 ## See also
 
 - [Integrations › Micro frontend](../../integrations/micro-frontend) — Module Federation and Wujie demos with live comparison
 - [Customization › Shadow DOM](../../customization/shadow-dom)
 - [useEnvironment](./useEnvironment)
+
+## API
+
+- [`<EnvironmentProvider />`](../../component-api/components/environment-provider/)
+- [`useEnvironment()`](../../component-api/hooks/use-environment/)

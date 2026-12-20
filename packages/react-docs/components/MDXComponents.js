@@ -7,7 +7,10 @@ import {
   useColorStyle,
 } from '@tonic-ui/react';
 import { ensureString } from 'ensure-type';
+import NextLink from 'next/link';
+import { useRouter } from 'next/router';
 import { isValidElement } from 'react';
+import { routes } from '../config/sidebar-routes';
 import CodeBlock from './CodeBlock';
 import { useSearchQuery } from './SearchQueryProvider';
 
@@ -48,10 +51,22 @@ const ParagraphComponent = props => (
   />
 );
 
+const guideLinks = new Map();
+for (const { guide, path } of routes.find(section => section.title === 'Component API').routes) {
+  if (guide) {
+    guideLinks.set(guide, guideLinks.has(guide) ? '#api' : `/${path}`);
+  }
+}
+
+guideLinks.set('icons/svg-icon', guideLinks.get('components/svg-icon'));
+
 const H1Component = props => {
+  const { pathname } = useRouter();
+  const guide = pathname.slice(1);
+  const api = guide === 'components/date-pickers' ? '#api' : guideLinks.get(guide);
   const [colorStyle] = useColorStyle();
 
-  return (
+  const heading = (
     <Box
       as="h1"
       mt="8x"
@@ -67,6 +82,41 @@ const H1Component = props => {
       scrollMarginBlock="14x"
       {...props}
     />
+  );
+
+  if (!api) {
+    return heading;
+  }
+
+  return (
+    <Box sx={{ position: 'relative', '& h1': { paddingRight: '80px' } }}>
+      {heading}
+      <NextLink href={api} legacyBehavior passHref>
+        <Box
+          as="a"
+          sx={{
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '1x',
+            px: '2x',
+            py: '1x',
+            border: '1px solid',
+            borderColor: 'border.subtle',
+            borderRadius: '999px',
+            color: colorStyle.color.primary,
+            fontSize: 'sm',
+            textDecoration: 'none',
+            _hover: { backgroundColor: colorStyle.background.highlighted },
+          }}
+        >
+          <Box as="span" aria-hidden="true">{'</>'}</Box>
+          API
+        </Box>
+      </NextLink>
+    </Box>
   );
 };
 

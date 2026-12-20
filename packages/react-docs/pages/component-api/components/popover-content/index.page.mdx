@@ -1,0 +1,32 @@
+# PopoverContent API
+
+## Demos
+
+- [Popover](../../../components/popover/)
+
+## Import
+
+```js
+import { PopoverContent } from '@tonic-ui/react';
+```
+
+## Props
+
+### PopoverContent
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode | | |
+| slots | object | `{}` | The slot components. Available slots: `arrow`, `popper`, `transition`. |
+| slotProps | object | `{}` | The props for each slot. Available slots: `arrow`, `popper`, `transition`. |
+| PopoverArrowComponent | ElementType | PopoverArrow | **Deprecated.** Use `slots.arrow` instead. |
+| PopoverArrowProps | object | | **Deprecated.** Use `slotProps.arrow` instead. |
+| PopperComponent | ElementType | Popper | **Deprecated.** Use `slots.popper` instead. |
+| PopperProps | object | | **Deprecated.** Use `slotProps.popper` instead. |
+| TransitionComponent | ElementType | Grow | **Deprecated.** Use `slots.transition` instead. |
+| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
+| onBlur | `(event: FocusEvent) => void` | | A callback called when the popover loses focus. |
+| onFocus | `(event: FocusEvent) => void` | | A callback called when the popover gains focus. |
+| onKeyDown | `(event: KeyboardEvent) => void` | | A callback called when the popover is pressed with any key. |
+| onMouseEnter | `(event: MouseEvent) => void` | | A callback called when the mouse enters the popover. |
+| onMouseLeave | `(event: MouseEvent) => void` | | A callback called when the mouse leaves the popover. |

@@ -45,29 +45,7 @@ The `Pagination` component is designed to paginate a list of arbitrary items whe
 
 {render('./table-pagination')}
 
-## Props
+## API
 
-### Pagination
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| boundaryCount | number | 1 | Number of always visible pages at the beginning and end. |
-| count | number | 1 | Total number of pages. |
-| defaultPage | number | 1 | The page selected by default when the component is uncontrolled. |
-| disabled | boolean | false | If `true`, the component is disabled. |
-| onChange | function | | Callback fired when the page is changed. <br /><br /> Signature: <br /> `function(page: number) => void` <br />page: The page selected. |
-| page | number | | The current page. |
-| renderItem | function | `(props) => <PaginationItem {...props} />` | Render the item.<br /><br />Signature: <br /> `function(props) => ReactNode` <br />props: The props to spread on a `PaginationItem`. |
-| siblingCount | number | 1 | Number of always visible pages before and after the current page. |
-| slot | `{ first?: boolean, last?: boolean, previous?: boolean, next?: boolean }` | `{ first: false, last: false, previous: true, next: true }` | Whether to render the first-page, last-page, previous-page, and next-page buttons. |
-
-### PaginationItem
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| disabled | boolean | false | If `true`, the component is disabled. |
-| page | number | | The current page number. |
-| selected | boolean | false | If `true`, the pagination item is selected. |
-| slot | `{ 'start-ellipsis'?: ReactNode, 'end-ellipsis'?: ReactNode, first?: ReactNode, previous?: ReactNode, next?: ReactNode, last?: ReactNode }` | `{ 'start-ellipsis': <MoreHorizIcon />, 'end-ellipsis': <MoreHorizIcon />, first: <CollapseLeftIcon />, previous: <AngleLeftIcon />, next: <AngleRightIcon />, last: <CollapseRightIcon /> }` | |
-| type | string | 'page' | The type of the pagination item. |
-| variant | string | 'ghost' | The variant to use. |
+- [`<Pagination />`](../../component-api/components/pagination/)
+- [`<PaginationItem />`](../../component-api/components/pagination-item/)

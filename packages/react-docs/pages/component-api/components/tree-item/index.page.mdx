@@ -1,0 +1,26 @@
+# TreeItem API
+
+## Demos
+
+- [Tree](../../../components/tree/)
+
+## Import
+
+```js
+import { TreeItem } from '@tonic-ui/react';
+```
+
+## Props
+
+### TreeItem
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| slots | object | `{}` | The slot components. Available slots: `transition`. |
+| slotProps | object | `{}` | The props for each slot. Available slots: `transition`. |
+| TransitionComponent | ElementType | Collapse | **Deprecated.** Use `slots.transition` instead. |
+| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
+| children | ReactNode | | The children of the tree item. |
+| disabled | bool | false | Determines if the tree item is disabled. |
+| nodeId | string | | `REQUIRED` The id of the node. |
+| render | `(context: TreeItemContext) => ReactNode` | | `REQUIRED` A function to render the tree item content.<br /><pre>type TreeItemContext = {'{'}<br />  nodeDepth: number;<br />  nodeId: string;<br />  isDisabled: boolean;<br />  isExpandable: boolean;<br />  isExpanded: boolean;<br />  isFocused: boolean;<br />  isSelected: boolean;<br />  select: () => void;<br />  selectRange: () => void;<br />  toggleExpansion: () => void;<br />  toggleSelection: () => void;<br />{'};'}</pre> |

@@ -1,0 +1,22 @@
+# Tab API
+
+## Demos
+
+- [Tabs](../../../components/tabs/)
+
+## Import
+
+```js
+import { Tab } from '@tonic-ui/react';
+```
+
+## Props
+
+### Tab
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode \| `({ getTabProps, disabled, index, isSelected }) => ReactNode` | | A function child can be used intead of a React element. This function is called with the following props:<br />• The `getTabProps` function returns the props for the tab.<br />• The `disabled` prop indicates whether the tab is disabled.<br />• The `index` prop is the index of the tab.<br />• The `isSelected` prop is a boolean value indicating whether the tab is selected. |
+| disabled | boolean | | Whether the tab is disabled. |
+| index | number \| string | | The index of the tab. An index number starting from 0 will be provided if not specified. |
+| onClick | (event) => void | | A callback for when the tab is clicked. |

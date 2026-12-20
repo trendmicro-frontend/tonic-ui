@@ -103,23 +103,7 @@ To animate the alert, you can use a transition component to apply an animation e
 
 {render('./transition-effects')}
 
-## Props
+## API
 
-### Alert
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `closeButton`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `closeButton`. |
-| isClosable | boolean | | If `true`, a close button will appear on the right side. |
-| onClose | function | | A callback called when the close button is clicked. |
-| variant | string | 'solid' | The variant to use. One of: 'solid', 'outline' |
-| severity | string | 'success' | The severity level to use. One of: 'success', 'info', 'warning', 'error' |
-| icon | string \| ReactNode \| false | | Override the icon displayed before the children. Unless provided, the icon is mapped to the value of the `severity` prop. |
-
-### AlertCloseButton
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
+- [`<Alert />`](../../component-api/components/alert/)
+- [`<AlertCloseButton />`](../../component-api/components/alert-close-button/)

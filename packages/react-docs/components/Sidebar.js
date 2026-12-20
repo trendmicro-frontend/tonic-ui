@@ -5,6 +5,7 @@ import {
   AccordionToggleIcon,
   AccordionContent,
   Box,
+  Divider,
   Flex,
   Image,
   Link,
@@ -140,19 +141,14 @@ const Sidebar = forwardRef((
         </Flex>
       </Box>
       <Accordion>
-        {routes.map(({ title: sectionTitle, icon, render, routes }) => {
-          const defaultIsExpanded = routes.some((route) => {
-            if (!route.path) {
-              return false;
-            }
-
-            return currentPath.startsWith(route.path) || (route.path === currentPath);
-          });
+        {routes.map(({ title: sectionTitle, dividerBefore, icon, render, routes }) => {
+          const defaultIsExpanded = routes.some(route => route.path && route.path === currentPath);
 
           return (
             <Box
               key={sectionTitle}
             >
+              {!!dividerBefore && <Divider sx={{ my: '2x' }} />}
               <AccordionItem
                 key={defaultIsExpanded} // Update the key when `defaultIsExpanded` changes to ensure the component re-renders
                 defaultIsExpanded={defaultIsExpanded}

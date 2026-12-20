@@ -234,141 +234,18 @@ Open **Actions** and click the info icon beside **Delete**. Clicking outside bot
 | `ArrowDown` \| `ArrowUp`| When `MenuList` is focused, moves the focus to the next menu item. |
 | `Escape` | When a menu item is focused, closes the menu and moves the focus to the toggle. |
 
-## Props
+## API
 
-### Menu
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| anchorEl | ElementType | | The element to which the menu is attached. |
-| autoSelect | boolean | true | Whether to automatically select the first menu item when the menu is opened. |
-| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
-| closeOnInteractOutside | boolean | true | If `true`, closes the menu when clicking outside its toggle, content, and submenus, including portalled submenus. Moving focus alone does not close it. |
-| closeOnSelect | boolean | true | Whether to close the menu when the user selects a menu item. |
-| defaultActiveIndex | number | -1 | The index of the menu item to be selected by default. |
-| defaultIsOpen | boolean | false | Whether the menu is open by default. |
-| isOpen | boolean | | Whether the menu is open. |
-| matchWidth | boolean | false | If `true`, sizes the menu to match the toggle's width. |
-| offset | [skidding, distance] | [0, 0] | The skidding and distance of the menu. |
-| onClose | function | | Callback when the menu is closed. |
-| onInteractOutside | `(event: Event) => void` | | Called during document capture when clicking outside the open menu, even when `closeOnInteractOutside` is `false`. Call `event.preventDefault()` here to prevent closing; target and bubbling `onClick` handlers run after this decision. Automatic closing runs after click handlers; unmounting cancels a pending close. |
-| onOpen | function | | Callback when the menu is opened. |
-| placement | string | 'bottom-start' | The placement of the menu. One of: 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end' |
-| portalled | boolean | false | If `true`, renders the menu in a portal. |
-| returnFocusOnClose | boolean | true | If `true`, the menu will return the focus to the trigger element when closing. Otherwise, it will leave focus unchanged. |
-
-### MenuButton
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| disabled | boolean | | Whether the menu button is disabled. |
-| onClick | function | | Callback when the menu button is clicked. |
-| onKeyDown | function | | Callback when the user presses a key. |
-
-### MenuContent
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `popper`, `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `popper`, `transition`. |
-| PopperComponent | ElementType | Popper | **Deprecated.** Use `slots.popper` instead. |
-| PopperProps | object | | **Deprecated.** Use `slotProps.popper` instead. |
-| TransitionComponent | ElementType | Collapse | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-
-### MenuDivider
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### MenuGroup
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| title | string | | The title of the menu group. |
-
-### MenuItem
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| disabled | boolean | | Whether the menu item is disabled. |
-| onClick | function | | Callback when the menu item is clicked. |
-| onKeyDown | function | | Callback when the user presses a key. |
-
-### MenuList
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `popper`, `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `popper`, `transition`. |
-| PopperComponent | ElementType | Popper | **Deprecated.** Use `slots.popper` instead. |
-| PopperProps | object | | **Deprecated.** Use `slotProps.popper` instead. |
-| TransitionComponent | ElementType | Collapse | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-
-### MenuToggle
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode \| `({ getMenuToggleProps }) => ReactNode` | | |
-| disabled | boolean | | Whether the menu toggle is disabled. |
-| onClick | function | | Callback when the menu toggle is clicked. |
-| onKeyDown | function | | Callback when the user presses a key. |
-
-### MenuToggleIcon
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| appear | boolean | false | By default the child component does not perform the enter transition when it first mounts, regardless of the value of `in`. If you want this behavior, set both `appear` and `in` to true. |
-| children | ReactNode \| `(state, props) => ReactNode` | | A function child can be used instead of a React element. This function is called with the current transition state ('entering', 'entered', 'exiting', 'exited'), ref, style, and context specific props for a component. |
-| disabled | boolean | | Whether the menu toggle icon is disabled. |
-| easing | string \| `{ enter?: string, exit?: string }` | `{ enter: easing.easeInOut, exit: easing.easeInOut }` | The timing function that describes how intermediate values are calculated during a transition. You may specify a single timing function for all transitions, or individually with an object. |
-| in | boolean | | If `true`, the component will transition in. |
-| mountOnEnter | boolean | | If `true`, it will "lazy mount" the component on the first `in={true}`. After the first enter transition the component will stay mounted, even on the 'exited' state, unless you also specify `unmountOnExit`. By default the child component is mounted immediately along with the parent transition component. |
-| timeout | number \| `{ appear?: number, enter?: number, exit?: number }` | `{ enter: duration.enterScreen, exit: duration.levingScreen }` | The duration for the transition, in milliseconds. You may specify a single timeout for all transitions, or individually with an object. |
-| unmountOnExit | boolean | | If `true`, it will unmount the child component when `in={false}` and the animation has finished. By default the child component stays mounted after it reaches the 'exited' state. |
-
-### Submenu
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| defaultIsOpen | boolean | false | Whether the submenu is open by default. |
-| isOpen | boolean | | Whether the submenu is open. |
-| offset | [skidding, distance] | [0, 0] | The skidding and distance of the menu. |
-| onClose | function | | Callback when the submenu is closed. |
-| onOpen | function | | Callback when the submenu is opened. |
-| placement | string | 'right-start' | The placement of the submenu. One of: 'right-start', 'right-end', 'left-start', 'left-end' |
-| portalled | boolean | false | If `true`, renders the submenu in a portal. |
-
-### SubmenuContent
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `popper`, `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `popper`, `transition`. |
-| PopperComponent | ElementType | Popper | **Deprecated.** Use `slots.popper` instead. |
-| PopperProps | object | | **Deprecated.** Use `slotProps.popper` instead. |
-| TransitionComponent | ElementType | Collapse | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-
-### SubmenuList
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### SubmenuTrigger
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | The content of the submenu trigger. |
-| disabled | boolean | | Whether the submenu trigger is disabled. |
-| onClick | function | | Callback when the submenu trigger is clicked. |
-| onKeyDown | function | | Callback when a key is pressed. |
+- [`<Menu />`](../../component-api/components/menu/)
+- [`<MenuButton />`](../../component-api/components/menu-button/)
+- [`<MenuContent />`](../../component-api/components/menu-content/)
+- [`<MenuDivider />`](../../component-api/components/menu-divider/)
+- [`<MenuGroup />`](../../component-api/components/menu-group/)
+- [`<MenuItem />`](../../component-api/components/menu-item/)
+- [`<MenuList />`](../../component-api/components/menu-list/)
+- [`<MenuToggle />`](../../component-api/components/menu-toggle/)
+- [`<MenuToggleIcon />`](../../component-api/components/menu-toggle-icon/)
+- [`<Submenu />`](../../component-api/components/submenu/)
+- [`<SubmenuContent />`](../../component-api/components/submenu-content/)
+- [`<SubmenuList />`](../../component-api/components/submenu-list/)
+- [`<SubmenuTrigger />`](../../component-api/components/submenu-trigger/)

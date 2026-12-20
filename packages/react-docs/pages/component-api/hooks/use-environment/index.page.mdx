@@ -1,0 +1,23 @@
+# useEnvironment API
+
+## Demos
+
+- [Environment](../../../components/environment/)
+
+## Import
+
+```js
+import { useEnvironment } from '@tonic-ui/react';
+```
+
+## Reference
+
+### useEnvironment
+
+The `useEnvironment` hook returns an object with the following methods:
+
+| Method | Return Type | Description |
+| :----- | :---------- | :---------- |
+| getRootNode | () => RootNode | Returns the configured root node — `document` in a standard browser, `ShadowRoot` in a shadow DOM, or `iframe.contentDocument` in an iframe. |
+| getDocument | () => Document | Returns the `Document` for the current environment — `document` in a standard browser, `shadowRoot.ownerDocument` in a shadow DOM, or `iframe.contentDocument` in an iframe. |
+| getWindow | () => Window | Returns the `Window` for the current environment — `window` in a standard browser, `shadowRoot.ownerDocument.defaultView` in a shadow DOM, or `iframe.contentWindow` in an iframe. |

@@ -1,0 +1,25 @@
+# Tabs API
+
+## Demos
+
+- [Tabs](../../../components/tabs/)
+
+## Import
+
+```js
+import { Tabs } from '@tonic-ui/react';
+```
+
+## Props
+
+### Tabs
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
+| defaultIndex | number \| string | 0 | The default index of the tab to be selected in uncontrolled mode. |
+| disabled | boolean | | Whether the tabs should be disabled. |
+| index | number \| string | | The index of the tab to be selected in controlled mode. |
+| onChange | (index: number\|string) => void | | A callback function that is called when the index changes. |
+| orientation | string | 'horizontal' | The orientation of the tabs. One of: 'horizontal', 'vertical' |
+| variant | string | 'default' | The variant of the tabs. One of: 'default', 'filled', 'unstyled' |
