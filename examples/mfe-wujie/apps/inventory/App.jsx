@@ -38,7 +38,7 @@ function ComplianceCell({ status }) {
   const COMPLIANCE_COLOR = {
     'Latest version': 'success.text',
     'Controlled latest version': 'success.text',
-    'Update recommended': 'warning._onOverlay.text',
+    'Update recommended': 'warning.onOverlay.text',
     Unknown: 'text.secondary',
   };
   const color = COMPLIANCE_COLOR[status] ?? 'text.primary';

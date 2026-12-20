@@ -29,16 +29,16 @@ const GlobalStyles = () => {
           height: 8px;
         }
         ::-webkit-scrollbar-track {
-          background-color: ${theme.get('color._component.scrollbar.track.enabled')};
+          background-color: ${theme.get('color.component.scrollbar.track.enabled')};
         }
         ::-webkit-scrollbar-track:hover {
-          background-color: ${theme.get('color._component.scrollbar.track.hovered')};
+          background-color: ${theme.get('color.component.scrollbar.track.hovered')};
         }
         ::-webkit-scrollbar-thumb {
-          background-color: ${theme.get('color._component.scrollbar.thumb.enabled')};
+          background-color: ${theme.get('color.component.scrollbar.thumb.enabled')};
         }
         ::-webkit-scrollbar-thumb:hover {
-          background-color: ${theme.get('color._component.scrollbar.thumb.hovered')};
+          background-color: ${theme.get('color.component.scrollbar.thumb.hovered')};
         }
       `}
     />

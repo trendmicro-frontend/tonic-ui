@@ -34,15 +34,15 @@ const useIconButtonStyle = ({ size = '8x' }) => {
       color: activeColor,
     },
     _focus: {
-      borderColor: '_component.keyboardFocused.outerFocusRing',
-      boxShadow: `inset 0 0 0 1px ${theme.get('color._component.keyboardFocused.outerFocusRing')}`,
+      borderColor: 'component.keyboardFocused.outerFocusRing',
+      boxShadow: `inset 0 0 0 1px ${theme.get('color.component.keyboardFocused.outerFocusRing')}`,
       color: focusColor,
       '&:hover': {
         color: focusHoverColor,
       },
       '&:active': {
-        borderColor: '_component.keyboardFocused.outerFocusRing',
-        boxShadow: `inset 0 0 0 1px ${theme.get('color._component.keyboardFocused.outerFocusRing')}`,
+        borderColor: 'component.keyboardFocused.outerFocusRing',
+        boxShadow: `inset 0 0 0 1px ${theme.get('color.component.keyboardFocused.outerFocusRing')}`,
         color: focusActiveColor,
       },
     },

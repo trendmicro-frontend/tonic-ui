@@ -28,7 +28,7 @@ exports[`DatePicker should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
   display: -webkit-inline-box;
@@ -39,22 +39,22 @@ exports[`DatePicker should render correctly 1`] = `
 
 .emotion-4:has(> input:focus:invalid),
 .emotion-4:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:hover:has(> input:invalid),
 .emotion-4:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4:hover:has(> input:focus:invalid),
 .emotion-4:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4::-webkit-input-placeholder {
@@ -79,13 +79,13 @@ exports[`DatePicker should render correctly 1`] = `
 
 .emotion-4:focus,
 .emotion-4[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -98,7 +98,7 @@ exports[`DatePicker should render correctly 1`] = `
 .emotion-4[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 

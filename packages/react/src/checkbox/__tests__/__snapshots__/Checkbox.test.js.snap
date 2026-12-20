@@ -54,7 +54,7 @@ exports[`Checkbox should render correctly 1`] = `
   height: var(--tonic-size-3x);
   z-index: 0;
   background-color: var(--tonic-color-transparent);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
@@ -72,18 +72,18 @@ input[type="checkbox"][data-indeterminate]+.emotion-4>* {
 
 input[type="checkbox"]:hover+.emotion-4 {
   background-color: var(--tonic-color-foreground-subtle-hovered);
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 input[type="checkbox"]:disabled+.emotion-4 {
   background-color: var(--tonic-color-transparent);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 input[type="checkbox"]:focus-visible+.emotion-4 {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
@@ -101,16 +101,16 @@ input[type="checkbox"]:checked:hover:not(:disabled)+.emotion-4 {
 }
 
 input[type="checkbox"]:checked:focus-visible+.emotion-4 {
-  border-color: var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-innerFocusRing);
   color: var(--tonic-color-text-fixed-dark-accent);
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
 
 input[type="checkbox"]:checked:focus-visible:hover+.emotion-4 {
-  border-color: var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-innerFocusRing);
 }
 
 input[type="checkbox"]:checked:focus-visible+.emotion-4>div:first-of-type {
@@ -174,7 +174,7 @@ input[type="checkbox"]:checked:disabled+.emotion-4 {
   height: var(--tonic-size-4x);
   z-index: 0;
   background-color: var(--tonic-color-transparent);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
@@ -192,18 +192,18 @@ input[type="checkbox"][data-indeterminate]+.emotion-14>* {
 
 input[type="checkbox"]:hover+.emotion-14 {
   background-color: var(--tonic-color-foreground-subtle-hovered);
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 input[type="checkbox"]:disabled+.emotion-14 {
   background-color: var(--tonic-color-transparent);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 input[type="checkbox"]:focus-visible+.emotion-14 {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
@@ -221,16 +221,16 @@ input[type="checkbox"]:checked:hover:not(:disabled)+.emotion-14 {
 }
 
 input[type="checkbox"]:checked:focus-visible+.emotion-14 {
-  border-color: var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-innerFocusRing);
   color: var(--tonic-color-text-fixed-dark-accent);
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
 
 input[type="checkbox"]:checked:focus-visible:hover+.emotion-14 {
-  border-color: var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-innerFocusRing);
 }
 
 input[type="checkbox"]:checked:focus-visible+.emotion-14>div:first-of-type {
@@ -285,7 +285,7 @@ input[type="checkbox"]:checked:disabled+.emotion-14 {
   height: var(--tonic-size-6x);
   z-index: 0;
   background-color: var(--tonic-color-transparent);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
@@ -303,18 +303,18 @@ input[type="checkbox"][data-indeterminate]+.emotion-24>* {
 
 input[type="checkbox"]:hover+.emotion-24 {
   background-color: var(--tonic-color-foreground-subtle-hovered);
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 input[type="checkbox"]:disabled+.emotion-24 {
   background-color: var(--tonic-color-transparent);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 input[type="checkbox"]:focus-visible+.emotion-24 {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
@@ -332,16 +332,16 @@ input[type="checkbox"]:checked:hover:not(:disabled)+.emotion-24 {
 }
 
 input[type="checkbox"]:checked:focus-visible+.emotion-24 {
-  border-color: var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-innerFocusRing);
   color: var(--tonic-color-text-fixed-dark-accent);
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
 
 input[type="checkbox"]:checked:focus-visible:hover+.emotion-24 {
-  border-color: var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-innerFocusRing);
 }
 
 input[type="checkbox"]:checked:focus-visible+.emotion-24>div:first-of-type {
@@ -410,26 +410,26 @@ input[type="checkbox"][data-indeterminate]+.emotion-44>* {
 }
 
 input[type="checkbox"][data-indeterminate]+.emotion-44 {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-foreground-primaryVariant-selected);
 }
 
 input[type="checkbox"][data-indeterminate]:hover:not(:disabled)+.emotion-44 {
-  border-color: var(--tonic-color-border-_primary-selectedHovered);
+  border-color: var(--tonic-color-border-interactive-primary-selectedHovered);
   color: var(--tonic-color-foreground-primaryVariant-selectedHovered);
 }
 
 input[type="checkbox"][data-indeterminate]:focus-visible+.emotion-44 {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-foreground-primaryVariant-selected);
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
 }
 
 input[type="checkbox"][data-indeterminate]:disabled+.emotion-44 {
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   color: var(--tonic-color-text-disabled);
 }
 

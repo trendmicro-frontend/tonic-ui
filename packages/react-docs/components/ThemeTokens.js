@@ -314,7 +314,7 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
     const borderWidth = theme.get('size.1q');
     const color = 'text.primary';
     const disabledColor = 'text.disabled';
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
     const px = theme.get('size.4x');
     const py = `calc(${theme.get('size.3x')} - ${borderWidth})`;
 

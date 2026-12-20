@@ -61,7 +61,7 @@ const useEditableTagStyle = ({
       },
       _focus: {
         '&:hover:not([disabled])': {
-          borderColor: 'border._primary.focused',
+          borderColor: 'border.interactive.primary.focused',
           color: 'text.primary',
         },
       },

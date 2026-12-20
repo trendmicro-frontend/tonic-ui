@@ -6,7 +6,7 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-color-_component-tags-border-gray);
+  border-color: var(--tonic-color-component-tags-border-gray);
   border-radius: calc(infinity * 1px);
   border-style: solid;
   border-width: var(--tonic-size-1q);
@@ -22,11 +22,11 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   min-height: var(--tonic-size-8x);
   padding-top: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
-  color: var(--tonic-color-_component-tags-onBackground-gray);
+  color: var(--tonic-color-component-tags-onBackground-gray);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -89,7 +89,7 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
 }
 
 .emotion-2:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -175,12 +175,12 @@ exports[`Tag should render correctly 1`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -240,12 +240,12 @@ exports[`Tag should render with different sizes 1`] = `
   font-size: var(--tonic-fontSize-xs);
   line-height: 1;
   min-height: var(--tonic-size-4x);
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -307,12 +307,12 @@ exports[`Tag should render with different sizes 2`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -374,12 +374,12 @@ exports[`Tag should render with different sizes 3`] = `
   min-height: var(--tonic-size-8x);
   padding-top: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1x) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -441,12 +441,12 @@ exports[`Tag should render with different variants 1`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -492,7 +492,7 @@ exports[`Tag should render with different variants 2`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  border-color: var(--tonic-color-_component-tags-border-gray);
+  border-color: var(--tonic-color-component-tags-border-gray);
   border-radius: calc(infinity * 1px);
   border-style: solid;
   border-width: var(--tonic-size-1q);
@@ -508,11 +508,11 @@ exports[`Tag should render with different variants 2`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  color: var(--tonic-color-_component-tags-onBackground-gray);
+  color: var(--tonic-color-component-tags-onBackground-gray);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -574,12 +574,12 @@ exports[`Tag should render with disabled state 1`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -642,12 +642,12 @@ exports[`Tag should render with error state 1`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -710,12 +710,12 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
   min-height: var(--tonic-size-6x);
   padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
   padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  background-color: var(--tonic-color-_component-tags-foreground-gray);
+  background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -778,7 +778,7 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
 }
 
 .emotion-2:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
   outline-width: var(--tonic-size-1q);

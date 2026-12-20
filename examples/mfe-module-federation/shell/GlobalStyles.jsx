@@ -8,10 +8,10 @@ function GlobalStyles() {
   const [colorMode] = useColorMode();
   const theme = useTheme();
 
-  const scrollbarTrackColor = theme.get('color._component.scrollbar.track.enabled');
-  const scrollbarTrackHoverColor = theme.get('color._component.scrollbar.track.hovered');
-  const scrollbarThumbColor = theme.get('color._component.scrollbar.thumb.enabled');
-  const scrollbarThumbHoverColor = theme.get('color._component.scrollbar.thumb.hovered');
+  const scrollbarTrackColor = theme.get('color.component.scrollbar.track.enabled');
+  const scrollbarTrackHoverColor = theme.get('color.component.scrollbar.track.hovered');
+  const scrollbarThumbColor = theme.get('color.component.scrollbar.thumb.enabled');
+  const scrollbarThumbHoverColor = theme.get('color.component.scrollbar.thumb.hovered');
 
   return (
     <Global

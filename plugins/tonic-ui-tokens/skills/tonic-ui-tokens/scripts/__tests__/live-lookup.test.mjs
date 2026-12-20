@@ -12,11 +12,11 @@ const libraries = ['foundations', 'semantic'].map((name) => asset(`figma-variabl
 const matcher = createTokenMatcher({ inventory, relations, figmaVariables: libraries });
 const script = fileURLToPath(new URL('../lookup-tokens.mjs', import.meta.url));
 
-test('private focus token retains its path', () => {
-  const [focus] = matcher.matchThemeTokens('_component.keyboardFocused.outerFocusRing').results;
-  assert.equal(focus.path, 'color._component.keyboardFocused.outerFocusRing');
-  assert.equal(focus.visibility, 'private');
-  assert.equal(focus.cssVariable, '--tonic-color-_component-keyboardFocused-outerFocusRing');
+test('public focus token retains its path', () => {
+  const [focus] = matcher.matchThemeTokens('component.keyboardFocused.outerFocusRing').results;
+  assert.equal(focus.path, 'color.component.keyboardFocused.outerFocusRing');
+  assert.equal(focus.visibility, 'public');
+  assert.equal(focus.cssVariable, '--tonic-color-component-keyboardFocused-outerFocusRing');
 });
 
 test('retains flat application colors but not removed radius and shadow defaults', () => {
@@ -30,7 +30,7 @@ test('retains flat application colors but not removed radius and shadow defaults
 });
 
 test('opaque gradients resolve to chart colors without implying design review', () => {
-  const [record] = matcher.matchThemeTokens('color.riskLevel.high._gradient.opaque').results;
+  const [record] = matcher.matchThemeTokens('color.riskLevel.high.gradient.opaque').results;
   const [chart] = matcher.matchThemeTokens('color.riskLevel.high.chart').results;
   assert.equal(record.resolutionStatus, 'verified');
   assert.deepEqual(record.values, chart.values);
@@ -52,7 +52,7 @@ test('wildcard and exact paths retain composite border keys and units', () => {
 
 test('unknown tokens and variables return empty envelopes without fabricating values', () => {
   for (const args of [
-    ['--theme-token', '_component.nonexistent.token'],
+    ['--theme-token', 'component.nonexistent.token'],
     ['--figma-variable', 'semantic:not-a-variable'],
   ]) {
     const execution = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });

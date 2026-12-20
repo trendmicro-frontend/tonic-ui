@@ -44,10 +44,10 @@ const SwitchControlBox = forwardRef((inProps, ref) => {
   const viewBoxHeight = height + (switchOuterBorderWidth + switchInnerBorderWidth) * 2;
 
   // switch-outer-border
-  const switchOuterBorderColor = '_component.keyboardFocused.outerFocusRing';
+  const switchOuterBorderColor = 'component.keyboardFocused.outerFocusRing';
 
   // switch-inner-border
-  const switchInnerBorderColor = '_component.keyboardFocused.innerFocusRing';
+  const switchInnerBorderColor = 'component.keyboardFocused.innerFocusRing';
 
   // switch-track
   const switchTrackColor = 'foreground.primaryVariant.enabled';
@@ -64,7 +64,7 @@ const SwitchControlBox = forwardRef((inProps, ref) => {
   const switchThumbColor = 'text.fixed.dark.accent';
   const switchThumbDisabledColor = 'text.disabled';
 
-  const switchTrackReadOnlyBorderColor = 'border._primary.disabled';
+  const switchTrackReadOnlyBorderColor = 'border.interactive.primary.disabled';
   const switchThumbReadOnlyColor = 'text.disabled';
   const switchCheckMutedColor = 'text.inverse.disabled';
 

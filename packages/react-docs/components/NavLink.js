@@ -38,7 +38,7 @@ const NavLink = forwardRef((
           color: activeColor,
         }}
         _focusVisible={{
-          outlineColor: 'border._primary.focused',
+          outlineColor: 'border.interactive.primary.focused',
           outlineOffset: '-1h',
           outlineStyle: 'solid',
           outlineWidth: '1h',

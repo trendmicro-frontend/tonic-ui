@@ -111,9 +111,9 @@ describe('Textarea', () => {
       <Textarea data-testid="textarea" />
     );
     const textarea = screen.getByTestId('textarea');
-    const defaultBorderColor = 'var(--tonic-color-border-_primary-enabled)'; // [dark] border._interactive.general.enabled
-    const focusBorderColor = 'var(--tonic-color-border-_primary-focused)';
-    const hoverBorderColor = 'var(--tonic-color-border-_primary-hovered)';
+    const defaultBorderColor = 'var(--tonic-color-border-interactive-primary-enabled)';
+    const focusBorderColor = 'var(--tonic-color-border-interactive-primary-focused)';
+    const hoverBorderColor = 'var(--tonic-color-border-interactive-primary-hovered)';
 
     expect(textarea).toBeValid();
     expect(document.body).toHaveFocus();

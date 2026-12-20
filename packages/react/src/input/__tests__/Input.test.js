@@ -106,9 +106,9 @@ describe('Input', () => {
       <Input data-testid="input" />
     );
     const input = screen.getByTestId('input');
-    const defaultBorderColor = 'var(--tonic-color-border-_primary-enabled)';
-    const focusBorderColor = 'var(--tonic-color-border-_primary-focused)';
-    const hoverBorderColor = 'var(--tonic-color-border-_primary-hovered)';
+    const defaultBorderColor = 'var(--tonic-color-border-interactive-primary-enabled)';
+    const focusBorderColor = 'var(--tonic-color-border-interactive-primary-focused)';
+    const hoverBorderColor = 'var(--tonic-color-border-interactive-primary-hovered)';
 
     expect(input).toBeValid();
     expect(document.body).toHaveFocus();

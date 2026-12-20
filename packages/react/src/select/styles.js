@@ -3,8 +3,8 @@ import { useTheme } from '../theme';
 
 const color = 'text.primary';
 const disabledColor = 'text.disabled';
-const focusBorderColor = 'border._primary.focused';
-const invalidBorderColor = 'border._negative.enabled';
+const focusBorderColor = 'border.interactive.primary.focused';
+const invalidBorderColor = 'border.interactive.negative.enabled';
 
 const getOutlinedStyle = (filled = false) => {
   const backgroundColor = filled ? 'foreground.secondary.enabled' : 'foreground.subtle.enabled';
@@ -12,10 +12,10 @@ const getOutlinedStyle = (filled = false) => {
     backgroundColor,
     borderStyle: 'solid',
     borderWidth: '1q',
-    borderColor: 'border._primary.enabled',
+    borderColor: 'border.interactive.primary.enabled',
     color,
     _hover: {
-      borderColor: 'border._primary.hovered',
+      borderColor: 'border.interactive.primary.hovered',
       backgroundColor: filled ? backgroundColor : 'foreground.subtle.hovered',
     },
     _focus: {
@@ -23,7 +23,7 @@ const getOutlinedStyle = (filled = false) => {
     },
     _disabled: {
       color: disabledColor,
-      borderColor: 'border._primary.disabled',
+      borderColor: 'border.interactive.primary.disabled',
       backgroundColor: 'foreground.subtle.disabled',
       cursor: 'not-allowed',
       '& option, & optgroup': {

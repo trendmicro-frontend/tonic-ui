@@ -14,6 +14,10 @@ describe('theme.token', () => {
     const { result } = renderHook(() => useTheme(), { wrapper });
     const view = result.current;
     expect(view.color.actions).toBeUndefined();
+    expect(view.token.color('border.primary').css()).toBe('var(--app-color-border-primary)');
+    expect(view.token.color('border._primary.selected').css()).toBe('var(--app-color-border-interactive-primary-selected)');
+    expect(view.token.color('_component.keyboardFocused.outerFocusRing').css()).toBe('var(--app-color-component-keyboardFocused-outerFocusRing)');
+    expect(view.withColorMode('dark').token.color('border.tertiary').css()).toBe('var(--app-color-border-tertiary-dark)');
     expect(view.color.background._fixed).toBeUndefined();
     expect(view.get('color.background._fixed.light.highest')).toBe(view.color.background.fixed.light.highest);
     expect(view.token.color('actions._fixed.dark.active').css()).toBe('var(--app-color-action-fixed-dark-active)');

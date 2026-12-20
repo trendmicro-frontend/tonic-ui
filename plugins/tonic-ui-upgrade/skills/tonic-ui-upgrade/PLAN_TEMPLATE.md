@@ -1,6 +1,6 @@
 # Migration plan / report template
 
-Fill this in for a consuming-app Tonic UI v2 → v3 upgrade. Replace every `{{...}}`. Delete guidance lines once answered; keep the structure. The same file serves as the **plan** (before execution) and the **report** (fill the outcome columns afterward).
+Use this for a consuming-app Tonic UI upgrade to or within v3. Replace every `{{...}}`. Delete guidance lines once answered; keep the structure. The same file serves as the **plan** (before execution) and the **report** (fill the outcome columns afterward).
 
 Do not include a Changeset, a version bump of the Tonic UI library, or release steps — those belong to library contribution work, not an app upgrade.
 
@@ -12,6 +12,7 @@ Do not include a Changeset, a version bump of the Tonic UI library, or release s
 - **Requested target(s):** {{e.g. @tonic-ui/react 3.0.0-alpha.1}}
 - **Type:** consuming-app upgrade — *not* a Tonic UI library change or release.
 - **Change requested:** ☐ plan only ☐ plan + execute
+- **Source constraints per consumer:** {{unchanged source required or authorized edits; list each app separately}}
 - **Source evidence used:** {{target revision / installed package contents / docs snapshot, and any freshness limit}}
 - **Out of scope:** library source, other worktrees, releases, unrelated refactors.
 
@@ -42,6 +43,9 @@ One row per candidate change. **Classification:** NEC / DEP (deprecated, still s
 | 6 | DataGrid / charts | … (N/A unless app owns a separate package) | | | | |
 | 7 | Color style | … | | | | |
 | 8 | Other props | … | | | | |
+| 9 | Semantic color lookups (T1a) | {{old → current path; unchanged sites}} | | | | |
+| 10 | Direct reads and overrides | {{file, old key → new key; `color.border.primary` vs. `color.border.interactive.primary.selected`}} | | | | |
+| 11 | Raw CSS | {{declarations and reads; old → new variable, prefix and mode}} | | | | |
 
 Rules and the source-verified prop tables live in [UPGRADE_RULES.md](UPGRADE_RULES.md).
 
@@ -72,11 +76,13 @@ Decisions that need human input; record the chosen answer and rationale.
 
 ## 5. Execution order (only if requested)
 
-1. Capture baseline styles. Apply cross-version fixes where possible. Update dependencies and the lockfile together with required CSS and token changes (group T).
+1. Capture baseline styles. Compare unchanged source with the target packages in isolation. Stop if a required edit violates the source constraints. Otherwise coordinate the dependency and lockfile update with required CSS and token changes (group T).
 2. Provider / global-CSS scope changes.
 3. Component API changes (slots, portalled, SubmenuTrigger, other deprecated props) — smallest patch first.
 4. Optionally migrate retained colors and deprecated aliases.
 5. Verification pass.
+
+**Rollout decision per consumer:** {{staging checks, stop conditions, owner; previous lockfile and matching JS/CSS to restore together, cache invalidation and baseline recheck}}. Record the plan only; do not deploy.
 
 ## 6. Proof
 
@@ -92,6 +98,9 @@ Record **what was actually run**, not what should pass.
 | Unit/behavior tests | | | |
 | Light-mode render | | | |
 | Dark-mode render | | | |
+| Unchanged-source comparison | {{app, affected files, source edits or blockers}} | | |
+| Decorative and state borders, focus and overlays | {{before/after computed styles and behavior for light/on, light/off, dark/on, dark/off; on/off = CSS variables}} | | |
+| CSS output | {{current names present, no old preset aliases or accidental fallbacks}} | | |
 | Overlay open/close/positioning | | | |
 | Custom severity/risk appearance | | | |
 | DataGrid/chart behavior | NOT_APPLICABLE for this repository; app-owned package only | | |

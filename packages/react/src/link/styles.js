@@ -10,7 +10,7 @@ const useLinkStyle = ({
   const activeColor = 'link.active';
   const visitedColor = 'link.visited';
   const disabledColor = 'link.disabled';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
   const baseStyle = {
     display: 'inline-flex',

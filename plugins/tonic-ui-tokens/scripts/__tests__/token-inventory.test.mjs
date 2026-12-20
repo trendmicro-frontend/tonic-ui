@@ -73,12 +73,30 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     }
   });
 
-  test('lookup exposes internal focus tokens rather than filtering private namespaces', () => {
-    const records = result(['--theme-token', '_component.keyboardFocused.outerFocusRing']);
+  test('lookup exposes the public focus token and canonical CSS name', () => {
+    const records = result(['--theme-token', 'component.keyboardFocused.outerFocusRing']);
     assert.equal(records.length, 1);
-    assert.equal(records[0].path, 'color._component.keyboardFocused.outerFocusRing');
-    assert.equal(records[0].visibility, 'private');
-    assert.equal(records[0].cssVariable, '--tonic-color-_component-keyboardFocused-outerFocusRing');
+    assert.equal(records[0].path, 'color.component.keyboardFocused.outerFocusRing');
+    assert.equal(records[0].visibility, 'public');
+    assert.equal(records[0].cssVariable, '--tonic-color-component-keyboardFocused-outerFocusRing');
+  });
+
+  test('public inventory separates decorative borders from control states without listing lookup aliases', () => {
+    const inventory = readAsset('tokens.json');
+    const instance = createTokenMatcher({ inventory });
+    assert.equal(inventory.meta.counts.private, 0);
+    for (const { path, visibility } of inventory.tokens) {
+      assert.doesNotMatch(path, /(^|\.)_/);
+      assert.equal(visibility, 'public', path);
+    }
+    for (const name of ['primary', 'fixed.dark.primary', 'inverse.primary',
+      'interactive.primary.enabled', 'interactive.negative.enabled', 'interactive.promotion.enabled']) {
+      const [record] = instance.matchThemeTokens(`border.${name}`).results;
+      assert.equal(record.path, `color.border.${name}`);
+      assert.equal(record.cssVariable, `--tonic-color-border-${name.replaceAll('.', '-')}`);
+    }
+    assert.deepEqual(instance.matchThemeTokens('color.border.decorative.**').results, []);
+    assert.deepEqual(instance.matchThemeTokens('color.border.primary.enabled').results, []);
   });
 
   test('variable selector exposes unreviewed captured modes and redacted source metadata', () => {
@@ -158,7 +176,7 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
 
   test('CLI returns an empty envelope for unmatched and wrong-case selectors', () => {
     for (const args of [
-      ['--theme-token', '_component.nonexistent.token'],
+      ['--theme-token', 'component.nonexistent.token'],
       ['--theme-token', 'missing.**'],
       ['--figma-variable', 'semantic:not-a-variable'],
       ['--figma-variable', 'semantic:color/text/*'],
@@ -254,7 +272,7 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
   test('a reviewed variable relation cannot resolve an unresolved theme value', () => {
     const fixture = relationAssets();
     const { inventory, relations, libraries } = fixture;
-    const gradient = inventory.tokens.find((entry) => entry.path === 'color.riskLevel.high._gradient.opaque');
+    const gradient = inventory.tokens.find((entry) => entry.path === 'color.riskLevel.high.gradient.opaque');
     gradient.raw = { _dark: '{missing.chart}', _light: '{missing.chart}' };
     gradient.values = { dark: '{missing.chart}', light: '{missing.chart}' };
     gradient.resolutionStatus = 'unresolved-source';

@@ -7,7 +7,7 @@ exports[`Highlight should render correctly 1`] = `
 
 .emotion-2 {
   display: inline;
-  background-color: var(--tonic-color-_highlight);
+  background-color: var(--tonic-color-highlight);
   color: var(--tonic-color-text-fixed-light-accent);
 }
 
@@ -35,7 +35,7 @@ exports[`Highlight slots and slotProps should pass slotProps to mark component 1
 
 .emotion-2 {
   display: inline;
-  background-color: var(--tonic-color-_highlight);
+  background-color: var(--tonic-color-highlight);
   color: var(--tonic-color-text-fixed-light-accent);
 }
 
@@ -91,7 +91,7 @@ exports[`Highlight variants should apply "highlight" variant 1`] = `
 
 .emotion-2 {
   display: inline;
-  background-color: var(--tonic-color-_highlight);
+  background-color: var(--tonic-color-highlight);
   color: var(--tonic-color-text-fixed-light-accent);
 }
 

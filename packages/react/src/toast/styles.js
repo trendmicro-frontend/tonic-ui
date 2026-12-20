@@ -104,7 +104,7 @@ const useToastCloseButtonStyle = ({
 }) => {
   const color = 'text.tertiary';
   const size = '8x';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.primary';
   const iconButtonStyle = useIconButtonStyle({ color, size });
 

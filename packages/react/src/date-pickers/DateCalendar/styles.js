@@ -54,7 +54,7 @@ const useYearMonthPickerYearStyle = () => {
         opacity: 1,
         visibility: 'visible',
       },
-      outlineColor: 'border._primary.active',
+      outlineColor: 'border.interactive.primary.active',
       outlineOffset: '-1h',
       outlineStyle: 'solid',
       outlineWidth: '1h',

@@ -30,23 +30,23 @@ exports[`Input should render correctly 1`] = `
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0:invalid:focus:hover,
 .emotion-0[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0::-webkit-input-placeholder {
@@ -71,13 +71,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-0:focus,
 .emotion-0[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
@@ -91,7 +91,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -218,23 +218,23 @@ exports[`Input should render correctly 1`] = `
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
 
 .emotion-2:invalid,
 .emotion-2[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-2:invalid:focus:hover,
 .emotion-2[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-2:invalid:hover,
 .emotion-2[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-2::-webkit-input-placeholder {
@@ -259,13 +259,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-2:focus,
 .emotion-2[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-2:hover,
 .emotion-2[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-secondary-enabled);
   z-index: 2;
 }
@@ -279,7 +279,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-2[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -404,22 +404,22 @@ exports[`Input should render correctly 1`] = `
   height: var(--tonic-size-6x);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
-  border-bottom-color: var(--tonic-color-border-_primary-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4:invalid:focus:hover,
 .emotion-4[aria-invalid=true]:focus:hover {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:invalid:hover,
 .emotion-4[aria-invalid=true]:hover {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4::-webkit-input-placeholder {
@@ -444,13 +444,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-4:focus,
 .emotion-4[data-focus] {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -463,7 +463,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-4[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-color-border-_primary-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -616,23 +616,23 @@ exports[`Input should render correctly 1`] = `
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
 
 .emotion-8:invalid,
 .emotion-8[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-8:invalid:focus:hover,
 .emotion-8[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-8:invalid:hover,
 .emotion-8[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-8::-webkit-input-placeholder {
@@ -657,13 +657,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-8:focus,
 .emotion-8[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-8:hover,
 .emotion-8[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
@@ -677,7 +677,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-8[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -804,23 +804,23 @@ exports[`Input should render correctly 1`] = `
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
 
 .emotion-10:invalid,
 .emotion-10[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-10:invalid:focus:hover,
 .emotion-10[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-10:invalid:hover,
 .emotion-10[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-10::-webkit-input-placeholder {
@@ -845,13 +845,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-10:focus,
 .emotion-10[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-10:hover,
 .emotion-10[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-secondary-enabled);
   z-index: 2;
 }
@@ -865,7 +865,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-10[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -990,22 +990,22 @@ exports[`Input should render correctly 1`] = `
   height: var(--tonic-size-8x);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
-  border-bottom-color: var(--tonic-color-border-_primary-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-12:invalid,
 .emotion-12[aria-invalid=true] {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-12:invalid:focus:hover,
 .emotion-12[aria-invalid=true]:focus:hover {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-12:invalid:hover,
 .emotion-12[aria-invalid=true]:hover {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-12::-webkit-input-placeholder {
@@ -1030,13 +1030,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-12:focus,
 .emotion-12[data-focus] {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-12:hover,
 .emotion-12[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1049,7 +1049,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-12[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-color-border-_primary-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -1176,23 +1176,23 @@ exports[`Input should render correctly 1`] = `
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
 
 .emotion-16:invalid,
 .emotion-16[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-16:invalid:focus:hover,
 .emotion-16[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-16:invalid:hover,
 .emotion-16[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-16::-webkit-input-placeholder {
@@ -1217,13 +1217,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-16:focus,
 .emotion-16[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-16:hover,
 .emotion-16[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
@@ -1237,7 +1237,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-16[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -1364,23 +1364,23 @@ exports[`Input should render correctly 1`] = `
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
 
 .emotion-18:invalid,
 .emotion-18[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-18:invalid:focus:hover,
 .emotion-18[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-18:invalid:hover,
 .emotion-18[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-18::-webkit-input-placeholder {
@@ -1405,13 +1405,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-18:focus,
 .emotion-18[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-18:hover,
 .emotion-18[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-secondary-enabled);
   z-index: 2;
 }
@@ -1425,7 +1425,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-18[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -1550,22 +1550,22 @@ exports[`Input should render correctly 1`] = `
   height: var(--tonic-size-10x);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
-  border-bottom-color: var(--tonic-color-border-_primary-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-20:invalid,
 .emotion-20[aria-invalid=true] {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-20:invalid:focus:hover,
 .emotion-20[aria-invalid=true]:focus:hover {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-20:invalid:hover,
 .emotion-20[aria-invalid=true]:hover {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-20::-webkit-input-placeholder {
@@ -1590,13 +1590,13 @@ exports[`Input should render correctly 1`] = `
 
 .emotion-20:focus,
 .emotion-20[data-focus] {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-20:hover,
 .emotion-20[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1609,7 +1609,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-20[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-color-border-_primary-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 

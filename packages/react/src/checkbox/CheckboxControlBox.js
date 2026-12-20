@@ -19,11 +19,10 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     ...rest
   } = inProps;
   const theme = useTheme();
-  const { size: sizes } = theme;
   const iconSize = {
-    lg: sizes['6x'],
-    md: sizes['4x'],
-    sm: sizes['3x'],
+    lg: theme.get('size.6x'),
+    md: theme.get('size.4x'),
+    sm: theme.get('size.3x'),
   }[size];
   const width = {
     lg: '6x',
@@ -58,16 +57,16 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     const checkedAndDisabledBackgroundColor = 'foreground.primaryVariant.selectedDisabled';
 
     // border color
-    const borderColor = 'border._primary.enabled';
-    const hoverBorderColor = variantColor === 'blue' ? 'border._primary.hovered' : `${variantColor}.500`;
-    const disabledBorderColor = 'border._primary.disabled';
+    const borderColor = 'border.interactive.primary.enabled';
+    const hoverBorderColor = variantColor === 'blue' ? 'border.interactive.primary.hovered' : `${variantColor}.500`;
+    const disabledBorderColor = 'border.interactive.primary.disabled';
     const checkedBorderColor = checkedBackgroundColor;
     const checkedAndHoverBorderColor = checkedAndHoverBackgroundColor;
     const checkedAndDisabledBorderColor = checkedAndDisabledBackgroundColor;
 
     // :focus-visible
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-    const checkedFocusVisibleBorderColor = '_component.keyboardFocused.innerFocusRing';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
+    const checkedFocusVisibleBorderColor = 'component.keyboardFocused.innerFocusRing';
 
     return {
       backgroundColor: backgroundColor,
@@ -129,16 +128,16 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     const disabledColor = 'text.disabled';
 
     // border color
-    const borderColor = 'border._primary.enabled';
-    const hoverBorderColor = variantColor === 'blue' ? 'border._primary.selectedHovered' : `${variantColor}.500`;
-    const disabledBorderColor = 'border._primary.disabled';
+    const borderColor = 'border.interactive.primary.enabled';
+    const hoverBorderColor = variantColor === 'blue' ? 'border.interactive.primary.selectedHovered' : `${variantColor}.500`;
+    const disabledBorderColor = 'border.interactive.primary.disabled';
 
     // :focus-visible
     const focusVisibleColor = variantColor === 'blue' ? 'foreground.primaryVariant.selected' : `${variantColor}.600`;
 
-    const focusVisibleBorderColor = 'border._primary.enabled';
+    const focusVisibleBorderColor = 'border.interactive.primary.enabled';
 
-    const focusVisibleOutlineColor = variantColor === 'blue' ? '_component.keyboardFocused.outerFocusRing' : `${variantColor}.600`;
+    const focusVisibleOutlineColor = variantColor === 'blue' ? 'component.keyboardFocused.outerFocusRing' : `${variantColor}.600`;
 
     return {
       [getCheckboxControlBoxSelector('[data-indeterminate]')]: {

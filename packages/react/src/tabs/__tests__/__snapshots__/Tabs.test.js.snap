@@ -55,7 +55,7 @@ exports[`Tabs should render correctly 1`] = `
 }
 
 .emotion-4:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -64,7 +64,7 @@ exports[`Tabs should render correctly 1`] = `
 
 .emotion-4[aria-selected=true],
 .emotion-4[data-selected] {
-  border-bottom-color: var(--tonic-color-border-_primary-selected);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-selected);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1h);
   color: var(--tonic-color-text-accent);
@@ -72,7 +72,7 @@ exports[`Tabs should render correctly 1`] = `
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-selected);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-selected);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1h);
   color: var(--tonic-color-text-accent);
@@ -111,7 +111,7 @@ exports[`Tabs should render correctly 1`] = `
 }
 
 .emotion-6:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -120,7 +120,7 @@ exports[`Tabs should render correctly 1`] = `
 
 .emotion-6[aria-selected=true],
 .emotion-6[data-selected] {
-  border-bottom-color: var(--tonic-color-border-_primary-selected);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-selected);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1h);
   color: var(--tonic-color-text-accent);
@@ -128,7 +128,7 @@ exports[`Tabs should render correctly 1`] = `
 
 .emotion-6:hover,
 .emotion-6[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1h);
   color: var(--tonic-color-text-accent);
@@ -168,7 +168,7 @@ exports[`Tabs should render correctly 1`] = `
 }
 
 .emotion-8:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);

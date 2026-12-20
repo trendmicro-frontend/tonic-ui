@@ -6,10 +6,10 @@ const usePopoverArrowStyle = ({
   arrowHeight: arrowHeightProp,
   arrowWidth: arrowWidthProp,
 }) => {
-  const { size: sizes } = useTheme();
+  const { size } = useTheme();
   const [colorMode] = useColorMode();
-  const arrowHeight = sizes[arrowHeightProp] ?? pixelize(arrowHeightProp);
-  const arrowWidth = sizes[arrowWidthProp] ?? pixelize(arrowWidthProp);
+  const arrowHeight = size[arrowHeightProp] ?? pixelize(arrowHeightProp);
+  const arrowWidth = size[arrowWidthProp] ?? pixelize(arrowWidthProp);
   const dropShadowColor = {
     dark: 'rgba(0, 0, 0, 0.16)',
     light: 'rgba(0, 0, 0, 0.08)',

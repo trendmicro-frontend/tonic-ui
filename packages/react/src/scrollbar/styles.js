@@ -6,10 +6,10 @@ const trackStyle = {
   right: 0,
   bottom: 0,
   _hover: {
-    backgroundColor: '_component.scrollbar.track.hovered',
+    backgroundColor: 'component.scrollbar.track.hovered',
   },
   _active: {
-    backgroundColor: '_component.scrollbar.track.active',
+    backgroundColor: 'component.scrollbar.track.active',
   },
 };
 
@@ -17,12 +17,12 @@ const thumbStyle = {
   position: 'relative',
   height: '100%',
   cursor: 'pointer',
-  backgroundColor: '_component.scrollbar.thumb.enabled',
+  backgroundColor: 'component.scrollbar.thumb.enabled',
   _hover: {
-    backgroundColor: '_component.scrollbar.thumb.hovered',
+    backgroundColor: 'component.scrollbar.thumb.hovered',
   },
   _active: {
-    backgroundColor: '_component.scrollbar.thumb.active',
+    backgroundColor: 'component.scrollbar.thumb.active',
   },
 };
 

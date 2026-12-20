@@ -21,9 +21,9 @@ const useTabStyle = ({
   if (variant === 'default') {
     // border color
     const disabledBorderColor = 'transparent';
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
-    const hoverBorderColor = 'border._primary.hovered';
-    const selectedBorderColor = 'border._primary.selected';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
+    const hoverBorderColor = 'border.interactive.primary.hovered';
+    const selectedBorderColor = 'border.interactive.primary.selected';
 
     // color
     const color = 'text.secondary';
@@ -145,15 +145,15 @@ const useTabStyle = ({
 
     // border color
     const borderColor = 'border.tertiary';
-    const disabledBorderColor = 'border._primary.disabled';
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+    const disabledBorderColor = 'border.interactive.primary.disabled';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
     const hoverBorderColor = 'border.tertiary';
     const selectedBorderColor = 'border.tertiary';
 
     // border top
-    const disabledBorderTopColor = 'border._primary.disabled';
-    const hoverBorderTopColor = 'border._primary.hovered';
-    const selectedBorderTopColor = 'border._primary.selected';
+    const disabledBorderTopColor = 'border.interactive.primary.disabled';
+    const hoverBorderTopColor = 'border.interactive.primary.hovered';
+    const selectedBorderTopColor = 'border.interactive.primary.selected';
 
     // color
     const color = 'text.secondary';

@@ -39,7 +39,7 @@ const SearchResultLink = forwardRef((props, ref) => {
         }}
         _hover={{
           color: hoverColor,
-          borderColor: 'border._primary.hovered',
+          borderColor: 'border.interactive.primary.hovered',
         }}
         _visited={{
           color: visitedColor,

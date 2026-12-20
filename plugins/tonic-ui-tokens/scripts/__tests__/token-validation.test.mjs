@@ -75,20 +75,20 @@ const run = (script, args = [], cwd = repoRoot) => spawnSync(process.execPath, [
   maxBuffer: 8 * 1024 * 1024,
 });
 describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
-  test('coverage validation rejects omission of a private token from a real source inventory', () => {
+  test('coverage validation rejects omission of a public focus token from a real source inventory', () => {
     const directory = mkdtempSync(join(tmpdir(), 'tonic-token-coverage-'));
     try {
       const file = join(directory, 'tokens.json');
       const generated = run(generator, ['--output', file]);
       assert.equal(generated.status, 0, generated.stderr);
       const inventory = JSON.parse(readFileSync(file, 'utf8'));
-      const missingPath = 'color._component.keyboardFocused.outerFocusRing';
+      const missingPath = 'color.component.keyboardFocused.outerFocusRing';
       assert.ok(inventory.tokens.some((entry) => entry.path === missingPath));
       inventory.tokens = inventory.tokens.filter((entry) => entry.path !== missingPath);
       writeFileSync(file, `${JSON.stringify(inventory)}\n`);
       const execution = run(validator, ['--inventory', file]);
       assert.notEqual(execution.status, 0);
-      assert.match(execution.stderr, /missing.*color\._component\.keyboardFocused\.outerFocusRing/i);
+      assert.match(execution.stderr, /missing.*color\.component\.keyboardFocused\.outerFocusRing/i);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
@@ -420,7 +420,7 @@ describe('plugins/tonic-ui-tokens / Validation and lookup isolation', () => {
       appendFileSync(join(plugin, 'skills/tonic-ui-tokens/SKILL.md'),
         '\nLibrary releases belong to the repository-side tonic-ui-version skill, not this plugin.\n');
       const result = validatePluginIsolation(plugin);
-      assert.equal(result.token.path, 'color._component.keyboardFocused.outerFocusRing');
+      assert.equal(result.token.path, 'color.component.keyboardFocused.outerFocusRing');
       assert.equal(result.fontSize.path, 'fontSize.sm');
       assert.equal(result.variable.source, 'figma-variable');
       assert.equal(result.variable.variable.path, 'Color/text/primary');

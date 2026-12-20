@@ -23,7 +23,7 @@ describe('Mark', () => {
       <Mark variant="highlight">Hello World</Mark>
     );
 
-    expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-color-_highlight)');
+    expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-color-highlight)');
     expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-color-text-fixed-light-accent)');
   });
 

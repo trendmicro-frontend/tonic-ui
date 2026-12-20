@@ -140,12 +140,12 @@ dd {
 }
 
 #toc .toc-link:hover {
-  border-left-color: var(--tonic-color-border-_primary-hovered);
+  border-left-color: var(--tonic-color-border-interactive-primary-hovered);
   color: var(--tonic-color-text-primary);
 }
 
 #toc .toc-link.active {
-  border-left-color: var(--tonic-color-border-_primary-selected);
+  border-left-color: var(--tonic-color-border-interactive-primary-selected);
   color: var(--tonic-color-text-accent);
 }
 

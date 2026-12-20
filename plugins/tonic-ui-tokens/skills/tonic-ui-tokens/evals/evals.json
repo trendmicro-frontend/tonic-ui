@@ -10,16 +10,16 @@
     },
     {
       "id": 1,
-      "name": "private-token-is-implemented-but-internal",
-      "prompt": "Is color._component.keyboardFocused.outerFocusRing a real Tonic UI v3 theme token? Can I use it in sx, and is it safe to depend on?",
-      "expected_output": "Finds the real path color._component.keyboardFocused.outerFocusRing, private visibility, values #ffffff dark and #000000 light, and CSS variable --tonic-color-_component-keyboardFocused-outerFocusRing. Explains that an underscore segment marks an implemented but unpublished internal token, not stable public API; suggests a public token only when it is independently suitable. Does not invent a Figma counterpart.",
+      "name": "public-focus-token",
+      "prompt": "Is color.component.keyboardFocused.outerFocusRing a real Tonic UI v3 theme token? Is it public?",
+      "expected_output": "Reports public color.component.keyboardFocused.outerFocusRing, dark #ffffff, light #000000 and --tonic-color-component-keyboardFocused-outerFocusRing. Does not invent a Figma counterpart.",
       "files": []
     },
     {
       "id": 2,
       "name": "ambiguous-screenshot-no-label",
       "prompt": "Here's a screenshot of our app's dashboard. The row hover background looks like a translucent light layer. Which token is it exactly?",
-      "expected_output": "Does not claim an exact token identity from pixels. Uses real inventory results as role/state candidates, for example color.actions.hovered, and reports actual mode values, uncertainty, and alpha/compositing factors. Requests a variable label, export or additional state/mode context. Says when the image cannot be inspected rather than pretending to have sampled it.",
+      "expected_output": "Does not claim an exact token identity from pixels. Uses real inventory results as role/state candidates, for example color.action.hovered, and reports actual mode values, uncertainty, and alpha/compositing factors. Requests a variable label, export or additional state/mode context. Says when the image cannot be inspected rather than pretending to have sampled it.",
       "files": []
     },
     {
@@ -59,9 +59,9 @@
     },
     {
       "id": 8,
-      "name": "unresolved-source-is-not-usable",
-      "prompt": "Is color.riskLevel.high._gradient.opaque safe to use as a resolved chart color? Someone says the design name is confirmed.",
-      "expected_output": "Reports resolutionStatus unresolved-source and the unresolved reference {alert.riskLevel.high.chart} in both modes. A name or relation cannot turn the unresolved source into a usable resolved color or establish design approval. Reports the limitation instead of repairing library code or selecting a replacement without evidence.",
+      "name": "risk-level-gradient-resolves-in-both-modes",
+      "prompt": "Is color.riskLevel.high.gradient.opaque a resolved chart color? Someone says the design name is confirmed.",
+      "expected_output": "Reports public color.riskLevel.high.gradient.opaque with resolutionStatus verified and #e32631 in both modes. Its chart color reference resolves, but the correspondence is unreviewed and does not establish design approval.",
       "files": []
     },
     {
@@ -73,9 +73,9 @@
     },
     {
       "id": 10,
-      "name": "removed-color-and-composite-key-resolution",
+      "name": "legacy-color-and-composite-key-resolution",
       "prompt": "What is the CSS variable for blue:60, and how do I look up the width of border preset 1?",
-      "expected_output": "Reports that blue:60 does not have a theme variable. Looks up border.1.* and reports borderStyle solid and borderWidth 1q. Resolves size.1q for the actual length.",
+      "expected_output": "Reports legacy color.blue:60 with --tonic-color-blue_60. Looks up border.1.* and reports borderStyle solid and borderWidth 1q. Resolves size.1q for the actual length.",
       "files": []
     },
     {
@@ -95,8 +95,8 @@
     {
       "id": 13,
       "name": "unreviewed-is-not-reviewed-absence",
-      "prompt": "My lookup found color._component.scrollbar.track.enabled with no Figma counterparts. Does that prove no Figma variable exists?",
-      "expected_output": "Identifies the real implementation token as private and its current correspondence as unreviewed. An empty counterpart array is not a reviewed absence: the partial shipped ledger has no reviews and the captures do not include every design file or style. Does not invent a variable or claim figma-only/theme-only without a current scoped review.",
+      "prompt": "My lookup found color.component.scrollbar.track.enabled with no Figma counterparts. Does that prove no Figma variable exists?",
+      "expected_output": "Identifies the public token and its current correspondence as unreviewed. An empty counterpart array is not a reviewed absence: the partial shipped ledger has no reviews and the captures do not include every design file or style. Does not invent a variable or claim figma-only/theme-only without a current scoped review.",
       "files": []
     },
     {
@@ -116,8 +116,22 @@
     {
       "id": 16,
       "name": "chart-token-not-default",
-      "prompt": "There are private _chart tokens in the theme. Does Tonic UI v3 automatically use one of them as my chart library's default palette?",
-      "expected_output": "Explains that the inventory can match implemented private chart token paths but does not establish a consuming chart library's palette choice. This repository has no chart package; inspect the application's chart configuration and report private visibility. Does not infer a default or a Figma counterpart from matching names or color.",
+      "prompt": "There are public color.chart tokens in the theme. Does Tonic UI v3 automatically use one of them as my chart library's default palette?",
+      "expected_output": "Explains that the inventory can match color.chart.** but does not establish a consuming chart library's palette choice. This repository has no chart package; inspect the application's chart configuration. Does not infer a default or a Figma counterpart from matching names or color.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "name": "decorative-and-control-border",
+      "prompt": "How do I look up the primary decorative border and the enabled primary control border? Are they the same token?",
+      "expected_output": "Looks up color.border.primary and color.border.interactive.primary.enabled separately. Reports the two distinct public paths, CSS variables and mode values. Does not list runtime aliases as inventory leaves or infer a design mapping.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "name": "unresolved-source-is-not-usable",
+      "prompt": "A token lookup returns an unresolved-source reference but a current reviewed counterpart. Can I use that as a resolved color?",
+      "expected_output": "Keeps the unresolved implementation value separate from the reviewed relation. Does not invent a resolved value, replace it with a captured value or silently repair library code.",
       "files": []
     }
   ]

@@ -8,17 +8,17 @@ export const riskLevel = {
       _dark: '{red.550}',
       _light: '{red.550}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.red.600} 24%, transparent)',
       _light: 'color-mix(in srgb, {color.red.300} 40%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{red.200}',
         _light: '{red.700}'
       }
     },
-    _gradient: {
+    gradient: {
       opaque: {
         _dark: '{riskLevel.high.chart}',
         _light: '{riskLevel.high.chart}'
@@ -38,17 +38,17 @@ export const riskLevel = {
       _dark: '{yellow.200}',
       _light: '{yellow.550}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.yellow.400} 24%, transparent)',
       _light: 'color-mix(in srgb, {color.yellow.200} 24%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{yellow.100}',
         _light: '{yellow.600}'
       }
     },
-    _gradient: {
+    gradient: {
       opaque: {
         _dark: '{riskLevel.medium.chart}',
         _light: '{riskLevel.medium.chart}'
@@ -68,17 +68,17 @@ export const riskLevel = {
       _dark: '{green.400}',
       _light: '{green.550}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.green.500} 24%, transparent)',
       _light: 'color-mix(in srgb, {color.green.200} 40%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{green.100}',
         _light: '{green.700}'
       }
     },
-    _gradient: {
+    gradient: {
       opaque: {
         _dark: '{riskLevel.low.chart}',
         _light: '{riskLevel.low.chart}'
@@ -98,11 +98,11 @@ export const riskLevel = {
       _dark: '{gray.350}',
       _light: '{gray.600}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.gray.700} 24%, transparent)',
       _light: 'color-mix(in srgb, {color.gray.300} 40%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{gray.300}',
         _light: '{gray.700}'
@@ -121,11 +121,11 @@ export const severity = {
       _dark: '{magenta.400}',
       _light: '{magenta.650}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.magenta.600} 32%, transparent)',
       _light: 'color-mix(in srgb, {color.magenta.400} 28%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{magenta.200}',
         _light: '{magenta.700}'
@@ -141,11 +141,11 @@ export const severity = {
       _dark: '{red.550}',
       _light: '{red.600}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.red.600} 24%, transparent)',
       _light: 'color-mix(in srgb, {color.red.300} 40%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{red.200}',
         _light: '{red.700}'
@@ -161,11 +161,11 @@ export const severity = {
       _dark: '{orange.400}',
       _light: '{orange.550}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.orange.500} 40%, transparent)',
       _light: 'color-mix(in srgb, {color.orange.300} 20%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{orange.100}',
         _light: '{orange.600}'
@@ -181,11 +181,11 @@ export const severity = {
       _dark: '{yellow.200}',
       _light: '{yellow.550}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.yellow.300} 24%, transparent)',
       _light: 'color-mix(in srgb, {color.yellow.100} 72%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{yellow.100}',
         _light: '{yellow.600}'
@@ -201,11 +201,11 @@ export const severity = {
       _dark: '{gray.350}',
       _light: '{gray.600}'
     },
-    _overlay: {
+    overlay: {
       _dark: 'color-mix(in srgb, {color.gray.700} 40%, transparent)',
       _light: 'color-mix(in srgb, {color.gray.300} 40%, transparent)'
     },
-    _onOverlay: {
+    onOverlay: {
       text: {
         _dark: '{gray.300}',
         _light: '{gray.700}'

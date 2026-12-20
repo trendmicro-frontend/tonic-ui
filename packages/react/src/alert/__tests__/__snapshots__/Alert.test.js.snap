@@ -26,8 +26,8 @@ exports[`Alert should render correctly 1`] = `
   padding-right: var(--tonic-space-4x);
   padding-top: var(--tonic-space-10q);
   padding-bottom: var(--tonic-space-10q);
-  background-color: var(--tonic-color-success-_overlay);
-  color: var(--tonic-color-success-_onOverlay-text);
+  background-color: var(--tonic-color-success-overlay);
+  color: var(--tonic-color-success-onOverlay-text);
 }
 
 .emotion-6 {
@@ -92,7 +92,7 @@ exports[`Alert should render correctly 1`] = `
 }
 
 .emotion-12:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
@@ -536,8 +536,8 @@ exports[`Alert variants should render solid variant with error severity 1`] = `
   padding-right: var(--tonic-space-4x);
   padding-top: var(--tonic-space-10q);
   padding-bottom: var(--tonic-space-10q);
-  background-color: var(--tonic-color-error-_overlay);
-  color: var(--tonic-color-error-_onOverlay-text);
+  background-color: var(--tonic-color-error-overlay);
+  color: var(--tonic-color-error-onOverlay-text);
 }
 
 .emotion-2 {
@@ -619,8 +619,8 @@ exports[`Alert variants should render solid variant with info severity 1`] = `
   padding-right: var(--tonic-space-4x);
   padding-top: var(--tonic-space-10q);
   padding-bottom: var(--tonic-space-10q);
-  background-color: var(--tonic-color-info-_overlay);
-  color: var(--tonic-color-info-_onOverlay-text);
+  background-color: var(--tonic-color-info-overlay);
+  color: var(--tonic-color-info-onOverlay-text);
 }
 
 .emotion-2 {
@@ -702,8 +702,8 @@ exports[`Alert variants should render solid variant with success severity 1`] = 
   padding-right: var(--tonic-space-4x);
   padding-top: var(--tonic-space-10q);
   padding-bottom: var(--tonic-space-10q);
-  background-color: var(--tonic-color-success-_overlay);
-  color: var(--tonic-color-success-_onOverlay-text);
+  background-color: var(--tonic-color-success-overlay);
+  color: var(--tonic-color-success-onOverlay-text);
 }
 
 .emotion-2 {
@@ -785,8 +785,8 @@ exports[`Alert variants should render solid variant with warning severity 1`] = 
   padding-right: var(--tonic-space-4x);
   padding-top: var(--tonic-space-10q);
   padding-bottom: var(--tonic-space-10q);
-  background-color: var(--tonic-color-minorWarning-_overlay);
-  color: var(--tonic-color-minorWarning-_onOverlay-text);
+  background-color: var(--tonic-color-minorWarning-overlay);
+  color: var(--tonic-color-minorWarning-onOverlay-text);
 }
 
 .emotion-2 {

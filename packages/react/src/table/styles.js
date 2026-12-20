@@ -235,7 +235,7 @@ const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, 
 };
 
 const useTableScrollbarTrackStyle = () => {
-  const backgroundColor = '_component.scrollbar.track.enabled';
+  const backgroundColor = 'component.scrollbar.track.enabled';
 
   return {
     backgroundColor,

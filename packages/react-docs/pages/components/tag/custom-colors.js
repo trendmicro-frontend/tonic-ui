@@ -3,51 +3,51 @@ import { Stack, Tag } from '@tonic-ui/react';
 const solidColors = [
   {
     label: 'Light gray',
-    backgroundColor: '_component.tags.foreground.gray',
-    color: '_component.tags.onForeground.gray',
+    backgroundColor: 'component.tags.foreground.gray',
+    color: 'component.tags.onForeground.gray',
   },
   {
     label: 'Red',
-    backgroundColor: 'error._overlay',
-    color: 'error._onOverlay.text',
+    backgroundColor: 'error.overlay',
+    color: 'error.onOverlay.text',
   },
   {
     label: 'Magenta',
-    backgroundColor: '_component.tags.foreground.magenta',
-    color: '_component.tags.onForeground.magenta',
+    backgroundColor: 'component.tags.foreground.magenta',
+    color: 'component.tags.onForeground.magenta',
   },
   {
     label: 'Purple',
-    backgroundColor: '_component.tags.foreground.purple',
-    color: '_component.tags.onForeground.purple',
+    backgroundColor: 'component.tags.foreground.purple',
+    color: 'component.tags.onForeground.purple',
   },
   {
     label: 'Blue',
-    backgroundColor: '_component.tags.foreground.blue',
-    color: '_component.tags.onForeground.blue',
+    backgroundColor: 'component.tags.foreground.blue',
+    color: 'component.tags.onForeground.blue',
   },
   {
     label: 'Green',
-    backgroundColor: '_component.tags.foreground.green',
-    color: '_component.tags.onForeground.green',
+    backgroundColor: 'component.tags.foreground.green',
+    color: 'component.tags.onForeground.green',
   },
   {
     label: 'Teal',
-    backgroundColor: '_component.tags.foreground.teal',
-    color: '_component.tags.onForeground.teal',
+    backgroundColor: 'component.tags.foreground.teal',
+    color: 'component.tags.onForeground.teal',
   },
   {
     label: 'Cyan',
-    backgroundColor: '_component.tags.foreground.cyan',
-    color: '_component.tags.onForeground.cyan',
+    backgroundColor: 'component.tags.foreground.cyan',
+    color: 'component.tags.onForeground.cyan',
   },
 ];
 
 const outlineColors = [
   {
     label: 'Light gray',
-    borderColor: '_component.tags.border.gray',
-    color: '_component.tags.onBackground.gray',
+    borderColor: 'component.tags.border.gray',
+    color: 'component.tags.onBackground.gray',
   },
   {
     label: 'Red',
@@ -56,33 +56,33 @@ const outlineColors = [
   },
   {
     label: 'Magenta',
-    borderColor: '_component.tags.border.magenta',
-    color: '_component.tags.onBackground.magenta',
+    borderColor: 'component.tags.border.magenta',
+    color: 'component.tags.onBackground.magenta',
   },
   {
     label: 'Purple',
-    borderColor: '_component.tags.border.purple',
-    color: '_component.tags.onBackground.purple',
+    borderColor: 'component.tags.border.purple',
+    color: 'component.tags.onBackground.purple',
   },
   {
     label: 'Blue',
-    borderColor: '_component.tags.border.blue',
-    color: '_component.tags.onBackground.blue',
+    borderColor: 'component.tags.border.blue',
+    color: 'component.tags.onBackground.blue',
   },
   {
     label: 'Green',
-    borderColor: '_component.tags.border.green',
-    color: '_component.tags.onBackground.green',
+    borderColor: 'component.tags.border.green',
+    color: 'component.tags.onBackground.green',
   },
   {
     label: 'Teal',
-    borderColor: '_component.tags.border.teal',
-    color: '_component.tags.onBackground.teal',
+    borderColor: 'component.tags.border.teal',
+    color: 'component.tags.onBackground.teal',
   },
   {
     label: 'Cyan',
-    borderColor: '_component.tags.border.cyan',
-    color: '_component.tags.onBackground.cyan',
+    borderColor: 'component.tags.border.cyan',
+    color: 'component.tags.onBackground.cyan',
   },
 ];
 

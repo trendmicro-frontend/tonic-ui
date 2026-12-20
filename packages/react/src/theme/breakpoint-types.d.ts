@@ -93,10 +93,11 @@ type PathKeys<Path extends string> = Path extends `${infer Head}[${infer Key}]${
   ? [...DotKeys<Head>, Unquote<Key>, ...PathKeys<Tail extends `.${infer Rest}` ? Rest : Tail>]
   : DotKeys<Path>;
 
-type Scope = 'theme' | 'color' | 'nestedColor' | 'other';
+type Scope = 'theme' | 'color' | 'nestedColor' | 'border' | 'other';
 type ChildScope<S extends Scope, Key extends string> = S extends 'theme'
   ? Key extends 'color' | 'colors' ? 'color' : 'other'
-  : S extends 'other' ? 'other' : 'nestedColor';
+  : S extends 'color' ? Key extends 'border' ? 'border' : 'nestedColor'
+    : S extends 'other' ? 'other' : 'nestedColor';
 type LegacyKey<S extends Scope, Key extends string> = S extends 'other' | 'theme' ? Key
   : Key extends '_' | '_dark' | '_light' ? Key
     : Key extends `_${infer Name}` ? Name
@@ -105,9 +106,17 @@ type LegacyKey<S extends Scope, Key extends string> = S extends 'other' | 'theme
 type Segment<T, S extends Scope, Key extends string> = T extends unknown
   ? Key extends keyof T ? T[Key] : Property<T, LegacyKey<S, Key>>
   : never;
+type BorderSegment<T, Key extends string, Rest extends string[]> = T extends { interactive: infer I }
+  ? Key extends keyof T
+    ? Key extends 'primary' ? Rest extends [infer State extends string, ...string[]]
+      ? State extends keyof T[Key] ? T[Key] : State extends keyof Property<I, Key> ? Property<I, Key> : T[Key]
+      : T[Key] : T[Key]
+    : Key extends 'decorative' ? Rest extends [] ? undefined : T
+      : LegacyKey<'border', Key> extends keyof I ? Property<I, LegacyKey<'border', Key>> : Segment<T, 'border', Key>
+  : Segment<T, 'border', Key>;
 type TokenAt<T, Keys extends string[], S extends Scope = 'theme'> =
   Keys extends [infer Key extends string, ...infer Rest extends string[]]
-    ? TokenAt<Segment<T, S, Key>, Rest, ChildScope<S, Key>> : T;
+    ? TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest> : Segment<T, S, Key>, Rest, ChildScope<S, Key>> : T;
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
 type Lookup<T, Path extends string, Fallback> = string extends Path ? unknown

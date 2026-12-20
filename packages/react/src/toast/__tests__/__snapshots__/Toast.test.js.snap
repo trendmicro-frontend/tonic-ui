@@ -98,7 +98,7 @@ exports[`Toast should render correctly 1`] = `
 }
 
 .emotion-14:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);

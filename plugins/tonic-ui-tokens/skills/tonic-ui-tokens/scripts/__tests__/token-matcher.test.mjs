@@ -59,8 +59,8 @@ function fixture() {
       token('color.text.nested.disabled', 'text.nested.disabled'),
       token('color.disabled', 'disabled'),
       token('color.text.disabled', 'text.disabled'),
-      token('color._component.keyboardFocused.outerFocusRing', '_component.keyboardFocused.outerFocusRing', {
-        visibility: 'private', cssVariable: '--tonic-color-_component-keyboardFocused-outerFocusRing',
+      token('color.component.keyboardFocused.outerFocusRing', 'component.keyboardFocused.outerFocusRing', {
+        cssVariable: '--tonic-color-component-keyboardFocused-outerFocusRing',
       }),
       token('color.blue:60', 'blue:60', { kind: 'legacy' }),
       token('border["0.5"]', '0.5', {
@@ -185,7 +185,7 @@ describe('Tonic UI token matcher', () => {
     }
   });
 
-  test('exact, short, private, legacy and decimal theme selectors preserve inventory records', () => {
+  test('exact, short, public, legacy and decimal theme selectors preserve inventory records', () => {
     const data = fixture();
     const matcher = createTokenMatcher(data);
     const primary = matcher.matchThemeTokens('color.text.primary');
@@ -211,10 +211,10 @@ describe('Tonic UI token matcher', () => {
     for (const retired of ['status', 'mappings', 'designSource', 'resolvedProperties']) {
       assert.equal(Object.hasOwn(record, retired), false);
     }
-    const [privateToken] = matcher.matchThemeTokens('_component.keyboardFocused.outerFocusRing').results;
-    assert.equal(privateToken.path, 'color._component.keyboardFocused.outerFocusRing');
-    assert.equal(privateToken.visibility, 'private');
-    assert.equal(privateToken.cssVariable, '--tonic-color-_component-keyboardFocused-outerFocusRing');
+    const [focus] = matcher.matchThemeTokens('component.keyboardFocused.outerFocusRing').results;
+    assert.equal(focus.path, 'color.component.keyboardFocused.outerFocusRing');
+    assert.equal(focus.visibility, 'public');
+    assert.equal(focus.cssVariable, '--tonic-color-component-keyboardFocused-outerFocusRing');
     const [legacy] = matcher.matchThemeTokens('blue:60').results;
     assert.equal(legacy.path, 'color.blue:60');
     assert.equal(legacy.kind, 'legacy');

@@ -13,6 +13,16 @@ const inheritedPanel: number = extendedLayers.toColorMode().get('zIndex.panel');
 extendedLayers.withColorMode('dark').get('zIndex.panel').toUpperCase();
 
 const viewportTheme = createTheme();
+const borderView = viewportTheme.toColorMode('dark');
+const legacyPrimary: string = borderView.get('colors.border.primary');
+const fixedBorder: string = borderView.get('color.border._fixed.dark.secondary');
+const selectedBorder: string = borderView.get('color.border._primary.selected');
+const focusRing: string = borderView.get('color._component.keyboardFocused.outerFocusRing');
+const barePrimary: string = borderView.color.border.primary;
+const enabledBorder: string = borderView.get('color.border.interactive.primary.enabled');
+const previousEnabled: string = borderView.get('color.border.primary.enabled');
+// @ts-expect-error Direct state reads require the interactive group.
+borderView.color.border.primary.enabled;
 
 interface BrandColors {
   ocean: { _light: string; _dark: string };

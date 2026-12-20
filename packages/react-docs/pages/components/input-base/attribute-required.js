@@ -10,7 +10,7 @@ const App = () => (
     borderWidth="1q"
     borderColor="transparent"
     _invalid={{
-      borderColor: 'border.negative',
+      borderColor: 'border.interactive.negative.enabled',
     }}
   />
 );

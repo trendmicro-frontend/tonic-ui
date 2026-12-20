@@ -328,7 +328,7 @@ const Header = forwardRef((
                 cursor: 'pointer',
               },
               _focusVisible: {
-                outlineColor: '_component.keyboardFocused.outerFocusRing',
+                outlineColor: 'component.keyboardFocused.outerFocusRing',
                 outlineStyle: 'solid',
                 outlineWidth: '1h',
               },
@@ -352,7 +352,7 @@ const Header = forwardRef((
                 cursor: 'pointer',
               },
               _focusVisible: {
-                outlineColor: '_component.keyboardFocused.outerFocusRing',
+                outlineColor: 'component.keyboardFocused.outerFocusRing',
                 outlineStyle: 'solid',
                 outlineWidth: '1h',
               },
@@ -381,7 +381,7 @@ const Header = forwardRef((
                 cursor: 'pointer',
               },
               _focusVisible: {
-                outlineColor: '_component.keyboardFocused.outerFocusRing',
+                outlineColor: 'component.keyboardFocused.outerFocusRing',
                 outlineStyle: 'solid',
                 outlineWidth: '1h',
               },

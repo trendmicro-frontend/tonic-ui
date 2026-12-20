@@ -19,76 +19,6 @@ export const border = {
     _dark: 'color-mix(in srgb, {color.gray.100} 12%, transparent)',
     _light: 'color-mix(in srgb, {color.gray.1000} 12%, transparent)'
   },
-  _primary: {
-    enabled: {
-      _dark: '{gray.600}',
-      _light: '{gray.400}'
-    },
-    hovered: {
-      _dark: '{blue.500}',
-      _light: '{blue.500}'
-    },
-    active: {
-      _dark: '{blue.600}',
-      _light: '{blue.600}'
-    },
-    focused: {
-      _dark: '{blue.600}',
-      _light: '{blue.600}'
-    },
-    selected: {
-      _dark: '{foreground.primaryVariant.selected}',
-      _light: '{foreground.primaryVariant.selected}'
-    },
-    selectedHovered: {
-      _dark: '{foreground.primaryVariant.selectedHovered}',
-      _light: '{foreground.primaryVariant.selectedHovered}'
-    },
-    selectedDisabled: {
-      _dark: '{foreground.primaryVariant.selectedDisabled}',
-      _light: '{foreground.primaryVariant.selectedDisabled}'
-    },
-    disabled: {
-      _dark: '{foreground.primary.disabled}',
-      _light: '{foreground.primary.disabled}'
-    }
-  },
-  _negative: {
-    enabled: {
-      _dark: '{foreground.negative.enabled}',
-      _light: '{foreground.negative.enabled}'
-    },
-    hovered: {
-      _dark: '{foreground.negative.hovered}',
-      _light: '{foreground.negative.hovered}'
-    },
-    active: {
-      _dark: '{foreground.negative.active}',
-      _light: '{foreground.negative.active}'
-    },
-    disabled: {
-      _dark: '{foreground.negative.disabled}',
-      _light: '{foreground.negative.disabled}'
-    }
-  },
-  _promotion: {
-    enabled: {
-      _dark: '{foreground.promotion.enabled}',
-      _light: '{foreground.promotion.enabled}'
-    },
-    hovered: {
-      _dark: '{foreground.promotion.hovered}',
-      _light: '{foreground.promotion.hovered}'
-    },
-    active: {
-      _dark: '{foreground.promotion.active}',
-      _light: '{foreground.promotion.active}'
-    },
-    disabled: {
-      _dark: '{foreground.promotion.disabled}',
-      _light: '{foreground.promotion.disabled}'
-    }
-  },
   fixed: {
     dark: {
       accent: {
@@ -155,6 +85,78 @@ export const border = {
     subtle: {
       _dark: '{border.fixed.light.subtle}',
       _light: '{border.fixed.dark.subtle}'
+    }
+  },
+  interactive: {
+    primary: {
+      enabled: {
+        _dark: '{gray.600}',
+        _light: '{gray.400}'
+      },
+      hovered: {
+        _dark: '{blue.500}',
+        _light: '{blue.500}'
+      },
+      active: {
+        _dark: '{blue.600}',
+        _light: '{blue.600}'
+      },
+      focused: {
+        _dark: '{blue.600}',
+        _light: '{blue.600}'
+      },
+      selected: {
+        _dark: '{foreground.primaryVariant.selected}',
+        _light: '{foreground.primaryVariant.selected}'
+      },
+      selectedHovered: {
+        _dark: '{foreground.primaryVariant.selectedHovered}',
+        _light: '{foreground.primaryVariant.selectedHovered}'
+      },
+      selectedDisabled: {
+        _dark: '{foreground.primaryVariant.selectedDisabled}',
+        _light: '{foreground.primaryVariant.selectedDisabled}'
+      },
+      disabled: {
+        _dark: '{foreground.primary.disabled}',
+        _light: '{foreground.primary.disabled}'
+      }
+    },
+    negative: {
+      enabled: {
+        _dark: '{foreground.negative.enabled}',
+        _light: '{foreground.negative.enabled}'
+      },
+      hovered: {
+        _dark: '{foreground.negative.hovered}',
+        _light: '{foreground.negative.hovered}'
+      },
+      active: {
+        _dark: '{foreground.negative.active}',
+        _light: '{foreground.negative.active}'
+      },
+      disabled: {
+        _dark: '{foreground.negative.disabled}',
+        _light: '{foreground.negative.disabled}'
+      }
+    },
+    promotion: {
+      enabled: {
+        _dark: '{foreground.promotion.enabled}',
+        _light: '{foreground.promotion.enabled}'
+      },
+      hovered: {
+        _dark: '{foreground.promotion.hovered}',
+        _light: '{foreground.promotion.hovered}'
+      },
+      active: {
+        _dark: '{foreground.promotion.active}',
+        _light: '{foreground.promotion.active}'
+      },
+      disabled: {
+        _dark: '{foreground.promotion.disabled}',
+        _light: '{foreground.promotion.disabled}'
+      }
     }
   }
 };

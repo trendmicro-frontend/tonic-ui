@@ -26,7 +26,7 @@ const colorStyle = {
 
     text: {
       selection: 'foreground.primary.enabled',
-      highlight: '_highlight',
+      highlight: 'highlight',
     },
 
     shadow: {
@@ -62,7 +62,7 @@ const colorStyle = {
 
     text: {
       selection: 'foreground.primary.enabled',
-      highlight: '_highlight',
+      highlight: 'highlight',
     },
 
     shadow: {

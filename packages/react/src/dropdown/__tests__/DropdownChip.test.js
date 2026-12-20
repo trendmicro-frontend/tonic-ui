@@ -63,8 +63,8 @@ describe('DropdownChip', () => {
     // The whole pill is the toggle: pointer cursor across the chip, and the
     // white keyboard focus ring (not the blue `Tag` outline).
     expect(pill).toHaveStyleRule('cursor', 'pointer');
-    expect(pill).toHaveStyleRule('border-color', 'var(--tonic-color-_component-keyboardFocused-outerFocusRing)', { target: ':focus-visible' });
-    expect(pill).toHaveStyleRule('box-shadow', 'inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing)', { target: ':focus-visible' });
+    expect(pill).toHaveStyleRule('border-color', 'var(--tonic-color-component-keyboardFocused-outerFocusRing)', { target: ':focus-visible' });
+    expect(pill).toHaveStyleRule('box-shadow', 'inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing)', { target: ':focus-visible' });
     expect(pill).toHaveStyleRule('outline', 'none', { target: ':focus-visible' });
     // A z-index on the focused pill would paint it above the overlay and hide the
     // close button; stacking stays on DOM order instead.

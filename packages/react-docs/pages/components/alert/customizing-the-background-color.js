@@ -5,7 +5,7 @@ const App = () => (
     <Alert
       variant="solid"
       severity="none"
-      backgroundColor="promotion._overlay"
+      backgroundColor="promotion.overlay"
     >
       <Text>This is a promotion message</Text>
     </Alert>

@@ -5,6 +5,88 @@ import { TONIC_THEME } from '../constants';
 import createTheme from '../createTheme';
 
 describe('createTheme', () => {
+  it('warns once per migrated color path only in development', () => {
+    const previous = process.env.NODE_ENV;
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      for (const mode of ['production', 'test', 'development']) {
+        process.env.NODE_ENV = mode;
+        const view = createTheme({ color: { _custom: 'red', custom: 'blue' } }).toColorMode('dark');
+        view.get('color._custom');
+        view.get('color.border.secondary');
+        view.get('color._component.missing');
+        expect(warn).not.toHaveBeenCalled();
+        view.get('color.border.decorative.secondary');
+        view.token.color('border.decorative.secondary').css();
+        view.get('color.border._primary.selected');
+      }
+      expect(warn.mock.calls).toEqual([
+        ['[Tonic UI] The color token "border.decorative.secondary" is deprecated. Use "border.secondary" instead.'],
+        ['[Tonic UI] The color token "border._primary.selected" is deprecated. Use "border.interactive.primary.selected" instead.'],
+      ]);
+    } finally {
+      process.env.NODE_ENV = previous;
+      warn.mockRestore();
+    }
+  });
+
+  it.each(['dark', 'light'])('resolves published colors and legacy border lookups in %s mode', mode => {
+    const theme = createTheme({
+      color: { sample: '{border.primary}', focus: '{_component.keyboardFocused.outerFocusRing}' },
+      shadow: { sample: '0 1px {colors.border._primary.selected} {color.border.secondary}' },
+    });
+    const view = theme.toColorMode(mode);
+    const { border, component } = view.color;
+    expect(view.color.sample).toBe(border.primary);
+    expect(view.color.focus).toBe(component.keyboardFocused.outerFocusRing);
+    expect(view.shadow.sample).toBe(`0 1px ${border.interactive.primary.selected} ${border.secondary}`);
+    for (const name of ['accent', 'primary', 'secondary', 'tertiary', 'subtle']) {
+      expect(view.get(`colors.border.${name}`)).toBe(border[name]);
+      expect(view.get(`color.border.fixed.dark.${name}`)).toBe(border.fixed.dark[name]);
+      expect(view.get(`color.border._inverse.${name}`)).toBe(border.inverse[name]);
+    }
+    for (const [family, states] of Object.entries(border.interactive)) {
+      for (const [state, value] of Object.entries(states)) {
+        expect(view.get(`color.border._${family}.${state}`)).toBe(value);
+        expect(view.get(`color.border.${family}.${state}`)).toBe(value);
+        expect(theme.cssVariables[`--tonic-color-border-interactive-${family}-${state}-${mode}`]).toBe(value);
+      }
+    }
+    expect(view.get('color.border.primary.enabled')).toBe(border.interactive.primary.enabled);
+    expect(view.get('color._chart.categorical.unpredictable._overlay.chart-1.medium')).toBe(
+      view.color.chart.categorical.unpredictable.overlay['chart-1'].medium
+    );
+    expect(view.get('color.neutral._overlay')).toBe(view.color.neutral.overlay);
+    expect(theme.cssVariables['--tonic-color-border-decorative-primary-' + mode]).toBeUndefined();
+    expect(theme.cssVariables['--tonic-color-border-primary-' + mode]).toBe(border.primary);
+  });
+
+  it('keeps a public border override separate from interaction states', () => {
+    const theme = createTheme({ color: { border: {
+      primary: 'tomato',
+      interactive: { primary: { enabled: 'navy' } },
+    } } }).toColorMode();
+    expect(theme.color.border.primary).toBe('tomato');
+    expect(theme.get('color.border.primary')).toBe('tomato');
+    expect(theme.get('color.border._primary.enabled')).toBe('navy');
+    expect(theme.get('color.border.interactive.primary.enabled')).toBe('navy');
+  });
+
+  it.each([true, false])('renders old and new border paths with CSS variables: %s', useCSSVariables => {
+    const theme = createTheme();
+    const { container } = render(
+      <TonicProvider theme={theme} useCSSVariables={useCSSVariables} colorMode={{ value: 'dark' }}>
+        <Box borderColor="border.primary" sx={{ outlineColor: 'border._primary.selected' }} />
+        <Box borderColor="border.primary" sx={{ outlineColor: 'border.interactive.primary.selected' }} />
+      </TonicProvider>
+    );
+    const { border } = theme.toColorMode('dark').color;
+    expect(container.children).toHaveLength(2);
+    for (const box of container.children) {
+      expect(box).toHaveStyleRule('border-color', useCSSVariables ? 'var(--tonic-color-border-primary)' : border.primary);
+      expect(box).toHaveStyleRule('outline-color', useCSSVariables ? 'var(--tonic-color-border-interactive-primary-selected)' : border.interactive.primary.selected);
+    }
+  });
   it.each(['dark', 'light'])('resolves nested color aliases in a %s shadow', mode => {
     const theme = createTheme({
       color: { label: '{text.primary}' },
@@ -72,8 +154,8 @@ describe('createTheme', () => {
     check(theme, 'theme');
     expect(invalid).toStrictEqual({});
     for (const level of ['high', 'medium', 'low']) {
-      const { chart, _gradient } = theme.color.riskLevel[level];
-      expect(_gradient.opaque).toEqual(chart);
+      const { chart, gradient } = theme.color.riskLevel[level];
+      expect(gradient.opaque).toEqual(chart);
     }
   });
 

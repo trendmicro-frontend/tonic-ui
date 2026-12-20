@@ -17,7 +17,7 @@ exports[`InternalLink should render correctly 1`] = `
 }
 
 .emotion-0:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -70,7 +70,7 @@ exports[`InternalLink should render correctly 1`] = `
 }
 
 .emotion-4:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);

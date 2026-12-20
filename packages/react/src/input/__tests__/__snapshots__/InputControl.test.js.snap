@@ -20,29 +20,29 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:has(> input:focus:invalid),
 .emotion-0:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-0:hover:has(> input:invalid),
 .emotion-0:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0:hover:has(> input:focus:invalid),
 .emotion-0:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0::-webkit-input-placeholder {
@@ -67,13 +67,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-0:focus,
 .emotion-0[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -86,7 +86,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -220,29 +220,29 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-4:has(> input:focus:invalid),
 .emotion-4:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:hover:has(> input:invalid),
 .emotion-4:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4:hover:has(> input:focus:invalid),
 .emotion-4:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-4::-webkit-input-placeholder {
@@ -267,13 +267,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-4:focus,
 .emotion-4[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
   background-color: var(--tonic-color-foreground-secondary-enabled);
 }
@@ -287,7 +287,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-4[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -404,28 +404,28 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
-  border-bottom-color: var(--tonic-color-border-_primary-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-8:has(> input:focus:invalid),
 .emotion-8:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-8:hover:has(> input:invalid),
 .emotion-8:hover:has(> input[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-8:hover:has(> input:focus:invalid),
 .emotion-8:hover:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-8:invalid,
 .emotion-8[aria-invalid=true] {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-8::-webkit-input-placeholder {
@@ -450,13 +450,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-8:focus,
 .emotion-8[data-focus] {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-8:hover,
 .emotion-8[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -469,7 +469,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-8[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-color-border-_primary-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -621,29 +621,29 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-16:has(> input:focus:invalid),
 .emotion-16:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-16:hover:has(> input:invalid),
 .emotion-16:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-16:hover:has(> input:focus:invalid),
 .emotion-16:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-16:invalid,
 .emotion-16[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-16::-webkit-input-placeholder {
@@ -668,13 +668,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-16:focus,
 .emotion-16[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-16:hover,
 .emotion-16[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -687,7 +687,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-16[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -804,29 +804,29 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-20:has(> input:focus:invalid),
 .emotion-20:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-20:hover:has(> input:invalid),
 .emotion-20:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-20:hover:has(> input:focus:invalid),
 .emotion-20:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-20:invalid,
 .emotion-20[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-20::-webkit-input-placeholder {
@@ -851,13 +851,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-20:focus,
 .emotion-20[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-20:hover,
 .emotion-20[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
   background-color: var(--tonic-color-foreground-secondary-enabled);
 }
@@ -871,7 +871,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-20[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -988,28 +988,28 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
-  border-bottom-color: var(--tonic-color-border-_primary-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-24:has(> input:focus:invalid),
 .emotion-24:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-24:hover:has(> input:invalid),
 .emotion-24:hover:has(> input[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-24:hover:has(> input:focus:invalid),
 .emotion-24:hover:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-24:invalid,
 .emotion-24[aria-invalid=true] {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-24::-webkit-input-placeholder {
@@ -1034,13 +1034,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-24:focus,
 .emotion-24[data-focus] {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-24:hover,
 .emotion-24[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1053,7 +1053,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-24[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-color-border-_primary-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -1170,29 +1170,29 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-32:has(> input:focus:invalid),
 .emotion-32:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-32:hover:has(> input:invalid),
 .emotion-32:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-32:hover:has(> input:focus:invalid),
 .emotion-32:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-32:invalid,
 .emotion-32[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-32::-webkit-input-placeholder {
@@ -1217,13 +1217,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-32:focus,
 .emotion-32[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-32:hover,
 .emotion-32[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1236,7 +1236,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-32[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -1370,29 +1370,29 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-36:has(> input:focus:invalid),
 .emotion-36:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-36:hover:has(> input:invalid),
 .emotion-36:hover:has(> input[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-36:hover:has(> input:focus:invalid),
 .emotion-36:hover:has(> input:focus[aria-invalid=true]) {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-36:invalid,
 .emotion-36[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-36::-webkit-input-placeholder {
@@ -1417,13 +1417,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-36:focus,
 .emotion-36[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-36:hover,
 .emotion-36[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
   background-color: var(--tonic-color-foreground-secondary-enabled);
 }
@@ -1437,7 +1437,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-36[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 
@@ -1554,28 +1554,28 @@ exports[`InputControl should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
-  border-bottom-color: var(--tonic-color-border-_primary-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-40:has(> input:focus:invalid),
 .emotion-40:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-40:hover:has(> input:invalid),
 .emotion-40:hover:has(> input[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-40:hover:has(> input:focus:invalid),
 .emotion-40:hover:has(> input:focus[aria-invalid=true]) {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-40:invalid,
 .emotion-40[aria-invalid=true] {
-  border-bottom-color: var(--tonic-color-border-_negative-enabled);
+  border-bottom-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-40::-webkit-input-placeholder {
@@ -1600,13 +1600,13 @@ exports[`InputControl should render correctly 1`] = `
 
 .emotion-40:focus,
 .emotion-40[data-focus] {
-  border-bottom-color: var(--tonic-color-border-_primary-focused);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-focused);
   z-index: 1;
 }
 
 .emotion-40:hover,
 .emotion-40[data-hover] {
-  border-bottom-color: var(--tonic-color-border-_primary-hovered);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   z-index: 2;
 }
 
@@ -1619,7 +1619,7 @@ exports[`InputControl should render correctly 1`] = `
 .emotion-40[data-disabled] {
   color: var(--tonic-color-text-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-bottom-color: var(--tonic-color-border-_primary-disabled);
+  border-bottom-color: var(--tonic-color-border-interactive-primary-disabled);
   cursor: not-allowed;
 }
 

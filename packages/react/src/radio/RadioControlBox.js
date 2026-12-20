@@ -47,15 +47,15 @@ const RadioControlBox = forwardRef((inProps, ref) => {
     const checkedAndDisabledBackgroundColor = 'foreground.primaryVariant.selectedDisabled';
 
     // border color
-    const borderColor = 'border._primary.enabled';
-    const hoverBorderColor = variantColor === defaultVariantColor ? 'border._primary.hovered' : `${variantColor}.500`;
-    const disabledBorderColor = 'border._primary.disabled';
+    const borderColor = 'border.interactive.primary.enabled';
+    const hoverBorderColor = variantColor === defaultVariantColor ? 'border.interactive.primary.hovered' : `${variantColor}.500`;
+    const disabledBorderColor = 'border.interactive.primary.disabled';
     const checkedBorderColor = checkedBackgroundColor;
     const checkedAndHoverBorderColor = checkedAndCoveredBackgroundColor;
     const checkedAndDisabledBorderColor = 'transparent';
 
     // focus color
-    const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+    const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
     return {
       borderColor: borderColor,

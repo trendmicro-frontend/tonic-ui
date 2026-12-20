@@ -34,13 +34,13 @@ exports[`Textarea should render correctly 1`] = `
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:-moz-read-only {
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   color: var(--tonic-color-text-primary);
 }
 
@@ -48,47 +48,47 @@ exports[`Textarea should render correctly 1`] = `
 .emotion-0[aria-readonly=true],
 .emotion-0[data-readonly] {
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   color: var(--tonic-color-text-primary);
 }
 
 .emotion-0:-moz-read-only:hover {
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
 }
 
 .emotion-0:read-only:hover,
 .emotion-0[aria-readonly=true]:hover,
 .emotion-0[data-readonly]:hover {
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
 }
 
 .emotion-0:-moz-read-only:focus {
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
 }
 
 .emotion-0:read-only:focus,
 .emotion-0[aria-readonly=true]:focus,
 .emotion-0[data-readonly]:focus {
   background-color: var(--tonic-color-foreground-subtle-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
 }
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0:invalid:focus:hover,
 .emotion-0[aria-invalid=true]:focus:hover {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover {
-  border-color: var(--tonic-color-border-_negative-enabled);
+  border-color: var(--tonic-color-border-interactive-negative-enabled);
 }
 
 .emotion-0::-webkit-input-placeholder {
@@ -109,13 +109,13 @@ exports[`Textarea should render correctly 1`] = `
 
 .emotion-0:focus,
 .emotion-0[data-focus] {
-  border-color: var(--tonic-color-border-_primary-focused);
+  border-color: var(--tonic-color-border-interactive-primary-focused);
   background-color: var(--tonic-color-foreground-subtle-active);
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  border-color: var(--tonic-color-border-_primary-hovered);
+  border-color: var(--tonic-color-border-interactive-primary-hovered);
   background-color: var(--tonic-color-foreground-subtle-hovered);
 }
 
@@ -127,7 +127,7 @@ exports[`Textarea should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
   cursor: not-allowed;
 }

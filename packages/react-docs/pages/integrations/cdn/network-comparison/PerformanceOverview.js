@@ -46,10 +46,10 @@ const bucketOf = (file) => {
 
 // Category identity: same colours for every configuration, in this order.
 const CATEGORIES = [
-  { id: 'react', label: 'React', colorKey: 'color._chart.categorical.unpredictable.chart-8' },
-  { id: 'emotion', label: 'Emotion', colorKey: 'color._chart.categorical.unpredictable.chart-1' },
-  { id: 'tonic', label: 'Tonic UI', colorKey: 'color._chart.categorical.unpredictable.chart-4' },
-  { id: 'other', label: 'Others', colorKey: 'color._chart.categorical.unpredictable.chart-7' },
+  { id: 'react', label: 'React', colorKey: 'color.chart.categorical.unpredictable.chart-8' },
+  { id: 'emotion', label: 'Emotion', colorKey: 'color.chart.categorical.unpredictable.chart-1' },
+  { id: 'tonic', label: 'Tonic UI', colorKey: 'color.chart.categorical.unpredictable.chart-4' },
+  { id: 'other', label: 'Others', colorKey: 'color.chart.categorical.unpredictable.chart-7' },
 ];
 
 const ListRow = ({ left, right }) => {
@@ -186,7 +186,7 @@ const CompositionRow = ({ label, size }) => (
   </Flex>
 );
 
-const APP_COLOR_KEY = 'color._chart.categorical.unpredictable.chartOther';
+const APP_COLOR_KEY = 'color.chart.categorical.unpredictable.chartOther';
 const LEGEND = [...CATEGORIES, { id: 'app', label: 'App bundle', colorKey: APP_COLOR_KEY }];
 
 const groupByCategory = (files) => ({
@@ -479,7 +479,7 @@ export default function PerformanceOverview() {
                           borderBottom: '1px dotted',
                           borderColor: 'text.tertiary',
                           cursor: 'pointer',
-                          _hover: { color: 'link.hovered', borderColor: 'border._primary.hovered' },
+                          _hover: { color: 'link.hovered', borderColor: 'border.interactive.primary.hovered' },
                         }}
                       >
                         {num(config.requests)}

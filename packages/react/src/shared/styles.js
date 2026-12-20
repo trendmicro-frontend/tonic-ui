@@ -33,13 +33,13 @@ const useIconButtonStyle = ({
 
 const getFocusRingShadow = (token, variant) => {
   const ring = (size, color) => `inset 0 0 0 ${token.size(size).css()} ${token.color(color).css()}`;
-  const outer = ring('1q', '_component.keyboardFocused.outerFocusRing');
+  const outer = ring('1q', 'component.keyboardFocused.outerFocusRing');
   if (variant === 'ghost') {
     return outer;
   }
-  const inner = ring('2q', '_component.keyboardFocused.innerFocusRing');
+  const inner = ring('2q', 'component.keyboardFocused.innerFocusRing');
   const shadow = `${outer}, ${inner}`;
-  return variant === 'secondary' ? `${shadow}, ${ring('3q', 'border._primary.enabled')}` : shadow;
+  return variant === 'secondary' ? `${shadow}, ${ring('3q', 'border.interactive.primary.enabled')}` : shadow;
 };
 
 export {

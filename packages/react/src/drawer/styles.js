@@ -141,16 +141,16 @@ const useDrawerContentStyle = ({
 };
 
 const useDrawerCloseButtonStyle = () => {
-  const { size: sizes } = useTheme();
+  const theme = useTheme();
   const color = 'text.secondary';
   const size = '8x';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.accent';
   const hoverBackgroundColor = 'foreground.subtle.hovered';
   const iconButtonStyle = useIconButtonStyle({ color, size });
-  const parentBorderWidth = sizes['1q'];
-  const top = `calc(${sizes['2x']} - ${parentBorderWidth})`;
-  const right = `calc(${sizes['2x']} - ${parentBorderWidth})`;
+  const parentBorderWidth = theme.get('size.1q');
+  const top = `calc(${theme.get('size.2x')} - ${parentBorderWidth})`;
+  const right = `calc(${theme.get('size.2x')} - ${parentBorderWidth})`;
 
   return {
     ...iconButtonStyle,
@@ -190,7 +190,7 @@ const useDrawerHeaderStyle = ({
 const useDrawerBodyStyle = ({
   scrollBehavior, // No default value if not specified
 }) => {
-  const { size: sizes, lineHeight: lineHeights } = useTheme();
+  const theme = useTheme();
 
   return {
     px: '4x',
@@ -201,7 +201,7 @@ const useDrawerBodyStyle = ({
     _firstOfType: {
       // Sets the margin area on the top if it is the first child
       // 4x (padding-top) + xl (line-height) + 3x (padding-bottom)
-      marginTop: `calc(${pixelize(sizes['4x'])} + ${pixelize(lineHeights['xl'])} + ${pixelize(sizes['3x'])})`, // eslint-disable-line dot-notation
+      marginTop: `calc(${pixelize(theme.get('size.4x'))} + ${pixelize(theme.get('lineHeight.xl'))} + ${pixelize(theme.get('size.3x'))})`,
     },
   };
 };
@@ -209,7 +209,7 @@ const useDrawerBodyStyle = ({
 const useDrawerFooterStyle = ({
   placement = defaultPlacement,
 }) => {
-  const { size: sizes, lineHeight: lineHeights } = useTheme();
+  const theme = useTheme();
 
   return {
     display: 'flex',
@@ -222,7 +222,7 @@ const useDrawerFooterStyle = ({
     _firstOfType: {
       // Sets the margin area on the top if it is the first child
       // 4x (padding-top) + xl (line-height) + 3x (padding-bottom)
-      marginTop: `calc(${pixelize(sizes['4x'])} + ${pixelize(lineHeights['xl'])} + ${pixelize(sizes['3x'])})`, // eslint-disable-line dot-notation
+      marginTop: `calc(${pixelize(theme.get('size.4x'))} + ${pixelize(theme.get('lineHeight.xl'))} + ${pixelize(theme.get('size.3x'))})`,
     },
   };
 };

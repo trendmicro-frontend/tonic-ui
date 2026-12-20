@@ -85,7 +85,7 @@ const DragItem = (props) => {
   };
   const colorStyle = {
     outline: 1,
-    outlineColor: 'border._interactive.general.selected',
+    outlineColor: 'border.interactive.primary.selected',
     backgroundColor: 'action.dragged',
   };
 

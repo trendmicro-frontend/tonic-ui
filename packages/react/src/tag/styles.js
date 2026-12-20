@@ -5,9 +5,9 @@ const getSolidTagStyle = ({
   theme,
 }) => {
   // Normal
-  const backgroundColor = '_component.tags.foreground.gray';
+  const backgroundColor = 'component.tags.foreground.gray';
   const color = 'text.primary';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
   // Disable
   const disabledBackgroundColor = 'foreground.tertiary.disabled';
@@ -46,9 +46,9 @@ const getOutlineTagStyle = ({
   theme,
 }) => {
   // Normal
-  const borderColor = '_component.tags.border.gray';
-  const color = '_component.tags.onBackground.gray';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const borderColor = 'component.tags.border.gray';
+  const color = 'component.tags.onBackground.gray';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
 
   // Disable
   const disabledColor = 'text.disabled';
@@ -138,7 +138,7 @@ const useTagCloseButtonStyle = ({
   const color = 'text.secondary';
   const hoverColor = 'text.accent';
   const hoverBackgroundColor = 'foreground.subtle.hovered';
-  const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
   const disabledColor = 'text.disabled';
   const size = '4x';
   const iconButtonStyle = useIconButtonStyle({ color, size });

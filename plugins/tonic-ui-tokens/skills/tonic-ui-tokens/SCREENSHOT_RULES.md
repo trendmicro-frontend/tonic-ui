@@ -36,7 +36,7 @@ candidate is plausible, not proof of the original variable.
 
 ## Mode and compositing pitfalls
 
-- Compare both modes where relevant. `_fixed` and `_inverse` variants may not follow the
+- Compare both modes where relevant. `fixed` and `inverse` variants may not follow the
   surrounding mode.
 - Translucent colors and state layers composite over the actual parent surface. A sampled
   pixel is not necessarily the underlying token value.

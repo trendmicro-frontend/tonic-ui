@@ -14,9 +14,9 @@ import { shadow } from './shadow';
 import { success } from './success';
 import { text } from './text';
 import { warning } from './warning';
-import { _chart } from './_chart';
-import { _component } from './_component';
-import { _highlight } from './_highlight';
+import { chart } from './chart';
+import { component } from './component';
+import { highlight } from './highlight';
 
 export { action } from './action';
 export { background } from './background';
@@ -34,9 +34,9 @@ export { shadow } from './shadow';
 export { success } from './success';
 export { text } from './text';
 export { warning } from './warning';
-export { _chart } from './_chart';
-export { _component } from './_component';
-export { _highlight } from './_highlight';
+export { chart } from './chart';
+export { component } from './component';
+export { highlight } from './highlight';
 
 export const color = {
   action,
@@ -56,7 +56,7 @@ export const color = {
   success,
   text,
   warning,
-  _chart,
-  _component,
-  _highlight,
+  chart,
+  component,
+  highlight,
 };

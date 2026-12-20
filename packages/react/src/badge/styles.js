@@ -3,7 +3,7 @@ import { useTheme } from '../theme';
 const getSolidBadgeContentStyle = (theme) => {
   const backgroundColor = 'error.icon';
   const boxShadowSpreadRadius = theme?.size?.['1q'];
-  const boxShadowColor = theme.get('color._component.keyboardFocused.innerFocusRing');
+  const boxShadowColor = theme.get('color.component.keyboardFocused.innerFocusRing');
   const boxShadow = `0 0 0 ${boxShadowSpreadRadius} ${boxShadowColor}`;
   const color = 'text.fixed.dark.accent';
   const size = theme?.size?.['4x'];
@@ -25,7 +25,7 @@ const getDotBadgeContentStyle = (theme) => {
   const backgroundColor = 'error.icon';
   const borderRadius = '50%';
   const boxShadowSpreadRadius = theme?.size?.['1q'];
-  const boxShadowColor = theme.get('color._component.keyboardFocused.innerFocusRing');
+  const boxShadowColor = theme.get('color.component.keyboardFocused.innerFocusRing');
   const boxShadow = `0 0 0 ${boxShadowSpreadRadius} ${boxShadowColor}`;
   const color = 'text.accent';
   const height = theme?.size?.['2x'];

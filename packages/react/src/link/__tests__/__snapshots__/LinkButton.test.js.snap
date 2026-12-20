@@ -27,7 +27,7 @@ exports[`LinkButton should render correctly 1`] = `
 }
 
 .emotion-1:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -77,7 +77,7 @@ exports[`LinkButton should render correctly 1`] = `
 }
 
 .emotion-4:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -127,7 +127,7 @@ exports[`LinkButton should render correctly 1`] = `
 }
 
 .emotion-7:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -177,7 +177,7 @@ exports[`LinkButton should render correctly 1`] = `
 }
 
 .emotion-10:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -238,7 +238,7 @@ exports[`LinkButton should render correctly 1`] = `
 }
 
 .emotion-13:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
@@ -299,7 +299,7 @@ exports[`LinkButton should render correctly 1`] = `
 }
 
 .emotion-16:focus-visible {
-  outline-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);

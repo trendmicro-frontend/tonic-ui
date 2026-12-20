@@ -28,7 +28,7 @@ const defaultVariantStyle = ({
     : 'foreground.secondary.active';
 
   // focusVisible
-  const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
   const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
 
   // disabled
@@ -82,31 +82,31 @@ const secondaryVariantStyle = ({
   isInButtonGroup = false,
 }) => {
   // normal
-  const borderColor = 'border._primary.enabled';
+  const borderColor = 'border.interactive.primary.enabled';
   const backgroundColor = 'foreground.subtle.enabled';
   const color = isInButtonGroup ? 'text.secondary' : 'text.accent';
 
   // hover
-  const hoverBorderColor = 'border._primary.enabled';
+  const hoverBorderColor = 'border.interactive.primary.enabled';
   const hoverBackgroundColor = 'foreground.subtle.hovered';
   const hoverColor = 'text.accent';
 
   // active
-  const activeBorderColor = 'border._primary.enabled';
+  const activeBorderColor = 'border.interactive.primary.enabled';
   const activeBackgroundColor = 'foreground.subtle.active';
   const activeColor = 'text.accent';
 
   // focusVisible
-  const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
   const focusVisibleBoxShadow = getFocusRingShadow(theme.token, 'secondary');
 
   // disabled
-  const disabledBorderColor = 'border._primary.disabled';
+  const disabledBorderColor = 'border.interactive.primary.disabled';
   const disabledBackgroundColor = 'foreground.subtle.disabled';
   const disabledColor = 'text.disabled';
 
   // selected (only for ButtonGroup)
-  const selectedBorderColor = 'border._primary.enabled';
+  const selectedBorderColor = 'border.interactive.primary.enabled';
   const selectedBackgroundColor = 'foreground.subtle.selected';
   const selectedColor = 'text.accent';
 
@@ -164,7 +164,7 @@ const ghostVariantStyle = ({
   const activeColor = 'text.accent';
 
   // focusVisible
-  const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
   const focusVisibleBoxShadow = getFocusRingShadow(theme.token, 'ghost');
 
   return {
@@ -213,7 +213,7 @@ const fillColorVariantStyle = ({
   const activeBackgroundColor = (type === 'primary') ? 'foreground.primary.active' : 'red.700';
 
   // focusVisible
-  const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
+  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
   const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
 
   // disabled

@@ -30,7 +30,7 @@ describe('Select', () => {
         text: { primary: { _dark: 'ivory' } },
         background: { highest: { _dark: 'navy' } },
         foreground: { secondary: { enabled: { _dark: 'teal' } } },
-        border: { _primary: { enabled: { _dark: 'silver' }, focused: { _dark: 'cyan' } } },
+        border: { interactive: { primary: { enabled: { _dark: 'silver' }, focused: { _dark: 'cyan' } } } },
       },
     });
     const { getByRole } = render(
@@ -63,9 +63,9 @@ describe('Select', () => {
     );
 
     const select = getByRole('combobox');
-    expect(select).toHaveStyleRule('border-color', 'var(--picker-color-border-_primary-hovered)', { target: '[data-hover]' });
-    expect(select).toHaveStyleRule('border-color', 'var(--picker-color-border-_primary-disabled)', { target: /:disabled$/ });
+    expect(select).toHaveStyleRule('border-color', 'var(--picker-color-border-interactive-primary-hovered)', { target: '[data-hover]' });
+    expect(select).toHaveStyleRule('border-color', 'var(--picker-color-border-interactive-primary-disabled)', { target: /:disabled$/ });
     expect(select).toHaveStyleRule('color', 'var(--picker-color-text-disabled)', { target: /:disabled$/ });
-    expect(select).toHaveStyleRule('border-color', 'var(--picker-color-border-_negative-enabled)', { target: /:invalid$/ });
+    expect(select).toHaveStyleRule('border-color', 'var(--picker-color-border-interactive-negative-enabled)', { target: /:invalid$/ });
   });
 });

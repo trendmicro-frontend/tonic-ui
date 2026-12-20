@@ -22,6 +22,8 @@ Record the requested base and head SHAs (default base: `origin/main`). Inspect t
 
 Check the v3 preset against the separate v2 entry. Do not restore `radius.none` or `shadow.none`. Compare all 92 flat application colors to their historical values, not nested shades. Keep deprecated `circle` (50%) distinct from `circular` on rectangles. Verify singular precedence within a layer and input order across layers. Test frozen inputs, hidden getter identity, spread and JSON, warning deduplication and production silence. Check exact color paths before published-name fallback, including `actions` to `action`. Do not strip `_dark`, `_light` or responsive `_`. Lookup compatibility does not rename overrides or CSS.
 
+Verify that semantic color keys are public at every depth and the inventory has no private paths. Check decorative borders under `color.border`, including `fixed` and `inverse`, separately from `primary`, `negative` and `promotion` states under `color.border.interactive`. Compare `border.decorative.primary` with `border.primary` and both `border._primary.enabled` and `border.primary.enabled` with `border.interactive.primary.enabled`. Exercise old paths through `theme.get`, `token.color`, props, `sx` and references. Require canonical paths for direct reads, overrides, inventory and emitted CSS.
+
 ## Binding and rendering rules
 
 - Check local lookup before global lookup, cycles, repeated references and cross-scale chains. Separate missing values from zero, false, empty string and null. Exercise direct and aliased null through a rendered component.

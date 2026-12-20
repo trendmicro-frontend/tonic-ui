@@ -1,4 +1,4 @@
-export const _component = {
+export const component = {
   scrollbar: {
     thumb: {
       enabled: {
@@ -122,8 +122,8 @@ export const _component = {
     },
     border: {
       gray: {
-        _dark: '{border._primary.enabled}',
-        _light: '{border._primary.enabled}'
+        _dark: '{border.interactive.primary.enabled}',
+        _light: '{border.interactive.primary.enabled}'
       },
       green: {
         _dark: '{green.400}',

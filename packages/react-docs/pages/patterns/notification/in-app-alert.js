@@ -93,7 +93,7 @@ const IconButton = forwardRef((props, ref) => {
   const color = 'text.fixed.light.secondary';
   const disabledColor = 'text.fixed.light.disabled';
   const activeColor = 'text.fixed.light.primary';
-  const focusBorderColor = 'border._primary.focused';
+  const focusBorderColor = 'border.interactive.primary.focused';
   const focusColor = 'text.fixed.light.primary';
   const hoverColor = 'text.fixed.light.primary';
   const styleProps = {

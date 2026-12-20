@@ -277,18 +277,19 @@ describe('v3 theme (default)', () => {
         expect(color[category]).toEqual(expect.any(Object));
       }
 
-      for (const category of ['action', 'background', 'border', 'link', 'text']) {
-        expect(color[category]).toHaveProperty('fixed');
-        expect(color[category]).toHaveProperty('inverse');
+      for (const category of [color.action, color.background, color.border, color.link, color.text]) {
+        expect(category).toHaveProperty('fixed');
+        expect(category).toHaveProperty('inverse');
       }
       expect(color.overlay).toHaveProperty('fixed');
 
-      // Internal color categories
-      expect(color).toHaveProperty('_chart');
-      expect(color).toHaveProperty('_component');
-      expect(color).toHaveProperty('_highlight');
+      expect(color).toHaveProperty('chart');
+      expect(color).toHaveProperty('component');
+      expect(color).not.toHaveProperty('_component');
+      expect(color.border.primary).toBeDefined();
+      expect(color.border.interactive.primary.enabled).toBeDefined();
+      expect(color).toHaveProperty('highlight');
     });
-
     test('should include semantic shadows - elevation-first with directions and main alias', () => {
       const { shadow } = createTheme('rem');
 

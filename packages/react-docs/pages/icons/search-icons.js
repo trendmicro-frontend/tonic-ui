@@ -130,7 +130,7 @@ const IconView = ({ component: IconComponent, name, ...rest }) => {
           borderRadius="sm"
           color="text.secondary"
           _hover={{
-            borderColor: 'border._primary.hovered',
+            borderColor: 'border.interactive.primary.hovered',
             color: 'text.primary',
           }}
           onClick={handleClick}

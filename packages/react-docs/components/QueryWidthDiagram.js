@@ -88,14 +88,14 @@ const QueryWidthDiagram = () => (
       <Box>
         <Text sx={{ fontSize: 'md', fontWeight: 'semibold', mb: '1x' }}>Media query (viewport size)</Text>
         <Text sx={{ mb: '3x' }}>Measures the app viewport, not the whole device screen.</Text>
-        <Box as="pre" sx={{ ...exampleStyle, bg: 'info._overlay', borderColor: 'info.border' }}>
+        <Box as="pre" sx={{ ...exampleStyle, bg: 'info.overlay', borderColor: 'info.border' }}>
           <Box as="code">{mediaExample}</Box>
         </Box>
       </Box>
       <Box>
         <Text sx={{ fontSize: 'md', fontWeight: 'semibold', mb: '1x' }}>Container query (container size)</Text>
         <Text sx={{ mb: '3x' }}>Measures the Main container outlined in green, not the whole viewport.</Text>
-        <Box as="pre" sx={{ ...exampleStyle, bg: 'success._overlay', borderColor: 'success.border' }}>
+        <Box as="pre" sx={{ ...exampleStyle, bg: 'success.overlay', borderColor: 'success.border' }}>
           <Box as="code">{containerExample}</Box>
         </Box>
       </Box>

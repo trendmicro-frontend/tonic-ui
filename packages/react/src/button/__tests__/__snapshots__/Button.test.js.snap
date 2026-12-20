@@ -44,8 +44,8 @@ exports[`Button states should render disabled state 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -128,8 +128,8 @@ exports[`Button states should render selected state 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -212,8 +212,8 @@ exports[`Button variants should render default variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -295,8 +295,8 @@ exports[`Button variants should render default variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -378,8 +378,8 @@ exports[`Button variants should render default variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -461,8 +461,8 @@ exports[`Button variants should render emphasis variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -543,8 +543,8 @@ exports[`Button variants should render emphasis variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -625,8 +625,8 @@ exports[`Button variants should render emphasis variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -707,8 +707,8 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
 }
 
@@ -798,8 +798,8 @@ exports[`Button variants should render ghost variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
 }
 
@@ -889,8 +889,8 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
 }
 
@@ -980,8 +980,8 @@ exports[`Button variants should render primary variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -1062,8 +1062,8 @@ exports[`Button variants should render primary variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -1144,8 +1144,8 @@ exports[`Button variants should render primary variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
   z-index: 1;
 }
 
@@ -1222,12 +1222,12 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
   min-height: var(--tonic-size-10x);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-interactive-primary-enabled);
   z-index: 1;
 }
 
@@ -1240,12 +1240,12 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
 
 .emotion-0:hover:not(:focus-visible),
 .emotion-0[data-hover]:not(:focus-visible) {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
@@ -1257,7 +1257,7 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
@@ -1313,12 +1313,12 @@ exports[`Button variants should render secondary variant with md size 1`] = `
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-interactive-primary-enabled);
   z-index: 1;
 }
 
@@ -1331,12 +1331,12 @@ exports[`Button variants should render secondary variant with md size 1`] = `
 
 .emotion-0:hover:not(:focus-visible),
 .emotion-0[data-hover]:not(:focus-visible) {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
@@ -1348,7 +1348,7 @@ exports[`Button variants should render secondary variant with md size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
@@ -1404,12 +1404,12 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
   min-height: var(--tonic-size-6x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-_component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-_component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-_component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-interactive-primary-enabled);
   z-index: 1;
 }
 
@@ -1422,12 +1422,12 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
 
 .emotion-0:hover:not(:focus-visible),
 .emotion-0[data-hover]:not(:focus-visible) {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  border-color: var(--tonic-color-border-_primary-enabled);
+  border-color: var(--tonic-color-border-interactive-primary-enabled);
   background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
@@ -1439,7 +1439,7 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  border-color: var(--tonic-color-border-_primary-disabled);
+  border-color: var(--tonic-color-border-interactive-primary-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;

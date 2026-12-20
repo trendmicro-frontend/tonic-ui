@@ -10,11 +10,11 @@ import {
 
 const color = 'text.primary';
 const disabledColor = 'text.disabled';
-const borderColor = 'border._primary.enabled';
-const hoverBorderColor = 'border._primary.hovered';
-const focusBorderColor = 'border._primary.focused';
-const disabledBorderColor = 'border._primary.disabled';
-const invalidBorderColor = 'border._negative.enabled';
+const borderColor = 'border.interactive.primary.enabled';
+const hoverBorderColor = 'border.interactive.primary.hovered';
+const focusBorderColor = 'border.interactive.primary.focused';
+const disabledBorderColor = 'border.interactive.primary.disabled';
+const invalidBorderColor = 'border.interactive.negative.enabled';
 
 const backgroundColor = 'foreground.subtle.enabled';
 const hoverBackgroundColor = 'foreground.subtle.hovered';

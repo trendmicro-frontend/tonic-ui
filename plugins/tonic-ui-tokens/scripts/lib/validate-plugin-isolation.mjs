@@ -53,7 +53,7 @@ require('node:module').syncBuiltinESMExports();
       }
       return envelope;
     };
-    const tokenResults = lookup(['--theme-token', '_component.keyboardFocused.outerFocusRing']).results;
+    const tokenResults = lookup(['--theme-token', 'component.keyboardFocused.outerFocusRing']).results;
     const fontSizeResults = lookup(['--theme-token', 'fontSize.sm']).results;
     const variableResults = lookup(['--figma-variable', 'semantic:Color/text/primary']).results;
     const accentResults = lookup(['--theme-token', 'color.text.accent']).results;
@@ -61,9 +61,10 @@ require('node:module').syncBuiltinESMExports();
     const fontSize = fontSizeResults.length === 1 ? fontSizeResults[0] : undefined;
     const variable = variableResults.length === 1 ? variableResults[0] : undefined;
     const accent = accentResults.length === 1 ? accentResults[0] : undefined;
-    if (token?.path !== 'color._component.keyboardFocused.outerFocusRing' || token.visibility !== 'private'
+    if (token?.path !== 'color.component.keyboardFocused.outerFocusRing' || token.visibility !== 'public'
+      || token.cssVariable !== '--tonic-color-component-keyboardFocused-outerFocusRing'
       || fontSize?.path !== 'fontSize.sm') {
-      throw new Error('Standalone token lookup did not return the expected private token and font size.');
+      throw new Error('Standalone token lookup did not return the expected public focus token and font size.');
     }
     if (variable?.source !== 'figma-variable'
       || variable.variable?.library !== 'semantic'

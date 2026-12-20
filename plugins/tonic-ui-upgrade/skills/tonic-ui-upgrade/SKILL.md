@@ -1,15 +1,16 @@
 ---
 name: tonic-ui-upgrade
-description: Use when upgrading a consuming application's Tonic UI packages, planning a v2-to-v3 migration, resolving upgrade peer conflicts, or deciding which API changes are necessary versus deprecated or optional. Not for ordinary frontend development, token selection, or Tonic UI library releases.
+description: Use for consuming-app Tonic UI upgrades, v2-to-v3 migration, v3 prerelease semantic color and CSS variable changes, peer conflicts, and required versus optional edits. Not for ordinary frontend development, token selection, or Tonic UI library releases.
 ---
 
-# Tonic UI v2 → v3 application upgrade
+# Tonic UI application upgrades to and within v3
 
 This skill migrates a **consuming application** to Tonic UI v3. It is not a Tonic UI library change and never a library release.
 
 **Do not route a consuming-app upgrade into Tonic UI library release work.** Release work edits this repository's version registry, docs selectors, changelogs and release branches; it is a repository-side concern and is not part of the installed plugin. An app bump only changes the app's own dependencies, lockfile and code.
 
 Default to **analysis and a concrete plan**. Apply task-scoped edits only when execution is explicitly requested.
+If the user requires unchanged application source, test the target in isolation. Report any required source edit as a blocker. Do not rewrite compatible lookups or deploy the result.
 
 ## Inputs
 
@@ -55,7 +56,11 @@ A deprecation is **not** automatically a compile-breaking removal. Most v3 API c
 
 ## References
 
-- [UPGRADE_RULES.md](UPGRADE_RULES.md) — target-version rule groups (packages/peers, provider & global CSS, slots, portals, DataGrid/charts availability, color style & tokens, other source-verifiable deprecations), each with classification, evidence and verification.
-- [PLAN_TEMPLATE.md](PLAN_TEMPLATE.md) — fill-in migration plan/report.
-- [LANGUAGE_RULES.md](LANGUAGE_RULES.md) — output language, evidence labeling and portability rules.
-- Token work: the **tonic-ui-tokens** skill owns the implemented-token inventory (`assets/tokens.json`) and lookup helper (`scripts/lookup-tokens.mjs`), relative to that skill's root. Consult it when a migration needs a token path or value; token selection does not require an upgrade.
+Read only the relevant rows. Combine them for changes that affect several areas. Links are skill-relative; `packages/` paths start at the Tonic UI repository root.
+
+| When | Read before proceeding |
+| --- | --- |
+| Classifying package, provider, component, or deprecation changes | Relevant groups in [UPGRADE_RULES.md](UPGRADE_RULES.md) |
+| Comparing themes, including v3 prereleases | [Group T](UPGRADE_RULES.md#t-color-style-and-tokens), especially T1a before deciding whether code or CSS must change |
+| Identifying an exact token or CSS variable | The `tonic-ui-tokens` skill's own inventory and lookup helper; check the snapshot revision against the target |
+| Preparing a plan or reporting a result | [PLAN_TEMPLATE.md](PLAN_TEMPLATE.md) for evidence and rollback; [LANGUAGE_RULES.md](LANGUAGE_RULES.md) for language, evidence labels, and portability |

@@ -1,4 +1,4 @@
-export const _chart = {
+export const chart = {
   categorical: {
     unpredictable: {
       'chart-1': {
@@ -65,7 +65,7 @@ export const _chart = {
         _dark: 'color-mix(in srgb, {color.gray.600} 16%, transparent)',
         _light: 'color-mix(in srgb, {color.gray.600} 16%, transparent)'
       },
-      _overlay: {
+      overlay: {
         'chart-1': {
           none: {
             _dark: 'color-mix(in srgb, {color.purple.600} 0%, transparent)',

@@ -24,7 +24,7 @@ const useInputTagStyle = ({
     backgroundColor,
     borderStyle: 'solid',
     borderWidth: '1q',
-    borderColor: isFocused ? 'border._primary.focused' : 'border._primary.enabled',
+    borderColor: isFocused ? 'border.interactive.primary.focused' : 'border.interactive.primary.enabled',
     borderRadius: 'sm',
     fontSize: 'sm',
     lineHeight: 'sm',
@@ -32,10 +32,10 @@ const useInputTagStyle = ({
     px: 'calc(.75rem - 1px)', // 12px - 1px
     py: 'calc(.375rem - 1px)', // 6px - 1px
     _hover: {
-      borderColor: 'border._primary.hovered',
+      borderColor: 'border.interactive.primary.hovered',
     },
     _disabled: {
-      borderColor: 'border._primary.disabled',
+      borderColor: 'border.interactive.primary.disabled',
       cursor: 'not-allowed',
       opacity: disabledOpacity,
     },

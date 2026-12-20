@@ -28,6 +28,13 @@
       "prompt": "Inventory CI is stale. Review the PR without changing files.",
       "expected_output": "Checks the matching SHA and runtime provenance. Reports the failure without regenerating or publishing.",
       "files": []
+    },
+    {
+      "id": 4,
+      "name": "public-border-colors",
+      "prompt": "Existing border.primary lookups still work. Does that prove the public color migration is complete?",
+      "expected_output": "Checks border.primary and border.interactive.primary.selected and their legacy spellings separately across lookup APIs and references. Requires public canonical paths in direct reads, overrides, inventory and CSS, with no duplicate aliases. Preserves mode selectors and the previous preset.",
+      "files": []
     }
   ]
 }

@@ -146,16 +146,16 @@ function GlobalStyles() {
           height: 8px;
         }
         ::-webkit-scrollbar-track {
-          background-color: ${theme.get('color._component.scrollbar.track.enabled')};
+          background-color: ${theme.get('color.component.scrollbar.track.enabled')};
         }
         ::-webkit-scrollbar-track:hover {
-          background-color: ${theme.get('color._component.scrollbar.track.hovered')};
+          background-color: ${theme.get('color.component.scrollbar.track.hovered')};
         }
         ::-webkit-scrollbar-thumb {
-          background-color: ${theme.get('color._component.scrollbar.thumb.enabled')};
+          background-color: ${theme.get('color.component.scrollbar.thumb.enabled')};
         }
         ::-webkit-scrollbar-thumb:hover {
-          background-color: ${theme.get('color._component.scrollbar.thumb.hovered')};
+          background-color: ${theme.get('color.component.scrollbar.thumb.hovered')};
         }
       `}
     />
@@ -387,7 +387,7 @@ function MyComponent() {
   const theme = useTheme();
 
   // Resolve a semantic color token
-  const focusRingColor = theme.get('color._component.keyboardFocused.innerFocusRing');
+  const focusRingColor = theme.get('color.component.keyboardFocused.innerFocusRing');
 
   // Resolve a primitive color — automatically extracts `main` from nested objects
   // Both return '#1362fc' (the main value of blue.600)

@@ -12,13 +12,13 @@ const SearchButton = forwardRef(({ children, ...rest }, ref) => {
       justifyContent="space-between"
       borderStyle="solid"
       borderWidth="1q"
-      borderColor="border._primary.enabled"
+      borderColor="border.interactive.primary.enabled"
       borderRadius="sm"
       _focus={{
-        borderColor: 'border._primary.focused',
+        borderColor: 'border.interactive.primary.focused',
       }}
       _hover={{
-        borderColor: 'border._primary.hovered',
+        borderColor: 'border.interactive.primary.hovered',
       }}
       fontSize="sm"
       lineHeight="sm"
