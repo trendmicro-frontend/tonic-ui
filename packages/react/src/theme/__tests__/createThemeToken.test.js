@@ -94,6 +94,49 @@ describe('theme.token', () => {
     expect(theme.cssVariables['--tonic-color-paper-main']).toBe('var(--tonic-color-ink-_light)');
   });
 
+  it('skips main aliases to null CSS targets but keeps zero targets', () => {
+    const theme = createTheme({
+      color: { empty: null, alias: { main: '{empty}' } },
+      size: { zero: 0, inset: { main: '{zero}' } },
+    });
+    expect(theme.toColorMode().get('color.alias', 'fallback')).toBeNull();
+    expect(theme.cssVariables['--tonic-color-empty']).toBeUndefined();
+    expect(theme.cssVariables['--tonic-color-alias-main']).toBeUndefined();
+    expect(theme.cssVariables['--tonic-color-alias']).toBeUndefined();
+    expect(theme.cssVariables['--tonic-size-inset-main']).toBe('var(--tonic-size-zero)');
+  });
+  it('binds a custom scale mode pair locally and reuses it through a second alias', () => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      brand: { ink: { _dark: 'red', _light: 'blue' } },
+      color: { surface: { main: '{paper}' }, paper: { main: '{brand.ink}' } },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    expect(theme.cssVariables['--app-color-surface-main']).toBe('var(--app-color-paper)');
+    expect(result.current.token.color('surface').css()).toBe('var(--app-color-surface)');
+    for (const [mode, value] of [['dark', 'red'], ['light', 'blue']]) {
+      const leaf = '--app-color-paper-main-' + mode;
+      expect(theme.cssVariables[leaf]).toBe(value);
+      expect(result.current.withColorMode(mode).token.color('surface').css()).toBe('var(' + leaf + ')');
+    }
+  });
+
+  it.each(['light', 'dark'])('omits dangling aliases when the %s mode is null', mode => {
+    const other = mode === 'light' ? 'dark' : 'light';
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      color: { ink: { ['_' + mode]: null, ['_' + other]: 'red' }, alias: { main: '{ink}' } },
+    });
+    expect(theme.toColorMode(mode).get('color.alias')).toBeNull();
+    expect(theme.toColorMode(other).get('color.alias')).toBe('red');
+    expect(theme.cssVariables['--app-color-ink-' + other]).toBe('red');
+    expect(theme.cssVariables['--app-color-ink-' + mode]).toBeUndefined();
+    expect(theme.cssVariables['--app-color-ink']).toBeUndefined();
+    expect(theme.cssVariables['--app-color-alias-main']).toBeUndefined();
+    expect(theme.cssVariables['--app-color-alias']).toBeUndefined();
+  });
+
   it('keeps the resolved main value when the target scale has no CSS variables', () => {
     const theme = createTheme({
       brand: { ink: '#123' },

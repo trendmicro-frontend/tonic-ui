@@ -53,7 +53,7 @@ type ExplicitTokens<T> = { [K in keyof T as string extends K ? never : K]: T[K] 
 type LocalReference<T, Domain extends keyof T, Path extends string, Local = ExplicitTokens<T[Domain]>> =
   Path extends keyof Local ? Local[Path]
     : TokenAt<Local, PathKeys<Path>, Domain extends 'color' ? 'color' : 'other'>;
-type GlobalReference<T, Keys extends string[], Seen extends string> =
+type GlobalReference<T, Keys extends string[], Seen extends [PropertyKey, string]> =
   Keys extends [infer Head extends string, ...infer Rest extends string[]]
     ? (Head extends keyof ThemeKeyMap ? ThemeKeyMap[Head] : Head) extends infer Domain
         ? Domain extends keyof T
@@ -61,11 +61,11 @@ type GlobalReference<T, Keys extends string[], Seen extends string> =
           : string
         : never
     : string;
-type ResolveValue<T, Domain extends keyof T, Value, Seen extends string = never> =
-  Value extends `{${infer Path}}` ? Path extends Seen ? string
+type ResolveValue<T, Domain extends keyof T, Value, Seen extends [PropertyKey, string] = never> =
+  Value extends `{${infer Path}}` ? [Domain, Path] extends Seen ? string
     : LocalReference<T, Domain, Path> extends infer Target
-      ? Target extends undefined ? GlobalReference<T, PathKeys<Path>, Seen | Path>
-        : ResolveValue<T, Domain, Main<Target>, Seen | Path>
+      ? Target extends undefined ? GlobalReference<T, PathKeys<Path>, Seen | [Domain, Path]>
+        : ResolveValue<T, Domain, Main<Target>, Seen | [Domain, Path]>
       : never
     : Value extends readonly unknown[] | ((...args: never[]) => unknown) ? Value
       : Value extends object ? { [K in keyof Value]: ResolveValue<T, Domain, Value[K], Seen> } : Value;

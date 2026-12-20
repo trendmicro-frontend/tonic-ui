@@ -22,7 +22,7 @@ const barePrimary: string = borderView.color.border.primary;
 const enabledBorder: string = borderView.get('color.border.interactive.primary.enabled');
 const previousEnabled: string = borderView.get('color.border.primary.enabled');
 // @ts-expect-error Direct state reads require the interactive group.
-borderView.color.border.primary.enabled;
+const invalidDirectState = borderView.color.border.primary.enabled;
 
 interface BrandColors {
   ocean: { _light: string; _dark: string };
@@ -34,6 +34,15 @@ const ocean: string = brandedAlias.color.ocean._light;
 const layered = createTheme(branded, { color: { sand: 'tan' } });
 const oceanDark: string = layered.withColorMode('dark').get('colors.ocean');
 const floating: number = branded.zIndex.floating;
+const repeatedLink = createTheme({
+  zIndex: { panel: '{link}', link: '{space.slot}' },
+  space: { slot: '{link}', link: 42 },
+});
+const linkedPanel: number = repeatedLink.zIndex.panel;
+// @ts-expect-error The second link resolves in space, not zIndex.
+const wrongLinkedPanel: string = repeatedLink.zIndex.panel;
+const cyclic = createTheme({ zIndex: { panel: '{link}', link: '{panel}' } });
+const unresolvedPanel: string = cyclic.zIndex.panel;
 const crossScale = createTheme({ zIndex: { panel: 42, floating: '{panel}' }, space: { offset: '{zIndex.floating}' } });
 const offset: number = crossScale.space.offset;
 const layeredFloating: number = layered.toColorMode().get('zIndex.floating');

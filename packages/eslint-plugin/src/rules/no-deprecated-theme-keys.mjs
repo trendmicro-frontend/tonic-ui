@@ -30,6 +30,18 @@ const canonicalColor = (path, separator = '.') => {
   const result = parts.join(separator);
   return (separator === '.' ? colors : cssColors).has(result) ? result : path;
 };
+// Match the runtime path grammar without flattening a literal key such as ["brand.primary"].
+const pathKeys = path => {
+  if (!path.includes('[')) {
+    return path.split('.');
+  }
+  const keys = [];
+  for (const match of path.matchAll(/[^.[\]'"]+|\[(-?\d+(?:\.\d*)?)\]|\["([^"]*)"\]|\['([^']*)'\]/g)) {
+    keys.push(match[1] ?? match[2] ?? match[3] ?? match[0]);
+  }
+  return keys;
+};
+const isFullColorPath = path => /^colors?$/.test(pathKeys(path)[0]);
 const nameOf = node => node.computed ? node.property.value : node.property.name;
 const keyOf = node => node.key?.value ?? (!node.computed ? node.key?.name : undefined);
 const isColor = key => /^(?:bg|color|fill|stroke|[a-z]\w*Color)$/.test(key);
@@ -56,20 +68,24 @@ export const noDeprecatedThemeKeys = {
     };
     const check = (node, old, domain) => {
       checked.add(node);
-      const [first, ...rest] = old.split('.');
       if (!old || old.endsWith('.')) {
         return;
       }
+      const keys = pathKeys(old);
+      const first = keys[0];
       const group = domain ?? scale(first);
-      const path = domain ? old : rest.join('.');
+      const parts = domain ? keys : keys.slice(1);
+      const path = parts.join('.');
       if (group === 'radius' && path === 'circle') {
         context.report({ node, messageId: 'circle', data: { old } });
       } else if (group === 'color' && legacy.has(path)) {
         context.report({ node, messageId: 'legacy', data: { old } });
       }
-      const value = group === 'color' ? canonicalColor(path) : path;
+      const value = group === 'color' && !parts.some(key => key.includes('.')) ? canonicalColor(path) : path;
       if (path !== value || (!domain && first !== group)) {
-        const next = domain ? value : [group, value].filter(Boolean).join('.');
+        const next = path === value
+          ? old.replace(first, group)
+          : domain ? value : [group, value].filter(Boolean).join('.');
         if (node.type === 'MemberExpression') {
           const source = context.sourceCode.getText(node);
           const root = source.slice(0, -old.length);
@@ -81,7 +97,9 @@ export const noDeprecatedThemeKeys = {
         } else if (node.parent.type === 'CallExpression' && node.parent.arguments[0] === node) {
           const call = context.sourceCode.getText(node.parent);
           const start = node.range[0] - node.parent.range[0] + 1;
-          report(node, call, call.slice(0, start) + next + call.slice(start + node.range[1] - node.range[0] - 2));
+          const end = start + node.range[1] - node.range[0] - 2;
+          const replacement = path === value ? call.slice(start, end).replace(first, group) : next;
+          report(node, call, call.slice(0, start) + replacement + call.slice(end));
         } else {
           report(node, old, next);
         }
@@ -175,6 +193,7 @@ export const noDeprecatedThemeKeys = {
       }
     };
     const overrides = (node, prefix = '') => {
+      let checkedMode = false;
       for (const property of node.properties ?? []) {
         const key = keyOf(property);
         if (typeof key !== 'string' || !key) {
@@ -187,11 +206,16 @@ export const noDeprecatedThemeKeys = {
         if (property.value.type === 'ObjectExpression' && (prefix || scale(key) === 'color' || scale(key) === 'shadow')) {
           overrides(property.value, prefix ? path : scale(key));
         } else if (prefix.startsWith('color')) {
-          check(property.key, key === '_dark' || key === '_light' ? prefix : path);
+          if (key !== '_dark' && key !== '_light') {
+            check(property.key, path);
+          } else if (!checkedMode) {
+            check(property.key, prefix);
+            checkedMode = true;
+          }
         }
         if (typeof property.value.value === 'string') {
           for (const [, token] of property.value.value.matchAll(/\{([^{}]+)\}/g)) {
-            check(property.value, token, prefix.startsWith('color') && !/^colors?\./.test(token) ? 'color' : undefined);
+            check(property.value, token, prefix.startsWith('color') && !isFullColorPath(token) ? 'color' : undefined);
           }
         }
       }
@@ -257,9 +281,10 @@ export const noDeprecatedThemeKeys = {
         if (typeof node.value === 'string') {
           css(node, node.value);
           // Also catch extracted constants for published semantic colors, not arbitrary private fields.
-          if (!checked.has(node) && /(?:^|\.)_/.test(node.value) && node.value.includes('.')) {
-            const full = /^colors?\./.test(node.value);
-            const path = full ? node.value.slice(node.value.indexOf('.') + 1) : node.value;
+          if (!checked.has(node) && /(?:^|\.|\[['"]?)_/.test(node.value) && /[.[]/.test(node.value)) {
+            const keys = pathKeys(node.value);
+            const full = /^colors?$/.test(keys[0]);
+            const path = (full ? keys.slice(1) : keys).join('.');
             if (canonicalColor(path) !== path) {
               check(node, node.value, full ? undefined : 'color');
             }

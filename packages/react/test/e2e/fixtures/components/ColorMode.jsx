@@ -23,6 +23,7 @@ const ColorSample = ({ id }) => {
     >
       <Box data-testid={`${id}-down`} sx={{ boxShadow: 'low.down' }} />
       <Box data-testid={`${id}-embedded`} sx={{ boxShadow: 'embedded', color: 'emptyAlias', backgroundColor: 'empty' }} />
+      <Box data-testid={`${id}-aliases`} sx={{ color: 'surface', backgroundColor: 'partialAlias', borderColor: 'nullAlias' }} />
     </Box>
   );
 };
@@ -42,12 +43,18 @@ const ColorScopes = ({ mode, useCSSVariables }) => {
   }, [mode]);
   const theme = React.useMemo(() => createTheme({
     cssVariables: { prefix: 'sample', rootSelector: ':root[data-color-scheme]' },
+    brand: { ink: { _light: '#111', _dark: '#eee' } },
     shadow: {
       embedded: { main: '0 1px 4px {color.labelColor}' },
     },
     color: {
       empty: null,
       emptyAlias: '{emptyToken}',
+      nullAlias: { main: '{empty}' },
+      partial: { _light: null, _dark: 'red' },
+      partialAlias: { main: '{partial}' },
+      paper: { main: '{brand.ink}' },
+      surface: { main: '{paper}' },
       emptyToken: { main: null },
       brand: { main: '{labelColor}' },
       labelColor: { _light: '#111', _dark: '#eee' },

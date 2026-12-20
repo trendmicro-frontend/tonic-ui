@@ -83,6 +83,45 @@ describe('plugin', () => {
       expect(messages.every(m => m.severity === 1)).toBe(true);
     });
 
+    it('migrates mixed bracket paths without splitting quoted keys or decimal indices', () => {
+      const messages = lint(`
+        import { Box } from '@tonic-ui/react';
+        theme.get('colors["border"]._primary["selected"]', 'red');
+        theme.get('fontSizes["compact.md"]');
+        theme.get('sizes[-1.5]');
+        theme.get("sizes[\\"brand.md\\"]");
+        theme.get('color["border._primary.selected"]');
+        theme.token.color("neutral['_onOverlay'].text");
+        <Box sx={{ color: 'border["decorative"].secondary' }} />;
+      `, recommended);
+      expect(messages.map(m => m.message)).toEqual([
+        expect.stringContaining("Use \"theme.get('color.border.interactive.primary.selected', 'red')\""),
+        expect.stringContaining("Use \"theme.get('fontSize[\"compact.md\"]')\""),
+        expect.stringContaining("Use \"theme.get('size[-1.5]')\""),
+        expect.stringContaining('Use "theme.get("size[\\"brand.md\\"]")"'),
+        expect.stringContaining('Use "theme.token.color("neutral.onOverlay.text")"'),
+        expect.stringContaining('Use "border.secondary"'),
+      ]);
+    });
+
+    it('reports each deprecated override once across modes but checks both references', () => {
+      const messages = lint(`
+        import { createTheme } from '@tonic-ui/react';
+        createTheme({ color: { border: { _primary: {
+          selected: { _dark: '{colors["text"].primary}', _light: '{colors.text.secondary}' },
+          enabled: { _light: 'blue', _dark: 'red' },
+        } } } });
+        createTheme({ color: { border: { _primary: { selected: { _dark: 'red' } } } } });
+      `, recommended);
+      expect(messages.map(m => m.message)).toEqual([
+        expect.stringContaining('Use "color.border.interactive.primary.selected"'),
+        expect.stringContaining('Use "color["text"].primary"'),
+        expect.stringContaining('Use "color.text.secondary"'),
+        expect.stringContaining('Use "color.border.interactive.primary.enabled"'),
+        expect.stringContaining('Use "color.border.interactive.primary.selected"'),
+      ]);
+    });
+
     it('preserves fallback arguments and recognizes a renamed theme binding', () => {
       const code = `import { useTheme } from '@tonic-ui/react'; const t = useTheme(); t.get('colors.text.primary', 'red');`;
       expect(lint(code, recommended)[0].message).toContain("t.get('color.text.primary', 'red')");

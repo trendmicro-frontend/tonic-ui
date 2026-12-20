@@ -1,3 +1,4 @@
+import { isNullish } from '@tonic-ui/utils';
 import { toCSSVariable } from '@tonic-ui/utils/internal';
 import { ensureString } from 'ensure-type';
 
@@ -18,14 +19,15 @@ const processColorModeTokens = (obj, path, context) => {
     // Direct references reuse their target. An interpolated main needs its own mode leaves.
     if (key === 'main') {
       const target = mainReferences?.get(obj);
-      if (target) {
-        aliases.set(path, target);
-      }
-      // Keep the scalar if the target scale has no CSS variables. bindMain replaces it otherwise.
+      // Keep scalar fallbacks. A mode pair outside the CSS allowlist needs local leaves.
       if (typeof value !== 'object') {
         result[currentPath] = value;
       }
-      if (target || value?._dark === undefined || value?._light === undefined) {
+      if (target && (typeof value !== 'object' || Object.prototype.hasOwnProperty.call(context.tokens, target.slice(0, target.indexOf('.'))))) {
+        aliases.set(path, target);
+        continue;
+      }
+      if (value?._dark === undefined || value?._light === undefined) {
         continue;
       }
     }
@@ -36,6 +38,10 @@ const processColorModeTokens = (obj, path, context) => {
         // Generate variables with -dark/-light suffixes
         result[`${currentPath}-dark`] = value._dark;
         result[`${currentPath}-light`] = value._light;
+        // Without both leaves, resolve the active mode in JS instead of emitting a dangling var().
+        if (isNullish(value._dark) || isNullish(value._light)) {
+          continue;
+        }
         // Also generate base variable that defaults to light mode
         const baseVarName = toCSSVariable(`${currentPath}-light`, { prefix });
         result[currentPath] = `var(${baseVarName})`;
@@ -101,12 +107,11 @@ export const mapThemeToCSSVariables = (theme, options) => {
   const tokens = Object.fromEntries(Object.entries(theme).filter(([key]) => key !== 'breakpoints' && key !== 'containerQueries'));
   const modes = {};
   const aliases = new Map();
-  const processedTokens = processColorModeTokens(tokens, '', { prefix, modes, aliases, mainReferences: options?.mainReferences });
+  const processedTokens = processColorModeTokens(tokens, '', { tokens, prefix, modes, aliases, mainReferences: options?.mainReferences });
   const cssVariables = {};
 
   for (const [name, value] of Object.entries(processedTokens)) {
-    if (!name) {
-      // Skip if name is empty
+    if (!name || isNullish(value)) {
       continue;
     }
 
