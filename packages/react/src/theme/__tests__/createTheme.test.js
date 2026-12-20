@@ -5,6 +5,38 @@ import { TONIC_THEME } from '../constants';
 import createTheme from '../createTheme';
 
 describe('createTheme', () => {
+  it.each([false, true])('warns for colliding mode aliases in either order (nested first: %s)', nestedFirst => {
+    const previous = process.env.NODE_ENV;
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const literal = { 'sample.ink': { main: '{aa}' } };
+    const nested = { sample: { ink: { main: '{bb}' } } };
+    const prefix = nestedFirst ? 'nested' : 'literal';
+    const make = () => createTheme({
+      cssVariables: { prefix },
+      color: {
+        aa: { _light: 'gold', _dark: 'red' },
+        bb: { _light: 'pink', _dark: 'black' },
+        ...(nestedFirst ? { ...nested, ...literal } : { ...literal, ...nested }),
+      },
+    });
+    try {
+      process.env.NODE_ENV = 'production';
+      make();
+      expect(warn).not.toHaveBeenCalled();
+      process.env.NODE_ENV = 'development';
+      make();
+      const { cssVariables } = make();
+      const name = `--${prefix}-color-sample-ink`;
+      expect(cssVariables[`${name}-main`]).toBe(`var(--${prefix}-color-${nestedFirst ? 'aa' : 'bb'})`);
+      expect(warn).toHaveBeenCalledTimes(2);
+      for (const suffix of ['', '-main']) {
+        expect(warn).toHaveBeenCalledWith(expect.stringContaining(`"${name}${suffix}"`));
+      }
+    } finally {
+      process.env.NODE_ENV = previous;
+      warn.mockRestore();
+    }
+  });
   it('warns once per colliding CSS variable only in development', () => {
     const previous = process.env.NODE_ENV;
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});

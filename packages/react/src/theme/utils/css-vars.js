@@ -49,7 +49,13 @@ const processColorModeTokens = (obj, path, context, source = '') => {
         result[currentPath] = value;
       }
       if (target && (typeof value !== 'object' || Object.prototype.hasOwnProperty.call(context.tokens, target.slice(0, target.indexOf('.'))))) {
-        if (context.sources && source !== path) {
+        if (context.sources) {
+          // A dotted key and a nested path can overwrite each other before bindMain.
+          if (aliases.has(path)) {
+            const previous = context.aliasOrigins.get(path);
+            checkCollision(context.sources, toCSSVariable(path, { prefix }), previous);
+            checkCollision(context.sources, toCSSVariable(currentPath, { prefix }), `${previous}.main`);
+          }
           context.aliasOrigins.set(path, source);
         }
         aliases.set(path, target);
@@ -178,7 +184,7 @@ export const mapThemeToCSSVariables = (theme, options) => {
     const name = toCSSVariable(path, { prefix });
     const main = toCSSVariable(`${path}.main`, { prefix });
     if (sources) {
-      const origin = aliasOrigins.get(path) ?? path;
+      const origin = aliasOrigins.get(path);
       checkCollision(sources, main, `${origin}.main`);
       checkCollision(sources, name, origin);
     }
