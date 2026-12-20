@@ -86,10 +86,10 @@ type ModeValues<T, M extends Mode> = T extends { _light: unknown } | { _dark: un
 
 type ResolvedScales<T, M extends Mode> = { [K in keyof T]: ModeValues<T[K], M> };
 
-type Property<T, Key extends string> = T extends unknown
+type Property<T, Key extends string, Absent = undefined> = T extends unknown
   ? Key extends keyof T ? T[Key]
-    : Key extends `${infer N extends number}` ? (N extends keyof T ? T[N] : undefined)
-      : undefined
+    : Key extends `${infer N extends number}` ? (N extends keyof T ? T[N] : Absent)
+      : Absent
   : never;
 type DotKeys<Path extends string> = Path extends `${infer Head}.${infer Tail}`
   ? [Head, ...DotKeys<Tail>] : [Path];
@@ -121,35 +121,34 @@ type LegacyKey<S extends Scope, Key extends string> = S extends 'other' | 'theme
     : Key extends `_${infer Name}` ? Name
       : S extends 'color' ? Key extends 'actions' ? 'action' : Key : Key;
 // An exact custom key wins even when a later segment is missing.
-type Segment<T, S extends Scope, Key extends string> = T extends unknown
-  ? Key extends keyof T ? T[Key] : Property<T, LegacyKey<S, Key>>
+type Segment<T, S extends Scope, Key extends string, Absent> = T extends unknown
+  ? Key extends keyof T ? T[Key] : Property<T, LegacyKey<S, Key>, Absent>
   : never;
-type BorderSegment<T, Key extends string, Rest extends string[]> = T extends { interactive: infer I }
+type BorderSegment<T, Key extends string, Rest extends string[], Absent> = T extends { interactive: infer I }
   ? Key extends keyof T
     ? Key extends 'primary' ? Rest extends [infer State extends string, ...string[]]
       ? State extends keyof T[Key] ? T[Key] : State extends keyof Property<I, Key> ? Property<I, Key> : T[Key]
       : T[Key] : T[Key]
-    : Key extends 'decorative' ? Rest extends [] ? undefined : T
-      : LegacyKey<'border', Key> extends keyof I ? Property<I, LegacyKey<'border', Key>> : Segment<T, 'border', Key>
-  : Segment<T, 'border', Key>;
+    : Key extends 'decorative' ? Rest extends [] ? Absent : T
+      : LegacyKey<'border', Key> extends keyof I ? Property<I, LegacyKey<'border', Key>> : Segment<T, 'border', Key, Absent>
+  : Segment<T, 'border', Key, Absent>;
 // An index signature describes a present value, not whether the key exists.
 type IndexedMissing<T, Key extends string, Missing> = string extends keyof T
   ? Key extends keyof ExplicitTokens<T> ? never : Missing
   : never;
-type TokenAt<T, Keys extends string[], S extends Scope = 'theme', Missing = never> =
+type TokenAt<T, Keys extends string[], S extends Scope = 'theme', Missing = never, Absent = undefined> =
   Keys extends [infer Key extends string, ...infer Rest extends string[]]
-    ? IndexedMissing<T, Key, Missing> | TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest> : Segment<T, S, Key>, Rest, ChildScope<S, Key>, Missing> : T;
+    ? IndexedMissing<T, Key, Missing> | TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest, Absent> : Segment<T, S, Key, Absent>, Rest, ChildScope<S, Key>, Missing, Absent> : T;
 // Array segments are literal keys. Only string paths use color migrations.
-type ExactAt<T, Keys extends string[], Missing> = Keys extends [infer Key extends string, ...infer Rest extends string[]]
-  ? IndexedMissing<T, Key, Missing> | ExactAt<Property<T, Key>, Rest, Missing> : T;
+type ExactAt<T, Keys extends string[], Absent> = Keys extends [infer Key extends string, ...infer Rest extends string[]]
+  ? IndexedMissing<T, Key, undefined> | ExactAt<Property<T, Key, Absent>, Rest, Absent> : T;
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
-type ReadValue<T, Fallback, Ambient extends boolean> = Ambient extends true
-  ? undefined extends T ? unknown : Main<T>
-  : Main<WithFallback<T, Fallback>>;
+// An untyped provider can supply a key absent from the preset. Preserve it before unions collapse.
+type AbsentKey<Ambient extends boolean> = Ambient extends true ? unknown : undefined;
 type Lookup<T, Path extends string, Fallback, Ambient extends boolean> = string extends Path ? unknown
   : Path extends keyof T ? Main<T[Path]>
-    : ReadValue<TokenAt<T, ThemePathKeys<T, Path>, 'theme', undefined>, Fallback, Ambient>;
+    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>, 'theme', undefined, AbsentKey<Ambient>>, Fallback>>;
 
 type LookupScales<Name extends string, T extends Record<string, unknown>> = T & DeprecatedThemeKeys<T> & {
   // Concrete names come from the active values map; dynamic keys can still be absent.
@@ -180,7 +179,7 @@ export type ThemeView<
 > = ThemeData<Name, ResolvedScales<T, M>> & ModeSelectors<Name, CSS, T, Ambient> & {
   readonly useCSSVariables: CSS;
   get<const Path extends PathSegments, Fallback = undefined>(path: Path, defaultValue?: Fallback):
-  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : ReadValue<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>, undefined>, Fallback, Ambient>;
+  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>, AbsentKey<Ambient>>, Fallback>>;
   get<Path extends string, Fallback = undefined>(path: Path, defaultValue?: Fallback): Lookup<
     LookupScales<Name, ResolvedScales<T, M>>, Path, Fallback, Ambient
   >;

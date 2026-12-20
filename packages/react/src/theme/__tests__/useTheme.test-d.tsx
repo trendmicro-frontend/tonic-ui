@@ -21,6 +21,7 @@ function useCustomThemeChecks(key: 'modal' | 'extra') {
   const mixed = useTheme<typeof mixedTheme>();
   const value: number | 'auto' = mixed.get(['zIndex', key], 0);
   const modal: number = ambient.get(['zIndex', 'modal'], 0);
+  const fixedModal: number = ambient.withColorMode('dark').get('zIndex.modal');
   // @ts-expect-error The provider can add a nonnumeric layer to the preset.
   ambient.get(['zIndex', key], 0).toFixed();
   // @ts-expect-error Switching modes does not establish the missing branch's type.
