@@ -42,4 +42,13 @@ yarn test:e2e react --grep @color-mode
 node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs --check
 ```
 
-Report findings by severity with file and line, input, expected and observed behavior, baseline comparison, impact and the smallest fix. Label static inferences. List checks as passed, failed, blocked or not run. Give a merge recommendation and residual risks. Do not claim that a local probe ran in CI.
+Compare the built public declarations with runtime results for the same inputs. Cover dot and bracket paths, local and cross-scale references, missing keys with and without a numeric fallback, mode pairs, extended themes, and interface-typed overrides. Check both valid assignments and rejected operations. Flag cases without committed coverage.
+
+For versioned changes, inspect the actual changeset in the PR diff. Check its filename, affected publishable packages, bump levels, and migration instructions. A green workflow alone does not prove coverage.
+
+## Review report
+
+- Scope: base and head SHAs, local differences, and CI revision.
+- Findings by severity: file and line, input, expected and observed results, baseline, impact, and smallest fix. Label static inferences.
+- Evidence: declaration and runtime parity, changeset coverage, and checks passed, failed, blocked, or not run. Separate local probes from CI and committed tests.
+- Decision: merge recommendation and residual risks.
