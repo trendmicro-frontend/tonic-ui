@@ -132,17 +132,22 @@ type BorderSegment<T, Key extends string, Rest extends string[]> = T extends { i
     : Key extends 'decorative' ? Rest extends [] ? undefined : T
       : LegacyKey<'border', Key> extends keyof I ? Property<I, LegacyKey<'border', Key>> : Segment<T, 'border', Key>
   : Segment<T, 'border', Key>;
-type TokenAt<T, Keys extends string[], S extends Scope = 'theme'> =
+// An index signature describes a present value, not whether the key exists.
+type IndexedMissing<T, Key extends string, Missing> = string extends keyof T
+  ? Key extends keyof ExplicitTokens<T> ? never : Missing
+  : never;
+type TokenAt<T, Keys extends string[], S extends Scope = 'theme', Missing = never> =
   Keys extends [infer Key extends string, ...infer Rest extends string[]]
-    ? TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest> : Segment<T, S, Key>, Rest, ChildScope<S, Key>> : T;
+    ? IndexedMissing<T, Key, Missing> | TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest> : Segment<T, S, Key>, Rest, ChildScope<S, Key>, Missing> : T;
 // Array segments are literal keys. Only string paths use color migrations.
-type ExactAt<T, Keys extends string[]> = Keys extends [infer Key extends string, ...infer Rest extends string[]]
-  ? ExactAt<Property<T, Key>, Rest> : T;
+type ExactAt<T, Keys extends string[], Missing> = Keys extends [infer Key extends string, ...infer Rest extends string[]]
+  ? IndexedMissing<T, Key, Missing> | ExactAt<Property<T, Key>, Rest, Missing> : T;
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
+type IndexFallback<Fallback> = [Fallback] extends [undefined] ? never : undefined;
 type Lookup<T, Path extends string, Fallback> = string extends Path ? unknown
   : Path extends keyof T ? Main<T[Path]>
-    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>>, Fallback>>;
+    : Main<WithFallback<TokenAt<T, ThemePathKeys<T, Path>, 'theme', IndexFallback<Fallback>>, Fallback>>;
 
 type LookupScales<Name extends string, T extends Record<string, unknown>> = T & DeprecatedThemeKeys<T> & {
   // Concrete names come from the active values map; dynamic keys can still be absent.
@@ -172,7 +177,7 @@ export type ThemeView<
 > = ThemeData<Name, ResolvedScales<T, M>> & ModeSelectors<Name, CSS, T> & {
   readonly useCSSVariables: CSS;
   get<const Path extends PathSegments, Fallback = undefined>(path: Path, defaultValue?: Fallback):
-  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>>, Fallback>>;
+  DynamicPath<Path> extends true ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>, IndexFallback<Fallback>>, Fallback>>;
   get<Path extends string, Fallback = undefined>(path: Path, defaultValue?: Fallback): Lookup<
     LookupScales<Name, ResolvedScales<T, M>>, Path, Fallback
   >;

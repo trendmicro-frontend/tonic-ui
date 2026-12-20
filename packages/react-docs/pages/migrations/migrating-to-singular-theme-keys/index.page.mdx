@@ -165,11 +165,15 @@ The v3 preset still supports `borderRadius="circle"`, `theme.radius.circle`, and
 
 For new code, use `borderRadius="circular"` for a circle on a square or a pill on a rectangle. Its value is `9999px` or `624.9375rem`. Use `borderRadius="50%"` to keep an ellipse on a rectangle.
 
+## Square corners
+
+Use `borderRadius="none"` for square corners. Rename `radii.none` to `radius.none` and `--tonic-radii-none` to `--tonic-radius-none`. The value is numeric `0` in both px and rem themes.
+
 ## Removed defaults
 
 | Removed path | Former value | What to use |
 | :-- | :-- | :-- |
-| `radii.none` | Numeric `0` | Use `0` as the radius. |
+
 | `shadows.none` | `none` | Use the CSS value `none`. |
 
 To preserve a specific shape or color, define an application token:

@@ -19,13 +19,15 @@ test('public focus token retains its path', () => {
   assert.equal(focus.cssVariable, '--tonic-color-component-keyboardFocused-outerFocusRing');
 });
 
-test('retains flat application colors but not removed radius and shadow defaults', () => {
+test('retains flat application colors and numeric zero radius without a shadow default', () => {
   const [blue] = matcher.matchThemeTokens('blue:60').results;
   assert.equal(blue.path, 'color.blue:60');
   assert.equal(blue.kind, 'legacy');
   assert.equal(blue.raw, '#1e5ede');
   assert.equal(blue.cssVariable, '--tonic-color-blue_60');
-  assert.deepEqual(matcher.matchThemeTokens('radius.none').results, []);
+  const [radius] = matcher.matchThemeTokens('radius.none').results;
+  assert.equal(radius.cssVariable, '--tonic-radius-none');
+  assert.equal(radius.raw, 0);
   assert.deepEqual(matcher.matchThemeTokens('shadow.none').results, []);
 });
 

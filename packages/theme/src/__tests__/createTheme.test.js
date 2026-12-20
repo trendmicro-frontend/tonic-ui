@@ -41,7 +41,7 @@ describe('v3 theme (default)', () => {
     expect(theme.color.current).toBe('currentColor');
     expect(theme.radius.circle).toBe('50%');
     expect(theme.radius.circular).toBe(unit === 'px' ? '9999px' : '624.9375rem');
-    expect(theme.radius).not.toHaveProperty('none');
+    expect(theme.radius.none).toBe(0);
     expect(theme.shadow).not.toHaveProperty('none');
     expect(theme.color.red[600].main).toBe('#dd1128');
     expect(theme.color.text.primary._dark).toContain('{color.gray.100}');

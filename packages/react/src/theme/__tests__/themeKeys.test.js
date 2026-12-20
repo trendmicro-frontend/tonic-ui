@@ -107,6 +107,18 @@ test.each([true, false])('renders an application flat color with useCSSVariables
   expect(getByText('Legacy app')).toHaveStyleRule('color', useCSSVariables ? 'var(--tonic-color-red_70)' : '#d71920');
 });
 
+test.each([true, false])('clears corners with the default none radius, CSS variables=%s', useCSSVariables => {
+  const theme = createTheme();
+  expect(theme.cssVariables['--tonic-radius-none']).toBe(0);
+  expect(theme.cssVariables['--tonic-radii-none']).toBeUndefined();
+  const { getByText } = render(
+    <ThemeProvider theme={theme} useCSSVariables={useCSSVariables}>
+      <Box borderRadius="none">Square</Box>
+    </ThemeProvider>
+  );
+  expect(getByText('Square')).toHaveStyleRule('border-radius', useCSSVariables ? 'var(--tonic-radius-none)' : '0');
+});
+
 test('accepts explicit overrides without emitting plural variables', () => {
   const theme = createTheme({
     colors: { 'red:70': 'maroon', 'light gray': '#eee' }, radii: { circle: '50%', none: 0 }, shadows: { none: 'none' },

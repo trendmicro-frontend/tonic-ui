@@ -1,6 +1,13 @@
 import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
+const indexedView = createTheme({ size: { custom: '24px' } }).toColorMode();
+const explicitSize: string = indexedView.get(['size', 'custom'], 0);
+const indexedSize: string | number = indexedView.get('size.notHere', 0);
+// @ts-expect-error An open size map can return the numeric fallback.
+indexedView.get('size.notHere', 0).toUpperCase();
+// @ts-expect-error Array paths have the same missing-key behavior.
+indexedView.get(['size', 'notHere'], 0).toUpperCase();
 const segmentView = createTheme({
   zIndex: { probe: { '1.5': 42, 'a]b': 7, 1: { 5: 'nested' } } },
 }).toColorMode('light');

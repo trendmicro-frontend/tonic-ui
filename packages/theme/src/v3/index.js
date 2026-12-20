@@ -27,6 +27,7 @@ const createPreset = (unit = 'rem') => {
     radius: {
       /** @deprecated Use '50%' for the same shape or 'circular' for a pill. */
       circle: '50%',
+      none: 0,
       ...primitiveTokens.radius,
     },
     breakpoints,
