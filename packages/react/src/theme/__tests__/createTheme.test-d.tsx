@@ -1,6 +1,18 @@
 import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
+const escapedView = createTheme({
+  zIndex: { probe: { '': { level: 42 }, 'x"y': 11, "x'y": 12, 'x\\y': 13 }, end: { '': 14 } },
+}).toColorMode();
+const emptySegment: number = escapedView.get('zIndex.probe..level');
+const emptyBracket: number = escapedView.get('zIndex.probe[].level');
+const trailingEmpty: number = escapedView.get('zIndex.end.');
+const escapedDouble: number = escapedView.get('zIndex.probe["x\\"y"]');
+const escapedSingle: number = escapedView.get("zIndex.probe['x\\'y']");
+const escapedSlash: number = escapedView.get('zIndex.probe["x\\\\y"]');
+// @ts-expect-error The escaped key resolves to a numeric layer.
+const invalidEscaped: string = escapedView.get('zIndex.probe["x\\"y"]');
+
 const literalView = createTheme({
   zIndex: { 'card["level"]': 42, card: { level: 'nested' }, alias: '{zIndex.card["level"]}' },
 }).toColorMode('light');

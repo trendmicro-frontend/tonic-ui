@@ -92,10 +92,13 @@ type Property<T, Key extends string> = T extends unknown
       : undefined
   : never;
 type DotKeys<Path extends string> = Path extends `${infer Head}.${infer Tail}`
-  ? [Head, ...DotKeys<Tail>] : Path extends '' ? [] : [Path];
-type Unquote<S extends string> = S extends `'${infer Key}'` | `"${infer Key}"` ? Key : S;
+  ? [Head, ...DotKeys<Tail>] : [Path];
+type UnescapeKey<S extends string> = S extends `${infer Head}\\${infer Char}${infer Tail}`
+  ? `${Head}${Char}${UnescapeKey<Tail>}` : S;
+type Unquote<S extends string> = S extends `'${infer Key}'` | `"${infer Key}"` ? UnescapeKey<Key> : S;
 type PathKeys<Path extends string> = Path extends `${infer Head}[${infer Key}]${infer Tail}`
-  ? [...DotKeys<Head>, Unquote<Key>, ...PathKeys<Tail extends `.${infer Rest}` ? Rest : Tail>]
+  ? [...Head extends '' ? [] : Head extends `${infer Prefix}.` ? DotKeys<Prefix> : DotKeys<Head>, Unquote<Key>,
+      ...Tail extends '' ? [] : PathKeys<Tail extends `.${infer Rest}` ? Rest : Tail>]
   : DotKeys<Path>;
 
 type Scope = 'theme' | 'color' | 'nestedColor' | 'border' | 'other';

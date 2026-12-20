@@ -32,14 +32,21 @@ const canonicalColor = (path, separator = '.') => {
 };
 // Match the runtime path grammar without flattening a literal key such as ["brand.primary"].
 const pathKeys = path => {
-  if (!path.includes('[')) {
+  if (!path.includes('[') && !path.includes(']')) {
     return path.split('.');
   }
-  const keys = [];
-  for (const match of path.matchAll(/[^.[\]'"]+|\[(-?\d+(?:\.\d*)?)\]|\["([^"]*)"\]|\['([^']*)'\]/g)) {
-    keys.push(match[1] ?? match[2] ?? match[3] ?? match[0]);
+  // Consume separators for empty keys so every match advances the cursor.
+  const pattern = /[^.[\]]+|\[(-?\d+(?:\.\d*)?)\]|\["((?:[^"\\]|\\.)*)"\]|\['((?:[^'\\]|\\.)*)'\]|(?:\.|\[\])(?=\.|\[\]|$)/g;
+  const parts = path.startsWith('.') ? [''] : [];
+  for (const [match, index, double, single] of path.matchAll(pattern)) {
+    const quoted = double ?? single;
+    if (quoted !== undefined) {
+      parts.push(quoted.replace(/\\(.)/g, '$1'));
+    } else {
+      parts.push(match === '.' || match === '[]' ? '' : index ?? match);
+    }
   }
-  return keys;
+  return parts;
 };
 const isFullColorPath = path => /^colors?$/.test(pathKeys(path)[0]);
 const nameOf = node => node.computed ? node.property.value : node.property.name;
@@ -68,7 +75,7 @@ export const noDeprecatedThemeKeys = {
     };
     const check = (node, old, domain) => {
       checked.add(node);
-      if (!old || old.endsWith('.')) {
+      if (!old) {
         return;
       }
       const keys = pathKeys(old);

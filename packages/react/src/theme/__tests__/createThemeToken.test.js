@@ -3,6 +3,23 @@ import React from 'react';
 import { ThemeProvider, createTheme, useTheme } from '..';
 
 describe('theme.token', () => {
+  it('uses the resolved CSS names for empty and escaped keys', () => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      color: {
+        probe: { '': { ink: 'red' }, 'x"y': 'blue' },
+        picked: { main: '{color.probe["x\\"y"]}' },
+      },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const view = result.current;
+    expect(view.get('color.probe..ink')).toBe('red');
+    expect(view.token.color('probe[].ink').css()).toBe('var(--app-color-probe--ink)');
+    expect(view.get('color.picked')).toBe('blue');
+    expect(view.token.color('probe["x\\"y"]').css()).toBe('var(--app-color-probe-x_y)');
+    expect(view.cssVariables['--app-color-picked-main']).toBe('var(--app-color-probe-x_y)');
+  });
   it.each([false, true])('prefers literal bracket keys with CSS variables=%s', useCSSVariables => {
     const theme = createTheme({
       cssVariables: { prefix: 'app' },

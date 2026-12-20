@@ -190,6 +190,17 @@ describe('get', () => {
 
     it('matches lodash.get result', () => {
       const testCases = [
+        // Empty segments and escaped characters in quoted keys
+        [{ a: { '': { b: 1 } } }, 'a..b', 'default'],
+        [{ '': { a: 2 } }, '.a', 'default'],
+        [{ a: { '': 3 } }, 'a.', 'default'],
+        [{ a: { '': { b: 4 } } }, 'a[].b', 'default'],
+        [{ a: { '': { '': 5 } } }, 'a[][]', 'default'],
+        [{ a: { 'x"y': 6 } }, 'a["x\\"y"]', 'default'],
+        [{ a: { "x'y": 7 } }, "a['x\\'y']", 'default'],
+        [{ a: { 'x\\y': 8 } }, 'a["x\\\\y"]', 'default'],
+        [{ 'a..b': 9, a: { '': { b: 10 } } }, 'a..b', 'default'],
+
         // Basic property access
         [testObject, 'foo', undefined],
         [testObject, 'nested.deep.value', undefined],

@@ -83,6 +83,12 @@ describe('plugin', () => {
       expect(messages.every(m => m.severity === 1)).toBe(true);
     });
 
+    it('preserves empty and escaped keys when migrating the scale', () => {
+      const paths = ['sizes..width', 'sizes.', 'sizes[].width', 'sizes["x\\"y"]'];
+      const messages = lint(paths.map(path => `theme.get(${JSON.stringify(path)});`).join('\n'), recommended);
+      expect(messages.map(message => message.message)).toEqual(paths.map(path =>
+        expect.stringContaining(`theme.get(${JSON.stringify(path.replace('sizes', 'size'))})`)));
+    });
     it('migrates mixed bracket paths without splitting quoted keys or decimal indices', () => {
       const messages = lint(`
         import { Box } from '@tonic-ui/react';
