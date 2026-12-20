@@ -3,6 +3,23 @@ import React from 'react';
 import { ThemeProvider, createTheme, useTheme } from '..';
 
 describe('theme.token', () => {
+  it('binds bracket paths to the correct ambient and fixed variables', () => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      color: {
+        custom: { ink: { _light: 'red', _dark: 'blue' } },
+        'custom::ink::': 'lime',
+        'tone["base"]': 'gold',
+        tone: { base: 'green' },
+      },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const view = result.current;
+    expect(view.token.color('custom["ink"]').css()).toBe('var(--app-color-custom-ink)');
+    expect(view.withColorMode('dark').token.color('custom["ink"]').css()).toBe('var(--app-color-custom-ink-dark)');
+    expect(view.token.color('tone["base"]').css()).toBe('var(--app-color-tone__base__)');
+  });
   const token = createTheme({
     space: { inset: 12, undefined: '5px' },
     size: { '0.5': '0.5px', keyword: 'auto' },

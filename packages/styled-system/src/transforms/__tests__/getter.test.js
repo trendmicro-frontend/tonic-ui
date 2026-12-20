@@ -1,6 +1,17 @@
 import getter from '../getter';
 
 describe('getter', () => {
+  it('uses the resolved path instead of a colliding bracket spelling', () => {
+    const theme = {
+      useCSSVariables: true,
+      cssVariablePrefix: 'app',
+      cssVariables: { '--app-color-custom-ink': 'red', '--app-color-custom__ink__': 'lime' },
+    };
+    const options = { context: { scale: 'color' }, props: { theme } };
+    const color = { custom: { ink: 'red' } };
+    expect(getter(color, 'custom["ink"]', options)).toBe('var(--app-color-custom-ink)');
+    expect(getter({ ...color, 'custom["ink"]': 'lime' }, 'custom["ink"]', options)).toBe('var(--app-color-custom__ink__)');
+  });
   it.each([true, false])('preserves explicit null tokens with useCSSVariables=%s', useCSSVariables => {
     const options = { props: { theme: { useCSSVariables } } };
     const scale = { direct: null, wrapped: { main: null }, mode: { _light: null, _dark: 'red' } };

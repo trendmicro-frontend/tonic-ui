@@ -1,4 +1,4 @@
-import { resolveColorPath, toCSSVariable } from '@tonic-ui/utils/internal';
+import { cssTokenPath, resolveColorPath, toCSSVariable } from '@tonic-ui/utils/internal';
 import { get, isNullish, isPlainObject } from '@tonic-ui/utils';
 
 const getter = (scale, value, options) => {
@@ -31,7 +31,7 @@ const getter = (scale, value, options) => {
       // | ------------ | ----------------------- |
       // | color        | 'text.normal.primary'   |
       // | space        | 0                       |
-      [contextScale, Array.isArray(path) ? path.join('.') : String(value ?? '')].filter(Boolean).join('.'),
+      [contextScale, cssTokenPath(scale, path)].filter(Boolean).join('.'),
       { prefix: cssVariablePrefix, delimiter: '-' },
     ); // => '--tonic-color-text-normal-primary'
 

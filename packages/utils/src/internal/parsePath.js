@@ -21,3 +21,14 @@ export default function parsePath(path) {
 
   return parts;
 }
+
+// Match get(): a literal key takes precedence over bracket notation.
+export const cssTokenPath = (scale, path) => {
+  if (Array.isArray(path)) {
+    return path.join('.');
+  }
+  if (typeof path === 'string' && path.includes('[') && !Object.prototype.hasOwnProperty.call(scale, path)) {
+    return parsePath(path).join('.');
+  }
+  return String(path ?? '');
+};

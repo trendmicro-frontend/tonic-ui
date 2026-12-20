@@ -29,6 +29,22 @@ it.each([null, undefined, false, true, '', 0])('only binds CSS aliases to emitte
   expect(html).toContain(value === 0 ? 'data-ink="var(--app-color-pair-dark)"' : 'data-ink="red"');
 });
 
+it('omits unresolved interpolations without changing JS reads or literal CSS text', () => {
+  const theme = createTheme({
+    cssVariables: { prefix: 'app' },
+    shadow: {
+      partial: { main: 'solid {missing}' },
+      quoted: '"{literal}"',
+      escaped: '{{literal}}',
+    },
+  });
+  expect(theme.toColorMode('light').get('shadow.partial')).toBe('solid {missing}');
+  expect(theme.cssVariables['--app-shadow-partial-main']).toBeUndefined();
+  expect(theme.cssVariables['--app-shadow-partial']).toBeUndefined();
+  expect(theme.cssVariables['--app-shadow-quoted']).toBe('"{literal}"');
+  expect(theme.cssVariables['--app-shadow-escaped']).toBe('{{literal}}');
+});
+
 const Sample = ({ mode }) => {
   const theme = useTheme({ colorMode: mode });
   return <span data-ink={theme.token.color('ink').css()}>{theme.get('shadow.card')}</span>;

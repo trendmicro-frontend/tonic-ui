@@ -2,9 +2,10 @@ import { isNullish } from '@tonic-ui/utils';
 import { toCSSVariable } from '@tonic-ui/utils/internal';
 import { ensureString } from 'ensure-type';
 
-// Skip values omitted by Emotion and standalone references left unresolved by the theme.
+// Ignore quoted CSS text and double braces when checking for unresolved references.
+const hasReference = value => /(?<!\{)\{[^{}]+\}(?!\})/.test(value.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ''));
 const isCSSVariableValue = value => !isNullish(value) && typeof value !== 'boolean' &&
-  (typeof value !== 'string' || (value !== '' && !/^\{[^{}]+\}$/.test(value)));
+  (typeof value !== 'string' || (value !== '' && (!value.includes('{') || !hasReference(value))));
 
 // Keep mode metadata private and share it across provider views of the same variable map.
 const bindings = new WeakMap();
