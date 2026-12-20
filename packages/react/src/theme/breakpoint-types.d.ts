@@ -95,11 +95,19 @@ type DotKeys<Path extends string> = Path extends `${infer Head}.${infer Tail}`
   ? [Head, ...DotKeys<Tail>] : [Path];
 type UnescapeKey<S extends string> = S extends `${infer Head}\\${infer Char}${infer Tail}`
   ? `${Head}${Char}${UnescapeKey<Tail>}` : S;
-type Unquote<S extends string> = S extends `'${infer Key}'` | `"${infer Key}"` ? UnescapeKey<Key> : S;
-type PathKeys<Path extends string> = Path extends `${infer Head}[${infer Key}]${infer Tail}`
-  ? [...Head extends '' ? [] : Head extends `${infer Prefix}.` ? DotKeys<Prefix> : DotKeys<Head>, Unquote<Key>,
-      ...Tail extends '' ? [] : PathKeys<Tail extends `.${infer Rest}` ? Rest : Tail>]
+type BracketKeys<Path extends string> = Path extends `"${infer Key}"]${infer Tail}`
+  ? [UnescapeKey<Key>, Tail]
+  : Path extends `'${infer Key}']${infer Tail}` ? [UnescapeKey<Key>, Tail]
+    : Path extends `${infer Key}]${infer Tail}` ? [Key, Tail] : never;
+type PathKeys<Path extends string> = Path extends `${infer Head}[${infer Body}`
+  ? BracketKeys<Body> extends [infer Key extends string, infer Tail extends string]
+    ? [...Head extends '' ? [] : Head extends `${infer Prefix}.` ? DotKeys<Prefix> : DotKeys<Head>, Key,
+        ...Tail extends '' ? [] : PathKeys<Tail extends `.${infer Rest}` ? Rest : Tail>]
+    : never
   : DotKeys<Path>;
+
+type PathSegments = readonly (string | number)[];
+type SegmentKeys<Path extends PathSegments> = { -readonly [K in keyof Path]: `${Path[K]}` };
 
 type Scope = 'theme' | 'color' | 'nestedColor' | 'border' | 'other';
 type ChildScope<S extends Scope, Key extends string> = S extends 'theme'
@@ -125,6 +133,9 @@ type BorderSegment<T, Key extends string, Rest extends string[]> = T extends { i
 type TokenAt<T, Keys extends string[], S extends Scope = 'theme'> =
   Keys extends [infer Key extends string, ...infer Rest extends string[]]
     ? TokenAt<S extends 'border' ? BorderSegment<T, Key, Rest> : Segment<T, S, Key>, Rest, ChildScope<S, Key>> : T;
+// Array segments are literal keys. Only string paths use color migrations.
+type ExactAt<T, Keys extends string[]> = Keys extends [infer Key extends string, ...infer Rest extends string[]]
+  ? ExactAt<Property<T, Key>, Rest> : T;
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
 type Lookup<T, Path extends string, Fallback> = string extends Path ? unknown
@@ -158,6 +169,8 @@ export type ThemeView<
   M extends Mode = Mode,
 > = ThemeData<Name, ResolvedScales<T, M>> & ModeSelectors<Name, CSS, T> & {
   readonly useCSSVariables: CSS;
+  get<const Path extends PathSegments, Fallback = undefined>(path: Path, defaultValue?: Fallback):
+  number extends Path['length'] ? unknown : Path extends readonly [] ? Fallback : Main<WithFallback<ExactAt<LookupScales<Name, ResolvedScales<T, M>>, SegmentKeys<Path>>, Fallback>>;
   get<Path extends string, Fallback = undefined>(path: Path, defaultValue?: Fallback): Lookup<
     LookupScales<Name, ResolvedScales<T, M>>, Path, Fallback
   >;

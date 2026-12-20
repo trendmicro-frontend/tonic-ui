@@ -1,6 +1,22 @@
 import { createTheme } from '@tonic-ui/react';
 import standalonePreset from '@tonic-ui/theme';
 
+const segmentView = createTheme({
+  zIndex: { probe: { '1.5': 42, 'a]b': 7, 1: { 5: 'nested' } } },
+}).toColorMode('light');
+const decimalTuple = ['zIndex', 'probe', '1.5'] as const;
+const decimalValue: number = segmentView.get(decimalTuple);
+const decimalBracket: number = segmentView.get('zIndex.probe[1.5]');
+const decimalDotBracket: number = segmentView.get('zIndex.probe.[1.5]');
+const nestedSegment: string = segmentView.get('zIndex.probe.1.5');
+const closingDouble: number = segmentView.get('zIndex.probe["a]b"]', 'missing');
+const closingSingle: number = segmentView.get("zIndex.probe['a]b']", 'missing');
+const tupleFallback: number = segmentView.get(['zIndex', 'probe', 'absent'], 42);
+// @ts-expect-error A decimal segment is one key, not a nested path.
+const invalidDecimal: string = segmentView.get(['zIndex', 'probe', '1.5']);
+// @ts-expect-error The closing bracket belongs to the quoted key.
+const invalidClosing: string = segmentView.get('zIndex.probe["a]b"]', 'missing');
+
 const escapedView = createTheme({
   zIndex: { probe: { '': { level: 42 }, 'x"y': 11, "x'y": 12, 'x\\y': 13 }, end: { '': 14 } },
 }).toColorMode();
