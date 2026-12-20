@@ -15,8 +15,18 @@ const providerTheme = createTheme({
 
 const customTheme = createTheme({ color: { brandInk: 'gold' }, zIndex: { overlayCard: 42 } } as const);
 
-function useCustomThemeChecks() {
+function useCustomThemeChecks(key: 'modal' | 'extra') {
   const ambient = useTheme();
+  const mixedTheme = createTheme({ zIndex: { extra: 'auto' } } as const);
+  const mixed = useTheme<typeof mixedTheme>();
+  const value: number | 'auto' = mixed.get(['zIndex', key], 0);
+  const modal: number = ambient.get(['zIndex', 'modal'], 0);
+  // @ts-expect-error The provider can add a nonnumeric layer to the preset.
+  ambient.get(['zIndex', key], 0).toFixed();
+  // @ts-expect-error Switching modes does not establish the missing branch's type.
+  ambient.withColorMode('dark').get(['zIndex', key], 0).toFixed();
+  // @ts-expect-error The explicitly typed layer can be 'auto'.
+  mixed.get(['zIndex', key], 0).toFixed();
   // @ts-expect-error An untyped provider can supply a string instead of the numeric fallback.
   ambient.get(['color', 'brandInk'], 0).toFixed();
   // @ts-expect-error Switching modes does not reveal the provider's custom keys.

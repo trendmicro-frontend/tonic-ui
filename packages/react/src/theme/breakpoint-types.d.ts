@@ -145,7 +145,7 @@ type ExactAt<T, Keys extends string[], Missing> = Keys extends [infer Key extend
 type Main<T> = T extends { main: infer Value } ? Value extends undefined ? T : Value : T;
 type WithFallback<T, Fallback> = T extends undefined ? Fallback : T;
 type ReadValue<T, Fallback, Ambient extends boolean> = Ambient extends true
-  ? [T] extends [undefined] ? unknown : Main<WithFallback<T, Fallback>>
+  ? undefined extends T ? unknown : Main<T>
   : Main<WithFallback<T, Fallback>>;
 type Lookup<T, Path extends string, Fallback, Ambient extends boolean> = string extends Path ? unknown
   : Path extends keyof T ? Main<T[Path]>
