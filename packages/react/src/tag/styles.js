@@ -10,12 +10,12 @@ const getSolidTagStyle = ({
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
 
   // Disable
-  const disabledBackgroundColor = '_foreground.tertiary.disabled';
+  const disabledBackgroundColor = 'foreground.tertiary.disabled';
   const disabledColor = 'text.disabled';
 
   // Invalid
-  const invalidBackgroundColor = '_foreground.negative.enabled';
-  const invalidColor = 'text._fixed.dark.accent';
+  const invalidBackgroundColor = 'foreground.negative.enabled';
+  const invalidColor = 'text.fixed.dark.accent';
 
   return {
     backgroundColor,
@@ -52,10 +52,10 @@ const getOutlineTagStyle = ({
 
   // Disable
   const disabledColor = 'text.disabled';
-  const disabledBorderColor = '_foreground.tertiary.disabled';
+  const disabledBorderColor = 'foreground.tertiary.disabled';
   // Invalid
-  const invalidBorderColor = '_foreground.negative.enabled';
-  const invalidColor = 'text._fixed.dark.primary';
+  const invalidBorderColor = 'foreground.negative.enabled';
+  const invalidColor = 'text.fixed.dark.primary';
 
   return {
     borderColor,
@@ -137,7 +137,7 @@ const useTagCloseButtonStyle = ({
 }) => {
   const color = 'text.secondary';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
   const disabledColor = 'text.disabled';
   const size = '4x';

@@ -47,7 +47,7 @@ exports[`Badge should render correctly 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
@@ -124,7 +124,7 @@ exports[`Badge should render correctly 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
@@ -342,7 +342,7 @@ exports[`Badge variants should render solid variant 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
@@ -425,7 +425,7 @@ exports[`Badge variants should render with bottom-left placement 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
@@ -508,7 +508,7 @@ exports[`Badge variants should render with bottom-right placement 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
@@ -591,7 +591,7 @@ exports[`Badge variants should render with top-left placement 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;
@@ -674,7 +674,7 @@ exports[`Badge variants should render with top-right placement 1`] = `
   background-color: var(--tonic-color-error-icon);
   border-radius: calc(infinity * 1px);
   box-shadow: 0 0 0 .0625rem #000000;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   font-size: var(--tonic-fontSize-xs);
   height: 1rem;
   line-height: 1;

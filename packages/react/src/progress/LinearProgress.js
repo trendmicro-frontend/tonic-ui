@@ -12,7 +12,7 @@ const defaultVariant = 'indeterminate';
 
 /**
  * @typedef {Object} LinearProgressProps
- * @property {string | string[]} [color='_foreground.primary.active'] - The color of the progress bar. It supports both default and custom theme colors.
+ * @property {string | string[]} [color='foreground.primary.active'] - The color of the progress bar. It supports both default and custom theme colors.
  * @property {number | string} [height=4] - The height of the progress bar, in pixels.
  * @property {number} [min=0] - The minimum value of the progress indicator.
  * @property {number} [max=100] - The maximum value of the progress indicator.
@@ -30,7 +30,7 @@ const LinearProgress = forwardRef((inProps, ref) => {
 
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
-    color = '_foreground.primary.active',
+    color = 'foreground.primary.active',
     min = 0,
     max = 100,
     value = 0,

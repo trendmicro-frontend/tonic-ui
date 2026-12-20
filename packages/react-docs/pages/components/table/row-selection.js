@@ -155,10 +155,10 @@ const App = () => {
               key={row.id}
               data-selected={dataAttr(row.getIsSelected())}
               _hover={{
-                backgroundColor: 'actions.hovered',
+                backgroundColor: 'action.hovered',
               }}
               _selected={{
-                backgroundColor: 'actions.selected',
+                backgroundColor: 'action.selected',
               }}
             >
               {row.getVisibleCells().map(cell => {

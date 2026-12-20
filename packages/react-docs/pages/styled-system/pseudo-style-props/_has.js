@@ -7,7 +7,7 @@ const ListItem = (props) => (
     as="li"
     _has={{
       '+ li': {
-        color: '#f24c4f',
+        color: 'red.500',
       },
     }}
     {...props}

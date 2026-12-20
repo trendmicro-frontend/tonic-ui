@@ -134,11 +134,11 @@ const useTabStyle = ({
 
   if (variant === 'filled') {
     // background color
-    const backgroundColor = '_foreground.subtle.enabled';
-    const disabledBackgroundColor = '_foreground.subtle.disabled';
-    const focusBackgroundColor = '_foreground.subtle.enabled';
-    const hoverBackgroundColor = '_foreground.subtle.hovered';
-    const selectedBackgroundColor = '_foreground.subtle.selected';
+    const backgroundColor = 'foreground.subtle.enabled';
+    const disabledBackgroundColor = 'foreground.subtle.disabled';
+    const focusBackgroundColor = 'foreground.subtle.enabled';
+    const hoverBackgroundColor = 'foreground.subtle.hovered';
+    const selectedBackgroundColor = 'foreground.subtle.selected';
 
     const $borderWidth = token.size('1q').scale(1.5);
     const hoveredSelectedBorderWidth = '2q';

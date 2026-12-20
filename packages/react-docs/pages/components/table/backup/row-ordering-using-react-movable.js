@@ -220,10 +220,10 @@ const App = () => {
                 sx={{
                   cursor: isDragged ? 'move' : undefined,
                   _hover: {
-                    backgroundColor: isDragged ? 'actions.dragged' : 'actions.hovered',
+                    backgroundColor: isDragged ? 'action.dragged' : 'action.hovered',
                   },
                   _selected: {
-                    backgroundColor: isDragged ? 'actions.dragged' : 'actions.selected',
+                    backgroundColor: isDragged ? 'action.dragged' : 'action.selected',
                   },
                 }}
                 {...props}

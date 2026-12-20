@@ -49,29 +49,25 @@ const App = () => {
     { id: 6, eventType: 'Application Control', affectedDevices: 0, detections: 0 }
   ], []);
 
-  const { colorMode } = useColorMode();
+  const [colorMode] = useColorMode();
   const columnPlaceholderProps = {
-    'dark': {
-      backgroundColor: '#212121',
-      color: '#8a8a8a',
-    },
-    'light': {
-      backgroundColor: '#f2f2f2',
-      color: '#c9c9c9',
-    }
-  }[colorMode];
+    backgroundColor: colorMode === 'dark' ? 'background.highest' : 'white.300',
+    color: 'text.disabled',
+  };
   const columnDraggerProps = {
     'dark': {
-      backgroundColor: '#303030',
-      color: '#c9c9c9',
+      backgroundColor: 'gray.800.darken.160',
+      color: 'text.primary',
       boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.48), 0 2px 4px 0 rgba(0, 0, 0, 0.16)',
-      border: '1px solid #5e5e5e',
+      border: 1,
+      borderColor: 'border.secondary',
     },
     'light': {
-      backgroundColor: '#f2f2f2',
-      color: '#303030',
+      backgroundColor: 'white.300',
+      color: 'gray.800.darken.160',
       boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.16), 0 2px 4px 0 rgba(0, 0, 0, 0.08)',
-      border: '1px solid #e0e0e0',
+      border: 1,
+      borderColor: 'border.secondary',
     }
   }[colorMode];
 

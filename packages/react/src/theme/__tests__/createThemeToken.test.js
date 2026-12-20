@@ -8,6 +8,20 @@ describe('theme.token', () => {
     size: { '0.5': '0.5px', keyword: 'auto' },
   }).token;
 
+  it('uses canonical variables for legacy color lookups, including fixed modes', () => {
+    const theme = createTheme({ cssVariables: { prefix: 'app' } });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const view = result.current;
+    expect(view.color.actions).toBeUndefined();
+    expect(view.color.background._fixed).toBeUndefined();
+    expect(view.get('color.background._fixed.light.highest')).toBe(view.color.background.fixed.light.highest);
+    expect(view.token.color('actions._fixed.dark.active').css()).toBe('var(--app-color-action-fixed-dark-active)');
+    expect(view.withColorMode('dark').token.color('actions.hovered').css()).toBe('var(--app-color-action-hovered-dark)');
+    expect(view.toColorMode('dark').useCSSVariables).toBe(true);
+    expect(theme.cssVariables['--app-color-actions-hovered']).toBeUndefined();
+  });
+
   it('uses literal defaults for missing tokens before arithmetic', () => {
     expect(token.space(undefined, 8).sub(token.size('missing', '1px')).css()).toBe('calc(8px - 1px)');
     expect(token.size('missing', 0).css()).toBe('0px');

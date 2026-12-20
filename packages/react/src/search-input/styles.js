@@ -21,7 +21,7 @@ const useSearchInputClearButtonStyle = ({ variant, size }) => {
   const borderWidth = '1q';
   const borderRadius = 'sm';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
 
   const sizeStyle = (() => {

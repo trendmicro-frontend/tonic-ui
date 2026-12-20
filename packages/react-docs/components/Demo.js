@@ -25,22 +25,11 @@ const Demo = ({
   const [updateKey, forceUpdate] = useReducer((value) => !value, false);
   const theme = useTheme();
   const [colorMode] = useColorMode();
-  const borderColor = {
-    dark: '#424242',
-    light: '#c9c9c9',
-  }[colorMode];
-  const liveProviderTheme = {
-    dark: merge(themes.vsDark, {
-      plain: {
-        backgroundColor: '#212121',
-      },
-    }),
-    light: merge(themes.vsLight, {
-      plain: {
-        backgroundColor: '#f2f2f2',
-      },
-    }),
-  }[colorMode];
+  const liveProviderTheme = merge(colorMode === 'dark' ? themes.vsDark : themes.vsLight, {
+    plain: {
+      backgroundColor: theme.get('color.background.highest'),
+    },
+  });
   const [showSourceCode, toggleShowSourceCode] = useToggle(expanded ?? defaultExpanded);
   const { onCopy, hasCopied } = useClipboard(file?.data);
   const handleClickEditInCodeSandbox = useCallback(() => {
@@ -77,7 +66,7 @@ const Demo = ({
 
   return (
     <LiveProvider code={file?.data} disabled={true} language="jsx" theme={liveProviderTheme}>
-      <Box borderStyle="solid" borderWidth="1q" borderColor={borderColor} p="4x">
+      <Box borderStyle="solid" borderWidth="1q" borderColor="border.tertiary" p="4x">
         <Box fontSize="sm" lineHeight="sm">
           <Fragment key={updateKey}>
             <Component />

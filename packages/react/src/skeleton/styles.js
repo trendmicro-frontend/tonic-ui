@@ -93,7 +93,7 @@ const useSkeletonStyle = ({
   variant,
 }) => {
   const [colorMode] = useColorMode();
-  const backgroundColor = '_overlay.thinner';
+  const backgroundColor = 'overlay.thinner';
   const animationProps = getAnimationProps({ animation, colorMode });
   const variantProps = getVariantProps({ variant });
 

@@ -4,22 +4,22 @@ import { useTheme } from '../theme';
 
 const getOutlinedStyle = () => {
   // Normal
-  const backgroundColor = '_foreground.subtle.enabled';
+  const backgroundColor = 'foreground.subtle.enabled';
   const borderColor = 'border._primary.enabled';
   const color = 'text.primary';
   const placeholderColor = 'text.tertiary';
 
   // Hover
   const hoverBorderColor = 'border._primary.hovered';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
 
   // Focus
   const focusBorderColor = 'border._primary.focused';
-  const focusBackgroundColor = '_foreground.subtle.active';
+  const focusBackgroundColor = 'foreground.subtle.active';
 
   // Disabled
   const disabledColor = 'text.disabled';
-  const disabledBackgroundColor = '_foreground.subtle.disabled';
+  const disabledBackgroundColor = 'foreground.subtle.disabled';
   const disabledBorderColor = 'border._primary.disabled';
   const disabledPlaceholderColor = disabledColor;
 

@@ -114,7 +114,7 @@ const GroupHeading = ({ label, count }) => (
 const FilterChip = ({ selected, children, onClick }) => {
   const theme = useTheme();
   const { border, muted, ink } = getComparisonTokens(theme);
-  const accent = '#1e5ede';
+  const accent = 'foreground.primary.enabled';
 
   return (
     <ButtonBase
@@ -128,14 +128,14 @@ const FilterChip = ({ selected, children, onClick }) => {
         border: '1px solid',
         borderColor: selected ? accent : border,
         background: selected ? accent : 'transparent',
-        color: selected ? 'rgba(255, 255, 255, 1.0)' : muted,
+        color: selected ? 'white.100' : muted,
         fontSize: 'md',
         fontWeight: selected ? 'semibold' : 'normal',
         lineHeight: 1.4,
         whiteSpace: 'nowrap',
         transition: 'background-color 120ms ease, border-color 120ms ease, color 120ms ease',
         _hover: selected
-          ? { background: accent, color: 'rgba(255, 255, 255, 1.0)' }
+          ? { background: accent, color: 'white.100' }
           : { borderColor: accent, color: ink },
       }}
     >
@@ -407,7 +407,7 @@ export default function PerformanceOverview() {
               sx={{
                 background: recess,
                 border: `1px solid ${border}`,
-                borderLeft: '4px solid #1e5ede',
+                borderLeft: `4px solid ${theme.get('color.foreground.primary.enabled')}`,
                 borderRadius: '2q',
                 px: '3x',
                 py: '3x',
@@ -479,7 +479,7 @@ export default function PerformanceOverview() {
                           borderBottom: '1px dotted',
                           borderColor: 'text.tertiary',
                           cursor: 'pointer',
-                          _hover: { color: '#1e5ede', borderColor: '#1e5ede' },
+                          _hover: { color: 'link.hovered', borderColor: 'border._primary.hovered' },
                         }}
                       >
                         {num(config.requests)}

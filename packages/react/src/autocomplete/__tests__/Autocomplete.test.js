@@ -2,7 +2,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Autocomplete, AutocompleteInput, Button } from '@tonic-ui/react/src';
+import { Autocomplete, AutocompleteInput, Button, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import { act, useState } from 'react';
 
 describe('Autocomplete', () => {
@@ -973,6 +973,22 @@ describe('Autocomplete', () => {
   });
 
   describe('isClearable', () => {
+    it.each([true, false])('uses the theme for the clear button and its hover state with useCSSVariables=%s', (useCSSVariables) => {
+      const theme = createTheme({
+        cssVariables: { prefix: 'picker' },
+        color: { text: { tertiary: { _light: 'teal' }, primary: { _light: 'navy' } } },
+      });
+      render(
+        <TonicProvider theme={theme} colorMode={{ value: 'light' }} useCSSVariables={useCSSVariables}>
+          <Autocomplete items={items} defaultValue={items[0]} isClearable />
+        </TonicProvider>
+      );
+
+      const clearButton = screen.getByRole('button', { name: 'Clear' });
+      expect(clearButton).toHaveStyleRule('color', useCSSVariables ? 'var(--picker-color-text-tertiary)' : 'teal');
+      expect(clearButton).toHaveStyleRule('color', useCSSVariables ? 'var(--picker-color-text-primary)' : 'navy', { target: '[data-hover]' });
+    });
+
     it('shows a clear button while the input has a value', async () => {
       const user = userEvent.setup();
       const Wrapper = () => {

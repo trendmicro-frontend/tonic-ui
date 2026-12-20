@@ -3,7 +3,7 @@ import { ButtonBase } from '@tonic-ui/react';
 const App = () => (
   <ButtonBase
     _hover={{ // same as ':hover'
-      color: '#578aef',
+      color: 'blue.500',
     }}
   >
     Hover Me

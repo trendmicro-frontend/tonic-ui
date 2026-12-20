@@ -1,7 +1,4 @@
-import {
-  Tag,
-  useColorMode,
-} from '@tonic-ui/react';
+import { Tag } from '@tonic-ui/react';
 import { forwardRef } from 'react';
 
 const FilterTag = forwardRef((
@@ -11,16 +8,11 @@ const FilterTag = forwardRef((
   },
   ref,
 ) => {
-  const [colorMode] = useColorMode();
-  const hoverBackgroundColor = {
-    dark: '#5e5e5e',
-    light: '#adadad',
-  }[colorMode];
   const styleProps = {
     borderRadius: '.75rem',
     cursor: 'pointer',
     _hover: {
-      backgroundColor: hoverBackgroundColor,
+      backgroundColor: 'foreground.secondary.hovered',
     },
     _disabled: {
       cursor: 'not-allowed',

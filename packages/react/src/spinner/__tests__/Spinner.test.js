@@ -135,7 +135,7 @@ describe('Spinner', () => {
     it('should use default color', () => {
       const { container } = render(<Spinner />);
       const indicator = container.querySelector('svg circle:last-of-type');
-      expect(indicator).toHaveStyleRule('color', 'var(--tonic-color-_foreground-primary-active)');
+      expect(indicator).toHaveStyleRule('color', 'var(--tonic-color-foreground-primary-active)');
     });
   });
 });

@@ -17,7 +17,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-6x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -85,7 +85,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -248,7 +248,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-6x);
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -306,7 +306,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-10[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
   z-index: 2;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
 }
 
 .emotion-10:disabled,
@@ -317,7 +317,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-10[aria-disabled=true]:hover,
 .emotion-10[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -432,7 +432,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-6x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
   border-bottom-color: var(--tonic-color-border-_primary-enabled);
@@ -499,7 +499,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-20[aria-disabled=true]:hover,
 .emotion-20[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-bottom-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -641,7 +641,7 @@ exports[`SearchInput should render correctly 1`] = `
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: 0;
   color: var(--tonic-color-text-primary);
 }
@@ -662,7 +662,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -730,7 +730,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-40[aria-disabled=true]:hover,
 .emotion-40[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -845,7 +845,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -903,7 +903,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-50[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
   z-index: 2;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
 }
 
 .emotion-50:disabled,
@@ -914,7 +914,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-50[aria-disabled=true]:hover,
 .emotion-50[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1029,7 +1029,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
   border-bottom-color: var(--tonic-color-border-_primary-enabled);
@@ -1096,7 +1096,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-60[aria-disabled=true]:hover,
 .emotion-60[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-bottom-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1211,7 +1211,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
   height: var(--tonic-size-10x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -1279,7 +1279,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-80[aria-disabled=true]:hover,
 .emotion-80[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1410,7 +1410,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
   height: var(--tonic-size-10x);
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -1468,7 +1468,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-90[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
   z-index: 2;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
 }
 
 .emotion-90:disabled,
@@ -1479,7 +1479,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-90[aria-disabled=true]:hover,
 .emotion-90[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1594,7 +1594,7 @@ exports[`SearchInput should render correctly 1`] = `
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
   height: var(--tonic-size-10x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1q);
   border-bottom-color: var(--tonic-color-border-_primary-enabled);
@@ -1661,7 +1661,7 @@ exports[`SearchInput should render correctly 1`] = `
 .emotion-100[aria-disabled=true]:hover,
 .emotion-100[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-bottom-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1790,7 +1790,7 @@ exports[`SearchInput should render correctly 1`] = `
   transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: 0;
   color: var(--tonic-color-text-primary);
 }

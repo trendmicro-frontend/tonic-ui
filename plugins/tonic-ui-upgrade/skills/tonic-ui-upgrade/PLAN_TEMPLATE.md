@@ -65,20 +65,22 @@ Decisions that need human input; record the chosen answer and rationale.
 | 1 | CSS baseline/variables scope | standalone vs. embedded widget | | |
 | 2 | Keep `*Component`/`*Props` now or migrate | leave (DEP) vs. migrate incrementally | | |
 | 3 | Breakpoint-dependent layouts | review affected layouts vs. accept | | |
-| 4 | Token syntax adoption | keep v2 refs (supported) vs. adopt v3 semantic tokens | | |
+| 4 | Retained flat colors | keep supported flat keys vs. adopt v3 semantic tokens | | |
 | 5 | Custom severity/risk mapping | keep custom vs. re-point to semantic tokens | | |
 | 6 | Radius/font collision review | review affected surfaces vs. accept | | |
 | 7 | DataGrid/chart packages (if app owns them) | verify separately vs. leave untouched | | |
 
 ## 5. Execution order (only if requested)
 
-1. Dependency + lockfile update to the resolved per-package versions.
+1. Capture baseline styles. Apply cross-version fixes where possible. Update dependencies and the lockfile together with required CSS and token changes (group T).
 2. Provider / global-CSS scope changes.
 3. Component API changes (slots, portalled, SubmenuTrigger, other deprecated props) — smallest patch first.
-4. Color-style / token adoption (optional layer, last).
+4. Optionally migrate retained colors and deprecated aliases.
 5. Verification pass.
 
 ## 6. Proof
+
+For theme changes, record affected files and before/after computed styles from group T. Separate new regressions, existing issues, and untested states.
 
 Record **what was actually run**, not what should pass.
 

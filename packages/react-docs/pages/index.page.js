@@ -520,16 +520,10 @@ const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
 DefaultPageHeader.displayName = 'DefaultPageHeader';
 
 const Round = (props) => {
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    dark: '#5e5e5e',
-    light: '#c9c9c9',
-  }[colorMode];
-
   return (
     <Box
       borderWidth="1q"
-      borderColor={borderColor}
+      borderColor="border.secondary"
       borderStyle="solid"
       borderRadius="md"
       height="fit-content"

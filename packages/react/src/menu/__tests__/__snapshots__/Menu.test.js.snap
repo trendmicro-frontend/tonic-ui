@@ -14,7 +14,7 @@ exports[`Menu should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -64,7 +64,7 @@ exports[`Menu should render correctly 1`] = `
 .emotion-2:hover,
 .emotion-2[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -76,7 +76,7 @@ exports[`Menu should render correctly 1`] = `
 .emotion-2:active,
 .emotion-2[data-active] {
   border-color: var(--tonic-color-border-_primary-enabled);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -88,7 +88,7 @@ exports[`Menu should render correctly 1`] = `
 .emotion-2[aria-disabled=true]:hover,
 .emotion-2[data-disabled] {
   border-color: var(--tonic-color-border-_primary-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -195,12 +195,12 @@ exports[`Menu should render correctly 1`] = `
 .emotion-16[aria-selected=true],
 .emotion-16[data-selected] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-actions-selected);
+  background-color: var(--tonic-color-action-selected);
 }
 
 .emotion-16:hover,
 .emotion-16[data-hover] {
-  background-color: var(--tonic-color-actions-hovered);
+  background-color: var(--tonic-color-action-hovered);
 }
 
 .emotion-16:disabled,
@@ -263,12 +263,12 @@ exports[`Menu should render correctly 1`] = `
 .emotion-20[aria-selected=true],
 .emotion-20[data-selected] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-actions-selected);
+  background-color: var(--tonic-color-action-selected);
 }
 
 .emotion-20:hover,
 .emotion-20[data-hover] {
-  background-color: var(--tonic-color-actions-hovered);
+  background-color: var(--tonic-color-action-hovered);
 }
 
 .emotion-20:disabled,

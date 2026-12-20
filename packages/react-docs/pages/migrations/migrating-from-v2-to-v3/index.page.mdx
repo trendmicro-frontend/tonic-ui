@@ -387,7 +387,7 @@ v3 adds `Dropdown`, `DropdownButton`, `DropdownChip`, and `DropdownToggle`. See 
 | `fonts.base` → `fontFamily.base` | `"Segoe UI", …` | `Inter, …` |
 | `fonts.mono` → `fontFamily.mono` | `"Segoe UI Mono", …` | `"DM Mono", …` |
 
-Replace `radii.circle` with `50%` and `radii.none` with `0`. To give a rectangular element a pill shape instead of an ellipse, use `borderRadius="circular"`.
+The deprecated `borderRadius="circle"` still resolves to `50%`. Rename `--tonic-radii-circle` to `--tonic-radius-circle`. Replace `radii.none` with `0`. Use `borderRadius="circular"` for a pill on a rectangle.
 
 ### Breakpoints
 

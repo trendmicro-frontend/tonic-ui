@@ -1,6 +1,12 @@
 import { attachDeprecatedThemeKeys, createBreakpoints, createContainerQueries } from '@tonic-ui/utils/internal';
+import v2Colors from '../v2/colors';
 import { createPrimitiveTokens } from './primitive';
 import { createSemanticTokens } from './semantic';
+
+// Keep flat keys for applications. Numeric v3 shades are not equivalent.
+const flatColors = /** @type {Pick<typeof v2Colors, Extract<keyof typeof v2Colors, `${string}:${string}`>>} */ (
+  Object.fromEntries(Object.entries(v2Colors).filter(([key]) => key.includes(':')))
+);
 
 /**
  * Create a v3 theme. Semantic colors take precedence over primitives.
@@ -13,12 +19,16 @@ const createPreset = (unit = 'rem') => {
   const breakpoints = createBreakpoints({ values: primitiveTokens.breakpoints, unit: 'rem' });
 
   return {
-    color: { ...primitiveTokens.color, ...semanticTokens.color },
+    color: { ...flatColors, ...primitiveTokens.color, ...semanticTokens.color },
     border: { ...primitiveTokens.border },
     fontFamily: { ...primitiveTokens.fontFamily },
     fontSize: { ...primitiveTokens.fontSize },
     fontWeight: { ...primitiveTokens.fontWeight },
-    radius: { ...primitiveTokens.radius },
+    radius: {
+      /** @deprecated Use '50%' for the same shape or 'circular' for a pill. */
+      circle: '50%',
+      ...primitiveTokens.radius,
+    },
     breakpoints,
     containerQueries: createContainerQueries(breakpoints),
     lineHeight: { ...primitiveTokens.lineHeight },

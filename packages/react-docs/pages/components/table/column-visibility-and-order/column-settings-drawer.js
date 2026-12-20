@@ -173,7 +173,7 @@ const ColumnSettingsDrawer = ({
         if (!column.isPinned) {
           styleProps = {
             _hover: {
-              backgroundColor: isDragging ? 'actions.dragged' : 'actions.hovered',
+              backgroundColor: isDragging ? 'action.dragged' : 'action.hovered',
             },
             transform: CSS.Translate.toString(transform),
             transition,

@@ -78,7 +78,7 @@ const ColorPalette = ({ hue }) => {
           left="0"
           right="0"
           bottom="0"
-          backgroundColor="_overlay.fixed.light.thicker"
+          backgroundColor="overlay.fixed.light.thicker"
           zIndex={15}
           onClick={() => setExpandedShade(null)}
         />

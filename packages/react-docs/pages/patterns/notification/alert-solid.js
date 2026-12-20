@@ -25,17 +25,17 @@ const AlertSolidActionButton = forwardRef((props, ref) => (
     size="sm"
     variant="secondary"
     sx={{
-      borderColor: 'rgba(0, 0, 0, .92)',
-      color: 'rgba(0, 0, 0, .92)',
+      borderColor: 'text.fixed.light.primary',
+      color: 'text.fixed.light.primary',
       ':active': {
-        color: 'rgba(0, 0, 0, .92)',
+        color: 'text.fixed.light.primary',
       },
       ':focus': {
-        color: 'rgba(0, 0, 0, .92)',
+        color: 'text.fixed.light.primary',
       },
       ':hover': {
         background: 'rgba(0, 0, 0, 0.12)',
-        color: 'rgba(0, 0, 0, .92)',
+        color: 'text.fixed.light.primary',
       },
       ':hover:not(:focus)': {
         boxShadow: 'none',
@@ -57,8 +57,8 @@ const App = () => {
             icon={<Light2OIcon />}
             onClose={onClose}
             sx={{
-              background: 'linear-gradient(90deg, var(--tonic-color-purple-60) 0%, var(--tonic-color-blue-50) 100%)',
-              color: 'rgba(255, 255, 255, 1.0)',
+              background: 'linear-gradient(90deg, var(--tonic-color-purple-600) 0%, var(--tonic-color-blue-500) 100%)',
+              color: 'white.100',
             }}
           >
             <Flex

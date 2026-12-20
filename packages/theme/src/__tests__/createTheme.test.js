@@ -1,4 +1,5 @@
 import createTheme from '../createTheme';
+import v2Colors from '../v2/colors';
 
 describe('v3 theme (default)', () => {
   describe('unit conversion', () => {
@@ -30,10 +31,15 @@ describe('v3 theme (default)', () => {
     });
   });
 
-  test.each(['px', 'rem'])('uses only v3 tokens in %s', (unit) => {
+  test.each(['px', 'rem'])('retains the flat v2 palette and deprecated circle radius alongside v3 tokens in %s', (unit) => {
     const theme = createTheme(unit);
-    expect(Object.keys(theme.color).filter(key => key.includes(':'))).toEqual([]);
-    expect(theme.radius).not.toHaveProperty('circle');
+    const flatColors = { ...v2Colors };
+    delete flatColors.transparent;
+    delete flatColors.current;
+    expect(Object.fromEntries(Object.entries(theme.color).filter(([key]) => key.includes(':')))).toEqual(flatColors);
+    expect(theme.color.transparent).toBe('transparent');
+    expect(theme.color.current).toBe('currentColor');
+    expect(theme.radius.circle).toBe('50%');
     expect(theme.radius.circular).toBe(unit === 'px' ? '9999px' : '624.9375rem');
     expect(theme.radius).not.toHaveProperty('none');
     expect(theme.shadow).not.toHaveProperty('none');
@@ -262,44 +268,25 @@ describe('v3 theme (default)', () => {
     test('should include semantic color categories - all categories without _ prefix', () => {
       const { color } = createTheme('rem');
 
-      // Semantic color categories (without _ prefix, except _dark/_light)
-      expect(color).toHaveProperty('actions');
-      expect(color).toHaveProperty('background');
-      expect(color).toHaveProperty('border');
-      expect(color).toHaveProperty('error');
-      expect(color).toHaveProperty('info');
-      expect(color).toHaveProperty('minorWarning');
-      expect(color).toHaveProperty('neutral');
-      expect(color).toHaveProperty('promotion');
-      expect(color).toHaveProperty('riskLevel');
-      expect(color).toHaveProperty('severity');
-      expect(color).toHaveProperty('success');
-      expect(color).toHaveProperty('text');
-      expect(color).toHaveProperty('warning');
+      const categories = [
+        'action', 'background', 'border', 'error', 'foreground', 'info', 'link',
+        'minorWarning', 'neutral', 'overlay', 'promotion', 'riskLevel', 'severity',
+        'shadow', 'success', 'text', 'warning',
+      ];
+      for (const category of categories) {
+        expect(color[category]).toEqual(expect.any(Object));
+      }
 
-      // Verify they are objects
-      expect(typeof color.actions).toBe('object');
-      expect(typeof color.background).toBe('object');
-      expect(typeof color.border).toBe('object');
-      expect(typeof color.error).toBe('object');
-      expect(typeof color.info).toBe('object');
-      expect(typeof color.minorWarning).toBe('object');
-      expect(typeof color.neutral).toBe('object');
-      expect(typeof color.promotion).toBe('object');
-      expect(typeof color.riskLevel).toBe('object');
-      expect(typeof color.severity).toBe('object');
-      expect(typeof color.success).toBe('object');
-      expect(typeof color.text).toBe('object');
-      expect(typeof color.warning).toBe('object');
+      for (const category of ['action', 'background', 'border', 'link', 'text']) {
+        expect(color[category]).toHaveProperty('fixed');
+        expect(color[category]).toHaveProperty('inverse');
+      }
+      expect(color.overlay).toHaveProperty('fixed');
 
-      // Should have _ prefixed tokens (internal use)
+      // Internal color categories
       expect(color).toHaveProperty('_chart');
       expect(color).toHaveProperty('_component');
-      expect(color).toHaveProperty('_foreground');
       expect(color).toHaveProperty('_highlight');
-      expect(color).toHaveProperty('_link');
-      expect(color).toHaveProperty('_overlay');
-      expect(color).toHaveProperty('_shadow');
     });
 
     test('should include semantic shadows - elevation-first with directions and main alias', () => {

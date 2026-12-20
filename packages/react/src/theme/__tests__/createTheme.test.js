@@ -161,8 +161,8 @@ describe('createTheme', () => {
         'white:emphasis': 'rgb(255, 255, 255)',
       },
     });
-    expect(theme.color['black:emphasis']).toBeUndefined();
-    expect(theme.color['white:emphasis']).toBeUndefined();
+    expect(theme.color['black:emphasis']).toBe('rgba(0, 0, 0, 1.0)');
+    expect(theme.color['white:emphasis']).toBe('rgba(255, 255, 255, 1.0)');
     expect(customTheme.color['black:emphasis']).toBe('rgb(0, 0, 0)');
     expect(customTheme.color['white:emphasis']).toBe('rgb(255, 255, 255)');
   });

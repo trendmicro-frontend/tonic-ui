@@ -50,27 +50,23 @@ const SwitchControlBox = forwardRef((inProps, ref) => {
   const switchInnerBorderColor = '_component.keyboardFocused.innerFocusRing';
 
   // switch-track
-  const switchTrackColor = '_foreground.primaryVariant.enabled';
-  const switchTrackHoverColor = '_foreground.primaryVariant.hovered';
-  const switchTrackCheckedColor = variantColor === defaultVariantColor ? '_foreground.primaryVariant.selected' : `${variantColor}:60`;
-  // Default variant uses a semantic token that already flips light/dark.
-  // Custom variantColors (raw colour scales) need an explicit mode lookup —
-  // light mode darkens (`:70`), dark mode lightens (`:50`), mirroring default.
+  const switchTrackColor = 'foreground.primaryVariant.enabled';
+  const switchTrackHoverColor = 'foreground.primaryVariant.hovered';
+  const switchTrackCheckedColor = variantColor === defaultVariantColor
+    ? 'foreground.primaryVariant.selected'
+    : `${variantColor}.600`;
   const switchTrackCheckedHoverColor = variantColor === defaultVariantColor
-    ? '_foreground.primaryVariant.selectedHovered'
-    : {
-        light: `${variantColor}:70`,
-        dark: `${variantColor}:50`,
-      }[colorMode];
-  const switchTrackDisabledColor = '_foreground.primaryVariant.disabled';
+    ? 'foreground.primaryVariant.selectedHovered'
+    : `${variantColor}.${colorMode === 'light' && theme.color[variantColor]?.[700] !== undefined ? 700 : 500}`;
+  const switchTrackDisabledColor = 'foreground.primaryVariant.disabled';
 
   // switch-thumb
-  const switchThumbColor = 'text._fixed.dark.accent';
+  const switchThumbColor = 'text.fixed.dark.accent';
   const switchThumbDisabledColor = 'text.disabled';
 
   const switchTrackReadOnlyBorderColor = 'border._primary.disabled';
   const switchThumbReadOnlyColor = 'text.disabled';
-  const switchCheckMutedColor = 'text._inverse.disabled';
+  const switchCheckMutedColor = 'text.inverse.disabled';
 
   const inputType = 'checkbox';
   const getSwitchControlBoxSelector = (pseudos) => {

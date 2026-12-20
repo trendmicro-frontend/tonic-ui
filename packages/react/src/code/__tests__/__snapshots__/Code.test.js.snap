@@ -2,7 +2,7 @@
 
 exports[`Code should render correctly 1`] = `
 .emotion-0 {
-  background-color: var(--tonic-color-_overlay-thinner);
+  background-color: var(--tonic-color-overlay-thinner);
   border-radius: var(--tonic-radius-md);
   color: var(--tonic-color-text-accent);
   font-family: var(--tonic-fontFamily-mono);

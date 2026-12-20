@@ -5,7 +5,7 @@ const App = () => (
     <Box
       as="a"
       href=""
-      color="#6f9bf4"
+      color="link.enabled"
       fontWeight="semibold"
       textDecoration="none"
       _hover={{
@@ -17,14 +17,14 @@ const App = () => (
     <Box
       as="a"
       href=""
-      color="#6f9bf4"
+      color="link.enabled"
       fontWeight="semibold"
       textDecoration="none"
       _hover={{
         textDecoration: 'underline',
       }}
       _visited={{
-        color: '#8f41e9',
+        color: 'link.visited',
       }}
     >
       Visited link

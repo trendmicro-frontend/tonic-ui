@@ -67,11 +67,11 @@ const useMenuGroupStyle = () => {
 
 const useMenuItemStyle = ({ tabIndex }) => {
   const color = 'text.primary';
-  const hoverBackgroundColor = 'actions.hovered';
+  const hoverBackgroundColor = 'action.hovered';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
   const disabledColor = 'text.disabled';
   const selectedColor = 'text.accent';
-  const selectedBackgroundColor = 'actions.selected';
+  const selectedBackgroundColor = 'action.selected';
 
   return {
     fontSize: 'sm',

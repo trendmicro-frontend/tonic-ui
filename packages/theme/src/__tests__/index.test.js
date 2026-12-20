@@ -60,5 +60,6 @@ test.each(['px', 'rem'])('exposes read-only aliases on %s presets without duplic
   expect(Object.keys(theme)).not.toContain('colors');
   expect(Reflect.set(theme, 'colors', {})).toBe(false);
   expect(theme).not.toHaveProperty('letterSpacings');
-  expect(theme.color).not.toHaveProperty('red:70');
+  expect(theme.color['red:70']).toBe('#d71920');
+  expect(theme.color['white:primary']).toBe('rgba(255, 255, 255, .92)');
 });

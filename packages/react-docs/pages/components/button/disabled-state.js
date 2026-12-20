@@ -3,7 +3,7 @@ import {
 } from '@tonic-ui/react';
 
 const App = () => {
-  const disabledBackgroundColor = '_foreground.secondary.disabled';
+  const disabledBackgroundColor = 'foreground.secondary.disabled';
   const disabledColor = 'text.disabled';
 
   return (

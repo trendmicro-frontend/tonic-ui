@@ -7,7 +7,7 @@ const ListItem = (props) => (
     as="li"
     _is={{
       ':first-of-type, :last-of-type': {
-        color: '#f24c4f',
+        color: 'red.500',
       },
     }}
     {...props}

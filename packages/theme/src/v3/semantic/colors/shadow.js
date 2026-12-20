@@ -1,4 +1,4 @@
-export const _shadow = {
+export const shadow = {
   low: {
     _dark: 'color-mix(in srgb, {color.gray.1000} 80%, transparent)',
     _light: 'color-mix(in srgb, {color.gray.1000} 16%, transparent)'

@@ -6,7 +6,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -78,7 +78,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -90,7 +90,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -194,7 +194,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -266,7 +266,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-2:hover,
 .emotion-2[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   z-index: 2;
 }
 
@@ -278,7 +278,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-2[aria-disabled=true]:hover,
 .emotion-2[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -382,7 +382,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -462,7 +462,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:hover,
 .emotion-4[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-bottom-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -566,7 +566,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: 0;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -592,7 +592,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -664,7 +664,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-8:hover,
 .emotion-8[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -676,7 +676,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-8[aria-disabled=true]:hover,
 .emotion-8[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -780,7 +780,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -852,7 +852,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-10:hover,
 .emotion-10[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   z-index: 2;
 }
 
@@ -864,7 +864,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-10[aria-disabled=true]:hover,
 .emotion-10[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -968,7 +968,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -1048,7 +1048,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-12[aria-disabled=true]:hover,
 .emotion-12[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-bottom-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1152,7 +1152,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -1224,7 +1224,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-16:hover,
 .emotion-16[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -1236,7 +1236,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-16[aria-disabled=true]:hover,
 .emotion-16[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1340,7 +1340,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -1412,7 +1412,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-18:hover,
 .emotion-18[data-hover] {
   border-color: var(--tonic-color-border-_primary-hovered);
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   z-index: 2;
 }
 
@@ -1424,7 +1424,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-18[aria-disabled=true]:hover,
 .emotion-18[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1528,7 +1528,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-primary);
   outline: 0;
@@ -1608,7 +1608,7 @@ exports[`Input should render correctly 1`] = `
 .emotion-20[aria-disabled=true]:hover,
 .emotion-20[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-bottom-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }
@@ -1712,7 +1712,7 @@ exports[`Input should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: 0;
   color: var(--tonic-color-text-primary);
   outline: 0;

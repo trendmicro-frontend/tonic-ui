@@ -4,6 +4,8 @@ import standalonePreset from '@tonic-ui/theme';
 const viewportTheme = createTheme();
 const rawShadow: string = standalonePreset.shadow.low.main;
 const circular: string = standalonePreset.radius.circular;
+const flatColor: string = standalonePreset.color['red:70'];
+const flatText: string = viewportTheme.toColorMode('dark').get('color.white:primary');
 const shadowPair: string = viewportTheme.shadows.low.main._dark;
 const resolvedShadow: string = viewportTheme.withColorMode('light').get('shadow.low');
 // @ts-expect-error The default reference resolves to a mode pair before a mode is selected.
@@ -117,7 +119,6 @@ const invalidGutter: string = extended.layout.gutter;
 legacy.fontSizes = singular.fontSize;
 // @ts-expect-error Deprecated aliases on raw presets have no setter.
 standalonePreset.colors = singular.color;
-// @ts-expect-error v3 no longer contains the v2-only radius.
-const circle = standalonePreset.radius.circle;
+const circle: string = standalonePreset.radius.circle;
 const standaloneFont: string = standalonePreset.fontSizes.md;
 const standaloneSize: string = standalonePreset.size['1q'];

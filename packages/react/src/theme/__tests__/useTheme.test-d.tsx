@@ -5,16 +5,33 @@ const layoutTheme = createTheme({ breakpoints: { values: { mobile: 0, tablet: 64
 
 const providerTheme = createTheme({
   breakpoints: { values: { narrow: 0, wide: 900 } },
-  colors: { brand: { 500: { main: { _dark: 0, _light: 'blue' } } } },
+  colors: {
+    brand: { 500: { main: { _dark: 0, _light: 'blue' } } },
+    action: { fixed: { sample: 'fixed' } },
+    custom: { action: 'nested', shade: 'new', _shade: 'exact', dark: 'dark', light: 'light', '': 'empty' },
+  },
   flags: { disabled: { main: false }, empty: { main: '' }, nullable: { main: null } },
 } as const);
 
 function UseProviderTheme() {
   const current = useTheme<typeof providerTheme>();
   current.breakpoints.only('wide');
+  const narrow: number = current.get('breakpoints.values[narrow]', 'missing');
+  const missingWidth: string = current.get('breakpoints.values.md', 'missing');
+  const missingKey: undefined = current.get('breakpoints.values.md');
+  current.get('containerQueries')('sidebar').only('wide');
+  // @ts-expect-error Query helpers retain the provider's breakpoint keys.
+  current.get('containerQueries.only')('md');
   // @ts-expect-error The provider replaces the default breakpoints.
   current.containerQueries.only('md');
   const ambient: 'blue' | 0 = current.colors.brand[500].main;
+  const fixed: 'fixed' = current.get('colors["actions"]._fixed.sample');
+  const exact: 'exact' = current.get('color._custom._shade');
+  const nested: undefined = current.get('color.custom.actions');
+  const reserved: undefined = current.get('color.custom._dark');
+  const lightKey: undefined = current.get('color.custom._light');
+  const underscore: undefined = current.get('color.custom._');
+  const nonColor: undefined = current.get('flags._disabled');
   const dark: 0 = current.withColorMode('dark').get('colors.brand[500]', 'missing');
   const light: 'blue' = useTheme<typeof providerTheme>({ colorMode: 'light' }).color.brand[500].main;
   const disabled: false = current.get('flags.disabled', true);
@@ -38,6 +55,8 @@ layoutTheme.token.color('label', 'currentColor').css();
 layoutTheme.token.color('label', 1);
 const standalone = layoutTheme.withColorMode('dark');
 standalone.withColorMode('light').breakpoints.gte('tablet');
+const tablet: number = standalone.get('breakpoints.values.tablet');
+const deviceKey: 'mobile' | 'tablet' = standalone.get('breakpoints.keys[0]');
 // @ts-expect-error A standalone theme has no provider setting.
 const standaloneFlag: boolean = layoutTheme.useCSSVariables;
 // @ts-expect-error Selecting a mode does not supply the provider setting.
@@ -78,6 +97,10 @@ function UseThemeColors() {
   const width: string = theme.token.size('unknown').css();
   const query: string = theme.breakpoints.between('sm', '1000rem');
   const directContainerQuery: string = theme.containerQueries.gte('xs');
+  const md: number = theme.get('breakpoints.values.md');
+  const unit: string = theme.get('breakpoints.unit');
+  const media: string = theme.get('breakpoints.only')('md');
+  const container: string = theme.get('containerQueries.gte')('sm');
   // @ts-expect-error The resolved theme keeps the query binding immutable.
   theme.containerQueries = theme.containerQueries; // eslint-disable-line no-self-assign -- Deliberate type-contract negative test.
   const namedContainerQuery: string = theme.containerQueries('sidebar').between('18.75rem', 'md');

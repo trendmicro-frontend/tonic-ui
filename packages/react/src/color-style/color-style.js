@@ -4,10 +4,10 @@ const colorStyle = {
       primary: 'background.low',
       secondary: 'background.high',
       tertiary: 'background.highest',
-      inverted: 'background._fixed.light.low',
-      inverse: 'background._fixed.light.low', // alias for inverted
-      highlighted: 'actions.hovered',
-      selected: 'actions.selected',
+      inverted: 'background.fixed.light.low',
+      inverse: 'background.fixed.light.low', // alias for inverted
+      highlighted: 'action.hovered',
+      selected: 'action.selected',
     },
 
     color: {
@@ -25,7 +25,7 @@ const colorStyle = {
     divider: 'border.tertiary',
 
     text: {
-      selection: '_foreground.primary.enabled',
+      selection: 'foreground.primary.enabled',
       highlight: '_highlight',
     },
 
@@ -40,10 +40,10 @@ const colorStyle = {
       primary: 'background.low',
       secondary: 'background.high',
       tertiary: 'background.highest',
-      inverted: 'background._fixed.dark.low',
-      inverse: 'background._fixed.light.low', // alias for inverted
-      highlighted: 'actions.hovered',
-      selected: 'actions.selected',
+      inverted: 'background.fixed.dark.low',
+      inverse: 'background.fixed.light.low', // alias for inverted
+      highlighted: 'action.hovered',
+      selected: 'action.selected',
     },
 
     color: {
@@ -61,7 +61,7 @@ const colorStyle = {
     divider: 'border.tertiary',
 
     text: {
-      selection: '_foreground.primary.enabled',
+      selection: 'foreground.primary.enabled',
       highlight: '_highlight',
     },
 

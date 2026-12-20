@@ -32,7 +32,7 @@ const circularProgressRootKeyframe = keyframes`
 `;
 
 const useLinearProgressRootStyle = () => {
-  const backgroundColor = '_overlay.thin';
+  const backgroundColor = 'overlay.thin';
 
   return {
     position: 'relative',
@@ -123,7 +123,7 @@ const useCircularProgressTrackStyle = ({
   thickness,
   trackColor: deprecatedTrackColor, // deprecated
 }) => {
-  const color = deprecatedTrackColor ?? '_overlay.thin';
+  const color = deprecatedTrackColor ?? 'overlay.thin';
   const radius = (size - thickness) / 2;
   const baseStyle = {
     color,

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Flex, Space, Stack, Text, TextLabel, useColorMode, useTheme } from '@tonic-ui/react';
+import { Button, Flex, Space, Stack, Text, TextLabel, useTheme } from '@tonic-ui/react';
 
 const Block = (props) => {
   return (
@@ -17,15 +17,11 @@ const Block = (props) => {
 
 const App = () => {
   const theme = useTheme();
-  const [colorMode] = useColorMode();
-  const outlineColor = {
-    dark: '#5e5e5e',
-    light: '#c9c9c9',
-  }[colorMode];
+  const outlineColor = 'border.secondary';
   const outlineKeys = [1, 2, 3, 4, 5];
   const [outlineKey, setOutlineKey] = useState(outlineKeys[0]);
   const outlineValue = theme.get('outline.' + outlineKey);
-  const outlineColorValue = theme.get('color.' + outlineColor) || outlineColor;
+  const outlineColorValue = theme.get('color.' + outlineColor);
 
   return (
     <>

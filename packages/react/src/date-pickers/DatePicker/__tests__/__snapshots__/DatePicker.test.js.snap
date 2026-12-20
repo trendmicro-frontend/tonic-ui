@@ -25,7 +25,7 @@ exports[`DatePicker should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
   border-width: var(--tonic-size-1q);
   border-color: var(--tonic-color-border-_primary-enabled);
@@ -97,7 +97,7 @@ exports[`DatePicker should render correctly 1`] = `
 .emotion-4[aria-disabled=true]:hover,
 .emotion-4[data-disabled] {
   color: var(--tonic-color-text-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   border-color: var(--tonic-color-border-_primary-disabled);
   cursor: not-allowed;
 }

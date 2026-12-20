@@ -10,22 +10,22 @@ const defaultVariantStyle = ({
 }) => {
   // normal
   const backgroundColor = isInButtonGroup
-    ? '_foreground.tertiary.enabled'
-    : '_foreground.secondary.enabled';
+    ? 'foreground.tertiary.enabled'
+    : 'foreground.secondary.enabled';
   const color = isInButtonGroup
     ? 'text.secondary'
     : 'text.accent';
 
   // hover
   const hoverBackgroundColor = isInButtonGroup
-    ? '_foreground.tertiary.hovered'
-    : '_foreground.secondary.hovered';
+    ? 'foreground.tertiary.hovered'
+    : 'foreground.secondary.hovered';
   const hoverColor = 'text.accent';
 
   // active
   const activeBackgroundColor = isInButtonGroup
-    ? '_foreground.tertiary.active'
-    : '_foreground.secondary.active';
+    ? 'foreground.tertiary.active'
+    : 'foreground.secondary.active';
 
   // focusVisible
   const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
@@ -33,13 +33,13 @@ const defaultVariantStyle = ({
 
   // disabled
   const disabledBackgroundColor = isInButtonGroup
-    ? '_foreground.tertiary.disabled'
-    : '_foreground.secondary.disabled';
+    ? 'foreground.tertiary.disabled'
+    : 'foreground.secondary.disabled';
   const disabledColor = 'text.disabled';
 
   // selected (only for ButtonGroup)
-  const selectedBackgroundColor = '_foreground.tertiary.selected';
-  const selectedColor = 'text._inverse.accent';
+  const selectedBackgroundColor = 'foreground.tertiary.selected';
+  const selectedColor = 'text.inverse.accent';
 
   return {
     backgroundColor,
@@ -83,17 +83,17 @@ const secondaryVariantStyle = ({
 }) => {
   // normal
   const borderColor = 'border._primary.enabled';
-  const backgroundColor = '_foreground.subtle.enabled';
+  const backgroundColor = 'foreground.subtle.enabled';
   const color = isInButtonGroup ? 'text.secondary' : 'text.accent';
 
   // hover
   const hoverBorderColor = 'border._primary.enabled';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const hoverColor = 'text.accent';
 
   // active
   const activeBorderColor = 'border._primary.enabled';
-  const activeBackgroundColor = '_foreground.subtle.active';
+  const activeBackgroundColor = 'foreground.subtle.active';
   const activeColor = 'text.accent';
 
   // focusVisible
@@ -102,12 +102,12 @@ const secondaryVariantStyle = ({
 
   // disabled
   const disabledBorderColor = 'border._primary.disabled';
-  const disabledBackgroundColor = '_foreground.subtle.disabled';
+  const disabledBackgroundColor = 'foreground.subtle.disabled';
   const disabledColor = 'text.disabled';
 
   // selected (only for ButtonGroup)
   const selectedBorderColor = 'border._primary.enabled';
-  const selectedBackgroundColor = '_foreground.subtle.selected';
+  const selectedBackgroundColor = 'foreground.subtle.selected';
   const selectedColor = 'text.accent';
 
   return {
@@ -203,21 +203,21 @@ const fillColorVariantStyle = ({
   theme,
 }) => {
   // normal
-  const backgroundColor = (type === 'primary') ? '_foreground.primary.enabled' : 'red.600';
-  const color = 'text._fixed.dark.accent';
+  const backgroundColor = (type === 'primary') ? 'foreground.primary.enabled' : 'red.600';
+  const color = 'text.fixed.dark.accent';
 
   // hover
-  const hoverBackgroundColor = (type === 'primary') ? '_foreground.primary.hovered' : 'red.500';
+  const hoverBackgroundColor = (type === 'primary') ? 'foreground.primary.hovered' : 'red.500';
 
   // active
-  const activeBackgroundColor = (type === 'primary') ? '_foreground.primary.active' : 'red.700';
+  const activeBackgroundColor = (type === 'primary') ? 'foreground.primary.active' : 'red.700';
 
   // focusVisible
   const focusVisibleBorderColor = '_component.keyboardFocused.outerFocusRing';
   const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
 
   // disabled
-  const disabledBackgroundColor = '_foreground.primary.disabled';
+  const disabledBackgroundColor = 'foreground.primary.disabled';
   const disabledColor = 'text.disabled';
 
   return {

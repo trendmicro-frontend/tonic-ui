@@ -320,7 +320,7 @@ const App = () => {
                 {rows.map(row => {
                   const styleProps = {
                     _hover: {
-                      backgroundColor: 'actions.hovered',
+                      backgroundColor: 'action.hovered',
                     },
                   };
                   return (

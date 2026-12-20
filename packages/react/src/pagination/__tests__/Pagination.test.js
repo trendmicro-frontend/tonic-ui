@@ -165,10 +165,10 @@ describe('Pagination', () => {
     // page 1 is the selected (current) item; it has data-selected="" on the button
     const selectedButton = screen.getByRole('button', { name: 'Page 1' });
 
-    // The selected token resolved to var(--tonic-color-_foreground-subtle-selected).
-    // The hover token (Button's base style, in __sx) is _foreground-subtle-hovered.
-    const selectedBgColor = 'var(--tonic-color-_foreground-subtle-selected)';
-    const hoverBgColor = 'var(--tonic-color-_foreground-subtle-hovered)';
+    // The selected token resolved to var(--tonic-color-foreground-subtle-selected).
+    // The hover token (Button's base style, in __sx) is foreground-subtle-hovered.
+    const selectedBgColor = 'var(--tonic-color-foreground-subtle-selected)';
+    const hoverBgColor = 'var(--tonic-color-foreground-subtle-hovered)';
 
     // 1. The [data-selected] CSS rule sets the selected background.
     expect(selectedButton).toHaveStyleRule('background-color', selectedBgColor, {

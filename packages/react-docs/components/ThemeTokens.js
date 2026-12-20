@@ -67,7 +67,7 @@ const resolveTokenPath = (path, mode = '_dark', depth = 0) => {
     return primitive.main;
   }
 
-  // Try semantic colors (e.g. "_foreground.secondary.enabled")
+  // Try semantic colors (e.g. "foreground.secondary.enabled")
   let semantic = walkPath(semanticColors, path);
 
   // If not found, strip first segment and retry (e.g. "alert.riskLevel.x" → "riskLevel.x")
@@ -98,7 +98,7 @@ const resolveTokenPath = (path, mode = '_dark', depth = 0) => {
 };
 
 // Resolve a token value string to a displayable CSS color
-// Handles references like {gray.600}, {color.gray.600}, and {_foreground.primary.enabled}
+// Handles references like {gray.600}, {color.gray.600}, and {foreground.primary.enabled}
 const resolveTokenValue = (value, mode = '_dark', depth = 0) => {
   if (typeof value !== 'string' || depth > 5) {
     return null;
@@ -122,7 +122,7 @@ const resolveTokenValue = (value, mode = '_dark', depth = 0) => {
     });
   }
 
-  // Token reference like {gray.600} or {_foreground.primary.enabled}
+  // Token reference like {gray.600} or {foreground.primary.enabled}
   if (/^\{(?:color\.)?([^}]+)\}$/.test(value)) {
     const path = value.slice(1, -1).replace(/^color\./, '');
     return resolveTokenPath(path, mode, depth + 1);
@@ -310,7 +310,7 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
   });
 
   const getAccordionToggleProps = () => {
-    const backgroundColor = '_overlay.thinner';
+    const backgroundColor = 'overlay.thinner';
     const borderWidth = theme.get('size.1q');
     const color = 'text.primary';
     const disabledColor = 'text.disabled';
@@ -414,7 +414,7 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
                         cursor: 'pointer',
                         userSelect: 'none',
                         _hover: {
-                          backgroundColor: 'actions.hovered',
+                          backgroundColor: 'action.hovered',
                         },
                       };
                     }
@@ -450,7 +450,7 @@ const TokenCategory = ({ scale, tokens, defaultIsExpanded }) => {
                 <TableRow
                   key={row.id}
                   _hover={{
-                    backgroundColor: 'actions.hovered',
+                    backgroundColor: 'action.hovered',
                   }}
                 >
                   {row.getVisibleCells().map((cell) => (

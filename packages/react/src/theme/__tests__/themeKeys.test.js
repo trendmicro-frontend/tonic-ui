@@ -4,6 +4,18 @@ import { Box, ThemeProvider, createTheme, useTheme } from '@tonic-ui/react/src';
 import preset, { createTheme as createPreset } from '@tonic-ui/theme';
 import React, { StrictMode } from 'react';
 
+test.each([true, false])('renders legacy color paths with canonical CSS enabled=%s', useCSSVariables => {
+  const theme = createTheme({ color: { action: { hovered: 'navy' } } });
+  const { getByText } = render(
+    <ThemeProvider theme={theme} useCSSVariables={useCSSVariables}>
+      <Box color="actions.hovered" sx={{ backgroundColor: 'actions.hovered' }}>Legacy path</Box>
+    </ThemeProvider>
+  );
+  const expected = useCSSVariables ? 'var(--tonic-color-action-hovered)' : 'navy';
+  expect(getByText('Legacy path')).toHaveStyleRule('color', expected);
+  expect(getByText('Legacy path')).toHaveStyleRule('background-color', expected);
+});
+
 const aliases = {
   colors: 'color', fonts: 'fontFamily', fontSizes: 'fontSize', fontWeights: 'fontWeight',
   lineHeights: 'lineHeight', sizes: 'size', borders: 'border', outlines: 'outline',
@@ -74,17 +86,38 @@ test('keeps aliases on their own views, not on copies or serialized output', () 
   expect(createTheme(theme).toColorMode('dark').get('colors.label')).toBe('black');
 });
 
-test('accepts explicit v2 values without restoring removed defaults or plural variables', () => {
+test('keeps flat application colors distinct from v3 shades in both modes', () => {
+  const theme = createTheme();
+  for (const mode of ['light', 'dark']) {
+    const view = theme.toColorMode(mode);
+    expect(view.get('color.red:70')).toBe('#d71920');
+    expect(view.get('colors.red:70')).toBe('#d71920');
+    expect(view.get('color.red.700')).toBe('#a9071b');
+  }
+  expect(theme.cssVariables['--tonic-color-red_70']).toBe('#d71920');
+  expect(theme.cssVariables['--tonic-colors-red_70']).toBeUndefined();
+});
+
+test.each([true, false])('renders an application flat color with useCSSVariables=%s', useCSSVariables => {
+  const { getByText } = render(
+    <ThemeProvider theme={createTheme()} useCSSVariables={useCSSVariables}>
+      <Box color="red:70">Legacy app</Box>
+    </ThemeProvider>
+  );
+  expect(getByText('Legacy app')).toHaveStyleRule('color', useCSSVariables ? 'var(--tonic-color-red_70)' : '#d71920');
+});
+
+test('accepts explicit overrides without emitting plural variables', () => {
   const theme = createTheme({
-    colors: { 'red:70': '#d71920', 'light gray': '#eee' }, radii: { circle: '50%', none: 0 }, shadows: { none: 'none' },
+    colors: { 'red:70': 'maroon', 'light gray': '#eee' }, radii: { circle: '50%', none: 0 }, shadows: { none: 'none' },
     cssVariables: { prefix: 'app', rootSelector: '#app' },
   });
   expect(theme.cssVariables).toMatchObject({
-    '--app-color-red_70': '#d71920', '--app-color-light_gray': '#eee',
+    '--app-color-red_70': 'maroon', '--app-color-light_gray': '#eee',
     '--app-radius-circle': '50%', '--app-radius-none': 0, '--app-shadow-none': 'none',
   });
   expect(theme.cssVariables['--app-colors-red_70']).toBeUndefined();
-  expect(theme.cssVariables['--app-color-red_60']).toBeUndefined();
+  expect(theme.cssVariables['--app-color-red_60']).toBe('#e52630');
   expect(theme.rootSelector).toBe('#app');
 });
 
@@ -92,15 +125,17 @@ test.each([true, false])('renders circular corners with useCSSVariables=%s', use
   const { container } = render(
     <ThemeProvider theme={createTheme()} useCSSVariables={useCSSVariables}>
       <Box sx={theme => ({ borderRadius: 'circular', width: theme.sizes['2x'] })} />
+      <Box borderRadius="circle" />
     </ThemeProvider>
   );
   expect(container.firstChild).toHaveStyleRule('border-radius', useCSSVariables ? 'var(--tonic-radius-circular)' : '624.9375rem');
+  expect(container.lastChild).toHaveStyleRule('border-radius', useCSSVariables ? 'var(--tonic-radius-circle)' : '50%');
 });
 
 test('emits one variable per canonical name and only binds existing targets', () => {
   const { cssVariables } = createTheme();
   expect(cssVariables['--tonic-radius-circular']).toBe('624.9375rem');
-  expect(cssVariables['--tonic-radius-circle']).toBeUndefined();
+  expect(cssVariables['--tonic-radius-circle']).toBe('50%');
   const names = Object.keys(cssVariables);
   const scales = new Set([...Object.values(aliases), 'space']);
   const invalid = names.filter(name => !scales.has(name.split('-')[3]));
@@ -116,7 +151,7 @@ test('emits one variable per canonical name and only binds existing targets', ()
         expected.push(name);
       }
       for (const [key, child] of Object.entries(value)) {
-        collect(child, `${name}-${key}`);
+        collect(child, `${name}-${key.replace(/[: ]/g, '_')}`);
       }
     }
   };

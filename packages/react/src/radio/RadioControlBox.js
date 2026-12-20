@@ -35,16 +35,16 @@ const RadioControlBox = forwardRef((inProps, ref) => {
   const getDeterminateStyle = ({ variantColor }) => {
     // icon color
     const color = 'transparent';
-    const checkedColor = 'text._fixed.dark.primary';
+    const checkedColor = 'text.fixed.dark.primary';
     const checkedAndDisabledColor = 'text.disabled';
 
     // background color
     const backgroundColor = 'transparent';
-    const hoverBackgroundColor = '_foreground.subtle.hovered';
-    const disabledBackgroundColor = '_foreground.subtle.disabled';
-    const checkedBackgroundColor = variantColor === defaultVariantColor ? '_foreground.primaryVariant.selected' : `${variantColor}.600`;
-    const checkedAndCoveredBackgroundColor = variantColor === defaultVariantColor ? '_foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
-    const checkedAndDisabledBackgroundColor = '_foreground.primaryVariant.selectedDisabled';
+    const hoverBackgroundColor = 'foreground.subtle.hovered';
+    const disabledBackgroundColor = 'foreground.subtle.disabled';
+    const checkedBackgroundColor = variantColor === defaultVariantColor ? 'foreground.primaryVariant.selected' : `${variantColor}.600`;
+    const checkedAndCoveredBackgroundColor = variantColor === defaultVariantColor ? 'foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
+    const checkedAndDisabledBackgroundColor = 'foreground.primaryVariant.selectedDisabled';
 
     // border color
     const borderColor = 'border._primary.enabled';

@@ -63,7 +63,7 @@ const MermaidDiagram = ({ source }) => {
         '--pele-surface': theme.get('color.background.high'),
         '--pele-surface-alt': theme.get('color.background.highest'),
         '--pele-border': theme.get('color.border.subtle'),
-        '--pele-accent': '#1e5ede',
+        '--pele-accent': theme.get('color.blue.600'),
         '& svg': {
           display: 'block',
           width: '100%',

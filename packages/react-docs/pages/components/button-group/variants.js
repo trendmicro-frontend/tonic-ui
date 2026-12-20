@@ -3,23 +3,16 @@ import {
   ButtonGroup,
   Divider,
   Stack,
-  useColorMode,
 } from '@tonic-ui/react';
 
 const App = () => {
-  const [colorMode] = useColorMode();
-  const defaultDividerColor = {
-    dark: '#424242',
-    light: '#c9c9c9',
-  }[colorMode];
-
   return (
     <Stack direction="column" spacing="3x">
       <ButtonGroup variant="default">
         <Button>One</Button>
-        <Divider orientation="vertical" color={defaultDividerColor} />
+        <Divider orientation="vertical" />
         <Button>Two</Button>
-        <Divider orientation="vertical" color={defaultDividerColor} />
+        <Divider orientation="vertical" />
         <Button>Three</Button>
       </ButtonGroup>
       <ButtonGroup

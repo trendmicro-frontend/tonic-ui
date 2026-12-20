@@ -46,8 +46,8 @@ const FormulaOne = () => {
             bg={laneColor[player.lane]}
           />
           <Box
-            bg={index % 2 ? '#151515' : '#303030'}
-            color="rgba(255, 255, 255, .92)"
+            bg={index % 2 ? 'black.350' : 'gray.800.darken.160'}
+            color="text.fixed.dark.primary"
             flexBasis={0}
             flexGrow={1}
             maxWidth="calc(100% - .5rem)"

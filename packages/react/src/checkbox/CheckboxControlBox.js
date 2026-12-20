@@ -40,7 +40,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     return `input[type="${inputType}"]` + ensureString(pseudos) + ' + &';
   };
   const getDeterminateStyle = ({ variantColor }) => {
-    const color = 'text._fixed.dark.accent';
+    const color = 'text.fixed.dark.accent';
     const hoverColor = color;
     const disabledColor = color;
     const checkedColor = color;
@@ -50,12 +50,12 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
 
     // background color
     const backgroundColor = 'transparent';
-    const hoverBackgroundColor = '_foreground.subtle.hovered';
+    const hoverBackgroundColor = 'foreground.subtle.hovered';
     const disabledBackgroundColor = backgroundColor;
-    const checkedBackgroundColor = variantColor === 'blue' ? '_foreground.primaryVariant.selected' : `${variantColor}.600`;
-    const checkedAndHoverBackgroundColor = variantColor === 'blue' ? '_foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
+    const checkedBackgroundColor = variantColor === 'blue' ? 'foreground.primaryVariant.selected' : `${variantColor}.600`;
+    const checkedAndHoverBackgroundColor = variantColor === 'blue' ? 'foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
     const checkedAndFocusVisibleBackgroundColor = checkedBackgroundColor;
-    const checkedAndDisabledBackgroundColor = '_foreground.primaryVariant.selectedDisabled';
+    const checkedAndDisabledBackgroundColor = 'foreground.primaryVariant.selectedDisabled';
 
     // border color
     const borderColor = 'border._primary.enabled';
@@ -122,9 +122,9 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
   };
   const getIndeterminateStyle = ({ variantColor }) => {
     // icon color
-    const color = variantColor === 'blue' ? '_foreground.primaryVariant.selected' : `${variantColor}.600`;
+    const color = variantColor === 'blue' ? 'foreground.primaryVariant.selected' : `${variantColor}.600`;
 
-    const hoverColor = variantColor === 'blue' ? '_foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
+    const hoverColor = variantColor === 'blue' ? 'foreground.primaryVariant.selectedHovered' : `${variantColor}.500`;
 
     const disabledColor = 'text.disabled';
 
@@ -134,7 +134,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
     const disabledBorderColor = 'border._primary.disabled';
 
     // :focus-visible
-    const focusVisibleColor = variantColor === 'blue' ? '_foreground.primaryVariant.selected' : `${variantColor}.600`;
+    const focusVisibleColor = variantColor === 'blue' ? 'foreground.primaryVariant.selected' : `${variantColor}.600`;
 
     const focusVisibleBorderColor = 'border._primary.enabled';
 

@@ -75,7 +75,7 @@ Add the `_lastChild` prop to style an element that is the last element among its
 ```jsx
 _has={{
   '+ li': {
-    color: '#f24c4f',
+    color: 'red.500',
   },
 }}
 ```
@@ -87,7 +87,7 @@ _has={{
 ```jsx
 _is={{
   ':first-of-type, :last-of-type': {
-    color: '#f24c4f',
+    color: 'red.500',
   },
 }}
 ```
@@ -99,7 +99,7 @@ _is={{
 ```jsx
 _not={{
   ':first-of-type, :last-of-type': {
-    color: '#f24c4f',
+    color: 'red.500',
   },
 }}
 ```
@@ -113,7 +113,7 @@ Add the `_nthOfType` prop to match elements of a given type, based on their posi
 ```jsx
 _nthOfType={{
   '2n+1': {
-    color: '#f46f71',
+    color: 'red.400',
   },
 }}
 ```

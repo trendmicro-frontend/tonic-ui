@@ -67,7 +67,7 @@ describe('LinearProgress', () => {
     );
 
     let progress = getByRole('progressbar');
-    expect(progress).toHaveStyleRule('background-color', 'var(--tonic-color-_overlay-thin)');
+    expect(progress).toHaveStyleRule('background-color', 'var(--tonic-color-overlay-thin)');
     expect(progress.firstChild).toHaveStyleRule('background', '#dd1128');
 
     // Gradient colors
@@ -81,7 +81,7 @@ describe('LinearProgress', () => {
     );
 
     progress = getByRole('progressbar');
-    expect(progress).toHaveStyleRule('background-color', 'var(--tonic-color-_overlay-thin)');
+    expect(progress).toHaveStyleRule('background-color', 'var(--tonic-color-overlay-thin)');
     expect(progress.firstChild).toHaveStyleRule('background', 'linear-gradient(90deg,#1362fc,#33bcae)');
   });
 

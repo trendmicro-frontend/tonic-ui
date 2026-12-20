@@ -2,7 +2,7 @@
 
 **Breaking CSS change:** Update your CSS custom properties and the packages that emit them in the same deployment. Tonic UI emits only the new names. Old declarations no longer override the theme. Reads of old names can silently use a fallback or invalidate a declaration.
 
-The v3 theme also drops 95 inherited v2 defaults. A JavaScript alias cannot restore a removed token. See [Removed defaults](#removed-defaults) before you rename variables.
+The v3 theme keeps 92 flat v2 colors for applications. It drops three [radius and shadow defaults](#removed-defaults).
 
 ## Rename CSS variables and theme keys
 
@@ -11,6 +11,7 @@ Change only the scale name. Keep the component prop, token key, custom prefix, r
 | Old key | New key | Old CSS property | New CSS property |
 | :-- | :-- | :-- | :-- |
 | `colors` | `color` | `--tonic-colors-text-primary-dark` | `--tonic-color-text-primary-dark` |
+| `colors` | `color` | `--tonic-colors-red_70` | `--tonic-color-red_70` |
 | `fonts` | `fontFamily` | `--tonic-fonts-base` | `--tonic-fontFamily-base` |
 | `fontSizes` | `fontSize` | `--tonic-fontSizes-md` | `--tonic-fontSize-md` |
 | `fontWeights` | `fontWeight` | `--tonic-fontWeights-bold` | `--tonic-fontWeight-bold` |
@@ -56,6 +57,14 @@ const size = getComputedStyle(element).getPropertyValue('--tonic-fontSize-md');
 element.style.setProperty('--tonic-fontSize-md', '18px');
 ```
 
+## Rename semantic color paths
+
+Under `color`, rename `actions` to `action`, `_foreground` to `foreground`, `_link` to `link`, `_overlay` to `overlay`, and `_shadow` to `shadow`. Rename `_fixed` and `_inverse` to `fixed` and `inverse` only directly under `action`, `background`, `text`, `border`, `link`, and `overlay`. Keep other keys, such as `chart._overlay`, `border._primary`, `_dark`, and `_light`.
+
+- **Breaking CSS change:** The preset generates only the new names. Replace `--tonic-color-actions-hovered` with `--tonic-color-action-hovered` in both declarations and `var()` references.
+- **Direct reads and overrides:** Use the new keys, for example `theme.color.text.fixed.light.primary`. The preset does not define duplicate properties.
+- **Token lookup only:** Style props and `theme.get()` try the exact path first. If it is missing, they try the new path. For example, `bg="actions.hovered"` can still resolve to `action.hovered`.
+
 ## Update JavaScript and TypeScript
 
 Use the React factory for overrides. The factory in `@tonic-ui/theme` takes a unit (`px` or `rem`), not an options object.
@@ -93,34 +102,28 @@ In components, use `theme.get('color.text.primary')` with the resolved theme fro
 - Each old name is a read-only, non-enumerable getter for the same scale. Do not reassign an old scale. Spread, `Object.assign` and JSON do not copy the getters. Read the singular keys from copies. Build a new theme from the original options instead of changing the returned object.
 - The named `createTheme` export and the default package theme are unchanged. Object getters cannot rename imports. If you import internal primitive or semantic modules directly, switch to the singular named exports or use the package root.
 
+## Compatible v2 colors
+
+Applications can keep `theme.color['red:70']`, `theme.get('color.red:70')`, and `color="red:70"` while migrating one color at a time. Rename `--tonic-colors-red_70` to `--tonic-color-red_70` when you upgrade. Its value is still `#d71920`. Do not convert `red:70` to `red.700` by multiplying the shade number. The values differ.
+
+Built-in components use v3 tokens. Overriding a flat color does not change its nested counterpart. For example, to customize a Switch with `variantColor="brand"`, define `color.brand` with shades `500`, `600`, and `700`. See [Migrating color tokens](../migrating-color-tokens-from-v2-to-v3).
+
+## Deprecated circle radius
+
+The v3 preset still supports `borderRadius="circle"`, `theme.radius.circle`, and `{radius.circle}`. The deprecated token keeps its `50%` value. You do not need to change the prop before you upgrade.
+
+**Required CSS change:** Replace `var(--tonic-radii-circle)` with `var(--tonic-radius-circle)`. Update declarations too. The old CSS name is not an alias.
+
+For new code, use `borderRadius="circular"` for a circle on a square or a pill on a rectangle. Its value is `9999px` or `624.9375rem`. Use `borderRadius="50%"` to keep an ellipse on a rectangle.
+
 ## Removed defaults
 
-The v3 theme contains its own primitives and semantic tokens only. The following 92 flat color keys and three other defaults have no automatic fallback in either unit. For example, `--tonic-colors-red_70` is gone. Changing it to `--tonic-color-red_70` does not restore the color. A flat key such as `red:70` is not a nested shade such as `red.700`.
-
-For each row, append the column number to the prefix to get the removed path. For example, the first entry is `colors.red:10`. Values are the former CSS colors.
-
-| Prefix | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| `colors.red:` | `#fee1e2` | `#fcc3c4` | `#fd999a` | `#f46f71` | `#f24c4f` | `#e52630` | `#d71920` | `#b80003` | `#9d0003` | `#6e0002` |
-| `colors.magenta:` | `#fee1ec` | `#fcc3d8` | `#f9a0c1` | `#f36fa0` | `#e94181` | `#dc1d68` | `#ca0455` | `#b3004c` | `#960043` | `#750037` |
-| `colors.purple:` | `#eee1fe` | `#ddc3fc` | `#cca6f9` | `#bb89f6` | `#ab6ff3` | `#8f41e9` | `#771ddc` | `#6304ca` | `#5300a5` | `#460086` |
-| `colors.blue:` | `#e1ebfe` | `#c3d6fc` | `#95b7fc` | `#6f9bf4` | `#578aef` | `#1e5ede` | `#0547cd` | `#003db8` | `#00349d` | `#002a7e` |
-| `colors.green:` | `#c3fcd8` | `#89f6b2` | `#40e884` | `#04c45a` | `#00a94f` | `#008539` | `#00712e` | `#005c24` | `#00461a` | `#003011` |
-| `colors.teal:` | `#c3fcf0` | `#89f6df` | `#41e9c5` | `#04caa1` | `#00a584` | `#00866c` | `#00755f` | `#006451` | `#005242` | `#004034` |
-| `colors.cyan:` | `#c3f9fc` | `#89f0f6` | `#41d8e9` | `#10b4d3` | `#0095bf` | `#0075a5` | `#006496` | `#005486` | `#004575` | `#003664` |
-| `colors.gray:` | `#f2f2f2` | `#e0e0e0` | `#c9c9c9` | `#adadad` | `#8a8a8a` | `#5e5e5e` | `#424242` | `#303030` | `#212121` | `#151515` |
-
-| Other removed path | Former value | What to use |
+| Removed path | Former value | What to use |
 | :-- | :-- | :-- |
-| `colors.orange:50` | `#ff7633` | Choose a contextual color or keep the literal. |
-| `colors.yellow:50` | `#faba2a` | Choose a contextual color or keep the literal. |
-| `colors.white:emphasis`, `colors.white:primary`, `colors.white:secondary`, `colors.white:tertiary`, `colors.white:disabled` | White at 100%, 92%, 60%, 47%, 28% opacity, respectively | Choose a text token for the intended contrast, or set an explicit alpha. |
-| `colors.black:emphasis`, `colors.black:primary`, `colors.black:secondary`, `colors.black:tertiary`, `colors.black:disabled` | Black at 100%, 92%, 65%, 54%, 30% opacity, respectively | Choose a text token for the intended contrast, or set an explicit alpha. |
-| `radii.circle` | `50%` | Use `50%` for the same result. Use `radius.circular` for a circle on a square or a pill on a rectangle. |
 | `radii.none` | Numeric `0` | Use `0` as the radius. |
 | `shadows.none` | `none` | Use the CSS value `none`. |
 
-Two removed colors have identical primitive strings: `colors.gray:10` matches `color.white.300` (`#f2f2f2`), and `colors.gray:80` matches `color.gray.800.darken.160` (`#303030`). The other flat colors have no identical primitive string. For adaptive colors, choose a token such as `text.primary` or `background.low` by its purpose and check both modes. See [Migrating color tokens](../migrating-color-tokens-from-v2-to-v3). If an exact value is required, set a literal or define an application token:
+To preserve a specific shape or color, define an application token:
 
 ```js
 const theme = createTheme({
@@ -128,6 +131,30 @@ const theme = createTheme({
   radius: { avatar: '50%', square: 0 },
 });
 ```
+
+## Prepare components before the package upgrade
+
+Check CSS strings in `sx`, including gradients. A single missing variable can invalidate the entire gradient. If your current v3 theme includes these shades, read them inside the component instead of hard-coding CSS variable names:
+
+```jsx
+const theme = useTheme();
+const start = theme.get('colors.purple.600');
+const end = theme.get('colors.blue.500');
+
+return (
+  <Box
+    sx={{
+      border: '1px solid transparent',
+      borderImageSource: `linear-gradient(90deg, ${start}, ${end})`,
+      borderImageSlice: 1,
+    }}
+  >
+    Gradient border
+  </Box>
+);
+```
+
+Use `colors` only while the component must run on both versions. After the upgrade, use `color.purple.600` and `color.blue.500`. In both modes, check that the computed `border-image-source` is not `none` and the computed `border-radius` preserves the intended shape.
 
 ## Roll out and roll back
 

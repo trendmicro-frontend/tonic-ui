@@ -19,7 +19,7 @@ export const text = {
     _dark: 'color-mix(in srgb, {color.gray.100} 24%, transparent)',
     _light: 'color-mix(in srgb, {color.gray.1000} 24%, transparent)'
   },
-  _fixed: {
+  fixed: {
     dark: {
       accent: {
         _dark: '{text.accent}',
@@ -65,26 +65,26 @@ export const text = {
       }
     }
   },
-  _inverse: {
+  inverse: {
     accent: {
-      _dark: '{text._fixed.light.accent}',
-      _light: '{text._fixed.dark.accent}'
+      _dark: '{text.fixed.light.accent}',
+      _light: '{text.fixed.dark.accent}'
     },
     primary: {
-      _dark: '{text._fixed.light.primary}',
-      _light: '{text._fixed.dark.primary}'
+      _dark: '{text.fixed.light.primary}',
+      _light: '{text.fixed.dark.primary}'
     },
     secondary: {
-      _dark: '{text._fixed.light.secondary}',
-      _light: '{text._fixed.dark.secondary}'
+      _dark: '{text.fixed.light.secondary}',
+      _light: '{text.fixed.dark.secondary}'
     },
     tertiary: {
-      _dark: '{text._fixed.light.tertiary}',
-      _light: '{text._fixed.dark.tertiary}'
+      _dark: '{text.fixed.light.tertiary}',
+      _light: '{text.fixed.dark.tertiary}'
     },
     disabled: {
-      _dark: '{text._fixed.light.disabled}',
-      _light: '{text._fixed.dark.disabled}'
+      _dark: '{text.fixed.light.disabled}',
+      _light: '{text.fixed.dark.disabled}'
     }
   }
 };

@@ -18,9 +18,9 @@ const App = () => {
     >
       <Flex columnGap="4x" alignItems="center">
         <Icon icon="codesandbox" />
-        <Icon icon="codesandbox" size="6x" color="#f24c4f" />
-        <Icon icon="codesandbox" size="8x" color="#faba2a" />
-        <Icon icon="codesandbox" size="12x" color="#04caa1" />
+        <Icon icon="codesandbox" size="6x" color="red.500" />
+        <Icon icon="codesandbox" size="8x" color="yellow.300" />
+        <Icon icon="codesandbox" size="12x" color="teal.400" />
       </Flex>
     </ThemeProvider>
   );

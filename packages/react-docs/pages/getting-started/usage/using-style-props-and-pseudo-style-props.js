@@ -5,10 +5,10 @@ const App = () => (
     as="button"
 
     // style props
-    backgroundColor="#1e5ede"
+    backgroundColor="foreground.primary.enabled"
     border="none"
     borderRadius="sm"
-    color="rgba(255, 255, 255, .92)"
+    color="text.fixed.dark.accent"
     cursor="pointer"
     display="inline-flex"
     px="3x"
@@ -17,14 +17,14 @@ const App = () => (
     // pseudo style props
     _focus={{
       ':not(:active)': {
-        backgroundColor: '#1e5ede',
+        backgroundColor: 'foreground.primary.enabled',
       },
     }}
     _hover={{
-      backgroundColor: '#578aef',
+      backgroundColor: 'foreground.primary.hovered',
     }}
     _active={{
-      backgroundColor: '#0547cd',
+      backgroundColor: 'foreground.primary.active',
     }}
   >
     Primary Button

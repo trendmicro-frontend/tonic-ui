@@ -5,7 +5,7 @@ const getSolidBadgeContentStyle = (theme) => {
   const boxShadowSpreadRadius = theme?.size?.['1q'];
   const boxShadowColor = theme.get('color._component.keyboardFocused.innerFocusRing');
   const boxShadow = `0 0 0 ${boxShadowSpreadRadius} ${boxShadowColor}`;
-  const color = 'text._fixed.dark.accent';
+  const color = 'text.fixed.dark.accent';
   const size = theme?.size?.['4x'];
 
   return {

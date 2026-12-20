@@ -15,26 +15,6 @@ const useInputTagStyle = ({
     dark: 'transparent',
     light: 'white',
   }[colorMode];
-  const borderColor = {
-    dark: '#5e5e5e',
-    light: '#c9c9c9',
-  }[colorMode];
-  const hoverBorderColor = {
-    dark: '#578aef',
-    light: '#578aef',
-  }[colorMode];
-  const invalidBorderColor = {
-    dark: '#f24c4f',
-    light: '#e52630',
-  }[colorMode];
-  const focusBorderColor = {
-    dark: '#1e5ede',
-    light: '#1e5ede',
-  }[colorMode];
-  const disabledBorderColor = {
-    dark: '#5e5e5e',
-    light: '#c9c9c9',
-  }[colorMode];
   const disabledOpacity = {
     dark: 0.28,
     light: 0.3,
@@ -44,7 +24,7 @@ const useInputTagStyle = ({
     backgroundColor,
     borderStyle: 'solid',
     borderWidth: '1q',
-    borderColor: isFocused ? focusBorderColor : borderColor,
+    borderColor: isFocused ? 'border._primary.focused' : 'border._primary.enabled',
     borderRadius: 'sm',
     fontSize: 'sm',
     lineHeight: 'sm',
@@ -52,29 +32,20 @@ const useInputTagStyle = ({
     px: 'calc(.75rem - 1px)', // 12px - 1px
     py: 'calc(.375rem - 1px)', // 6px - 1px
     _hover: {
-      borderColor: hoverBorderColor,
+      borderColor: 'border._primary.hovered',
     },
     _disabled: {
-      borderColor: disabledBorderColor,
+      borderColor: 'border._primary.disabled',
       cursor: 'not-allowed',
       opacity: disabledOpacity,
     },
     _invalid: {
-      borderColor: invalidBorderColor,
+      borderColor: 'error.border',
     },
   };
 };
 
 const App = () => {
-  const [colorMode] = useColorMode();
-  const placeholderColor = {
-    dark: 'rgba(255, 255, 255, .47)',
-    light: 'rgba(0, 0, 0, .54)',
-  }[colorMode];
-  const invalidColor = {
-    dark: '#f24c4f',
-    light: '#e52630',
-  }[colorMode];
   const tagInputRef = useRef();
   const [tags, setTags] = useState([]);
   const [hasError, setHasError] = useState(false);
@@ -177,7 +148,7 @@ const App = () => {
           <Text
             display="inline-flex"
             py="2q"
-            color={placeholderColor}
+            color="text.tertiary"
           >
             Add new tag
           </Text>
@@ -211,7 +182,7 @@ const App = () => {
           onKeyUp={handleTagInputKeyUp}
         />
       </Box>
-      {hasError ? <Text color={invalidColor}>There are invalid entries.</Text> : null}
+      {hasError ? <Text color="error.text">There are invalid entries.</Text> : null}
     </>
   );
 };

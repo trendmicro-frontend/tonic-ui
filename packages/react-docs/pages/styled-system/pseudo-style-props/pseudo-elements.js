@@ -3,7 +3,7 @@ import { Box } from '@tonic-ui/react';
 const App = () => (
   <Box
     __firstLine={{ // same as '::first-line'
-      color: '#578aef',
+      color: 'blue.500',
       textTransform: 'uppercase',
     }}
   >

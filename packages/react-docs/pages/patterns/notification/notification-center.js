@@ -280,13 +280,8 @@ const NavItem = (props) => {
 };
 
 const NavItemDivider = (props) => {
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    dark: '#151515',
-    light: '#e0e0e0',
-  }[colorMode];
   const styleProps = {
-    borderColor,
+    borderLeftColor: 'border.tertiary',
     height: '100%',
   };
 
@@ -379,7 +374,7 @@ const NotificationCenter = (props) => {
                           width={5}
                           height={5}
                           borderRadius="50%"
-                          backgroundColor="#41d8e9"
+                          backgroundColor="cyan.300"
                         />
                       )}
                       {notification.icon}
@@ -440,7 +435,7 @@ const NotificationCenter = (props) => {
                           width={5}
                           height={5}
                           borderRadius="50%"
-                          backgroundColor="#41d8e9"
+                          backgroundColor="cyan.300"
                         />
                       )}
                       {task.icon}
@@ -471,15 +466,11 @@ const NotificationCenter = (props) => {
 const NotificationCenterItem = (props) => {
   const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle({ colorMode });
-  const borderColor = {
-    dark: '#151515',
-    light: '#e0e0e0',
-  }[colorMode];
   const styleProps = {
     backgroundColor: colorStyle.background.tertiary,
     borderBottomStyle: 'solid',
     borderBottomWidth: '1q',
-    borderBottomColor: borderColor,
+    borderBottomColor: 'border.tertiary',
     px: '4x',
     py: '4x',
     textAlign: 'left',

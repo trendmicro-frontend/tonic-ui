@@ -7,9 +7,9 @@ exports[`Button states should render disabled state 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-primary-enabled);
+  background-color: var(--tonic-color-foreground-primary-enabled);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: not-allowed;
   outline: 0;
   padding: 0;
@@ -51,13 +51,13 @@ exports[`Button states should render disabled state 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-primary-hovered);
+  background-color: var(--tonic-color-foreground-primary-hovered);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-primary-active);
+  background-color: var(--tonic-color-foreground-primary-active);
 }
 
 .emotion-0:disabled,
@@ -67,7 +67,7 @@ exports[`Button states should render disabled state 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -91,9 +91,9 @@ exports[`Button states should render selected state 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-primary-enabled);
+  background-color: var(--tonic-color-foreground-primary-enabled);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -135,13 +135,13 @@ exports[`Button states should render selected state 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-primary-hovered);
+  background-color: var(--tonic-color-foreground-primary-hovered);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-primary-active);
+  background-color: var(--tonic-color-foreground-primary-active);
 }
 
 .emotion-0:disabled,
@@ -151,7 +151,7 @@ exports[`Button states should render selected state 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -175,7 +175,7 @@ exports[`Button variants should render default variant with lg size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -219,14 +219,14 @@ exports[`Button variants should render default variant with lg size 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-secondary-hovered);
+  background-color: var(--tonic-color-foreground-secondary-hovered);
   color: var(--tonic-color-text-accent);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-secondary-active);
+  background-color: var(--tonic-color-foreground-secondary-active);
 }
 
 .emotion-0:disabled,
@@ -236,7 +236,7 @@ exports[`Button variants should render default variant with lg size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-secondary-disabled);
+  background-color: var(--tonic-color-foreground-secondary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -258,7 +258,7 @@ exports[`Button variants should render default variant with md size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -302,14 +302,14 @@ exports[`Button variants should render default variant with md size 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-secondary-hovered);
+  background-color: var(--tonic-color-foreground-secondary-hovered);
   color: var(--tonic-color-text-accent);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-secondary-active);
+  background-color: var(--tonic-color-foreground-secondary-active);
 }
 
 .emotion-0:disabled,
@@ -319,7 +319,7 @@ exports[`Button variants should render default variant with md size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-secondary-disabled);
+  background-color: var(--tonic-color-foreground-secondary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -341,7 +341,7 @@ exports[`Button variants should render default variant with sm size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -385,14 +385,14 @@ exports[`Button variants should render default variant with sm size 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-secondary-hovered);
+  background-color: var(--tonic-color-foreground-secondary-hovered);
   color: var(--tonic-color-text-accent);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-secondary-active);
+  background-color: var(--tonic-color-foreground-secondary-active);
 }
 
 .emotion-0:disabled,
@@ -402,7 +402,7 @@ exports[`Button variants should render default variant with sm size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-secondary-disabled);
+  background-color: var(--tonic-color-foreground-secondary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -426,7 +426,7 @@ exports[`Button variants should render emphasis variant with lg size 1`] = `
   appearance: none;
   background-color: var(--tonic-color-red-600);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -484,7 +484,7 @@ exports[`Button variants should render emphasis variant with lg size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -508,7 +508,7 @@ exports[`Button variants should render emphasis variant with md size 1`] = `
   appearance: none;
   background-color: var(--tonic-color-red-600);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -566,7 +566,7 @@ exports[`Button variants should render emphasis variant with md size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -590,7 +590,7 @@ exports[`Button variants should render emphasis variant with sm size 1`] = `
   appearance: none;
   background-color: var(--tonic-color-red-600);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -648,7 +648,7 @@ exports[`Button variants should render emphasis variant with sm size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -670,7 +670,7 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-secondary);
   cursor: pointer;
@@ -715,7 +715,7 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -727,7 +727,7 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
 .emotion-0:active,
 .emotion-0[data-active] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -739,7 +739,7 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -761,7 +761,7 @@ exports[`Button variants should render ghost variant with md size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-secondary);
   cursor: pointer;
@@ -806,7 +806,7 @@ exports[`Button variants should render ghost variant with md size 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -818,7 +818,7 @@ exports[`Button variants should render ghost variant with md size 1`] = `
 .emotion-0:active,
 .emotion-0[data-active] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -830,7 +830,7 @@ exports[`Button variants should render ghost variant with md size 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -852,7 +852,7 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-secondary);
   cursor: pointer;
@@ -897,7 +897,7 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -909,7 +909,7 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
 .emotion-0:active,
 .emotion-0[data-active] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -921,7 +921,7 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -943,9 +943,9 @@ exports[`Button variants should render primary variant with lg size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-primary-enabled);
+  background-color: var(--tonic-color-foreground-primary-enabled);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -987,13 +987,13 @@ exports[`Button variants should render primary variant with lg size 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-primary-hovered);
+  background-color: var(--tonic-color-foreground-primary-hovered);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-primary-active);
+  background-color: var(--tonic-color-foreground-primary-active);
 }
 
 .emotion-0:disabled,
@@ -1003,7 +1003,7 @@ exports[`Button variants should render primary variant with lg size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -1025,9 +1025,9 @@ exports[`Button variants should render primary variant with md size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-primary-enabled);
+  background-color: var(--tonic-color-foreground-primary-enabled);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -1069,13 +1069,13 @@ exports[`Button variants should render primary variant with md size 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-primary-hovered);
+  background-color: var(--tonic-color-foreground-primary-hovered);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-primary-active);
+  background-color: var(--tonic-color-foreground-primary-active);
 }
 
 .emotion-0:disabled,
@@ -1085,7 +1085,7 @@ exports[`Button variants should render primary variant with md size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -1107,9 +1107,9 @@ exports[`Button variants should render primary variant with sm size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-primary-enabled);
+  background-color: var(--tonic-color-foreground-primary-enabled);
   border: none;
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  color: var(--tonic-color-text-fixed-dark-accent);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -1151,13 +1151,13 @@ exports[`Button variants should render primary variant with sm size 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-primary-hovered);
+  background-color: var(--tonic-color-foreground-primary-hovered);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-primary-active);
+  background-color: var(--tonic-color-foreground-primary-active);
 }
 
 .emotion-0:disabled,
@@ -1167,7 +1167,7 @@ exports[`Button variants should render primary variant with sm size 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-primary-disabled);
+  background-color: var(--tonic-color-foreground-primary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -1189,7 +1189,7 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -1234,7 +1234,7 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -1246,7 +1246,7 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
 .emotion-0:active,
 .emotion-0[data-active] {
   border-color: var(--tonic-color-border-_primary-enabled);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -1258,7 +1258,7 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   border-color: var(--tonic-color-border-_primary-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -1280,7 +1280,7 @@ exports[`Button variants should render secondary variant with md size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -1325,7 +1325,7 @@ exports[`Button variants should render secondary variant with md size 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -1337,7 +1337,7 @@ exports[`Button variants should render secondary variant with md size 1`] = `
 .emotion-0:active,
 .emotion-0[data-active] {
   border-color: var(--tonic-color-border-_primary-enabled);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -1349,7 +1349,7 @@ exports[`Button variants should render secondary variant with md size 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   border-color: var(--tonic-color-border-_primary-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -1371,7 +1371,7 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -1416,7 +1416,7 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
 .emotion-0:hover,
 .emotion-0[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -1428,7 +1428,7 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
 .emotion-0:active,
 .emotion-0[data-active] {
   border-color: var(--tonic-color-border-_primary-enabled);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -1440,7 +1440,7 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
   border-color: var(--tonic-color-border-_primary-disabled);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }

@@ -15,9 +15,9 @@ const InfoTip = ({ label }) => {
   return (
     <Tooltip label={label} maxWidth={320}>
       <InfoOIcon
-        color="#8a8a8a"
+        color="text.tertiary"
         _hover={{
-          color: '#5e5e5e',
+          color: 'text.primary',
         }}
       />
     </Tooltip>
@@ -31,7 +31,7 @@ const App = () => {
       <FormControl gap="1x">
         <Flex>
           <FormLabel>Email</FormLabel>
-          <Text color="#f24c4f" fontSize="xs" ml="2x">
+          <Text color="error.text" fontSize="xs" ml="2x">
             (optional)
           </Text>
         </Flex>

@@ -157,7 +157,7 @@ const App = () => {
                     {row ? (
                       <TableRow
                         _hover={{
-                          backgroundColor: 'actions.hovered',
+                          backgroundColor: 'action.hovered',
                         }}
                       >
                         {row.getVisibleCells().map(cell => {

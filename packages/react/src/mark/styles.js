@@ -23,7 +23,7 @@ const useMarkStyle = ({ variant }) => {
     },
     [VARIANT_HIGHLIGHT]: {
       backgroundColor: '_highlight',
-      color: 'text._fixed.light.accent',
+      color: 'text.fixed.light.accent',
     },
   }[variant];
 

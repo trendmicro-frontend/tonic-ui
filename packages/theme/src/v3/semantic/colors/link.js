@@ -1,4 +1,4 @@
-export const _link = {
+export const link = {
   enabled: {
     _dark: '{blue.300}',
     _light: '{blue.700}'
@@ -19,72 +19,72 @@ export const _link = {
     _dark: '{text.disabled}',
     _light: '{text.disabled}'
   },
-  _fixed: {
+  fixed: {
     dark: {
       enabled: {
-        _dark: '{_link.enabled}',
+        _dark: '{link.enabled}',
         _light: '{blue.300}'
       },
       hovered: {
-        _dark: '{_link.hovered}',
+        _dark: '{link.hovered}',
         _light: '{blue.200}'
       },
       active: {
-        _dark: '{_link.active}',
+        _dark: '{link.active}',
         _light: '{blue.400}'
       },
       visited: {
-        _dark: '{_link.visited}',
+        _dark: '{link.visited}',
         _light: '{purple.400}'
       },
       disabled: {
-        _dark: '{text._fixed.dark.disabled}',
-        _light: '{text._fixed.dark.disabled}'
+        _dark: '{text.fixed.dark.disabled}',
+        _light: '{text.fixed.dark.disabled}'
       }
     },
     light: {
       enabled: {
         _dark: '{blue.700}',
-        _light: '{_link.enabled}'
+        _light: '{link.enabled}'
       },
       hovered: {
         _dark: '{blue.650}',
-        _light: '{_link.hovered}'
+        _light: '{link.hovered}'
       },
       active: {
         _dark: '{blue.800}',
-        _light: '{_link.active}'
+        _light: '{link.active}'
       },
       visited: {
         _dark: '{purple.700}',
-        _light: '{_link.visited}'
+        _light: '{link.visited}'
       },
       disabled: {
-        _dark: '{text._fixed.light.disabled}',
-        _light: '{text._inverse.disabled}'
+        _dark: '{text.fixed.light.disabled}',
+        _light: '{text.inverse.disabled}'
       }
     }
   },
-  _inverse: {
+  inverse: {
     enabled: {
-      _dark: '{_link._fixed.light.enabled}',
-      _light: '{_link._fixed.dark.enabled}'
+      _dark: '{link.fixed.light.enabled}',
+      _light: '{link.fixed.dark.enabled}'
     },
     hovered: {
-      _dark: '{_link._fixed.light.hovered}',
-      _light: '{_link._fixed.dark.hovered}'
+      _dark: '{link.fixed.light.hovered}',
+      _light: '{link.fixed.dark.hovered}'
     },
     active: {
-      _dark: '{_link._fixed.light.active}',
-      _light: '{_link._fixed.dark.active}'
+      _dark: '{link.fixed.light.active}',
+      _light: '{link.fixed.dark.active}'
     },
     visited: {
-      _dark: '{_link._fixed.dark.visited}',
-      _light: '{_link._fixed.dark.visited}'
+      _dark: '{link.fixed.dark.visited}',
+      _light: '{link.fixed.dark.visited}'
     },
     disabled: {
-      _dark: '{_link._fixed.light.disabled}',
-      _light: '{_link._fixed.dark.disabled}'
+      _dark: '{link.fixed.light.disabled}',
+      _light: '{link.fixed.dark.disabled}'
     }
   }
 };

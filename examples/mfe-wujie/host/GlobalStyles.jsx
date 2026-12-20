@@ -8,15 +8,10 @@ function GlobalStyles() {
   const [colorMode] = useColorMode();
   const theme = useTheme();
 
-  const scrollbarTrackColor = colorMode === 'dark'
-    ? '#424242'
-    : '#c9c9c9';
-  const scrollbarThumbColor = colorMode === 'dark'
-    ? 'rgba(255, 255, 255, .28)'
-    : 'rgba(0, 0, 0, .30)';
-  const scrollbarThumbHoverColor = colorMode === 'dark'
-    ? 'rgba(255, 255, 255, .47)'
-    : 'rgba(0, 0, 0, .54)';
+  const scrollbarTrackColor = theme.get('color._component.scrollbar.track.enabled');
+  const scrollbarTrackHoverColor = theme.get('color._component.scrollbar.track.hovered');
+  const scrollbarThumbColor = theme.get('color._component.scrollbar.thumb.enabled');
+  const scrollbarThumbHoverColor = theme.get('color._component.scrollbar.thumb.hovered');
 
   return (
     <Global
@@ -43,7 +38,7 @@ function GlobalStyles() {
           background-color: ${scrollbarTrackColor};
         }
         ::-webkit-scrollbar-track:hover {
-          background-color: ${scrollbarTrackColor};
+          background-color: ${scrollbarTrackHoverColor};
         }
         ::-webkit-scrollbar-thumb {
           background-color: ${scrollbarThumbColor};

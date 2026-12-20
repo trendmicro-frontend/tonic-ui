@@ -3,10 +3,10 @@ import { Box } from '@tonic-ui/react';
 const App = () => (
   <Box
     as="button"
-    backgroundColor="#5e5e5e"
+    backgroundColor="foreground.secondary.enabled"
     border="none"
     borderRadius="sm"
-    color="rgba(255, 255, 255, .92)"
+    color="text.primary"
     cursor="pointer"
     display="inline-flex"
     px="3x"

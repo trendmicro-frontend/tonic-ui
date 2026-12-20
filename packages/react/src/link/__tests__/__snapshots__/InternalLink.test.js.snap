@@ -10,7 +10,7 @@ exports[`InternalLink should render correctly 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  color: var(--tonic-color-_link-enabled);
+  color: var(--tonic-color-link-enabled);
   cursor: pointer;
   -webkit-text-decoration: none;
   text-decoration: none;
@@ -24,19 +24,19 @@ exports[`InternalLink should render correctly 1`] = `
 }
 
 .emotion-0:visited {
-  color: var(--tonic-color-_link-visited);
+  color: var(--tonic-color-link-visited);
 }
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  color: var(--tonic-color-_link-hovered);
+  color: var(--tonic-color-link-hovered);
   -webkit-text-decoration: underline;
   text-decoration: underline;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  color: var(--tonic-color-_link-active);
+  color: var(--tonic-color-link-active);
   -webkit-text-decoration: underline;
   text-decoration: underline;
 }
@@ -63,7 +63,7 @@ exports[`InternalLink should render correctly 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  color: var(--tonic-color-_link-enabled);
+  color: var(--tonic-color-link-enabled);
   cursor: pointer;
   -webkit-text-decoration: underline;
   text-decoration: underline;
@@ -77,19 +77,19 @@ exports[`InternalLink should render correctly 1`] = `
 }
 
 .emotion-4:visited {
-  color: var(--tonic-color-_link-visited);
+  color: var(--tonic-color-link-visited);
 }
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  color: var(--tonic-color-_link-hovered);
+  color: var(--tonic-color-link-hovered);
   -webkit-text-decoration: none;
   text-decoration: none;
 }
 
 .emotion-4:active,
 .emotion-4[data-active] {
-  color: var(--tonic-color-_link-active);
+  color: var(--tonic-color-link-active);
   -webkit-text-decoration: none;
   text-decoration: none;
 }

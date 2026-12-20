@@ -21,7 +21,7 @@ exports[`LinearProgress renders correctly 1`] = `
 .emotion-0 {
   position: relative;
   overflow: hidden;
-  background-color: var(--tonic-color-_overlay-thin);
+  background-color: var(--tonic-color-overlay-thin);
   height: var(--tonic-size-1x);
 }
 

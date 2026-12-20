@@ -24,7 +24,7 @@ describe('Mark', () => {
     );
 
     expect(container.firstChild).toHaveStyleRule('background-color', 'var(--tonic-color-_highlight)');
-    expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-color-text-_fixed-light-accent)');
+    expect(container.firstChild).toHaveStyleRule('color', 'var(--tonic-color-text-fixed-light-accent)');
   });
 
   it('should render with "emphasis" variant', () => {

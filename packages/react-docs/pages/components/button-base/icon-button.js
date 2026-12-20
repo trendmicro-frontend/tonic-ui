@@ -28,7 +28,7 @@ const useIconButtonStyle = ({ size = '8x' }) => {
     transition: createTransitionStyle(['border-color', 'box-shadow', 'color'], { duration: 200 }),
     _hover: {
       color: hoverColor,
-      backgroundColor: '_foreground.subtle.hovered',
+      backgroundColor: 'foreground.subtle.hovered',
     },
     _active: {
       color: activeColor,

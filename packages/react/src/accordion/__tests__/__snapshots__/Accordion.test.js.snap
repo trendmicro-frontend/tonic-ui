@@ -37,7 +37,7 @@ exports[`Accordion should render correctly 1`] = `
   justify-content: space-between;
   -webkit-column-gap: var(--tonic-size-4x);
   column-gap: var(--tonic-size-4x);
-  background-color: var(--tonic-color-_overlay-thinner);
+  background-color: var(--tonic-color-overlay-thinner);
   border-color: var(--tonic-color-transparent);
   border-style: solid;
   border-width: var(--tonic-size-1q);

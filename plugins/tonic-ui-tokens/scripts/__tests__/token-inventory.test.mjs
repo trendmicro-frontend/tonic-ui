@@ -244,8 +244,10 @@ describe('plugins/tonic-ui-tokens / Lookup and inventory generation', () => {
     assert.equal(token.figmaVariables[0].path, 'Color/text/primary');
   });
 
-  test('excludes v2 CSS variables and preserves composite border values', () => {
-    assert.deepEqual(result(['--theme-token', 'blue:60']), []);
+  test('uses singular CSS names for flat colors and preserves composite border values', () => {
+    const [blue] = result(['--theme-token', 'color.blue:60']);
+    assert.equal(blue.cssVariable, '--tonic-color-blue_60');
+    assert.equal(blue.values.dark, '#1e5ede');
     const borders = result(['--theme-token', 'border.*.borderWidth']);
     assert.equal(borders.find((entry) => entry.path === 'border.1.borderWidth').values.dark, '1q');
   });

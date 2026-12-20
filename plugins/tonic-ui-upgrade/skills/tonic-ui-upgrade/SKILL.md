@@ -25,7 +25,7 @@ Read the target version's real source before asserting anything:
 1. **Package metadata** — each package's own `peerDependencies`/`dependencies` under `packages/*/package.json` in a Tonic UI checkout at the target revision. Peers differ per package (see [UPGRADE_RULES.md](UPGRADE_RULES.md) group P).
 2. **Deprecations** — `warnDeprecatedProps(...)` call sites in `packages/react/src/**`. The call itself, its `alternative`, and its `willRemove` flag are the evidence; a comment mentioning a deprecation is not proof the warning is wired up. Some source comments and JSDoc are the only deprecation evidence (e.g. `SubmenuToggle`); read the declaration directly rather than assuming a runtime warning exists.
 3. **Changelogs** — `packages/*/CHANGELOG.md` for the version that introduced a prop, slot or behavior.
-4. **The two migration guides** in `packages/react-docs/pages/migrations/` (`migrating-from-v2-to-v3`, `migrating-color-tokens-from-v2-to-v3`) as the public baseline, always cross-checked against current source.
+4. **Migration guides** in `packages/react-docs/pages/migrations/`: check `migrating-from-v2-to-v3` and `migrating-color-tokens-from-v2-to-v3` against the target source. For theme changes, including upgrades between v3 prereleases, read [group T](UPGRADE_RULES.md#t-color-style-and-tokens) and check `migrating-to-singular-theme-keys` before classifying changes.
 
 If a checkout is unavailable, use the app's installed package contents and the published docs, and record the freshness limit. Never invent a codemod, MCP tool, prop or version. The optional docs MCP (`use-docs` / `fetch-pages` / `fetch-codes`) is a convenience, not a prerequisite.
 

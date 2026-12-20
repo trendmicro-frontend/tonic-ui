@@ -2,7 +2,6 @@ import { AngleDownIcon, CloseSIcon } from '@tonic-ui/react-icons';
 import React, { forwardRef, useCallback } from 'react';
 import { Box } from '../box';
 import { ButtonBase } from '../button';
-import { useColorMode } from '../color-mode';
 import { useDefaultProps } from '../default-props';
 import { InputControl } from '../input';
 import { Spinner } from '../spinner';
@@ -42,16 +41,6 @@ const AutocompleteInput = forwardRef((inProps, ref) => {
     ...rest
   } = useDefaultProps({ props: inProps, name: 'AutocompleteInput' });
 
-  const [colorMode] = useColorMode();
-  const clearButtonColor = {
-    dark: 'rgba(255, 255, 255, .47)',
-    light: 'rgba(0, 0, 0, .54)',
-  }[colorMode];
-  const clearButtonHoverColor = {
-    dark: 'rgba(255, 255, 255, .92)',
-    light: 'rgba(0, 0, 0, .92)',
-  }[colorMode];
-
   const value = inputProps?.value ?? '';
   const showClearButton = isClearable && !disabled && !!value;
   const showSpinner = isLoading && !disabled;
@@ -88,9 +77,9 @@ const AutocompleteInput = forwardRef((inProps, ref) => {
         alignItems="center"
         justifyContent="center"
         px="2x"
-        color={clearButtonColor}
+        color="text.tertiary"
         _hover={{
-          color: clearButtonHoverColor,
+          color: 'text.primary',
         }}
         onMouseDown={preventDefault}
         onClick={handleClick}

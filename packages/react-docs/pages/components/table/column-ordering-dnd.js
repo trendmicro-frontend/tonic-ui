@@ -86,7 +86,7 @@ const DragItem = (props) => {
   const colorStyle = {
     outline: 1,
     outlineColor: 'border._interactive.general.selected',
-    backgroundColor: 'actions.dragged',
+    backgroundColor: 'action.dragged',
   };
 
   return (
@@ -670,10 +670,10 @@ const App = () => {
                     key={row.id}
                     data-selected={dataAttr(row.getIsSelected())}
                     _hover={{
-                      backgroundColor: 'actions.hovered',
+                      backgroundColor: 'action.hovered',
                     }}
                     _selected={{
-                      backgroundColor: 'actions.selected',
+                      backgroundColor: 'action.selected',
                     }}
                   >
                     <SortableContext

@@ -159,23 +159,13 @@ const App = () => {
       ],
     }));
   }, [items]);
-  const { colorMode } = useColorMode();
+  const [colorMode] = useColorMode();
   const tableProps = {
-    'dark': {
-      backgroundColor: '#303030',
-    },
-    'light': {
-      backgroundColor: '#f2f2f2',
-    }
-  }[colorMode];
+    backgroundColor: colorMode === 'dark' ? 'gray.800.darken.160' : 'white.300',
+  };
   const rowProps = {
-    'dark': {
-      backgroundColor: '#151515',
-    },
-    'light': {
-      backgroundColor: 'white',
-    },
-  }[colorMode];
+    backgroundColor: colorMode === 'dark' ? 'background.high' : 'white.100',
+  };
 
   return (
     <DndProvider backend={HTML5Backend}>

@@ -10,5 +10,6 @@ export { composeSx } from './composeSx';
 export { createBreakpoints } from './createBreakpoints';
 export { createContainerQueries } from './createContainerQueries';
 export { isCSSLength } from './isCSSLength';
+export { resolveColorPath } from './resolveColorPath';
 export { resolveTheme } from './resolveTheme';
 export { toCSSVariable } from './toCSSVariable';

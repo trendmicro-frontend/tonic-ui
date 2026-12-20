@@ -4,28 +4,28 @@ const App = () => (
   <Stack direction="row" spacing="2x">
     <Box
       as="button"
-      bg="#6f9bf4"
-      color="rgba(255, 255, 255, .92)"
+      bg="foreground.primary.enabled"
+      color="text.fixed.dark.accent"
       py="2x"
       px="3x"
       border={0}
       borderRadius="sm"
       cursor="pointer"
       _hover={{
-        bg: '#578aef',
-        color: 'rgba(255, 255, 255, .92)',
+        bg: 'foreground.primary.hovered',
+        color: 'text.fixed.dark.accent',
       }}
       _active={{
-        bg: '#1e5ede',
-        color: 'rgba(255, 255, 255, .92)',
+        bg: 'foreground.primary.active',
+        color: 'text.fixed.dark.accent',
       }}
     >
       Click Me
     </Box>
     <Box
       as="button"
-      bg="#6f9bf4"
-      color="rgba(255, 255, 255, .92)"
+      bg="foreground.primary.enabled"
+      color="text.fixed.dark.accent"
       py="2x"
       px="3x"
       border={0}
@@ -34,17 +34,17 @@ const App = () => (
       disabled
       _disabled={{
         cursor: 'not-allowed',
-        bg: '#6f9bf4',
-        color: 'rgba(255, 255, 255, .92)',
+        bg: 'foreground.primary.enabled',
+        color: 'text.fixed.dark.accent',
         opacity: 0.6,
       }}
       _hover={{
-        bg: '#578aef',
-        color: 'rgba(255, 255, 255, .92)',
+        bg: 'foreground.primary.hovered',
+        color: 'text.fixed.dark.accent',
       }}
       _active={{
-        bg: '#1e5ede',
-        color: 'rgba(255, 255, 255, .92)',
+        bg: 'foreground.primary.active',
+        color: 'text.fixed.dark.accent',
       }}
     >
       Click Me

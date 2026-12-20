@@ -47,7 +47,7 @@ const useDrawerContainerStyle = ({
 };
 
 const useDrawerOverlayStyle = () => {
-  const backgroundColor = '_overlay._fixed.light.thicker';
+  const backgroundColor = 'overlay.fixed.light.thicker';
 
   return {
     position: 'absolute',
@@ -78,7 +78,7 @@ const useDrawerContentStyle = ({
     borderWidth: '1q',
     borderStyle: 'solid',
     boxShadow: 'medium',
-    borderColor: 'border._fixed.dark.subtle',
+    borderColor: 'border.fixed.dark.subtle',
   };
   const placementStyle = {
     // https://stackoverflow.com/questions/33454533/cant-scroll-to-top-of-flex-item-that-is-overflowing-container
@@ -146,7 +146,7 @@ const useDrawerCloseButtonStyle = () => {
   const size = '8x';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const iconButtonStyle = useIconButtonStyle({ color, size });
   const parentBorderWidth = sizes['1q'];
   const top = `calc(${sizes['2x']} - ${parentBorderWidth})`;

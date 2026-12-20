@@ -1,4 +1,4 @@
-import { isCSSLength, toCSSVariable } from '@tonic-ui/utils/internal';
+import { isCSSLength, resolveColorPath, toCSSVariable } from '@tonic-ui/utils/internal';
 import pixelize from '../utils/pixelize';
 import { getModeBindings } from './utils/css-vars';
 
@@ -101,7 +101,8 @@ const createThemeToken = (theme, mode) => Object.freeze({
   space: (key, defaultValue) => createLengthExpression(theme, mode, 'space', key, defaultValue),
   color: (key, defaultValue) => {
     const raw = typeof key === 'string' && key ? theme.get(`color.${key}`) : undefined;
-    const value = typeof raw === 'string' ? cssValue(theme, mode, 'color', key, raw) : undefined;
+    const path = theme.useCSSVariables ? resolveColorPath(theme.color, key) : key;
+    const value = typeof raw === 'string' ? cssValue(theme, mode, 'color', Array.isArray(path) ? path.join('.') : path, raw) : undefined;
     const fallback = raw === undefined && typeof defaultValue === 'string' ? defaultValue : undefined;
     return Object.freeze({ css: () => value ?? fallback });
   },

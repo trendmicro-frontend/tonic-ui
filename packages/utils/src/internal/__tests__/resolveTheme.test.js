@@ -1,6 +1,29 @@
 import { isPlainObject } from '../../assertion';
 import { resolveTheme } from '../resolveTheme';
 
+test('prefers exact color segments and preserves private and mode keys', () => {
+  const refs = new WeakMap();
+  const theme = resolveTheme({
+    color: {
+      action: { fixed: { label: 'navy' } },
+      link: { _fixed: { label: 'red' }, fixed: { label: 'blue' } },
+      sample: { light: 'white', dark: 'black', _internal: 'hidden' },
+      alias: { main: '{actions._fixed.label}' },
+    },
+    shadow: { label: '1px solid {colors.actions._fixed.label}' },
+    size: { fixed: 5 },
+  }, refs);
+  expect(refs.get(theme.color.alias)).toBe('color.action.fixed.label');
+  expect(theme.shadow.label).toBe('1px solid navy');
+  const view = theme.toColorMode('light');
+  expect(view.get('color._link._fixed.label')).toBe('red');
+  expect(view.get('color.actions["_fixed"].label')).toBe('navy');
+  expect(view.get('color.sample._light')).toBeUndefined();
+  expect(view.get('color.sample._dark')).toBeUndefined();
+  expect(view.get('color.sample.internal')).toBeUndefined();
+  expect(view.get('size._fixed', 0)).toBe(0);
+});
+
 test('resolves both references in a font shorthand', () => {
   const theme = resolveTheme({
     fontSize: { md: '1rem' },

@@ -18,7 +18,7 @@ const useModalContainerStyle = () => {
 };
 
 const useModalOverlayStyle = () => {
-  const backgroundColor = '_overlay._fixed.light.thicker';
+  const backgroundColor = 'overlay.fixed.light.thicker';
 
   return {
     position: 'absolute',
@@ -125,7 +125,7 @@ const useModalCloseButtonStyle = () => {
   const size = '8x';
   const focusVisibleOutlineColor = '_component.keyboardFocused.outerFocusRing';
   const hoverColor = 'text.accent';
-  const hoverBackgroundColor = '_foreground.subtle.hovered';
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
   const iconButtonStyle = useIconButtonStyle({ color, size });
   const parentBorderWidth = sizes['1q'];
   const top = `calc(${sizes['2x']} - ${parentBorderWidth})`;

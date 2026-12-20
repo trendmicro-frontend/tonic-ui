@@ -5,8 +5,8 @@ import { BLACK_PIECE, WHITE_PIECE } from './constants';
 
 const Piece = ({ value }) => {
   const backgroundColorMap = {
-    [BLACK_PIECE]: 'rgba(0, 0, 0, .92)',
-    [WHITE_PIECE]: 'rgba(255, 255, 255, .92)',
+    [BLACK_PIECE]: 'black.600',
+    [WHITE_PIECE]: 'white.100',
   };
 
   return (

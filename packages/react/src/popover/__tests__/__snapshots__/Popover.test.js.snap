@@ -6,7 +6,7 @@ exports[`Popover should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-secondary-enabled);
+  background-color: var(--tonic-color-foreground-secondary-enabled);
   border: none;
   color: var(--tonic-color-text-accent);
   cursor: pointer;
@@ -50,14 +50,14 @@ exports[`Popover should render correctly 1`] = `
 
 .emotion-0:hover,
 .emotion-0[data-hover] {
-  background-color: var(--tonic-color-_foreground-secondary-hovered);
+  background-color: var(--tonic-color-foreground-secondary-hovered);
   color: var(--tonic-color-text-accent);
   z-index: 2;
 }
 
 .emotion-0:active,
 .emotion-0[data-active] {
-  background-color: var(--tonic-color-_foreground-secondary-active);
+  background-color: var(--tonic-color-foreground-secondary-active);
 }
 
 .emotion-0:disabled,
@@ -67,7 +67,7 @@ exports[`Popover should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-secondary-disabled);
+  background-color: var(--tonic-color-foreground-secondary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }

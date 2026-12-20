@@ -2,7 +2,7 @@ import ColorPreview from '@/components/ColorPreview';
 
 # Migrating color tokens from v2 to v3
 
-> The v3 theme no longer includes the flat v2 colors. Update your stylesheets and theme paths together. See [Migrating to singular theme keys](../migrating-to-singular-theme-keys).
+> The v3 theme retains 92 flat v2 colors for applications. Update CSS variable names when you upgrade. You can then migrate individual colors to v3 tokens. See [Migrating to singular theme keys](../migrating-to-singular-theme-keys).
 
 ## Overview
 
@@ -108,35 +108,35 @@ In v2, text colors use `white:*` (dark mode) and `black:*` (light mode) primitiv
 | <ColorPreview value="text.tertiary" /> `text.tertiary` | <ColorPreview value="rgba(255, 255, 255, .47)" /> `white:tertiary` (dark)<br/><ColorPreview value="rgba(0, 0, 0, .54)" /> `black:tertiary` (light) |
 | <ColorPreview value="text.disabled" /> `text.disabled` | <ColorPreview value="rgba(255, 255, 255, .28)" /> `white:disabled` (dark)<br/><ColorPreview value="rgba(0, 0, 0, .30)" /> `black:disabled` (light) |
 
-`_fixed.dark` — Specifies dark mode usage regardless of the current color mode:
+`fixed.dark` — Specifies dark mode usage regardless of the current color mode:
 
 | Semantic token | Primitive token (v2) |
 |:--|:--|
-| <ColorPreview value="text._fixed.dark.accent" /> `text._fixed.dark.accent` | <ColorPreview value="rgba(255, 255, 255, 1.0)" /> `white:emphasis` |
-| <ColorPreview value="text._fixed.dark.primary" /> `text._fixed.dark.primary` | <ColorPreview value="rgba(255, 255, 255, .92)" /> `white:primary` |
-| <ColorPreview value="text._fixed.dark.secondary" /> `text._fixed.dark.secondary` | <ColorPreview value="rgba(255, 255, 255, .60)" /> `white:secondary` |
-| <ColorPreview value="text._fixed.dark.tertiary" /> `text._fixed.dark.tertiary` | <ColorPreview value="rgba(255, 255, 255, .47)" /> `white:tertiary` |
-| <ColorPreview value="text._fixed.dark.disabled" /> `text._fixed.dark.disabled` | <ColorPreview value="rgba(255, 255, 255, .28)" /> `white:disabled` |
+| <ColorPreview value="text.fixed.dark.accent" /> `text.fixed.dark.accent` | <ColorPreview value="rgba(255, 255, 255, 1.0)" /> `white:emphasis` |
+| <ColorPreview value="text.fixed.dark.primary" /> `text.fixed.dark.primary` | <ColorPreview value="rgba(255, 255, 255, .92)" /> `white:primary` |
+| <ColorPreview value="text.fixed.dark.secondary" /> `text.fixed.dark.secondary` | <ColorPreview value="rgba(255, 255, 255, .60)" /> `white:secondary` |
+| <ColorPreview value="text.fixed.dark.tertiary" /> `text.fixed.dark.tertiary` | <ColorPreview value="rgba(255, 255, 255, .47)" /> `white:tertiary` |
+| <ColorPreview value="text.fixed.dark.disabled" /> `text.fixed.dark.disabled` | <ColorPreview value="rgba(255, 255, 255, .28)" /> `white:disabled` |
 
-`_fixed.light` — Specifies light mode usage regardless of the current color mode:
+`fixed.light` — Specifies light mode usage regardless of the current color mode:
 
 | Semantic token | Primitive token (v2) |
 |:--|:--|
-| <ColorPreview value="text._fixed.light.accent" /> `text._fixed.light.accent` | <ColorPreview value="rgba(0, 0, 0, 1.0)" /> `black:emphasis` |
-| <ColorPreview value="text._fixed.light.primary" /> `text._fixed.light.primary` | <ColorPreview value="rgba(0, 0, 0, .92)" /> `black:primary` |
-| <ColorPreview value="text._fixed.light.secondary" /> `text._fixed.light.secondary` | <ColorPreview value="rgba(0, 0, 0, .65)" /> `black:secondary` |
-| <ColorPreview value="text._fixed.light.tertiary" /> `text._fixed.light.tertiary` | <ColorPreview value="rgba(0, 0, 0, .54)" /> `black:tertiary` |
-| <ColorPreview value="text._fixed.light.disabled" /> `text._fixed.light.disabled` | <ColorPreview value="rgba(0, 0, 0, .30)" /> `black:disabled` |
+| <ColorPreview value="text.fixed.light.accent" /> `text.fixed.light.accent` | <ColorPreview value="rgba(0, 0, 0, 1.0)" /> `black:emphasis` |
+| <ColorPreview value="text.fixed.light.primary" /> `text.fixed.light.primary` | <ColorPreview value="rgba(0, 0, 0, .92)" /> `black:primary` |
+| <ColorPreview value="text.fixed.light.secondary" /> `text.fixed.light.secondary` | <ColorPreview value="rgba(0, 0, 0, .65)" /> `black:secondary` |
+| <ColorPreview value="text.fixed.light.tertiary" /> `text.fixed.light.tertiary` | <ColorPreview value="rgba(0, 0, 0, .54)" /> `black:tertiary` |
+| <ColorPreview value="text.fixed.light.disabled" /> `text.fixed.light.disabled` | <ColorPreview value="rgba(0, 0, 0, .30)" /> `black:disabled` |
 
-`_inverse` — Inverts the current color mode. In dark mode, objects using this token will use the inverted "light" mode colors:
+`inverse` — Inverts the current color mode. In dark mode, objects using this token will use the inverted "light" mode colors:
 
 | Semantic token |
 |:--|
-| <ColorPreview value="text._inverse.accent" /> `text._inverse.accent` |
-| <ColorPreview value="text._inverse.primary" /> `text._inverse.primary` |
-| <ColorPreview value="text._inverse.secondary" /> `text._inverse.secondary` |
-| <ColorPreview value="text._inverse.tertiary" /> `text._inverse.tertiary` |
-| <ColorPreview value="text._inverse.disabled" /> `text._inverse.disabled` |
+| <ColorPreview value="text.inverse.accent" /> `text.inverse.accent` |
+| <ColorPreview value="text.inverse.primary" /> `text.inverse.primary` |
+| <ColorPreview value="text.inverse.secondary" /> `text.inverse.secondary` |
+| <ColorPreview value="text.inverse.tertiary" /> `text.inverse.tertiary` |
+| <ColorPreview value="text.inverse.disabled" /> `text.inverse.disabled` |
 
 ### Background
 
@@ -217,14 +217,14 @@ For chart elements:
 
 | Semantic token | Definition |
 |:--|:--|
-| <ColorPreview value="actions.enabled" /> `actions.enabled` | Use as a background overlay for elements in different interaction states when their background color cannot change, such as table row, menu item, tree-view item, dashboard chart, etc. |
-| <ColorPreview value="actions.hovered" /> `actions.hovered` | Same as above. |
-| <ColorPreview value="actions.active" /> `actions.active` | Same as above. |
-| <ColorPreview value="actions.disabled" /> `actions.disabled` | Same as above. |
-| <ColorPreview value="actions.dragged" /> `actions.dragged` | Use as a background overlay for elements in "dragged" states when their background color cannot change, such as table row. |
-| <ColorPreview value="actions.current" /> `actions.current` | Current indicates the user's current location or context within the interface. This state reflects structure or navigation, not an explicit action. Use cases: expanded table rows, active tree nodes, current item in side menu. |
-| <ColorPreview value="actions.selected" /> `actions.selected` | Used to indicate "selection" directly on the background. The color blue is used to highlight the selected state, such as when a table row is selected via a radio button or checkbox. |
-| <ColorPreview value="actions.selectedHovered" /> `actions.selectedHovered` | Same as above. |
+| <ColorPreview value="action.enabled" /> `action.enabled` | Use as a background overlay for elements in different interaction states when their background color cannot change, such as table row, menu item, tree-view item, dashboard chart, etc. |
+| <ColorPreview value="action.hovered" /> `action.hovered` | Same as above. |
+| <ColorPreview value="action.active" /> `action.active` | Same as above. |
+| <ColorPreview value="action.disabled" /> `action.disabled` | Same as above. |
+| <ColorPreview value="action.dragged" /> `action.dragged` | Use as a background overlay for elements in "dragged" states when their background color cannot change, such as table row. |
+| <ColorPreview value="action.current" /> `action.current` | Current indicates the user's current location or context within the interface. This state reflects structure or navigation, not an explicit action. Use cases: expanded table rows, active tree nodes, current item in side menu. |
+| <ColorPreview value="action.selected" /> `action.selected` | Used to indicate "selection" directly on the background. The color blue is used to highlight the selected state, such as when a table row is selected via a radio button or checkbox. |
+| <ColorPreview value="action.selectedHovered" /> `action.selectedHovered` | Same as above. |
 
 See the [theme documentation](../../theme/design-tokens/colors) for a complete list of available semantic tokens.
 
@@ -237,9 +237,9 @@ Starting in Tonic UI v3, the color style system is backed by [semantic tokens](.
 | <ColorPreview value="background.low" /> `background.low` | `colorStyle.background.primary` |
 | <ColorPreview value="background.high" /> `background.high` | `colorStyle.background.secondary` |
 | <ColorPreview value="background.highest" /> `background.highest` | `colorStyle.background.tertiary` |
-| <ColorPreview value="background._inverse.low" /> `background._inverse.low` | `colorStyle.background.inverted` |
-| <ColorPreview value="actions.hovered" /> `actions.hovered` | `colorStyle.background.highlighted` |
-| <ColorPreview value="actions.selected" /> `actions.selected` | `colorStyle.background.selected` |
+| <ColorPreview value="background.inverse.low" /> `background.inverse.low` | `colorStyle.background.inverted` |
+| <ColorPreview value="action.hovered" /> `action.hovered` | `colorStyle.background.highlighted` |
+| <ColorPreview value="action.selected" /> `action.selected` | `colorStyle.background.selected` |
 | <ColorPreview value="text.accent" /> `text.accent` | `colorStyle.color.emphasis` |
 | <ColorPreview value="text.primary" /> `text.primary` | `colorStyle.color.primary` |
 | <ColorPreview value="text.secondary" /> `text.secondary` | `colorStyle.color.secondary` |
@@ -250,7 +250,7 @@ Starting in Tonic UI v3, the color style system is backed by [semantic tokens](.
 | <ColorPreview value="warning.icon" /> `warning.icon` | `colorStyle.color.warning` |
 | <ColorPreview value="error.icon" /> `error.icon` | `colorStyle.color.error` |
 | <ColorPreview value="border.tertiary" /> `border.tertiary` | `colorStyle.divider` |
-| <ColorPreview value="_foreground.primary.enabled" /> `_foreground.primary.enabled` | `colorStyle.text.selection` |
+| <ColorPreview value="foreground.primary.enabled" /> `foreground.primary.enabled` | `colorStyle.text.selection` |
 | <ColorPreview value="_highlight" /> `_highlight` | `colorStyle.text.highlight` |
 | <ColorPreview value="background.high" boxShadow="high" /> `high` | `colorStyle.shadow.thin` |
 | <ColorPreview value="background.high" boxShadow="medium" /> `medium` | `colorStyle.shadow.medium` |

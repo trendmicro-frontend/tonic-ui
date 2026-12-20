@@ -31,7 +31,7 @@ const mapSpinnerSizeToThickness = (size) => {
 
 /**
  * @typedef {Object} SpinnerProps
- * @property {string} [color='_foreground.primary.active'] - The color of the spinner. It supports both default and custom theme colors.
+ * @property {string} [color='foreground.primary.active'] - The color of the spinner. It supports both default and custom theme colors.
  * @property {'xl' | 'lg' | 'md' | 'sm' | 'xs'} [size='md'] - The size of the spinner.
  */
 

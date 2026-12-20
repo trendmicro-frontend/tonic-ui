@@ -237,10 +237,10 @@ const App = () => {
           const sx = {
             cursor: isDragging ? 'move' : undefined,
             _hover: {
-              backgroundColor: isDragging ? 'actions.dragged' : 'actions.hovered',
+              backgroundColor: isDragging ? 'action.dragged' : 'action.hovered',
             },
             _selected: {
-              backgroundColor: isDragging ? 'actions.dragged' : 'actions.selected',
+              backgroundColor: isDragging ? 'action.dragged' : 'action.selected',
             },
             opacity: isDragging ? 0.4 : undefined,
             transform: CSS.Translate.toString(transform),

@@ -2,7 +2,7 @@ import { Button, Grid, Stack } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const GridItem = (props) => (
-  <Grid bg="#00a584" borderStyle="solid" borderWidth="1q" borderColor="#00866c" p="3x" {...props} />
+  <Grid bg="teal.500" color="text.fixed.light.accent" borderStyle="solid" borderWidth="1q" borderColor="teal.600" p="3x" {...props} />
 );
 
 const App = () => {
@@ -25,7 +25,7 @@ const App = () => {
           "b c c"
         `}
         gap="2x"
-        bg="#f2f2f2"
+        bg="white.300"
         p="4x"
       >
         <GridItem area={value}>Example</GridItem>

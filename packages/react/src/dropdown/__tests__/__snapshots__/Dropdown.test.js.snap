@@ -101,12 +101,12 @@ exports[`Dropdown renders the default (unstyled) toggle and matches the snapshot
 .emotion-10[aria-selected=true],
 .emotion-10[data-selected] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-actions-selected);
+  background-color: var(--tonic-color-action-selected);
 }
 
 .emotion-10:hover,
 .emotion-10[data-hover] {
-  background-color: var(--tonic-color-actions-hovered);
+  background-color: var(--tonic-color-action-hovered);
 }
 
 .emotion-10:disabled,
@@ -169,12 +169,12 @@ exports[`Dropdown renders the default (unstyled) toggle and matches the snapshot
 .emotion-14[aria-selected=true],
 .emotion-14[data-selected] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-actions-selected);
+  background-color: var(--tonic-color-action-selected);
 }
 
 .emotion-14:hover,
 .emotion-14[data-hover] {
-  background-color: var(--tonic-color-actions-hovered);
+  background-color: var(--tonic-color-action-hovered);
 }
 
 .emotion-14:disabled,

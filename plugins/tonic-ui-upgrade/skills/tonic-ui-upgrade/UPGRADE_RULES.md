@@ -36,7 +36,7 @@ There is no evidence for "pin every package to one beta/alpha suffix". Prereleas
 **P4 · Align Emotion — check the peer and the guide.**
 The manifest peer range is `^11.0.0` (`packages/react/package.json`, `packages/react-base/package.json`), and the migration guide also says to install `@emotion/react@^11.0.0` / `@emotion/styled@^11.0.0`. They agree here. Practical guidance: install a single `@emotion/react` / `@emotion/styled` major and confirm `npm ls @emotion/react` shows no duplicates, since duplicate Emotion instances break context/theme. Classification: **NEC if the app resolves multiple Emotion majors; otherwise OPT once verified.**
 
-**P5 · Every legacy token must be rewritten before upgrading — false.** See group T; v2 tokens remain supported. Not a prerequisite.
+**P5 · You can migrate retained flat colors incrementally.** See T1 for required changes to CSS and theme keys.
 
 ---
 
@@ -144,8 +144,15 @@ There is no chart package under `packages/`. The theme still exports private `_c
 
 ## T. Color style and tokens
 
-**T1 · v2 color tokens remain fully backward compatible in v3 — NEC (do not force a rewrite).**
-The token guide states: "The v2 tokens remain fully backward compatible in v3. You can upgrade without changing any token references and migrate at your own pace. V2 and v3 tokens can coexist, enabling incremental adoption." So `color="blue:60"` is **not** automatically a migration failure — verify it still resolves and looks right, then leave it or adopt v3 syntax (**OPT**). A blanket "rewrite every legacy token first" is unsupported. Evidence: `.../migrating-color-tokens-from-v2-to-v3/index.page.mdx`; layered v3 theme in `packages/theme/src/v3/index.js`.
+**T1 · Check for singular theme keys, including between prereleases.**
+
+Compare the installed and target presets and generated CSS. Apply these rules only if the target uses singular keys. Do not infer support from the version number alone.
+
+- **NEC — CSS.** Search stylesheets, inline styles, `sx`, gradients, and dynamically constructed variable names. Update declarations and reads together, including custom prefixes and fallbacks. For example, replace `--tonic-colors-purple-600` with `--tonic-color-purple-600`. One missing variable can invalidate a whole gradient. If both versions expose the shades, a component can first use `const theme = useTheme()` and interpolate `theme.get('colors.purple.600')` and `theme.get('colors.blue.500')`. After the upgrade, use singular paths.
+- **Deprecated, still supported — circle.** Keep `borderRadius="circle"` and `radius.circle` (`50%`) during the upgrade. Rename CSS declarations and reads from `--tonic-radii-circle` to `--tonic-radius-circle` (**NEC**). For new code, use `circular` for round or pill shapes. A rectangle changes from an ellipse to a pill, so confirm the intended shape before replacing `circle` (**MAN**).
+- **Deprecated, still supported — plural scales.** Check overrides such as `sizes` and `zIndices` and reads such as `theme.colors`. Supported aliases are not CSS aliases. Object spread and JSON omit hidden getters. Use singular keys on copies. Update direct nested reads and overrides for renamed paths such as `_foreground` → `foreground` and `actions` → `action`. Do not strip underscores globally or change `_dark` and `_light`.
+- **Verify.** Compare the same app components before and after the upgrade in light and dark modes, with CSS variables on and off where supported. Check visible gradient borders, computed `border-image-source`, slider and badge radii, custom dimensions, and stacking order. Review control colors separately (**MAN**). Report unresolved paths on both versions as pre-existing, not new regressions.
+The v3 preset retains 92 flat v2 colors, not the entire theme. Migrating retained colors to semantic tokens is **OPT**. For renamed semantic colors, only token lookup supports old paths: it tries the exact path before the new one. Use `theme.color.action.hovered` and the new keys in overrides. Replace `--tonic-color-actions-hovered` with `--tonic-color-action-hovered`; the preset emits no legacy CSS aliases. See `packages/react-docs/pages/migrations/migrating-to-singular-theme-keys/index.page.mdx` for the full mapping.
 
 **T2 · Primitive token values are NOT equivalent between v2 and v3 — MAN.**
 The dot-notation scale is renumbered (`gray:10` = `#f2f2f2` while `gray.100` = `#ffffff`). Blindly converting `x:NN` → `x.NN` changes appearance. Adopt semantic tokens (`background.low`, `text.primary`) rather than mechanical primitive renames. Evidence: the color migration guide; `packages/theme/src/v2/colors.js` vs `packages/theme/src/v3/primitive/colors.js`.
@@ -168,10 +175,10 @@ Replace responsive value arrays in flat style props and individual `sx` / `__sx`
 Flat style props remain supported in Tonic UI. Breakpoint objects use viewport widths. For container widths, use an explicit `@container` key in `sx` or `__sx`, either written as native CSS or generated by `theme.containerQueries`.
 
 **T8 · Some v3 scale values collide with v2 names — MAN.**
-The guide's collision table: `radii.sm` `0.1875rem` → `0.25rem`, `radii.lg` `0.75rem` → `0.5rem`, `fonts.base` changes to Inter, `fonts.mono` changes to DM Mono. `radii.circle` and `radii.none` are v2-only and preserved. Re-check border radius and font loading. Evidence: guide, "Theme changes".
+Review `radius.sm` (`0.1875rem` → `0.25rem`), `radius.lg` (`0.75rem` → `0.5rem`), `fontFamily.base` (Inter) and `fontFamily.mono` (DM Mono). The v3 preset removes `radii.none` and `shadows.none`. Replace them with numeric `0` and CSS `none`, respectively (**NEC**). See "Removed defaults" in the singular theme key guide.
 
-**T9 · Other scales are additive — OPT/verify.**
-`borders` adds `0.5`, `1.5`, and `6`–`10`; `radii` adds `xs`; `shadows` adds semantic `low`/`medium`/`high` with direction and dark/light variants; `fontSizes`, `lineHeights`, `outlines`, `sizes`, `space`, `zIndices` are unchanged. Verify only the scales the app uses. Evidence: guide, "Other scales".
+**T9 · Adopting new scale values is optional — OPT/verify.**
+`border` adds `0.5`, `1.5`, and `6`–`10`; `radius` adds `xs`; `shadow` adds semantic `low`/`medium`/`high` with direction and dark/light variants. Check the singular theme key guide for required CSS renames even when values are unchanged.
 
 **T10 · For exact token paths/values, use the `tonic-ui-tokens` skill.**
 Its `assets/tokens.json` inventory and `scripts/lookup-tokens.mjs` (both relative to that skill's root) resolve an implemented token path, visibility and CSS variable. Do not duplicate that data here, and do not treat it as a prerequisite for the upgrade.

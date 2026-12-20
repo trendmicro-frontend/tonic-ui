@@ -1,6 +1,7 @@
 import { isPlainObject } from '../assertion';
 import { get } from '../shared';
 import parsePath from './parsePath';
+import { resolveColorPath } from './resolveColorPath';
 import { attachDeprecatedThemeKeys, deprecatedThemeKeys, normalizeThemeKeys } from './themeKeys';
 
 /**
@@ -39,14 +40,16 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
 
       visited.add(tokenPath);
 
-      // First try to resolve in current domain for performance
-      let resolvedValue = domainTheme ? get(domainTheme, tokenPath) : undefined;
+      // Local keys take precedence over global namespaces, including literal dotted keys.
+      const localPath = currentDomain === 'color' ? resolveColorPath(domainTheme, tokenPath) : tokenPath;
+      let resolvedValue = get(domainTheme, localPath);
       const local = resolvedValue !== undefined;
-
-      // Only a global reference names a scale. Preserve local and literal keys.
-      let path = tokenPath;
-      if (!local && !Object.prototype.hasOwnProperty.call(globalTheme, tokenPath)) {
-        const parts = parsePath(tokenPath);
+      let path = Array.isArray(localPath) ? localPath.join('.') : tokenPath;
+      if (!local && Object.prototype.hasOwnProperty.call(globalTheme, tokenPath)) {
+        resolvedValue = globalTheme[tokenPath];
+      } else if (!local) {
+        const globalPath = resolveColorPath(globalTheme.color, tokenPath, true);
+        const parts = Array.isArray(globalPath) ? globalPath : parsePath(tokenPath);
         if (Object.prototype.hasOwnProperty.call(deprecatedThemeKeys, parts[0])) {
           parts[0] = deprecatedThemeKeys[parts[0]];
         }
@@ -54,8 +57,6 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
         if (mainOwner && mainReferences) {
           path = parts.join('.');
         }
-      } else if (!local) {
-        resolvedValue = globalTheme[tokenPath];
       }
 
       if (resolvedValue !== undefined) {
@@ -70,8 +71,8 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
 
         if (mainOwner && mainReferences && finalValue !== undefined && finalValue !== value) {
           // Match get(): a literal key takes precedence over bracket notation.
-          if (local && tokenPath.includes('[') && !Object.prototype.hasOwnProperty.call(domainTheme, tokenPath)) {
-            path = parsePath(tokenPath).join('.');
+          if (local && path.includes('[') && !Object.prototype.hasOwnProperty.call(domainTheme, path)) {
+            path = parsePath(path).join('.');
           }
           mainReferences.set(mainOwner, local ? `${currentDomain}.${path}` : path);
         }
@@ -166,7 +167,10 @@ function applyColorMode(theme, colorMode) {
      * @returns {any} The resolved theme value.
      */
     value: (path, defaultValue) => {
-      let value = get(colorModeTheme, path, defaultValue);
+      const lookup = Object.prototype.hasOwnProperty.call(colorModeTheme, path)
+        ? path
+        : resolveColorPath(colorModeTheme.color, path, true);
+      let value = get(colorModeTheme, lookup, defaultValue);
       if (isPlainObject(value) && value.main !== undefined) {
         value = value.main;
       }

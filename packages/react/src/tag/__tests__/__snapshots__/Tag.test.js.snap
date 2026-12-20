@@ -34,16 +34,16 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-primary);
-  border-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -55,7 +55,7 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
-  border-color: var(--tonic-color-_foreground-tertiary-disabled);
+  border-color: var(--tonic-color-foreground-tertiary-disabled);
 }
 
 .emotion-2 {
@@ -97,7 +97,7 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
 
 .emotion-2:hover,
 .emotion-2[data-hover] {
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   color: var(--tonic-color-text-accent);
 }
 
@@ -188,16 +188,16 @@ exports[`Tag should render correctly 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -207,7 +207,7 @@ exports[`Tag should render correctly 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -253,16 +253,16 @@ exports[`Tag should render with different sizes 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -272,7 +272,7 @@ exports[`Tag should render with different sizes 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -320,16 +320,16 @@ exports[`Tag should render with different sizes 2`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -339,7 +339,7 @@ exports[`Tag should render with different sizes 2`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -387,16 +387,16 @@ exports[`Tag should render with different sizes 3`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -406,7 +406,7 @@ exports[`Tag should render with different sizes 3`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -454,16 +454,16 @@ exports[`Tag should render with different variants 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -473,7 +473,7 @@ exports[`Tag should render with different variants 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -520,16 +520,16 @@ exports[`Tag should render with different variants 2`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  border-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-primary);
-  border-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-primary);
+  border-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -541,7 +541,7 @@ exports[`Tag should render with different variants 2`] = `
 .emotion-0[data-disabled] {
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
-  border-color: var(--tonic-color-_foreground-tertiary-disabled);
+  border-color: var(--tonic-color-foreground-tertiary-disabled);
 }
 
 <div
@@ -587,16 +587,16 @@ exports[`Tag should render with disabled state 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -606,7 +606,7 @@ exports[`Tag should render with disabled state 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -655,16 +655,16 @@ exports[`Tag should render with error state 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -674,7 +674,7 @@ exports[`Tag should render with error state 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -723,16 +723,16 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
 
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
-  background-color: var(--tonic-color-_foreground-negative-enabled);
-  color: var(--tonic-color-text-_fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
 }
 
 .emotion-0:invalid:hover,
 .emotion-0[aria-invalid=true]:hover,
 .emotion-0:invalid[data-hover],
 .emotion-0[aria-invalid=true][data-hover] {
-  color: var(--tonic-color-text-_fixed-dark-accent);
-  background-color: var(--tonic-color-_foreground-negative-enabled);
+  color: var(--tonic-color-text-fixed-dark-accent);
+  background-color: var(--tonic-color-foreground-negative-enabled);
 }
 
 .emotion-0:disabled,
@@ -742,7 +742,7 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
 .emotion-0[aria-disabled=true]:focus,
 .emotion-0[aria-disabled=true]:hover,
 .emotion-0[data-disabled] {
-  background-color: var(--tonic-color-_foreground-tertiary-disabled);
+  background-color: var(--tonic-color-foreground-tertiary-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
@@ -786,7 +786,7 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
 
 .emotion-2:hover,
 .emotion-2[data-hover] {
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   color: var(--tonic-color-text-accent);
 }
 

@@ -559,7 +559,7 @@ export const routes = [
         title: 'useOutsideClick',
         path: 'hooks/useOutsideClick',
         render: () => (
-          <MutedText fontSize="xs" color="#faba2a">deprecated</MutedText>
+          <MutedText fontSize="xs" color="minorWarning.icon">deprecated</MutedText>
         ),
       },
       { title: 'usePrevious', path: 'hooks/usePrevious' },

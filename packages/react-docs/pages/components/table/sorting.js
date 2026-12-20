@@ -147,7 +147,7 @@ const App = () => {
                     cursor: 'pointer',
                     userSelect: 'none',
                     _hover: {
-                      backgroundColor: 'actions.hovered',
+                      backgroundColor: 'action.hovered',
                     },
                   };
                 }
@@ -185,7 +185,7 @@ const App = () => {
             <TableRow
               key={row.id}
               _hover={{
-                backgroundColor: 'actions.hovered',
+                backgroundColor: 'action.hovered',
               }}
             >
               {row.getVisibleCells().map(cell => {

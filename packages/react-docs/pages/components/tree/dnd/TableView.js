@@ -58,8 +58,8 @@ const Component = ({
   const [colorMode] = useColorMode();
   const [colorStyle] = useColorStyle({ colorMode });
   const theme = useTheme();
-  const hoverBackgroundColor = 'actions.hovered';
-  const selectedBackgroundColor = 'actions.selected';
+  const hoverBackgroundColor = 'action.hovered';
+  const selectedBackgroundColor = 'action.selected';
 
   const nodeLabel = node.label;
 

@@ -1,4 +1,4 @@
-export const actions = {
+export const action = {
   enabled: {
     _dark: 'color-mix(in srgb, {color.gray.1000} 0%, transparent)',
     _light: 'color-mix(in srgb, {color.gray.100} 0%, transparent)'
@@ -31,108 +31,108 @@ export const actions = {
     _dark: 'color-mix(in srgb, {color.gray.100} 12%, transparent)',
     _light: 'color-mix(in srgb, {color.gray.600} 12%, transparent)'
   },
-  _fixed: {
+  fixed: {
     dark: {
       enabled: {
-        _dark: '{actions.enabled}',
+        _dark: '{action.enabled}',
         _light: 'color-mix(in srgb, {color.gray.1000} 0%, transparent)'
       },
       hovered: {
-        _dark: '{actions.hovered}',
+        _dark: '{action.hovered}',
         _light: 'color-mix(in srgb, {color.gray.100} 8%, transparent)'
       },
       active: {
-        _dark: '{actions.active}',
+        _dark: '{action.active}',
         _light: 'color-mix(in srgb, {color.gray.100} 4%, transparent)'
       },
       disabled: {
-        _dark: '{actions.disabled}',
+        _dark: '{action.disabled}',
         _light: 'color-mix(in srgb, {color.gray.1000} 0%, transparent)'
       },
       selected: {
-        _dark: '{actions.selected}',
+        _dark: '{action.selected}',
         _light: 'color-mix(in srgb, {color.blue.800} 32%, transparent)'
       },
       selectedHovered: {
-        _dark: '{actions.selectedHovered}',
+        _dark: '{action.selectedHovered}',
         _light: 'color-mix(in srgb, {color.blue.500} 16%, transparent)'
       },
       current: {
-        _dark: '{actions.current}',
+        _dark: '{action.current}',
         _light: 'color-mix(in srgb, {color.gray.100} 8%, transparent)'
       },
       dragged: {
-        _dark: '{actions.dragged}',
+        _dark: '{action.dragged}',
         _light: 'color-mix(in srgb, {color.blue.600} 16%, transparent)'
       }
     },
     light: {
       enabled: {
         _dark: 'color-mix(in srgb, {color.gray.100} 0%, transparent)',
-        _light: '{actions.enabled}'
+        _light: '{action.enabled}'
       },
       hovered: {
         _dark: 'color-mix(in srgb, {color.gray.600} 8%, transparent)',
-        _light: '{actions.hovered}'
+        _light: '{action.hovered}'
       },
       active: {
         _dark: 'color-mix(in srgb, {color.gray.600} 12%, transparent)',
-        _light: '{actions.active}'
+        _light: '{action.active}'
       },
       disabled: {
         _dark: 'color-mix(in srgb, {color.gray.100} 0%, transparent)',
-        _light: '{actions.disabled}'
+        _light: '{action.disabled}'
       },
       selected: {
         _dark: 'color-mix(in srgb, {color.blue.500} 12%, transparent)',
-        _light: '{actions.selected}'
+        _light: '{action.selected}'
       },
       selectedHovered: {
         _dark: 'color-mix(in srgb, {color.blue.500} 20%, transparent)',
-        _light: '{actions.selectedHovered}'
+        _light: '{action.selectedHovered}'
       },
       current: {
         _dark: 'color-mix(in srgb, {color.gray.600} 12%, transparent)',
-        _light: '{actions.current}'
+        _light: '{action.current}'
       },
       dragged: {
         _dark: 'color-mix(in srgb, {color.blue.600} 12%, transparent)',
-        _light: '{actions.dragged}'
+        _light: '{action.dragged}'
       }
     }
   },
-  _inverse: {
+  inverse: {
     enabled: {
-      _dark: '{actions._fixed.light.enabled}',
-      _light: '{actions._fixed.dark.enabled}'
+      _dark: '{action.fixed.light.enabled}',
+      _light: '{action.fixed.dark.enabled}'
     },
     hovered: {
-      _dark: '{actions._fixed.light.hovered}',
-      _light: '{actions._fixed.dark.hovered}'
+      _dark: '{action.fixed.light.hovered}',
+      _light: '{action.fixed.dark.hovered}'
     },
     active: {
-      _dark: '{actions._fixed.light.active}',
-      _light: '{actions._fixed.dark.active}'
+      _dark: '{action.fixed.light.active}',
+      _light: '{action.fixed.dark.active}'
     },
     disabled: {
-      _dark: '{actions._fixed.light.disabled}',
-      _light: '{actions._fixed.dark.disabled}'
+      _dark: '{action.fixed.light.disabled}',
+      _light: '{action.fixed.dark.disabled}'
     },
     selected: {
-      _dark: '{actions._fixed.light.selected}',
-      _light: '{actions._fixed.dark.selected}'
+      _dark: '{action.fixed.light.selected}',
+      _light: '{action.fixed.dark.selected}'
     },
     selectedHovered: {
-      _dark: '{actions._fixed.light.selectedHovered}',
-      _light: '{actions._fixed.dark.selectedHovered}'
+      _dark: '{action.fixed.light.selectedHovered}',
+      _light: '{action.fixed.dark.selectedHovered}'
     },
     current: {
-      _dark: '{actions._fixed.light.current}',
-      _light: '{actions._fixed.dark.current}'
+      _dark: '{action.fixed.light.current}',
+      _light: '{action.fixed.dark.current}'
     },
     dragged: {
-      _dark: '{actions._fixed.light.dragged}',
-      _light: '{actions._fixed.dark.dragged}'
+      _dark: '{action.fixed.light.dragged}',
+      _light: '{action.fixed.dark.dragged}'
     }
   }
 };

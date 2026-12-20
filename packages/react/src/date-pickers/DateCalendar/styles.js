@@ -81,7 +81,7 @@ const useYearMonthPickerYearButtonStyle = () => {
     _hover: {
       color: 'text.primary',
       borderColor: 'transparent',
-      backgroundColor: '_foreground.subtle.hovered',
+      backgroundColor: 'foreground.subtle.hovered',
     },
     _active: {
       color: 'text.accent',
@@ -115,11 +115,11 @@ const useDayStyle = ({
     return 'text.primary';
   })();
   const borderColor = isToday ? 'border.secondary' : 'transparent';
-  const hoverBackgroundColor = isToday ? undefined : '_foreground.subtle.hovered';
-  const focusVisibleOutlineColor = '_foreground.primaryVariant.enabled';
-  const selectedColor = 'text._fixed.dark.accent';
-  const selectedBackgroundColor = '_foreground.primaryVariant.selected';
-  const selectedHoverBackgroundColor = '_foreground.primaryVariant.selectedHovered';
+  const hoverBackgroundColor = isToday ? undefined : 'foreground.subtle.hovered';
+  const focusVisibleOutlineColor = 'foreground.primaryVariant.enabled';
+  const selectedColor = 'text.fixed.dark.accent';
+  const selectedBackgroundColor = 'foreground.primaryVariant.selected';
+  const selectedHoverBackgroundColor = 'foreground.primaryVariant.selectedHovered';
   const baseStyle = {
     display: 'inline-flex',
     alignItems: 'center',

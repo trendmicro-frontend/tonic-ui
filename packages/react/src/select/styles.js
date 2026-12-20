@@ -1,46 +1,34 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
-import { useColorMode } from '../color-mode';
 import { useTheme } from '../theme';
 
-const getOutlinedStyle = ({
-  colorMode,
-}) => {
-  const backgroundColor = {
-    dark: 'transparent',
-    light: 'white',
-  }[colorMode];
-  const color = {
-    dark: 'rgba(255, 255, 255, .92)',
-    light: 'rgba(0, 0, 0, .92)',
-  }[colorMode];
-  const borderColor = {
-    dark: '#5e5e5e',
-    light: '#c9c9c9',
-  }[colorMode];
-  const hoverBorderColor = '#578aef';
-  const focusBorderColor = '#1e5ede';
-  const invalidBorderColor = '#f24c4f';
-  const placeholderColor = {
-    dark: 'rgba(255, 255, 255, .47)',
-    light: 'rgba(0, 0, 0, .54)',
-  }[colorMode];
+const color = 'text.primary';
+const disabledColor = 'text.disabled';
+const focusBorderColor = 'border._primary.focused';
+const invalidBorderColor = 'border._negative.enabled';
 
+const getOutlinedStyle = (filled = false) => {
+  const backgroundColor = filled ? 'foreground.secondary.enabled' : 'foreground.subtle.enabled';
   return {
     backgroundColor,
     borderStyle: 'solid',
     borderWidth: '1q',
-    borderColor,
+    borderColor: 'border._primary.enabled',
     color,
     _hover: {
-      borderColor: hoverBorderColor,
+      borderColor: 'border._primary.hovered',
+      backgroundColor: filled ? backgroundColor : 'foreground.subtle.hovered',
     },
     _focus: {
       borderColor: focusBorderColor,
     },
     _disabled: {
-      borderColor,
+      color: disabledColor,
+      borderColor: 'border._primary.disabled',
+      backgroundColor: 'foreground.subtle.disabled',
       cursor: 'not-allowed',
-      opacity: '.28',
+      '& option, & optgroup': {
+        color: 'inherit',
+      },
     },
     _valid: {
       // XXX - border color for valid input is not defined
@@ -55,46 +43,16 @@ const getOutlinedStyle = ({
       },
     },
     __placeholder: {
-      color: placeholderColor,
+      color: 'text.tertiary',
       // Override Firefox's unusual default opacity
       opacity: 1,
     },
   };
 };
 
-const getFilledStyle = ({
-  colorMode,
-}) => {
-  const backgroundColor = {
-    dark: 'gray.800.darken.160',
-    light: 'white.300',
-  }[colorMode];
-  const color = {
-    dark: 'rgba(255, 255, 255, .92)',
-    light: 'rgba(0, 0, 0, .92)',
-  }[colorMode];
-
+const getUnstyledStyle = () => {
   return {
-    ...getOutlinedStyle({ colorMode }),
-    backgroundColor,
-    color,
-  };
-};
-
-const getUnstyledStyle = ({
-  colorMode,
-}) => {
-  const backgroundColor = {
-    dark: 'transparent',
-    light: 'white',
-  }[colorMode];
-  const color = {
-    dark: 'rgba(255, 255, 255, .92)',
-    light: 'rgba(0, 0, 0, .92)',
-  }[colorMode];
-
-  return {
-    backgroundColor,
+    backgroundColor: 'transparent',
     color,
     border: 0,
     borderRadius: 0,
@@ -118,7 +76,7 @@ const getIconWrapperProps = () => {
     pr: '3x',
     pl: '1x',
     _disabled: {
-      opacity: '.28',
+      color: disabledColor,
     },
   };
 };
@@ -127,7 +85,6 @@ const useSelectStyle = ({
   variant,
   multiple,
 }) => {
-  const [colorMode] = useColorMode();
   const { token } = useTheme();
   const py = '3h';
   const borderWidth = '1q';
@@ -147,14 +104,11 @@ const useSelectStyle = ({
     return style;
   })();
   const variantStyle = (() => {
-    if (variant === 'outline') {
-      return getOutlinedStyle({ colorMode });
-    }
-    if (variant === 'filled') {
-      return getFilledStyle({ colorMode });
+    if (variant === 'outline' || variant === 'filled') {
+      return getOutlinedStyle(variant === 'filled');
     }
     if (variant === 'unstyled') {
-      return getUnstyledStyle({ colorMode });
+      return getUnstyledStyle();
     }
     return {};
   })();
@@ -182,37 +136,16 @@ const useSelectStyle = ({
   };
 };
 
-const useOptionStyle = () => {
-  const [colorMode] = useColorMode();
-  const backgroundColor = {
-    dark: 'gray.800.darken.160',
-    light: 'white',
-  }[colorMode];
-  const color = {
-    dark: 'rgba(255, 255, 255, .92)',
-    light: 'rgba(0, 0, 0, .92)',
-  }[colorMode];
-
-  return {
-    backgroundColor,
-    color,
-  };
-};
+const useOptionStyle = () => ({
+  backgroundColor: 'background.highest',
+  color,
+});
 
 const useOptionGroupStyle = () => {
-  const [colorMode] = useColorMode();
-  const backgroundColor = {
-    dark: 'gray.800.darken.160',
-    light: 'white',
-  }[colorMode];
-  const color = {
-    dark: 'rgba(255, 255, 255, .92)',
-    light: 'rgba(0, 0, 0, .92)',
-  }[colorMode];
+  const optionStyle = useOptionStyle();
 
   return {
-    backgroundColor,
-    color,
+    ...optionStyle,
     fontWeight: 'semibold',
   };
 };

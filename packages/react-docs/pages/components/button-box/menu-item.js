@@ -21,21 +21,21 @@ const initialActions = [
     id: 'immediate',
     title: 'Immediate action required',
     count: 3,
-    badgeColor: '#f24c4f',
+    severity: 'critical',
     summary: '3 critical alerts need to be reviewed and triaged right away.',
   },
   {
     id: 'unmanaged',
     title: 'Unmanaged endpoints',
     count: 12,
-    badgeColor: '#faba2a',
+    severity: 'warning',
     summary: '12 endpoints have been discovered but are not yet protected.',
   },
   {
     id: 'update',
     title: 'Update required',
     count: 8,
-    badgeColor: '#faba2a',
+    severity: 'warning',
     summary: '8 agents are running an outdated version and should be updated.',
   },
 ];
@@ -103,8 +103,8 @@ const App = () => {
                   <Badge
                     variant="solid"
                     content={action.count}
-                    backgroundColor={action.badgeColor}
-                    color={action.badgeColor === '#faba2a' ? 'rgba(0, 0, 0, .92)' : undefined}
+                    backgroundColor={action.severity === 'warning' ? 'yellow.300' : 'error.icon'}
+                    color={action.severity === 'warning' ? 'text.fixed.light.primary' : 'text.fixed.dark.accent'}
                   />
                 </Flex>
                 {/*

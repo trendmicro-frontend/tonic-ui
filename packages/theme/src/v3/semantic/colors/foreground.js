@@ -1,4 +1,4 @@
-export const _foreground = {
+export const foreground = {
   primary: {
     enabled: {
       _dark: '{blue.650}',
@@ -19,28 +19,28 @@ export const _foreground = {
   },
   primaryVariant: {
     enabled: {
-      _dark: '{_foreground.secondary.enabled}',
-      _light: '{_foreground.secondary.enabled}'
+      _dark: '{foreground.secondary.enabled}',
+      _light: '{foreground.secondary.enabled}'
     },
     hovered: {
-      _dark: '{_foreground.secondary.hovered}',
-      _light: '{_foreground.secondary.hovered}'
+      _dark: '{foreground.secondary.hovered}',
+      _light: '{foreground.secondary.hovered}'
     },
     disabled: {
-      _dark: '{_foreground.primary.disabled}',
-      _light: '{_foreground.primary.disabled}'
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
     },
     selected: {
-      _dark: '{_foreground.primary.enabled}',
-      _light: '{_foreground.primary.enabled}'
+      _dark: '{foreground.primary.enabled}',
+      _light: '{foreground.primary.enabled}'
     },
     selectedHovered: {
-      _dark: '{_foreground.primary.hovered}',
-      _light: '{_foreground.primary.hovered}'
+      _dark: '{foreground.primary.hovered}',
+      _light: '{foreground.primary.hovered}'
     },
     selectedDisabled: {
-      _dark: '{_foreground.primary.disabled}',
-      _light: '{_foreground.primary.disabled}'
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
     }
   },
   secondary: {
@@ -57,8 +57,8 @@ export const _foreground = {
       _light: '{gray.250.darken.160}'
     },
     disabled: {
-      _dark: '{_foreground.primary.disabled}',
-      _light: '{_foreground.primary.disabled}'
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
     }
   },
   tertiary: {
@@ -135,8 +135,8 @@ export const _foreground = {
       _light: '{red.650.darken.320}'
     },
     disabled: {
-      _dark: '{_foreground.primary.disabled}',
-      _light: '{_foreground.primary.disabled}'
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
     }
   },
   promotion: {
@@ -153,8 +153,8 @@ export const _foreground = {
       _light: '{purple.600.darken.320}'
     },
     disabled: {
-      _dark: '{_foreground.primary.disabled}',
-      _light: '{_foreground.primary.disabled}'
+      _dark: '{foreground.primary.disabled}',
+      _light: '{foreground.primary.disabled}'
     }
   }
 };

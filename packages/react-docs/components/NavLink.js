@@ -1,6 +1,5 @@
 import {
   Box,
-  useColorMode,
   useColorStyle,
 } from '@tonic-ui/react';
 import NextLink from 'next/link';
@@ -14,26 +13,12 @@ const NavLink = forwardRef((
   },
   ref
 ) => {
-  const [colorMode] = useColorMode();
-  const [colorStyle] = useColorStyle({ colorMode });
+  const [colorStyle] = useColorStyle();
   const color = colorStyle.color.secondary;
-  const activeBackgroundColor = {
-    light: 'rgba(0, 0, 0, 0.1)',
-    dark: 'rgba(255, 255, 255, 0.1)',
-  }[colorMode];
+  const activeBackgroundColor = 'foreground.subtle.active';
   const activeColor = colorStyle.color.primary;
-  const focusVisibleOutlineColor = {
-    dark: '#1e5ede',
-    light: '#1e5ede',
-  }[colorMode];
-  const hoverBackgroundColor = {
-    light: 'rgba(0, 0, 0, 0.12)',
-    dark: 'rgba(255, 255, 255, 0.12)',
-  }[colorMode];
-  const selectedBackgroundColor = {
-    light: 'rgba(0, 0, 0, 0.08)',
-    dark: 'rgba(255, 255, 255, 0.08)',
-  }[colorMode];
+  const hoverBackgroundColor = 'foreground.subtle.hovered';
+  const selectedBackgroundColor = 'overlay.thinner';
   const selectedColor = colorStyle.color.emphasis;
 
   return (
@@ -53,7 +38,7 @@ const NavLink = forwardRef((
           color: activeColor,
         }}
         _focusVisible={{
-          outlineColor: focusVisibleOutlineColor,
+          outlineColor: 'border._primary.focused',
           outlineOffset: '-1h',
           outlineStyle: 'solid',
           outlineWidth: '1h',

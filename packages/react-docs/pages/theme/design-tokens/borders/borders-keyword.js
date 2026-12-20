@@ -1,4 +1,4 @@
-import { Button, Flex, Grid, Space, Stack, Text, TextLabel, useColorMode, useTheme } from '@tonic-ui/react';
+import { Button, Flex, Grid, Space, Stack, Text, TextLabel, useTheme } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const Block = (props) => {
@@ -17,15 +17,11 @@ const Block = (props) => {
 
 const App = () => {
   const theme = useTheme();
-  const [colorMode] = useColorMode();
-  const borderColor = {
-    dark: '#5e5e5e',
-    light: '#c9c9c9',
-  }[colorMode];
+  const borderColor = 'border.secondary';
   const borderStyle = 'solid';
   const borderWidths = ['thin', 'medium', 'thick'];
   const [borderWidth, setBorderWidth] = useState(borderWidths[0]);
-  const borderColorValue = theme.get('color.' + borderColor) || borderColor;
+  const borderColorValue = theme.get('color.' + borderColor);
 
   return (
     <>

@@ -13,10 +13,6 @@ const SearchResultLink = forwardRef((props, ref) => {
   const activeColor = colorStyle.color.primary;
   const hoverColor = colorStyle.color.primary;
   const visitedColor = colorStyle.color.secondary;
-  const hoverBorderColor = {
-    dark: '#578aef',
-    light: '#578aef',
-  }[colorMode];
 
   return (
     <NextLink
@@ -43,7 +39,7 @@ const SearchResultLink = forwardRef((props, ref) => {
         }}
         _hover={{
           color: hoverColor,
-          borderColor: hoverBorderColor,
+          borderColor: 'border._primary.hovered',
         }}
         _visited={{
           color: visitedColor,

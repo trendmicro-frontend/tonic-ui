@@ -2,7 +2,7 @@ import { Box, Divider, Text, Tooltip } from '@tonic-ui/react';
 
 const App = () => {
   const backgroundColor = 'blue.600';
-  const color = 'text._fixed.dark.accent';
+  const color = 'text.fixed.dark.accent';
 
   return (
     <>

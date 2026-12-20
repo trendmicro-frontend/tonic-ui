@@ -9,7 +9,7 @@ const useAccordionStyle = () => {
 
 const useAccordionHeaderStyle = () => {
   const theme = useTheme();
-  const backgroundColor = '_overlay.thinner';
+  const backgroundColor = 'overlay.thinner';
   const borderWidth = '1q';
   const color = 'text.primary';
   const disabledColor = 'text.disabled';

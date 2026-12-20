@@ -17,7 +17,7 @@ exports[`Pagination should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-secondary);
   cursor: not-allowed;
@@ -67,7 +67,7 @@ exports[`Pagination should render correctly 1`] = `
 .emotion-2:hover,
 .emotion-2[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -79,7 +79,7 @@ exports[`Pagination should render correctly 1`] = `
 .emotion-2:active,
 .emotion-2[data-active] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -91,14 +91,14 @@ exports[`Pagination should render correctly 1`] = `
 .emotion-2[aria-disabled=true]:hover,
 .emotion-2[data-disabled] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
 .emotion-2[aria-selected=true],
 .emotion-2[data-selected] {
-  background-color: var(--tonic-color-_foreground-subtle-selected);
+  background-color: var(--tonic-color-foreground-subtle-selected);
 }
 
 .emotion-4 {
@@ -119,7 +119,7 @@ exports[`Pagination should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: var(--tonic-color-_foreground-subtle-enabled);
+  background-color: var(--tonic-color-foreground-subtle-enabled);
   border: none;
   color: var(--tonic-color-text-secondary);
   cursor: pointer;
@@ -169,7 +169,7 @@ exports[`Pagination should render correctly 1`] = `
 .emotion-6:hover,
 .emotion-6[data-hover] {
   color: var(--tonic-color-text-accent);
-  background-color: var(--tonic-color-_foreground-subtle-hovered);
+  background-color: var(--tonic-color-foreground-subtle-hovered);
   z-index: 2;
 }
 
@@ -181,7 +181,7 @@ exports[`Pagination should render correctly 1`] = `
 .emotion-6:active,
 .emotion-6[data-active] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-active);
+  background-color: var(--tonic-color-foreground-subtle-active);
   color: var(--tonic-color-text-accent);
 }
 
@@ -193,14 +193,14 @@ exports[`Pagination should render correctly 1`] = `
 .emotion-6[aria-disabled=true]:hover,
 .emotion-6[data-disabled] {
   border-color: var(--tonic-color-transparent);
-  background-color: var(--tonic-color-_foreground-subtle-disabled);
+  background-color: var(--tonic-color-foreground-subtle-disabled);
   color: var(--tonic-color-text-disabled);
   cursor: not-allowed;
 }
 
 .emotion-6[aria-selected=true],
 .emotion-6[data-selected] {
-  background-color: var(--tonic-color-_foreground-subtle-selected);
+  background-color: var(--tonic-color-foreground-subtle-selected);
 }
 
 <div

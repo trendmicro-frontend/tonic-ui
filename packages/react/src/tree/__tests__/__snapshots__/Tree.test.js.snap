@@ -2,7 +2,7 @@
 
 exports[`Tree should render correctly 1`] = `
 .emotion-4 {
-  background-color: var(--tonic-color-actions-enabled);
+  background-color: var(--tonic-color-action-enabled);
   color: var(--tonic-color-text-primary);
   cursor: pointer;
   display: -webkit-box;
@@ -36,7 +36,7 @@ exports[`Tree should render correctly 1`] = `
 
 .emotion-4:hover,
 .emotion-4[data-hover] {
-  background-color: var(--tonic-color-actions-hovered);
+  background-color: var(--tonic-color-action-hovered);
 }
 
 .emotion-4:hover+[role="group"] {
@@ -44,7 +44,7 @@ exports[`Tree should render correctly 1`] = `
 }
 
 .emotion-4:hover+[role="group"]::before {
-  background-color: var(--tonic-color-actions-hovered);
+  background-color: var(--tonic-color-action-hovered);
   content: "";
   position: absolute;
   top: 0;
