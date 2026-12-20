@@ -12,12 +12,21 @@ const libraries = ['foundations', 'semantic'].map((name) => asset(`figma-variabl
 const matcher = createTokenMatcher({ inventory, relations, figmaVariables: libraries });
 const script = fileURLToPath(new URL('../lookup-tokens.mjs', import.meta.url));
 
-test('private focus token retains its path and removed tokens do not resolve', () => {
+test('private focus token retains its path', () => {
   const [focus] = matcher.matchThemeTokens('_component.keyboardFocused.outerFocusRing').results;
   assert.equal(focus.path, 'color._component.keyboardFocused.outerFocusRing');
   assert.equal(focus.visibility, 'private');
   assert.equal(focus.cssVariable, '--tonic-color-_component-keyboardFocused-outerFocusRing');
-  assert.deepEqual(matcher.matchThemeTokens('blue:60').results, []);
+});
+
+test('retains flat application colors but not removed radius and shadow defaults', () => {
+  const [blue] = matcher.matchThemeTokens('blue:60').results;
+  assert.equal(blue.path, 'color.blue:60');
+  assert.equal(blue.kind, 'legacy');
+  assert.equal(blue.raw, '#1e5ede');
+  assert.equal(blue.cssVariable, '--tonic-color-blue_60');
+  assert.deepEqual(matcher.matchThemeTokens('radius.none').results, []);
+  assert.deepEqual(matcher.matchThemeTokens('shadow.none').results, []);
 });
 
 test('opaque gradients resolve to chart colors without implying design review', () => {

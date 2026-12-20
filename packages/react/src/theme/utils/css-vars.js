@@ -15,7 +15,7 @@ const processColorModeTokens = (obj, path, context) => {
   for (const [key, value] of Object.entries(obj)) {
     const currentPath = path ? `${path}.${key}` : key;
 
-    // Keep main as a leaf, even when its reference resolves to a mode pair.
+    // Direct references reuse their target. An interpolated main needs its own mode leaves.
     if (key === 'main') {
       const target = mainReferences?.get(obj);
       if (target) {
@@ -25,7 +25,9 @@ const processColorModeTokens = (obj, path, context) => {
       if (typeof value !== 'object') {
         result[currentPath] = value;
       }
-      continue;
+      if (target || value?._dark === undefined || value?._light === undefined) {
+        continue;
+      }
     }
 
     if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
@@ -55,6 +57,9 @@ const processColorModeTokens = (obj, path, context) => {
         }
         const mainVarName = toCSSVariable(`${currentPath}.main`, { prefix }); // --tonic-color-red-600: var(--tonic-color-red-600-main)
         result[currentPath] = `var(${mainVarName})`;
+        if (modes[mainVarName]) {
+          modes[toCSSVariable(currentPath, { prefix })] = { ...modes[mainVarName], alias: mainVarName };
+        }
       } else {
         // Recursively process nested objects (not a complete _dark/_light structure)
         const nestedResults = processColorModeTokens(value, currentPath, context);

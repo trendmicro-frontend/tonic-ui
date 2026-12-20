@@ -157,6 +157,34 @@ describe('theme.token', () => {
     expect(dark.get('shadow.sample')).toBe(dark.get('shadow.low.down'));
   });
 
+  it('binds an interpolated main in ambient and fixed modes without duplicating direct aliases', () => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      color: {
+        ink: { _dark: 'white', _light: 'black' },
+        tint: { main: 'color-mix(in srgb, {color.ink} 50%, transparent)' },
+        copy: { main: '{tint}' },
+      },
+      shadow: { custom: { main: '0 1px 4px {color.ink}' } },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const variables = theme.cssVariables;
+    expect(variables['--app-shadow-custom']).toBe('var(--app-shadow-custom-main)');
+    expect(variables['--app-shadow-custom-main']).toBe('var(--app-shadow-custom-main-light)');
+    expect(variables['--app-color-copy-main']).toBe('var(--app-color-tint)');
+    expect(result.current.token.color('tint').css()).toBe('var(--app-color-tint)');
+    for (const [mode, ink] of [['dark', 'white'], ['light', 'black']]) {
+      const view = result.current.withColorMode(mode);
+      expect(variables['--app-shadow-custom-main-' + mode]).toBe('0 1px 4px ' + ink);
+      expect(variables['--app-color-copy-main-' + mode]).toBeUndefined();
+      expect(variables['--app-color-tint-main-' + mode]).toBe(view.get('color.tint'));
+      for (const path of ['tint', 'tint.main', 'copy']) {
+        expect(view.token.color(path).css()).toBe('var(--app-color-tint-main-' + mode + ')');
+      }
+    }
+  });
+
   it('keeps a literal key that matches the entire bracket path', () => {
     const theme = createTheme({
       color: {
