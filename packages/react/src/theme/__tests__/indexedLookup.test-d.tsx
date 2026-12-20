@@ -7,6 +7,9 @@ const theme = createTheme({
   labels, steps, nested,
   fixed: { 1: 'red', 'a["ink"]': 42, a: { ink: 'gold' } },
   modes: {
+    absent: { _light: undefined, _dark: undefined },
+    branches: { _light: { ink: 'red' }, _dark: { shade: 'blue' } },
+    unset: { main: undefined, ink: 'gray' },
     partial: { _dark: undefined, _light: 'red' },
     reverse: { _light: undefined, _dark: 'blue' },
     nil: { _dark: null, _light: null },
@@ -17,6 +20,14 @@ const theme = createTheme({
   zIndex: { extra: 'auto' },
 } as const);
 const view = theme.toColorMode('dark');
+const shade: 'blue' = view.get('modes.branches.shade', 42);
+const lightInk: 'red' = view.withColorMode('light').get(['modes', 'branches', 'ink'], 42);
+const missingInk: number = view.get('modes.branches.ink', 42);
+const unset: ModeResult<{ ink: 'gray' }> = view.get('modes.unset', 42);
+// @ts-expect-error An undefined main does not select the numeric fallback.
+view.get('modes.unset', 42).toFixed();
+// @ts-expect-error Neither mode has a value, so the original object is returned.
+view.get('modes.absent', 42).toFixed();
 const label: string | number = view.get('labels.absent', 0);
 const step: string | number = view.get('steps[2]', 0);
 const fixed: 'red' = view.get(['fixed', 1], 0);
@@ -46,6 +57,10 @@ view.get('modes.partial', 0).toFixed();
 function useIndexedTheme(key: 'modal' | 'extra') {
   const ambient = useTheme();
   const provided = useTheme<typeof theme>();
+  const fixed: 'red' = useTheme<typeof theme>({ colorMode: 'light' }).get('modes.branches.ink', 42);
+  const branch: string | number = provided.get('modes.branches.ink', 42);
+  // @ts-expect-error The light mode can return a string.
+  provided.get('modes.branches.ink', 42).toFixed();
   const modal: number = ambient.get('zIndex.modal');
   const layer: number | 'auto' = provided.get(['zIndex', key], 0);
   // @ts-expect-error The provider may define a string layer.

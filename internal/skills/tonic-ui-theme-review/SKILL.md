@@ -9,11 +9,13 @@ Review only. Do not edit, regenerate, install, publish, or post a review. Use ex
 
 Record the requested base and head SHAs (default base: `origin/main`). Inspect the merge-base diff, new files and relevant callers. Separate local edits from PR changes. Check CI against the same head. For a full review, follow every applicable row. For a narrow review, follow only affected rows and their consumers.
 
+Combine applicable routes. Links are skill-relative. Run commands from the repository root.
+
 | Change | Evidence to inspect before deciding |
 | --- | --- |
 | Default, override or namespace | Compare raw and resolved paths, types and values from `packages/theme/src` through React `createTheme`. Apply the preset rules below. |
 | Resolver or variable output | Trace a direct alias and an embedded reference through `packages/utils/src/internal/resolveTheme.js`, `packages/react/src/theme/utils/css-vars.js` and `CSSVariables`. Check the binding rules below. |
-| Public API | Compare source, built exports and consumer `*.test-d.tsx` fixtures. Check interface inputs, a second theme layer, numeric references, mode pairs, fallback values and breakpoint inference. Require negative type tests for unsupported operations. |
+| Full review, default tokens, lookup, resolution, overrides or public types | Read [Type parity](references/type-parity.md) before judging the public API. Require the `check-theme-type-parity.mjs` default scan and the indexed fixture with `strictNullChecks` on and off. |
 | Rendering | Follow Styled System scale selection and getter through Box, Emotion and the hook. Check affected charts, components, docs and examples. Compare computed styles, not just snapshots. |
 | Inventory or source fingerprint | Read [token maintenance](../tonic-ui-tokens-maintenance/SKILL.md) before checking freshness. Compare generated paths and CSS names with the public runtime, including shadow parents and main leaves. |
 | Consumer contract | Review the migration guide, upgrade skill, existing applications and changesets. Search declarations, reads, fallbacks, dynamic names and custom prefixes. Identify coordinated deployment and rollback requirements. |
@@ -44,7 +46,7 @@ yarn test:e2e react --grep @color-mode
 node plugins/tonic-ui-tokens/scripts/generate-token-inventory.mjs --check
 ```
 
-Compare the built public declarations with runtime results for the same inputs. Cover dot and bracket paths, local and cross-scale references, missing keys with and without a numeric fallback, mode pairs, extended themes, and interface-typed overrides. Check both valid assignments and rejected operations. Flag cases without committed coverage.
+For type parity, report per-mode classifications, failing paths and gaps in committed coverage. Mark missing evidence as blocked or not run, not a pass.
 
 For versioned changes, inspect the actual changeset in the PR diff. Check its filename, affected publishable packages, bump levels, and migration instructions. A green workflow alone does not prove coverage.
 

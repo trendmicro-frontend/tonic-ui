@@ -90,7 +90,7 @@ type Selected<T, M extends Mode> = M extends Mode ? `_${M}` extends keyof T
   : T[Extract<keyof T, '_light' | '_dark'>] : never;
 type ModeValues<T, M extends Mode> = 0 extends (1 & T) ? unknown
   : T extends { _light: unknown } | { _dark: unknown }
-    ? ModeValues<Selected<T, M>, M>
+    ? [T[Extract<keyof T, '_dark' | '_light'>]] extends [undefined] ? T : ModeValues<Selected<T, M>, M>
     : T extends readonly unknown[] | ((...args: never[]) => unknown) ? T
       : T extends object ? { [K in keyof T]: ModeValues<T[K], M> } : T;
 
