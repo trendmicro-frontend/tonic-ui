@@ -2,6 +2,10 @@ import { isNullish } from '@tonic-ui/utils';
 import { toCSSVariable } from '@tonic-ui/utils/internal';
 import { ensureString } from 'ensure-type';
 
+// Skip values omitted by Emotion and standalone references left unresolved by the theme.
+const isCSSVariableValue = value => !isNullish(value) && typeof value !== 'boolean' &&
+  (typeof value !== 'string' || (value !== '' && !/^\{[^{}]+\}$/.test(value)));
+
 // Keep mode metadata private and share it across provider views of the same variable map.
 const bindings = new WeakMap();
 export const getModeBindings = variables => bindings.get(variables);
@@ -39,7 +43,7 @@ const processColorModeTokens = (obj, path, context) => {
         result[`${currentPath}-dark`] = value._dark;
         result[`${currentPath}-light`] = value._light;
         // Without both leaves, resolve the active mode in JS instead of emitting a dangling var().
-        if (isNullish(value._dark) || isNullish(value._light)) {
+        if (!isCSSVariableValue(value._dark) || !isCSSVariableValue(value._light)) {
           continue;
         }
         // Also generate base variable that defaults to light mode
@@ -58,7 +62,7 @@ const processColorModeTokens = (obj, path, context) => {
         //                 --tonic-color-red-600:             var(--tonic-color-red-600-main)  ← alias
         const nestedResults = processColorModeTokens(value, currentPath, context);
         Object.assign(result, nestedResults);
-        if (nestedResults[`${currentPath}.main`] === undefined) {
+        if (!isCSSVariableValue(nestedResults[`${currentPath}.main`])) {
           continue;
         }
         const mainVarName = toCSSVariable(`${currentPath}.main`, { prefix }); // --tonic-color-red-600: var(--tonic-color-red-600-main)
@@ -111,7 +115,7 @@ export const mapThemeToCSSVariables = (theme, options) => {
   const cssVariables = {};
 
   for (const [name, value] of Object.entries(processedTokens)) {
-    if (!name || isNullish(value)) {
+    if (!name || !isCSSVariableValue(value)) {
       continue;
     }
 

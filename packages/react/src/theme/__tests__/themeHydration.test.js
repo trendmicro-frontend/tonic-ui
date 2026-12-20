@@ -3,6 +3,32 @@ import React from 'react';
 import { renderToString } from 'react-dom/server.node';
 import { ThemeProvider, createTheme, useTheme } from '..';
 
+it.each([null, undefined, false, true, '', 0])('only binds CSS aliases to emitted values (%p)', value => {
+  const theme = createTheme({
+    cssVariables: { prefix: 'app' },
+    color: {
+      probe: value,
+      alias: { main: '{probe}' },
+      direct: { main: value },
+      ink: { main: '{pair}' },
+      pair: { _light: value, _dark: 'red' },
+    },
+  });
+  const variables = theme.cssVariables;
+  expect(theme.toColorMode('light').get('color.probe')).toBe(value);
+  expect(variables['--app-color-probe']).toBe(value === 0 ? 0 : undefined);
+  expect(variables['--app-color-alias-main']).toBe(value === 0 ? 'var(--app-color-probe)' : undefined);
+  expect(variables['--app-color-direct']).toBe(value === 0 ? 'var(--app-color-direct-main)' : undefined);
+  expect(variables['--app-color-pair-light']).toBe(value === 0 ? 0 : undefined);
+  expect(variables['--app-color-ink']).toBe(value === 0 ? 'var(--app-color-ink-main)' : undefined);
+  const html = renderToString(
+    <ThemeProvider theme={theme} useCSSVariables>
+      <Sample mode="dark" />
+    </ThemeProvider>
+  );
+  expect(html).toContain(value === 0 ? 'data-ink="var(--app-color-pair-dark)"' : 'data-ink="red"');
+});
+
 const Sample = ({ mode }) => {
   const theme = useTheme({ colorMode: mode });
   return <span data-ink={theme.token.color('ink').css()}>{theme.get('shadow.card')}</span>;
