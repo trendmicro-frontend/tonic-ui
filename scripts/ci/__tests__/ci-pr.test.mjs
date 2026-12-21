@@ -7,7 +7,9 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
 
-const { jobs } = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
+const workflow = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
+const [gate] = Object.values(workflow.jobs);
+const { jobs } = parse(readFileSync(new URL(`../../../${gate.uses}`, import.meta.url), 'utf8'));
 const required = ['pr-build', 'pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-lint', 'pr-coverage'];
 
 // These workflow predicates use the common JS/Actions subset of boolean expressions.
@@ -135,6 +137,20 @@ test('browser integrations use the preview path and version produced by the buil
   assert.equal(resolve(env.CI_PULL_REQUEST_NUMBER), '42');
   assert.equal(resolve(env.TONIC_UI_REACT_DOCS_VERSION), 'pr-42');
   assert.equal(resolve(env.TONIC_UI_REACT_DOCS_BASE_PATH), '/tonic-ui-previews/pr-42');
+});
+
+test('metadata edits skip the single Checks gate; retargets and pushes still run', () => {
+  const enabled = (payload) => runInNewContext(
+    gate.if.replace(/^\$\{\{|\}\}$/g, ''),
+    { github: { event: payload } });
+  const event = (action, changes = {}) => ({ action, changes: { base: { ref: { from: null } }, ...changes } });
+  assert.deepEqual(Object.values(workflow.jobs).map(job => job.name), ['Checks']);
+  for (const payload of [event('opened'), event('synchronize'), event('edited', { base: { ref: { from: 'release' } } })]) {
+    assert.equal(enabled(payload), true, JSON.stringify(payload));
+  }
+  for (const changes of [{ title: { from: 'old' } }, { body: { from: 'old' } }]) {
+    assert.equal(enabled(event('edited', changes)), false);
+  }
 });
 
 test('script failure still runs validation; failed browser setup stops E2E', () => {
