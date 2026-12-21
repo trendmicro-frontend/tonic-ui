@@ -1,4 +1,10 @@
 name: ci-pr
+# Metadata edits must not supersede the active build or its required check names.
+run-name: ci-pr ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && '(metadata only)' || github.event.number }}
+
+concurrency:
+  group: ci-pr-${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}${{ github.event.number }}
+  cancel-in-progress: true
 
 on:
   pull_request:
