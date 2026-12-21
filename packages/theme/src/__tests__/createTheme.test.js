@@ -211,6 +211,15 @@ describe('v3 theme (default)', () => {
       });
     });
 
+    test.each(['px', 'rem'])('resolves every size and spacing step through 32x in %s', (unit) => {
+      const { size, space } = createTheme(unit);
+      for (let step = 1; step <= 32; step++) {
+        const expected = unit === 'px' ? `${step * 4}px` : `${step / 4}rem`.replace(/^0/, '');
+        expect(size[`${step}x`]).toBe(expected);
+        expect(space[`${step}x`]).toBe(expected);
+      }
+    });
+
     test.each(['px', 'rem'])('uses size keys for solid borders and outlines in %s themes', (unit) => {
       const { border, outline, borderWidth, outlineWidth, size, space } = createTheme(unit);
       const widths = [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10];
