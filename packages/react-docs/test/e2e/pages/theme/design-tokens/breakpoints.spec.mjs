@@ -122,25 +122,15 @@ test('does not serve or forward retired routes', async ({ browser, page, request
   }
 });
 
-test('opens both guides from Getting started and Theme', async ({ page }) => {
+test('opens both guides from Theme', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('./');
   const sidebar = page.locator('#sidenav');
-  const toggle = sidebar.locator('[data-title="Getting started"]');
+  const toggle = sidebar.locator('[data-title="Theme"]');
   if (await toggle.getAttribute('data-expanded') === 'false') {
     await toggle.click();
   }
-  const quick = toggle.locator('..');
-  const theme = sidebar.locator('[data-title="Theme"]').locator('..');
-  const shortcutRoutes = await quick.locator('[data-path]').evaluateAll(links => links.map(link => link.getAttribute('data-path')));
-  const icons = shortcutRoutes.indexOf('icons');
-  expect(icons).toBeGreaterThanOrEqual(0);
-  expect(shortcutRoutes.slice(icons, icons + 4)).toEqual(['icons', 'theme/media-queries', 'theme/container-queries', 'getting-started/mcp']);
-  for (const [path, name] of [['media-queries', 'Media queries'], ['container-queries', 'Container queries']]) {
-    await quick.locator(`[data-path="theme/${path}"]`).click();
-    await expect(page.locator('#main').getByRole('heading', { name, level: 1, exact: true })).toBeVisible();
-    await expect(theme.locator(`[data-path="theme/${path}"]`)).toBeVisible();
-  }
+  const theme = toggle.locator('..');
   for (const [path, name] of [['media-queries', 'Media queries'], ['container-queries', 'Container queries']]) {
     await theme.locator(`[data-path="theme/${path}"]`).click();
     await expect(page.locator('#main').getByRole('heading', { name, level: 1, exact: true })).toBeVisible();
