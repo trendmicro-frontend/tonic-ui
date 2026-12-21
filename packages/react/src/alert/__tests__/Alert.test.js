@@ -9,11 +9,10 @@ import React from 'react';
 describe('Alert', () => {
   it.each([
     ['solid', '1q', '12px'],
-    ['outline', 'calc(6px - 2px)', 'calc(12px - 2px)'],
+    ['outline', 'calc(6px - .0625rem)', 'calc(12px - .0625rem)'],
   ])('positions the %s close button from the outer edges', (variant, top, right) => {
     const theme = createTheme({
       space: { '1x': variant === 'solid' ? '1q' : '6px', '1q': '2px', '2x': '12px' },
-      borderWidth: { 1: '2px' },
     });
     render(
       <TonicProvider theme={theme} useCSSVariables={false}>

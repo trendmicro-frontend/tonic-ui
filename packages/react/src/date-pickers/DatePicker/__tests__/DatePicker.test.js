@@ -20,7 +20,7 @@ import React, { useCallback } from 'react';
 
 describe('DatePicker', () => {
   it.each([true, false])('uses the 1.5 calendar day border with CSS variables enabled: %s', (useCSSVariables) => {
-    const theme = createTheme({ borderWidth: { 1.5: '2px' } });
+    const theme = createTheme();
     const { container } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
         <DateCalendar defaultValue={new Date(2024, 7, 15)} />
@@ -28,7 +28,7 @@ describe('DatePicker', () => {
     );
     const day = container.querySelector('[data-date="2024-08-15"]');
     expect(day).toHaveStyleRule('border-style', 'solid');
-    expect(day).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-borderWidth-1\\.5)' : '2px');
+    expect(day).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-borderWidth-1\\.5)' : '.09375rem');
   });
 
   const TestComponent = ({

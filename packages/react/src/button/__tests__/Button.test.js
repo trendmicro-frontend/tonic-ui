@@ -70,7 +70,6 @@ describe('Button', () => {
     const theme = {
       space: { '3x': '24px' },
       size: { '3x': '40px' },
-      borderWidth: { 1: '2px' },
       border: { 1: '7px dashed' },
     };
     const { getByRole } = render(
@@ -80,9 +79,9 @@ describe('Button', () => {
     );
     const button = getByRole('button');
     expect(button).toHaveStyleRule('border-style', 'solid');
-    expect(button).toHaveStyleRule('border-width', '2px');
-    expect(button).toHaveStyleRule('padding-left', 'calc(24px - 2px)');
-    expect(button).toHaveStyleRule('padding-right', 'calc(24px - 2px)');
+    expect(button).toHaveStyleRule('border-width', '.0625rem');
+    expect(button).toHaveStyleRule('padding-left', 'calc(24px - .0625rem)');
+    expect(button).toHaveStyleRule('padding-right', 'calc(24px - .0625rem)');
   });
 
   it('treats a resolved quarter-millimeter width as CSS, not another size token', () => {
