@@ -21,10 +21,10 @@ export default createE2EConfig(root, {
       commands: prebuilt
         ? [`node "${viteCli}" preview --config test/e2e/pages/vite.config.mjs --outDir dist --base "\${TONIC_UI_REACT_DOCS_BASE_PATH:-/}" --host 127.0.0.1 --port ${docsPort} --strictPort`]
         : [
-          'bash -c \'. ./tonic-ui.env && ./scripts/update-docs.sh\'',
-          'TONIC_UI_REACT_DOCS_E2E=1 node ./scripts/build-search-index.mjs',
-          `bash -c '. ./tonic-ui.env && TONIC_UI_REACT_DOCS_E2E=1 TONIC_UI_REACT_DOCS_DIST_DIR=.e2e/next node ./scripts/dev.mjs --port ${docsPort}'`,
-        ],
+            'bash -c \'. ./tonic-ui.env && ./scripts/update-docs.sh\'',
+            'TONIC_UI_REACT_DOCS_E2E=1 node ./scripts/build-search-index.mjs',
+            `bash -c '. ./tonic-ui.env && TONIC_UI_REACT_DOCS_E2E=1 TONIC_UI_REACT_DOCS_DIST_DIR=.e2e/next node ./scripts/dev.mjs --port ${docsPort}'`,
+          ],
       cwd: '.',
       wait: { stdout: /Local:\s+(?<E2E_PAGES_URL>https?:\/\/\S+)/ },
       timeout: 300_000,
