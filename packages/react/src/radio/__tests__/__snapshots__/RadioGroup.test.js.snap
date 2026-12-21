@@ -47,7 +47,7 @@ exports[`RadioGroup should render correctly 1`] = `
   -ms-user-select: none;
   user-select: none;
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-radius: 50%;
   width: var(--tonic-size-4x);
   height: var(--tonic-size-4x);
@@ -64,7 +64,7 @@ input[type="radio"]:hover+.emotion-4 {
 input[type="radio"]:focus-visible+.emotion-4 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="radio"]:disabled+.emotion-4 {

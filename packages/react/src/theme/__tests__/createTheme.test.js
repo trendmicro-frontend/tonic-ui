@@ -233,7 +233,7 @@ describe('createTheme', () => {
     );
     const [composite, longhand] = container.children;
     expect(composite).toHaveStyleRule('border-top-width', useCSSVariables ? 'var(--tonic-borderWidth-1\\.5)' : '.09375rem');
-    expect(composite).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-size-10q)' : '.625rem');
+    expect(composite).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-outlineWidth-10)' : '.625rem');
     expect(longhand).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-borderWidth-10)' : '.625rem');
     expect(longhand).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-outlineWidth-1\\.5)' : '.09375rem');
   });

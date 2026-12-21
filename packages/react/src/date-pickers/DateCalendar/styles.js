@@ -55,7 +55,7 @@ const useYearMonthPickerYearStyle = () => {
       outlineColor: 'border.interactive.primary.active',
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
   };
 };
@@ -135,7 +135,7 @@ const useDayStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
   };
 

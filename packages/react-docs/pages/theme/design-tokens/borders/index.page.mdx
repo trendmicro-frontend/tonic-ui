@@ -16,7 +16,7 @@ import ThemeTokens from "@/components/ThemeTokens";
 
 ### Composite tokens
 
-`theme.border[1]` contains `{ borderStyle: 'solid', borderWidth: '1q' }`. Pass the key to `border` to set both properties without changing the color. For example, `borderTop` applies the same token to the top edge only.
+`theme.border[1]` contains `{ borderStyle: 'solid', borderWidth: 1 }`. The width comes from `theme.borderWidth[1]`. Pass the key to `border` to set both properties without changing the color. For example, `borderTop` applies the same token to the top edge only.
 
 An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
 

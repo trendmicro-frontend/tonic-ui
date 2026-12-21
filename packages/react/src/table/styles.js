@@ -112,7 +112,7 @@ const useTableRowStyle = ({ groupVariant, layout, role, variant }) => {
 const useTableCellStyle = ({ groupVariant, layout, size = SIZE_MEDIUM, variant, borderBottomWidth }) => {
   const { token } = useTheme();
   const isHeader = groupVariant === GROUP_VARIANT_HEADER;
-  const borderWidth = borderBottomWidth ?? (isHeader ? '2q' : '1q');
+  const borderWidth = borderBottomWidth ?? (isHeader ? 2 : 1);
   const py = paddingYBySize[size];
   // Keep the full padding for resets and CSS keywords without a calculable width.
   const pb = borderWidth === 0 || borderWidth === '0' ? py : token.space(py).sub(token.borderWidth(borderWidth)).css() ?? py;

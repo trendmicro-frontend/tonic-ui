@@ -34,7 +34,7 @@ exports[`Toast should render correctly 1`] = `
   color: var(--tonic-color-text-primary);
   border-left-color: var(--tonic-color-success-icon);
   border-left-style: solid;
-  border-left-width: var(--tonic-size-1x);
+  border-left-width: var(--tonic-borderWidth-4);
 }
 
 .emotion-8 {
@@ -101,7 +101,7 @@ exports[`Toast should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-14:hover,

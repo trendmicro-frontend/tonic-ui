@@ -78,7 +78,7 @@ function UseProviderTheme() {
 const fractionalBorder: string = layoutTheme.get('borderWidth[1.5]');
 const fractionalOutline: number = layoutTheme.outline[1.5].outlineWidth;
 const semanticOutline: string = layoutTheme.outlineWidth.thinner;
-const maximumBorder: string = layoutTheme.border[10].borderWidth;
+const maximumBorder: number = layoutTheme.border[10].borderWidth;
 const $borderWidth = layoutTheme.token.borderWidth(1.5);
 layoutTheme.token.outlineWidth(1.5).add($borderWidth).css();
 layoutTheme.token.space('inset', 8).sub(layoutTheme.token.size('divider', '1px')).css();

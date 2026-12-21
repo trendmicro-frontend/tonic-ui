@@ -95,7 +95,7 @@ exports[`Alert should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-12:hover,
@@ -188,13 +188,13 @@ exports[`Alert variants should render outline variant with error severity 1`] = 
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-top: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
   border-color: var(--tonic-color-error-icon);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
@@ -274,13 +274,13 @@ exports[`Alert variants should render outline variant with info severity 1`] = `
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-top: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
   border-color: var(--tonic-color-info-icon);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
@@ -360,13 +360,13 @@ exports[`Alert variants should render outline variant with success severity 1`] 
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-top: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
   border-color: var(--tonic-color-success-icon);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }
@@ -446,13 +446,13 @@ exports[`Alert variants should render outline variant with warning severity 1`] 
   -webkit-justify-content: space-between;
   justify-content: space-between;
   position: relative;
-  padding-left: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-4x) - var(--tonic-size-1q));
-  padding-top: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-1));
+  padding-top: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-10q) - var(--tonic-borderWidth-1));
   border-color: var(--tonic-color-minorWarning-icon);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
 }

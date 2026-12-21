@@ -40,19 +40,19 @@ exports[`Accordion should render correctly 1`] = `
   background-color: var(--tonic-color-overlay-thinner);
   border-color: var(--tonic-color-transparent);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   color: var(--tonic-color-text-primary);
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-top: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
 }
 
 .emotion-4:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-4:disabled,

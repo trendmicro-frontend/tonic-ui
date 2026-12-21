@@ -18,7 +18,7 @@ const useSearchInputClearButtonStyle = ({ variant, size }) => {
   const activeColor = color;
   const borderColor = 'transparent';
   const borderStyle = 'solid';
-  const borderWidth = '1q';
+  const borderWidth = 1;
   const borderRadius = 'sm';
   const hoverColor = 'text.accent';
   const hoverBackgroundColor = 'foreground.subtle.hovered';
@@ -89,7 +89,7 @@ const useSearchInputClearButtonStyle = ({ variant, size }) => {
 const useSearchInputLoadingIconStyle = ({ variant }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const borderedPr = hasBorder ? token.space('2x').sub(token.borderWidth('1q')).css() : undefined;
+  const borderedPr = hasBorder ? token.space('2x').sub(token.borderWidth(1)).css() : undefined;
   const pl = '2x';
   const pr = hasBorder ? borderedPr : '2x';
 
@@ -104,7 +104,7 @@ const useSearchInputLoadingIconStyle = ({ variant }) => {
 const useSearchInputSearchIconStyle = ({ variant }) => {
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
-  const borderedPl = hasBorder ? token.space('3x').sub(token.borderWidth('1q')).css() : undefined;
+  const borderedPl = hasBorder ? token.space('3x').sub(token.borderWidth(1)).css() : undefined;
   const pl = hasBorder ? borderedPl : '3x';
   const pr = '2x';
 

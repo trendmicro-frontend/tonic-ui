@@ -16,7 +16,7 @@ import ThemeTokens from "@/components/ThemeTokens";
 
 ### Composite tokens
 
-`theme.outline[1]` contains `{ outlineStyle: 'solid', outlineWidth: '1q' }`. Pass the key to `outline` to set both properties without changing the color.
+`theme.outline[1]` contains `{ outlineStyle: 'solid', outlineWidth: 1 }`. The width comes from `theme.outlineWidth[1]`. Pass the key to `outline` to set both properties without changing the color.
 
 An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
 

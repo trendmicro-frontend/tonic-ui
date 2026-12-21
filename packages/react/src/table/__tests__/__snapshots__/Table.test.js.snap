@@ -29,26 +29,26 @@ exports[`Table should render correctly with \`flexbox\` layout 1`] = `
 
 .emotion-6 {
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-2q);
+  border-bottom-width: var(--tonic-borderWidth-2);
   border-bottom-color: var(--tonic-color-border-tertiary);
   color: var(--tonic-color-text-secondary);
   font-weight: var(--tonic-fontWeight-semibold);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: var(--tonic-space-2x);
-  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-size-2q));
+  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-2));
   width: 150px;
 }
 
 .emotion-14 {
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-width: var(--tonic-borderWidth-1);
   border-bottom-color: var(--tonic-color-border-tertiary);
   color: var(--tonic-color-text-primary);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: var(--tonic-space-2x);
-  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1));
   width: 150px;
 }
 
@@ -153,14 +153,14 @@ exports[`Table should render correctly with \`table\` layout 1`] = `
   display: table-cell;
   text-align: start;
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-2q);
+  border-bottom-width: var(--tonic-borderWidth-2);
   border-bottom-color: var(--tonic-color-border-tertiary);
   color: var(--tonic-color-text-secondary);
   font-weight: var(--tonic-fontWeight-semibold);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: var(--tonic-space-2x);
-  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-size-2q));
+  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-2));
   width: 150px;
 }
 
@@ -171,13 +171,13 @@ exports[`Table should render correctly with \`table\` layout 1`] = `
 .emotion-14 {
   display: table-cell;
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-width: var(--tonic-borderWidth-1);
   border-bottom-color: var(--tonic-color-border-tertiary);
   color: var(--tonic-color-text-primary);
   padding-left: var(--tonic-space-3x);
   padding-right: var(--tonic-space-3x);
   padding-top: var(--tonic-space-2x);
-  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-bottom: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1));
   width: 150px;
 }
 

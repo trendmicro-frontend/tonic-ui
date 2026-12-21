@@ -9,25 +9,25 @@ const getAppearanceStyle = ({
     success: {
       borderLeftColor: 'success.icon',
       borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
+      borderLeftWidth: 4,
       pl: '3x',
     },
     info: {
       borderLeftColor: 'info.icon',
       borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
+      borderLeftWidth: 4,
       pl: '3x',
     },
     warning: {
       borderLeftColor: 'minorWarning.icon',
       borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
+      borderLeftWidth: 4,
       pl: '3x',
     },
     error: {
       borderLeftColor: 'error.icon',
       borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
+      borderLeftWidth: 4,
       pl: '3x',
     },
   }[appearance];
@@ -116,7 +116,7 @@ const useToastCloseButtonStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: {
       // The toast close button has no hover background since it varies by `appearance`

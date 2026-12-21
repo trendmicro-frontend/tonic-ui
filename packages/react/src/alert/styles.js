@@ -174,7 +174,7 @@ const useAlertStyle = ({
   }
 
   if (variant === 'outline') {
-    const borderWidth = '1q';
+    const borderWidth = 1;
     const $px = theme.token.space(px);
     const $py = theme.token.space(py);
     const $borderWidth = theme.token.borderWidth(borderWidth);
@@ -314,7 +314,7 @@ const useAlertCloseButtonStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: {
       // The alert close button has no hover background since it varies by `severity`
@@ -323,7 +323,7 @@ const useAlertCloseButtonStyle = ({
   };
 
   if (isClosable) {
-    const borderWidth = variant === 'outline' ? '1q' : undefined;
+    const borderWidth = variant === 'outline' ? 1 : undefined;
     const offset = key => {
       const $inset = token.space(key);
       if (borderWidth) {

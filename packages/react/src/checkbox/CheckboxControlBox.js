@@ -85,7 +85,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
       [getCheckboxControlBoxSelector(':focus-visible')]: {
         outlineColor: focusVisibleOutlineColor,
         outlineStyle: 'solid',
-        outlineWidth: '1h',
+        outlineWidth: 2,
       },
       [getCheckboxControlBoxSelector(':checked')]: {
         backgroundColor: checkedBackgroundColor,
@@ -103,7 +103,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
         outlineColor: focusVisibleOutlineColor,
         outlineOffset: 0,
         outlineStyle: 'solid',
-        outlineWidth: '1h',
+        outlineWidth: 2,
       },
       [getCheckboxControlBoxSelector(':checked:focus-visible:hover')]: {
         borderColor: checkedFocusVisibleBorderColor,
@@ -154,7 +154,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
         outlineColor: focusVisibleOutlineColor,
         outlineOffset: 0,
         outlineStyle: 'solid',
-        outlineWidth: '1h',
+        outlineWidth: 2,
       },
       [getCheckboxControlBoxSelector('[data-indeterminate]:disabled')]: {
         borderColor: disabledBorderColor,

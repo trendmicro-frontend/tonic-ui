@@ -226,11 +226,10 @@ describe('v3 theme (default)', () => {
       const aliases = { thinnest: 1, thinner: 1.5, thin: 2, thick: 3, thicker: 4, thickest: 5 };
       const expected = {};
       for (const width of widths) {
-        const key = width === 1.5 ? width : `${width}q`;
-        expect(border[width]).toEqual({ borderStyle: 'solid', borderWidth: key });
+        expect(border[width]).toEqual({ borderStyle: 'solid', borderWidth: width });
         expected[width] = unit === 'px' ? `${width}px` : `${width / 16}rem`.slice(1);
         expect(size[`${width}q`]).toBe(width === 1.5 ? undefined : expected[width]);
-        expect(outline[width]).toEqual({ outlineStyle: 'solid', outlineWidth: key });
+        expect(outline[width]).toEqual({ outlineStyle: 'solid', outlineWidth: width });
       }
       for (const [name, width] of Object.entries(aliases)) {
         expected[name] = expected[width];

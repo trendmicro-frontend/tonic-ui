@@ -75,7 +75,7 @@ const useTabStyle = ({
       'vertical': 'borderLeftWidth',
     }[orientation];
 
-    const borderWidth = '1h';
+    const borderWidth = 2;
     const $borderWidth = token.borderWidth(borderWidth);
     const inset = token.space('2x').add($borderWidth).css();
     const paddingStyle = (() => {
@@ -120,7 +120,7 @@ const useTabStyle = ({
         outlineColor: focusVisibleOutlineColor,
         outlineOffset: '-1h',
         outlineStyle: 'solid',
-        outlineWidth: '1h',
+        outlineWidth: 2,
         color: getColorStyleWithFallback(focusColor),
       },
       _selected: {
@@ -142,7 +142,7 @@ const useTabStyle = ({
 
     const borderWidth = 1.5;
     const $borderWidth = token.borderWidth(borderWidth);
-    const hoveredSelectedBorderWidth = '2q';
+    const hoveredSelectedBorderWidth = 2;
 
     // border color
     const borderColor = 'border.tertiary';
@@ -298,7 +298,7 @@ const useTabStyle = ({
         backgroundColor: getBackgroundColorStyleWithFallback(focusBackgroundColor),
         color: getColorStyleWithFallback(focusColor),
         outlineColor: focusVisibleOutlineColor,
-        outlineWidth: '1h',
+        outlineWidth: 2,
         outlineStyle: 'solid',
         outlineOffset: '-1h',
         zIndex: 1,

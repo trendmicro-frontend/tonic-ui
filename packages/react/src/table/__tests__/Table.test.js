@@ -22,8 +22,8 @@ describe('Table', () => {
       </Table>
     );
 
-    expect(getByText('Header')).toHaveStyleRule('border-bottom-width', 'var(--tonic-size-2q)');
-    expect(getByText('Body')).toHaveStyleRule('border-bottom-width', 'var(--tonic-size-1q)');
+    expect(getByText('Header')).toHaveStyleRule('border-bottom-width', 'var(--tonic-borderWidth-2)');
+    expect(getByText('Body')).toHaveStyleRule('border-bottom-width', 'var(--tonic-borderWidth-1)');
   });
 
   it.each([['sm', '1x'], ['md', '2x'], ['lg', '3x']])('keeps %s cell spacing when the divider changes', (size, space) => {

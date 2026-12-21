@@ -207,7 +207,7 @@ Keep `theme.get()` for values that you read in JavaScript. For CSS calculations,
 
 ```js
 const { token } = useTheme();
-const paddingBottom = token.space('2x').sub(token.borderWidth('1q')).css();
+const paddingBottom = token.space('2x').sub(token.borderWidth(1)).css();
 ```
 
 If a token can be absent, supply a literal default as the second argument, for example `token.size('1q', '1px')`. See [Using token expressions](../../customization/theme-tokens#using-token-expressions).
@@ -440,7 +440,7 @@ If a query helper call uses a nonzero number, use a breakpoint name when the thr
 
 Use `borderStyle="solid"` and a size token such as `borderWidth="1q"` to specify the border style and width separately.
 
-`Table` uses `'2q'` for the header divider and `'1q'` for body and footer dividers. Overrides of `border[2]` and `border[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. The default theme defines `thin` and `thick` as lengths. The CSS keyword `medium` keeps the full padding because CSS cannot subtract it.
+`Table` uses `borderWidth[2]` for the header divider and `borderWidth[1]` for body and footer dividers. Overrides of `border[2]` and `border[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. The default theme defines `thin` and `thick` as lengths. The CSS keyword `medium` keeps the full padding because CSS cannot subtract it.
 
 ### Other scales
 

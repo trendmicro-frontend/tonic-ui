@@ -54,7 +54,7 @@ describe('Accordion', () => {
   });
 
   it('uses the same quarter-millimeter length for the header border and padding', () => {
-    const theme = createTheme({ space: { '3x': '24px' }, size: { '1q': '2q', '2q': '4px' } });
+    const theme = createTheme({ space: { '3x': '24px' }, borderWidth: { 1: '2q' }, size: { '2q': '4px' } });
     render(
       <TonicProvider theme={theme} useCSSVariables={false}>
         <Accordion>

@@ -253,7 +253,7 @@ const useButtonStyle = ({
   variant,
 }) => {
   const theme = useTheme();
-  const borderWidth = '1q';
+  const borderWidth = 1;
   const px = '3x';
   const baseStyle = {
     display: 'inline-flex',

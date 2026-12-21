@@ -46,11 +46,11 @@ exports[`Tabs should render correctly 1`] = `
   align-items: center;
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(var(--tonic-space-2x) + var(--tonic-size-1h));
+  padding-top: calc(var(--tonic-space-2x) + var(--tonic-borderWidth-2));
   padding-bottom: var(--tonic-space-2x);
   border-bottom-color: var(--tonic-color-transparent);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   outline: 0;
 }
 
@@ -58,7 +58,7 @@ exports[`Tabs should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
   color: var(--tonic-color-text-accent);
 }
 
@@ -66,7 +66,7 @@ exports[`Tabs should render correctly 1`] = `
 .emotion-4[data-selected] {
   border-bottom-color: var(--tonic-color-border-interactive-primary-selected);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   color: var(--tonic-color-text-accent);
 }
 
@@ -74,7 +74,7 @@ exports[`Tabs should render correctly 1`] = `
 .emotion-4[data-hover] {
   border-bottom-color: var(--tonic-color-border-interactive-primary-selected);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   color: var(--tonic-color-text-accent);
 }
 
@@ -103,18 +103,18 @@ exports[`Tabs should render correctly 1`] = `
   align-items: center;
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(var(--tonic-space-2x) + var(--tonic-size-1h));
+  padding-top: calc(var(--tonic-space-2x) + var(--tonic-borderWidth-2));
   padding-bottom: var(--tonic-space-2x);
   border-bottom-color: var(--tonic-color-transparent);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
 }
 
 .emotion-6:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
   color: var(--tonic-color-text-secondary);
 }
 
@@ -122,7 +122,7 @@ exports[`Tabs should render correctly 1`] = `
 .emotion-6[data-selected] {
   border-bottom-color: var(--tonic-color-border-interactive-primary-selected);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   color: var(--tonic-color-text-accent);
 }
 
@@ -130,7 +130,7 @@ exports[`Tabs should render correctly 1`] = `
 .emotion-6[data-hover] {
   border-bottom-color: var(--tonic-color-border-interactive-primary-hovered);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   color: var(--tonic-color-text-accent);
 }
 
@@ -159,11 +159,11 @@ exports[`Tabs should render correctly 1`] = `
   align-items: center;
   padding-left: var(--tonic-space-4x);
   padding-right: var(--tonic-space-4x);
-  padding-top: calc(var(--tonic-space-2x) + var(--tonic-size-1h));
+  padding-top: calc(var(--tonic-space-2x) + var(--tonic-borderWidth-2));
   padding-bottom: var(--tonic-space-2x);
   border-bottom-color: var(--tonic-color-transparent);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   outline: 0;
 }
 
@@ -171,7 +171,7 @@ exports[`Tabs should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
   color: var(--tonic-color-text-disabled);
 }
 
@@ -179,7 +179,7 @@ exports[`Tabs should render correctly 1`] = `
 .emotion-8[data-selected] {
   border-bottom-color: var(--tonic-color-transparent);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   color: var(--tonic-color-text-disabled);
 }
 
@@ -187,7 +187,7 @@ exports[`Tabs should render correctly 1`] = `
 .emotion-8[data-hover] {
   border-bottom-color: var(--tonic-color-transparent);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1h);
+  border-bottom-width: var(--tonic-borderWidth-2);
   color: var(--tonic-color-text-disabled);
 }
 
