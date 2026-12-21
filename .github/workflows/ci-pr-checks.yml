@@ -508,7 +508,6 @@ jobs:
       contents: read
       actions: read
       pull-requests: write
-      issues: write
     concurrency:
       group: tonic-ui-ci-report-${{ github.event.pull_request.number }}
       cancel-in-progress: false
