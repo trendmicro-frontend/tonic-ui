@@ -86,12 +86,14 @@ const paddingX = $px.sub($borderWidth).css();
 const paddingY = $py.sub($borderWidth).css();
 const inset = $py.add($borderWidth).css();
 const doubleBorder = $borderWidth.scale(2).css();
+const overlap = $borderWidth.negate().css();
 const darkText = theme.withColorMode('dark').token.color('text.primary').css();
 ```
 
 - `token.size(key)` and `token.space(key)` read lengths or percentages from `size` and `space`. Use percentages only for CSS properties that support them, such as `width` and `padding`, not `border-width`.
 - `.add()` and `.sub()` accept an expression, a CSS length, a percentage, or a number of pixels. Each operation returns a new expression. Use `token.size('1q')` for the theme token. The string `'1q'` alone means one quarter of a millimeter.
 - `.scale()` takes a finite, unitless multiplier.
+- `.negate()` reverses the sign of a length expression. Use it for a negative margin that matches a border width.
 - `token.color(key)` reads a color token. Color expressions support only `.css()`.
 
 If a token is missing, `token.size()`, `token.space()`, and `token.color()` use the optional second argument (`defaultValue`). Supply a literal value, not another token key. For sizes and spacing, use a CSS length, a percentage, or a number of pixels. For colors, use a CSS color string.

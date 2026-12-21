@@ -239,7 +239,7 @@ const useTabStyle = ({
     const marginStyle = (() => {
       if (orientation === 'horizontal') {
         return {
-          mr: $borderWidth.scale(-1).css(),
+          mr: $borderWidth.negate().css(),
           _lastOfType: {
             mr: 0,
           },
@@ -248,7 +248,7 @@ const useTabStyle = ({
 
       if (orientation === 'vertical') {
         return {
-          mb: $borderWidth.scale(-1).css(),
+          mb: $borderWidth.negate().css(),
           _lastOfType: {
             mb: 0,
           },

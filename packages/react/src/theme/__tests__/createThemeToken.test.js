@@ -366,7 +366,9 @@ describe('theme.token', () => {
     expect($inset.sub($borderWidth.scale(1.5)).css()).toBe('calc(12px - calc(0.5px * 1.5))');
     expect($inset.add(2).css()).toBe('calc(12px + 2px)');
     expect($inset.scale(0).css()).toBe('calc(12px * 0)');
-    expect($inset.scale(-1).css()).toBe('calc(12px * -1)');
+    expect($inset.negate().css()).toBe('calc(12px * -1)');
+    expect($inset.sub(16).negate().css()).toBe('calc(calc(12px - 16px) * -1)');
+    expect(token.size('missing').negate().css()).toBeUndefined();
     expect($inset.css()).toBe('12px');
   });
 

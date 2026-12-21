@@ -527,7 +527,7 @@ const useInputBaseStyle = () => {
 
 const getGroupOverlap = (token, variant) => (
   variant === VARIANT_OUTLINE || variant === VARIANT_FILLED
-    ? token.borderWidth(1).scale(-1).css()
+    ? token.borderWidth(1).negate().css()
     : 0
 );
 

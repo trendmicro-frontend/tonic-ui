@@ -50,6 +50,11 @@ class MathExpression {
     return this.combine('-', value);
   }
 
+  /** @returns {MathExpression} The expression with its sign reversed. */
+  negate() {
+    return this.scale(-1);
+  }
+
   /** @param {number} factor A finite, unitless multiplier. @returns {MathExpression} */
   scale(factor) {
     if (this._value === undefined || !Number.isFinite(factor)) {
