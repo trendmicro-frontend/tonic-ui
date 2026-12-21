@@ -12,11 +12,11 @@ const defaultVariant = 'default';
 
 /**
  * @typedef {Object} ButtonGroupProps
- * @property {React.ReactNode | ((context: { disabled?: boolean; orientation: 'horizontal' | 'vertical'; size: 'sm' | 'md' | 'lg'; variant: 'emphasis' | 'primary' | 'default' | 'secondary' | 'ghost' }) => React.ReactNode)} [children] - A function child can be used intead of a React element. This function is called with the context object.
+ * @property {React.ReactNode | ((context: { disabled?: boolean; orientation: 'horizontal' | 'vertical'; size: 'sm' | 'md' | 'lg'; variant: import('./Button').ButtonVariant }) => React.ReactNode)} [children] - A function child can be used intead of a React element. This function is called with the context object.
  * @property {boolean} [disabled] - All buttons will be disabled.
  * @property {'horizontal' | 'vertical'} [orientation='horizontal'] - The orientation of the button group.
  * @property {'sm' | 'md' | 'lg'} [size='md'] - The size of the button group.
- * @property {'emphasis' | 'primary' | 'default' | 'secondary' | 'ghost'} [variant='default'] - The variant of the button group.
+ * @property {import('./Button').ButtonVariant} [variant='default'] - The variant of the button group.
  */
 
 /**

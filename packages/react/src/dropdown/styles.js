@@ -50,16 +50,10 @@ const useDropdownButtonStyle = ({ variant }) => {
   // Override the hover/active color from Button's `text.accent` (gray 96%) to the softer
   // `text.primary` (gray 80%). Not redundant: a menu button intentionally keeps the primary
   // label color on hover/active instead of emphasizing to accent like a plain Button.
-  const variantStyle = {
-    'ghost': {
-      '&:hover': { color: 'text.primary' },
-      '&:active': { color: 'text.primary' },
-    },
-    'secondary': {
-      '&:hover': { color: 'text.primary' },
-      '&:active': { color: 'text.primary' },
-    },
-  }[variant];
+  const variantStyle = (variant === 'ghost' || variant === 'outline' || variant === 'secondary') && {
+    '&:hover': { color: 'text.primary' },
+    '&:active': { color: 'text.primary' },
+  };
 
   return {
     ...baseStyle,

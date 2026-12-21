@@ -21,16 +21,10 @@ const useMenuButtonStyle = ({ variant } = {}) => {
   // it rides the `sx` transform, which resolves `text.primary` per color mode and keeps
   // working when `useCSSVariables` is enabled (a hand-resolved `theme.color['text.primary']`
   // is a single CSS variable string there, so indexing a `_light`/`_dark` sub-key drops the rule).
-  const variantStyle = {
-    'ghost': {
-      '&:hover': { color: 'text.primary' },
-      '&:active': { color: 'text.primary' },
-    },
-    'secondary': {
-      '&:hover': { color: 'text.primary' },
-      '&:active': { color: 'text.primary' },
-    },
-  }[variant];
+  const variantStyle = (variant === 'ghost' || variant === 'outline' || variant === 'secondary') && {
+    '&:hover': { color: 'text.primary' },
+    '&:active': { color: 'text.primary' },
+  };
 
   return {
     ...baseStyle,

@@ -16,6 +16,9 @@ import { Button, ButtonGroup } from '@tonic-ui/react';
 </ButtonGroup>;
 
 // With variant
+<ButtonGroup variant="neutral">
+  {({ variant }) => <Button variant={variant}>Inherited</Button>}
+</ButtonGroup>;
 <ButtonGroup variant="primary">
   <Button>Button</Button>
 </ButtonGroup>;

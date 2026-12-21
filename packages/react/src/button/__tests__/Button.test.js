@@ -1,8 +1,32 @@
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Button, TonicProvider, createTheme } from '@tonic-ui/react/src';
+import { Button, ButtonGroup, TonicProvider, createTheme } from '@tonic-ui/react/src';
 import React from 'react';
 
 describe('Button', () => {
+  it.each([
+    ['solid', 'primary', 'primary', 'primary'],
+    ['neutral', 'default', 'secondary', 'tertiary'],
+    ['outline', 'secondary', 'subtle', 'subtle'],
+  ])('styles %s like %s alone and in a group', (variant, alias, standalone, grouped) => {
+    const { getByRole } = render(
+      <>
+        <Button variant={variant}>New</Button>
+        <Button variant={alias}>Existing</Button>
+        <ButtonGroup variant={variant}>
+          <Button>Inherited</Button>
+          <Button variant="solid">Override</Button>
+        </ButtonGroup>
+      </>
+    );
+    const expectFill = (name, fill) => {
+      expect(getByRole('button', { name })).toHaveStyleRule('background-color', `var(--tonic-color-foreground-${fill}-enabled)`);
+    };
+    expectFill('New', standalone);
+    expectFill('Existing', standalone);
+    expectFill('Inherited', grouped);
+    expectFill('Override', 'primary');
+  });
+
   describe('variants', () => {
     const variants = ['default', 'primary', 'emphasis', 'secondary', 'ghost'];
     const sizes = ['sm', 'md', 'lg'];

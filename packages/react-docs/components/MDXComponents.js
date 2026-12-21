@@ -4,6 +4,7 @@ import {
   Highlight,
   Image,
   Link,
+  Tag,
   useColorStyle,
 } from '@tonic-ui/react';
 import { ensureString } from 'ensure-type';
@@ -69,7 +70,7 @@ const H1Component = props => {
   const heading = (
     <Box
       as="h1"
-      mt="8x"
+      mt={0}
       mb="2x"
       pb="2x"
       borderBottomStyle="solid"
@@ -92,29 +93,22 @@ const H1Component = props => {
     <Box sx={{ position: 'relative', '& h1': { paddingRight: '80px' } }}>
       {heading}
       <NextLink href={api} legacyBehavior passHref>
-        <Box
+        <Tag
           as="a"
+          variant="outline"
           sx={{
             position: 'absolute',
             right: 0,
-            top: 0,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '1x',
-            px: '2x',
-            py: '1x',
-            border: '1px solid',
-            borderColor: 'border.subtle',
-            borderRadius: '999px',
-            color: colorStyle.color.primary,
+            top: '1x',
+            px: '3x',
+            borderRadius: '4px',
             fontSize: 'sm',
             textDecoration: 'none',
             _hover: { backgroundColor: colorStyle.background.highlighted },
           }}
         >
-          <Box as="span" aria-hidden="true">{'</>'}</Box>
           API
-        </Box>
+        </Tag>
       </NextLink>
     </Box>
   );

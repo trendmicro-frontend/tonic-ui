@@ -10,6 +10,7 @@ import { useMenuButtonStyle } from './styles';
 /**
  * @typedef {Object} MenuButtonProps
  * @property {React.ReactNode} [children] - The content of the menu button.
+ * @property {import('../button/Button').ButtonVariant} [variant] - The visual style of the button.
  * @property {boolean} [disabled] - Whether the menu button is disabled.
  * @property {React.MouseEventHandler<HTMLButtonElement>} [onClick] - Callback when the menu button is clicked.
  * @property {React.KeyboardEventHandler<HTMLButtonElement>} [onKeyDown] - Callback when the user presses a key.

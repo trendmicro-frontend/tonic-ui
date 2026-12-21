@@ -14,7 +14,15 @@ import { Button } from '@tonic-ui/react';
 
 ### Variants
 
-Use the `variant` prop to change the visual style of `Button`. You can set the value to `emphasis`, `primary`, `default`, `secondary`, or `ghost`.
+Choose a variant for the action. If you omit `variant`, the button uses `default` (the same style as `neutral`).
+
+| Variant | Equivalent name | When to use it |
+| :--- | :--- | :--- |
+| `emphasis` | — | Highlight an action in red. |
+| `solid` | `primary` | Highlight the main action, such as Save. |
+| `neutral` | `default` | Use a gray background for a standard action. |
+| `outline` | `secondary` | Use a border for a secondary action, such as Cancel. |
+| `ghost` | — | Show a low-emphasis action without a background. |
 
 {render('./variants')}
 
