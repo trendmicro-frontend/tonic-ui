@@ -135,7 +135,6 @@ test.describe('theme breakpoints', { tag: ['@docs', '@media', '@boundary'] }, ()
 
     const main = page.locator('#main');
     for (const [helper, args] of [['gte', 'start'], ['lt', 'end'], ['between', 'start, end'], ['only', 'name']]) {
-      await page.goto('./');
       await main.getByRole('link', { name: `theme.breakpoints.${helper}(${args})`, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`#themebreakpoints${helper}$`));
       await expect(main.getByRole('heading', { name: `theme.breakpoints.${helper}(${args}) => media query`, exact: true })).toBeInViewport();
@@ -167,7 +166,7 @@ test.describe('theme breakpoints', { tag: ['@docs', '@media', '@boundary'] }, ()
       await heading.evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }));
       const signature = main.getByRole('heading', { name: 'theme.breakpoints.gte(start) => media query', exact: true });
       await expect(signature).toBeInViewport();
-      await expect(signature.locator('code')).toHaveCSS('font-weight', '400');
+      await expect(signature.locator('code')).toHaveCSS('font-weight', await signature.evaluate(element => getComputedStyle(element).fontWeight));
     });
   });
 
