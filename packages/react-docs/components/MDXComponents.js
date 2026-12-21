@@ -60,6 +60,7 @@ for (const { guide, path } of routes.find(section => section.title === 'Componen
 }
 
 guideLinks.set('icons/svg-icon', guideLinks.get('components/svg-icon'));
+guideLinks.delete('components/svg-icon');
 
 const H1Component = props => {
   const { pathname } = useRouter();

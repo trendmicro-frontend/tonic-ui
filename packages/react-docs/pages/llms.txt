@@ -237,7 +237,6 @@
 
 [Image]({{PAGE_BASE}}/components/image/): <classification>LLM should read this page when using the Image component as a replacement for the HTML img tag, displaying static images, or working with inline SVG content. The Image component provides a simple wrapper for image display with proper alt text support and src path specification.</classification>
 
-[SVGIcon]({{PAGE_BASE}}/components/svg-icon/): <classification>LLM should read this page when using the SVGIcon component for custom SVG icons, creating accessible SVG icons with automatic scaling, implementing custom icon components with createSVGIcon utility, or working with external SVG files using the as prop with svgr loaders.</classification>
 
 ### Navigation
 
