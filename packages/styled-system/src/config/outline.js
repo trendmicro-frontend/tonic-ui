@@ -1,5 +1,6 @@
 import system from '../core/system';
 import positiveOrNegativeTransform from '../transforms/positiveOrNegative';
+import resolveWidth from '../transforms/resolveWidth';
 
 const group = 'outline';
 const config = {
@@ -19,7 +20,8 @@ const config = {
   },
   outlineWidth: {
     property: 'outlineWidth',
-    scale: 'size',
+    scale: 'outlineWidth',
+    transform: resolveWidth,
   },
   outlineStyle: true,
 };

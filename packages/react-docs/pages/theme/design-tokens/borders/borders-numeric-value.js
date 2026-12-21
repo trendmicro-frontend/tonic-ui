@@ -18,9 +18,9 @@ const Block = (props) => {
 const App = () => {
   const theme = useTheme();
   const borderColor = 'border.secondary';
-  const borderKeys = [1, 2, 3, 4, 5];
+  const borderKeys = [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const [borderKey, setBorderKey] = useState(borderKeys[0]);
-  const borderValue = theme.get('border.' + borderKey);
+  const borderValue = theme.border[borderKey];
   const borderColorValue = theme.get('color.' + borderColor);
 
   return (
@@ -28,7 +28,7 @@ const App = () => {
       <Flex alignItems="center" mb="5x">
         <TextLabel>border =</TextLabel>
         <Space width="2x" />
-        <Stack direction="row" spacing="2x">
+        <Stack direction="row" spacing="2x" flexWrap="wrap">
           {borderKeys.map((width) => (
             <Button
               key={width}

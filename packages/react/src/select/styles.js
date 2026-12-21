@@ -97,7 +97,7 @@ const useSelectStyle = ({
         lineHeight: 'sm',
         pl: '3x',
         pr: '8x',
-        py: token.space(py).sub(token.size(borderWidth)).css(),
+        py: token.space(py).sub(token.borderWidth(borderWidth)).css(),
         width: '100%',
       },
     }[defaultSize];

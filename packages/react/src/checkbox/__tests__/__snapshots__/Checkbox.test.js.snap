@@ -48,7 +48,7 @@ exports[`Checkbox should render correctly 1`] = `
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-size-1-5q);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-3x);
   height: var(--tonic-size-3x);
@@ -168,7 +168,7 @@ input[type="checkbox"]:checked:disabled+.emotion-4 {
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-size-1-5q);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-4x);
   height: var(--tonic-size-4x);
@@ -279,7 +279,7 @@ input[type="checkbox"]:checked:disabled+.emotion-14 {
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-size-1-5q);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-6x);
   height: var(--tonic-size-6x);
@@ -390,7 +390,7 @@ input[type="checkbox"]:checked:disabled+.emotion-24 {
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-size-1-5q);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-4x);
   height: var(--tonic-size-4x);

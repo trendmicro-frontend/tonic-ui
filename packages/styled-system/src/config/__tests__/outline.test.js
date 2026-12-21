@@ -30,7 +30,7 @@ test('returns outline styles', () => {
     outline: 'thick double #32a1ce',
     outlineColor: 'red',
     outlineOffset: -4,
-    outlineWidth: 1,
+    outlineWidth: '1px',
     outlineStyle: 'solid',
   });
 });

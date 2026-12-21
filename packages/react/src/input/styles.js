@@ -448,7 +448,7 @@ const useInputStyle = ({
   const { token } = useTheme();
   const px = '3x';
   const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.borderWidth(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -527,7 +527,7 @@ const useInputBaseStyle = () => {
 
 const getGroupOverlap = (token, variant) => (
   variant === VARIANT_OUTLINE || variant === VARIANT_FILLED
-    ? token.size('1q').scale(-1).css()
+    ? token.borderWidth('1q').scale(-1).css()
     : 0
 );
 
@@ -565,7 +565,7 @@ const useInputGroupAddonStyle = ({
   const { token } = useTheme();
   const px = '3x';
   const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.borderWidth(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -767,7 +767,7 @@ const useInputControlInputStyle = ({
   const { token } = useTheme();
   const px = '3x';
   const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.borderWidth(borderWidth)).css() : undefined;
   const baseStyle = {
     cursor: inputState?.disabled ? 'not-allowed' : undefined,
     width: '100%',

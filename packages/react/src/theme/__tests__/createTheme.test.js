@@ -182,6 +182,7 @@ describe('createTheme', () => {
   });
   const defaultThemeScales = [
     'border',
+    'borderWidth',
     'breakpoints',
     'color',
     'fontFamily',
@@ -189,12 +190,28 @@ describe('createTheme', () => {
     'fontWeight',
     'lineHeight',
     'outline',
+    'outlineWidth',
     'radius',
     'shadow',
     'size',
     'space',
     'zIndex',
   ];
+
+  it.each([false, true])('renders fractional and maximum widths with CSS variables=%s', useCSSVariables => {
+    const theme = createTheme();
+    const { container } = render(
+      <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
+        <Box borderTop={1.5} outline={10} />
+        <Box sx={{ borderWidth: 10, outlineWidth: 1.5 }} />
+      </TonicProvider>
+    );
+    const [composite, longhand] = container.children;
+    expect(composite).toHaveStyleRule('border-top-width', useCSSVariables ? 'var(--tonic-size-1-5q)' : '.09375rem');
+    expect(composite).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-size-10q)' : '.625rem');
+    expect(longhand).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-borderWidth-10)' : '.625rem');
+    expect(longhand).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-outlineWidth-1-5)' : '.09375rem');
+  });
 
   it('should create a default theme', () => {
     const theme = createTheme();

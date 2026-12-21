@@ -19,17 +19,16 @@ import * as dateFnsLocale from 'date-fns/locale';
 import React, { useCallback } from 'react';
 
 describe('DatePicker', () => {
-  it.each([true, false])('scales the calendar day border with CSS variables enabled: %s', (useCSSVariables) => {
-    const theme = createTheme({ size: { '1q': '2px' } });
+  it.each([true, false])('uses the 1.5q calendar day border with CSS variables enabled: %s', (useCSSVariables) => {
+    const theme = createTheme({ size: { '1.5q': '2px' } });
     const { container } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
         <DateCalendar defaultValue={new Date(2024, 7, 15)} />
       </TonicProvider>
     );
     const day = container.querySelector('[data-date="2024-08-15"]');
-    const size = useCSSVariables ? 'var(--tonic-size-1q)' : '2px';
     expect(day).toHaveStyleRule('border-style', 'solid');
-    expect(day).toHaveStyleRule('border-width', `calc(${size} * 1.5)`);
+    expect(day).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-size-1-5q)' : '2px');
   });
 
   const TestComponent = ({

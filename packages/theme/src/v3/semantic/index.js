@@ -1,8 +1,9 @@
 import { color } from './colors';
 import { shadow } from './shadows';
+import { borderWidth, outlineWidth } from './widths';
 
 // Export aggregated tokens
-export { color, shadow };
+export { borderWidth, color, outlineWidth, shadow };
 
 // Semantic tokens provide contextual meaning to primitive tokens
 // They support light/dark mode switching and are organized by usage context
@@ -11,12 +12,14 @@ export { color, shadow };
  * Create semantic theme object
  * Organize all semantic tokens by styled-system property categories
  *
- * @param {string} unit - Unit type (px, rem, em, etc.)
+ * @param {'px'|'rem'} unit - Unit type for dimension tokens.
  */
 export const createSemanticTokens = (unit) => {
   // Organize into styled-system property structure
   return {
+    borderWidth: borderWidth[unit],
     color,
+    outlineWidth: outlineWidth[unit],
     shadow,
   };
 };

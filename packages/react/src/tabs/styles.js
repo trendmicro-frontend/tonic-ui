@@ -76,7 +76,7 @@ const useTabStyle = ({
     }[orientation];
 
     const borderWidth = '1h';
-    const $borderWidth = token.size(borderWidth);
+    const $borderWidth = token.borderWidth(borderWidth);
     const inset = token.space('2x').add($borderWidth).css();
     const paddingStyle = (() => {
       if (orientation === 'horizontal') {
@@ -140,7 +140,8 @@ const useTabStyle = ({
     const hoverBackgroundColor = 'foreground.subtle.hovered';
     const selectedBackgroundColor = 'foreground.subtle.selected';
 
-    const $borderWidth = token.size('1q').scale(1.5);
+    const borderWidth = '1.5q';
+    const $borderWidth = token.borderWidth(borderWidth);
     const hoveredSelectedBorderWidth = '2q';
 
     // border color
@@ -269,7 +270,7 @@ const useTabStyle = ({
         }
       : {};
     const hoveredSelectedPaddingAdjustment = $adjustment
-      ? $adjustment.sub(token.size(hoveredSelectedBorderWidth)).css()
+      ? $adjustment.sub(token.borderWidth(hoveredSelectedBorderWidth)).css()
       : '';
 
     return {
@@ -278,7 +279,7 @@ const useTabStyle = ({
       backgroundColor: getBackgroundColorStyleWithFallback(backgroundColor),
       borderColor: getBorderColorStyleWithFallback(borderColor),
       borderStyle: 'solid',
-      borderWidth: $borderWidth.css(),
+      borderWidth,
       color: getColorStyleWithFallback(color),
       cursor: getCursorStyle(),
       display: 'flex',

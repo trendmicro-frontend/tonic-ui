@@ -9,12 +9,14 @@ import { outline } from './outlines';
 import { radius } from './radii';
 import { size } from './sizes';
 import { space } from './space';
+import { borderWidth, outlineWidth } from './widths';
 import { zIndex } from './zIndices';
 
 /** @param {'px'|'rem'} unit */
 export const createPrimitiveTokens = (unit) => {
   return {
     border: border[unit],
+    borderWidth: borderWidth[unit],
     breakpoints,
     color,
     fontFamily,
@@ -22,6 +24,7 @@ export const createPrimitiveTokens = (unit) => {
     fontWeight,
     lineHeight: lineHeight[unit],
     outline: outline[unit],
+    outlineWidth: outlineWidth[unit],
     radius: radius[unit],
     size: size[unit],
     space: space[unit],
@@ -41,4 +44,5 @@ export { outline } from './outlines';
 export { radius } from './radii';
 export { size } from './sizes';
 export { space } from './space';
+export { borderWidth, outlineWidth } from './widths';
 export { zIndex } from './zIndices';

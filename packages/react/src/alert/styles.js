@@ -177,7 +177,7 @@ const useAlertStyle = ({
     const borderWidth = '1q';
     const $px = theme.token.space(px);
     const $py = theme.token.space(py);
-    const $borderWidth = theme.token.size(borderWidth);
+    const $borderWidth = theme.token.borderWidth(borderWidth);
     const severityStyle = getOutlineStyle({ severity });
     return {
       ...baseStyle,
@@ -327,7 +327,7 @@ const useAlertCloseButtonStyle = ({
     const offset = key => {
       const $inset = token.space(key);
       if (borderWidth) {
-        return $inset.sub(token.size(borderWidth)).css();
+        return $inset.sub(token.borderWidth(borderWidth)).css();
       }
       // Let the position prop resolve the original key if a length like 1q is also a spacing key.
       const value = $inset.css();

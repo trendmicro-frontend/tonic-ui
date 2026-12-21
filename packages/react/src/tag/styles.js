@@ -90,7 +90,7 @@ const useTagStyle = ({
   const { token } = theme;
   const borderWidth = '1q';
   const px = '2x';
-  const $borderWidth = token.size(borderWidth);
+  const $borderWidth = token.borderWidth(borderWidth);
   const baseStyle = {
     alignItems: 'center',
     borderColor: 'transparent',

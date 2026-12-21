@@ -165,7 +165,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
   const sx = {
     position: 'relative',
     borderStyle: 'solid',
-    borderWidth: theme.token.size('1q').scale(1.5).css(),
+    borderWidth: '1.5q',
     borderRadius: 'sm',
     width,
     height,

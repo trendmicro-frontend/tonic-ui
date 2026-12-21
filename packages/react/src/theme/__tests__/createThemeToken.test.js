@@ -3,6 +3,27 @@ import React from 'react';
 import { ThemeProvider, createTheme, useTheme } from '..';
 
 describe('theme.token', () => {
+  it.each([false, true])('uses the width scale that owns the length with CSS variables=%s', useCSSVariables => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      borderWidth: { edge: { thin: '3px' }, '2px': '8px', 0: '5px' },
+      outlineWidth: { edge: 4 },
+      size: { edge: '6px', none: '7px', '2px': '9px' },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables={useCSSVariables}>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const { token } = result.current;
+    expect(token.borderWidth('edge.thin').css()).toBe(useCSSVariables ? 'var(--app-borderWidth-edge-thin)' : '3px');
+    expect(token.outlineWidth('edge').css()).toBe('4px');
+    for (const scale of ['borderWidth', 'outlineWidth']) {
+      expect(token[scale](1.5).css()).toBe(useCSSVariables ? `var(--app-${scale}-1-5)` : '.09375rem');
+      expect(token[scale]('1.5q').css()).toBe(useCSSVariables ? 'var(--app-size-1-5q)' : '.09375rem');
+      expect(token[scale]('none').css()).toBeUndefined();
+      expect(token[scale](0).css()).toBe('0px');
+      expect(token[scale]('2px').css()).toBe('2px');
+    }
+  });
+
   it('uses the resolved CSS names for empty and escaped keys', () => {
     const theme = createTheme({
       cssVariables: { prefix: 'app' },

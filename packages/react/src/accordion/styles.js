@@ -36,7 +36,7 @@ const useAccordionHeaderStyle = () => {
       outlineWidth: '1h',
     },
     px: '4x',
-    py: theme.token.space(py).sub(theme.token.size(borderWidth)).css(),
+    py: theme.token.space(py).sub(theme.token.borderWidth(borderWidth)).css(),
     width: '100%',
   };
 };

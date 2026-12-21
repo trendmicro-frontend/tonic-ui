@@ -13,7 +13,8 @@ If you only need a token, pass its key directly to the style prop. For example, 
 For calculations, **choose each value by what it measures**, not by the property that receives the result.
 
 - Use `token.space()` for padding, margin, and position offsets such as `top` and `inset`.
-- Use `token.size()` for width, height, icon size, and border width.
+- Use `token.size()` for width, height, and icon size.
+- Use `token.borderWidth()` and `token.outlineWidth()` for border and outline widths. Each checks its own scale before `size`. Pass a width key, such as `1.5`, `'thinner'`, or `'1.5q'`, or a CSS length such as `'2px'`.
 - For `gap`, `rowGap`, and `columnGap`, use `token.size()` to match the scale that these style props use in Tonic UI.
 
 The default theme gives the same value to `space['2x']` and `size['2x']`. A custom theme can change them independently. For example, increasing padding should not enlarge an icon or thicken its border.
@@ -53,7 +54,7 @@ function IconFrame({ children }) {
       display="inline-flex"
       borderStyle="solid"
       borderWidth={borderWidth}
-      p={token.space(p).sub(token.size(borderWidth)).css()}
+      p={token.space(p).sub(token.borderWidth(borderWidth)).css()}
     >
       {children}
     </Box>
@@ -61,7 +62,7 @@ function IconFrame({ children }) {
 }
 ```
 
-The result sets padding, but the amount you subtract is a border width. Use `token.size('1q')`, not `token.space('1q')`, so the calculation uses the same scale as `borderWidth`.
+The result sets padding, but the amount you subtract is a border width. Use `token.borderWidth('1q')` so the calculation uses the same scales as `borderWidth`.
 
 ## Using token expressions
 
@@ -79,7 +80,7 @@ const borderWidth = '1q';
 
 const $px = token.space(px);
 const $py = token.space(py);
-const $borderWidth = token.size(borderWidth);
+const $borderWidth = token.borderWidth(borderWidth);
 
 const paddingX = $px.sub($borderWidth).css();
 const paddingY = $py.sub($borderWidth).css();

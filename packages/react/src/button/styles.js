@@ -265,7 +265,7 @@ const useButtonStyle = ({
     borderStyle: 'solid',
     borderWidth,
     borderRadius: 'sm',
-    px: theme.token.space(px).sub(theme.token.size(borderWidth)).css(),
+    px: theme.token.space(px).sub(theme.token.borderWidth(borderWidth)).css(),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
   const orientationStyle = {
