@@ -1,3 +1,4 @@
+/** @type {Record<'rem' | 'px', Record<string, string>>} */
 export const space = {
   rem: {
     '1q': '.0625rem',
