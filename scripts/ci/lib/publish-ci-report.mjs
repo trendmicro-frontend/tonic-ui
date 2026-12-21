@@ -15,7 +15,7 @@ export async function publishReport({ github, context, body, resolved }) {
   });
   const superseded = runs.some((run) => {
     if (run.id === context.runId) return run.run_attempt > context.runAttempt;
-    if (run.run_number <= context.runNumber) return false;
+    if (run.run_number <= context.runNumber || run.display_title === 'ci-pr (metadata only)') return false;
     // An explicit PR association takes precedence over another PR sharing the same head.
     return run.pull_requests?.length
       ? run.pull_requests.some((pr) => pr.number === issue_number)
