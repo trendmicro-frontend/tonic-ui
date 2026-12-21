@@ -1,4 +1,10 @@
 name: ci-pr
+# Metadata edits must not supersede the active build or its required check names.
+run-name: ci-pr ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && '(metadata only)' || github.event.number }}
+
+concurrency:
+  group: ci-pr-${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}${{ github.event.number }}
+  cancel-in-progress: true
 
 on:
   pull_request:
@@ -20,7 +26,8 @@ defaults:
 
 jobs:
   pr-changeset:
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-changeset
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     concurrency:
       group: tonic-ui-changeset-${{ github.event.pull_request.number }}
@@ -51,7 +58,8 @@ jobs:
             await updateChangesetComment({ github, context });
 
   pr-plugin-review:
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-plugin-review
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -78,6 +86,8 @@ jobs:
         run: node scripts/ci/render-ci-failure-report.mjs
 
   pr-build:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-build
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) }}
     runs-on: ubuntu-latest
     outputs:
       TONIC_UI_REACT_DOCS_VERSION: ${{ steps.step_setup_env.outputs.TONIC_UI_REACT_DOCS_VERSION }}
@@ -183,8 +193,9 @@ jobs:
           if-no-files-found: ignore
 
   pr-workspaces:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-workspaces
     needs: pr-build
-    if: ${{ !cancelled() }}
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       tests: ${{ steps.test_workspaces.outcome }}
@@ -253,8 +264,9 @@ jobs:
           if-no-files-found: ignore
 
   pr-lint:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-lint
     needs: pr-build
-    if: ${{ !cancelled() }}
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       LOG_ATTEMPT: ${{ github.run_attempt }}
@@ -310,8 +322,9 @@ jobs:
           if-no-files-found: ignore
 
   pr-tooling:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-tooling
     needs: pr-build
-    if: ${{ !cancelled() }}
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       LOG_ATTEMPT: ${{ github.run_attempt }}
@@ -378,8 +391,9 @@ jobs:
           if-no-files-found: ignore
 
   pr-e2e:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-e2e
     needs: pr-build
-    if: ${{ !cancelled() }}
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       LOG_ATTEMPT: ${{ github.run_attempt }}
@@ -447,8 +461,9 @@ jobs:
           if-no-files-found: ignore
 
   pr-coverage:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-coverage
     needs: pr-workspaces
-    if: ${{ !cancelled() }}
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && !cancelled() }}
     runs-on: ubuntu-latest
     env:
       REQUIRED_REPORTS: |
@@ -498,8 +513,9 @@ jobs:
           files: ${{ steps.reports.outputs.files }}
 
   pr-report:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-report
     needs: [pr-changeset, pr-build, pr-workspaces, pr-lint, pr-tooling, pr-e2e, pr-coverage, pr-plugin-review, pr-deploy]
-    if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) && always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     # The report executes same-repository PR code with comment permissions; forks are excluded.
     permissions:
@@ -529,10 +545,12 @@ jobs:
             await reportCiFailure({ github, context });
 
   pr-deploy:
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base.ref.from && 'metadata-' || '' }}pr-deploy
     needs: [pr-build, pr-workspaces]
     runs-on: ubuntu-latest
     if: >-
-      ${{ !cancelled() && github.actor != 'dependabot[bot]' &&
+      ${{ (github.event.action != 'edited' || !!github.event.changes.base.ref.from) &&
+          !cancelled() && github.actor != 'dependabot[bot]' &&
           needs['pr-build'].result == 'success' &&
           needs['pr-workspaces'].outputs.tests == 'success' &&
           (needs['pr-workspaces'].result == 'success' ||

@@ -137,6 +137,7 @@ test('ignores superseded runs and attempts, preferring PR association over head 
     [{ id: 123, run_number: 4, run_attempt: 2, pull_requests: [] }, 'stale'],
     [{ ...newer, pull_requests: [{ number: 7 }] }, 'stale'],
     [newer, 'stale'],
+    [{ ...newer, display_title: 'ci-pr (metadata only)', pull_requests: [{ number: 7 }] }, 'created'],
     [{ ...newer, pull_requests: [{ number: 8 }] }, 'created'],
     [{ ...newer, head_branch: 'different' }, 'created'],
     [{ ...newer, head_sha: 'different' }, 'created'],

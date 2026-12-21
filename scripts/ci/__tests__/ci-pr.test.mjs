@@ -7,14 +7,15 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
 
-const { jobs } = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
+const workflow = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
+const { jobs } = workflow;
 const required = ['pr-build', 'pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-lint', 'pr-coverage'];
 
 // These workflow predicates use the common JS/Actions subset of boolean expressions.
-function runs(name, needs, { fork = false, actor = 'contributor', cancelled = false } = {}) {
+function runs(name, needs, { payload = {}, fork = false, actor = 'contributor', cancelled = false } = {}) {
   const job = jobs[name];
   const success = () => [].concat(job.needs ?? []).every((key) => needs[key]?.result === 'success');
-  const github = { actor, repository: 'owner/repo', event: { pull_request: { head: { repo: { full_name: fork ? 'fork/repo' : 'owner/repo' } } } } };
+  const github = { actor, repository: 'owner/repo', event: { ...payload, pull_request: { head: { repo: { full_name: fork ? 'fork/repo' : 'owner/repo' } } } } };
   if (!job.if) return success();
   return runInNewContext(job.if.replace(/^\$\{\{|\}\}$/g, ''), { github, needs, success, always: () => true, cancelled: () => cancelled });
 }
@@ -35,6 +36,40 @@ function simulate(name, failures) {
   }
   return { executed, failed, steps };
 }
+
+test('metadata edits neither run nor replace PR checks; retargets and pushes share a cancellation group', () => {
+  const event = (action, changes = {}, number = 7) => ({
+    action, number, changes: { base: { ref: { from: null } }, ...changes },
+  });
+  const render = (value, payload) => value.replace(/\$\{\{(.+?)\}\}/g, (_, expression) =>
+    runInNewContext(expression, { github: { event: payload } }));
+  const group = (payload) => render(workflow.concurrency.group, payload);
+  const successful = {
+    'pr-build': { result: 'success' },
+    'pr-workspaces': { result: 'success', outputs: { tests: 'success' } },
+  };
+  const push = event('synchronize');
+  const retarget = event('edited', { base: { ref: { from: 'release' } }, title: { from: 'old' } });
+  assert.equal(workflow.concurrency['cancel-in-progress'], true);
+  assert.notEqual(group(push), group(event('synchronize', {}, 8)));
+  for (const payload of [event('opened'), event('reopened'), push, retarget]) {
+    assert.ok(workflow.on.pull_request.types.includes(payload.action));
+    assert.equal(group(payload), group(push));
+    for (const [name, job] of Object.entries(jobs)) {
+      assert.equal(render(job.name, payload), name);
+      assert.equal(runs(name, successful, { payload }), true, name);
+    }
+  }
+  for (const changes of [{ title: { from: 'old' } }, { body: { from: 'old' } }]) {
+    const payload = event('edited', changes);
+    assert.notEqual(group(payload), group(push));
+    assert.equal(render(workflow['run-name'], payload), 'ci-pr (metadata only)');
+    for (const [name, job] of Object.entries(jobs)) {
+      assert.notEqual(render(job.name, payload), name);
+      assert.equal(runs(name, successful, { payload }), false, name);
+    }
+  }
+});
 
 test('coverage transfer failure is retriable without blocking preview after successful tests', () => {
   function workspace(failures) {
