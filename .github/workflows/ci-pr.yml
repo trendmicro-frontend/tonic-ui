@@ -447,6 +447,7 @@ jobs:
           CI_PULL_REQUEST_NUMBER: ${{ github.event.number }}
           TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
           TONIC_UI_REACT_DOCS_BASE_PATH: /tonic-ui-previews/${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
+          E2E_PAGES_PREBUILT: '1'
         run: yarn test:e2e 2>&1 | tee "$CI_LOG_DIR/test-e2e.log"
 
       - name: Upload CI failure logs

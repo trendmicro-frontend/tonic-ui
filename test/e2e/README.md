@@ -18,8 +18,8 @@ The runner executes React development, React production, reference examples, the
 | `react` | [`packages/react/test/e2e/`](../../packages/react/test/e2e/README.md): component behavior and shared scenarios | Current React sources, bundled in memory with esbuild |
 | `examples` | `examples/cdn-with-local-fallback/test/e2e/`: reference application | Application production build and preview |
 | `docs:demos` | [`packages/react-docs/test/e2e/demos/`](../../packages/react-docs/test/e2e/README.md): demo contracts | Production demo builds in the docs workspace's `.e2e/` |
-| `docs:pages` | [`packages/react-docs/test/e2e/pages/`](../../packages/react-docs/test/e2e/README.md): documentation-page contracts | The Next.js docs dev server |
-| `docs` | Both docs configs, run one after the other | Demo preview, then the docs dev server |
+| `docs:pages` | [`packages/react-docs/test/e2e/pages/`](../../packages/react-docs/test/e2e/README.md): documentation-page contracts | Next.js dev server or prebuilt static export |
+| `docs` | Both docs configs, run one after the other | Demo preview, then the docs pages server |
 
 ```bash
 yarn test:e2e react
