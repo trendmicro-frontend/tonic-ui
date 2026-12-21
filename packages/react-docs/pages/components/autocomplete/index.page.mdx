@@ -234,51 +234,7 @@ With `autoHighlight=true`:
 
 > Note: `maxHeight: '40vh'` follows MUI’s approach. It scales with the viewport to avoid overflow on small screens while making better use of space on larger screens. A fixed height would either clip content or waste space.
 
-## Props
+## API
 
-### Autocomplete
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| autoHighlight | boolean | `false` | If `true`, the first option is automatically highlighted whenever the filtered list changes or the popup (re)opens. Pressing `Enter` then commits the top match without arrowing first. |
-| closeBehavior | `'restore' \| 'clear' \| 'keep'` | `'restore'` | Controls what happens to the input text when the popup closes (blur, click-outside, or Escape) and the typed text differs from the last committed label. This prop does not keep the popup open: `'restore'` reverts to the last committed label; `'clear'` resets to `''` and fires `onChange(null)` so consumers can clear their selection state; `'keep'` leaves the unfinished text in the input and does not fire `onChange`. |
-| defaultValue | any | `null` | Initial selected item in uncontrolled mode. Pair with `onChange` to read selection updates without managing `value` externally. The input is seeded with `getItemLabel(defaultValue)`. Ignored when `value` is controlled. |
-| filterItems | `(items, { inputValue, getItemLabel }) => items` | | Default: case-insensitive label match (uses `getItemLabel` to stringify each item). The returned array can also include synthetic items (e.g. `Add "X"`) — see the [Creatable](#creatable) section for the recipe. |
-| getItemLabel | `(item) => string` | | Map an item to its input-text label. Default: `''` for `null`/`undefined`, the string itself for strings, `item.label ?? item.value ?? ''` for plain objects, otherwise `String(item)`. |
-| inputValue | string | | Controlled input text. Pair with `onInputChange` to manage the value externally. For an initial input value in uncontrolled mode, use `defaultValue` (or controlled `value`) — the input is seeded with `getItemLabel(value)`. |
-| isClearable | boolean | `false` | If `true`, enables the clear-button capability. The actual button visibility depends on the input having a value and not being disabled. Custom `renderInput` implementations can wire their own clear UI via `params.onClearInput`. |
-| isLoading | boolean | `false` | When `true`, signals a loading state. Forwarded to `renderInput` (typically swaps the chevron for a spinner) and to `renderContent` so consumers can customize the popup body while loading. |
-| items* | array | `[]` | The list of items available for selection. |
-| matchWidth | boolean | `false` | If `true`, sizes the dropdown list to match the input's `offsetWidth`. See [Content sizing](#content-sizing-behavior) for the full matrix. |
-| onChange | `(item \| null) => void` | | Fires when the selection changes. Receives the committed item on click/Enter, or `null` when the input is cleared (clear button click or `closeBehavior="clear"` applying on dismiss/Escape). |
-| onClose | `() => void` | | Fires when the dropdown transitions from open to closed (Escape, item selection, or blur/click-outside). |
-| onHighlightChange | `({ item, index, reason: 'keyboard' \| 'mouse' }) => void` | | Fires when the highlighted option changes via keyboard navigation or hover. The natural integration point for virtualization (call `listRef.scrollToItem(index)` on `'keyboard'`). |
-| onInputChange | `(nextValue) => void` | | Fires whenever the input value changes — typing, selection commit, clear button, and `closeBehavior`-triggered resets. |
-| onOpen | `() => void` | | Fires when the dropdown transitions from closed to open. Fires on every open — use this to trigger or refresh an API fetch. |
-| placement | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end'` | `'bottom-start'` | The preferred popper placement; Popper.js may choose a different placement when the `flip` modifier is enabled. |
-| portalled | boolean | `false` | Render the popover in a portal. |
-| renderContent | `({ items, renderItem, renderItems, getItemProps, inputValue, isLoading, AutocompleteItem }) => ReactNode` | | Customize the list body. Return `null` to hide the popup entirely (no empty Paper background) when there is nothing to show. For custom layouts (e.g. virtualization), wrap each row in the `AutocompleteItem` component delivered via the args bag and spread `getItemProps({ index, item })` to wire handlers, highlight, and ARIA. |
-| renderInput | `(params) => ReactNode` | `(params) => <AutocompleteInput {...params} />` | Render the input. Defaults to `<AutocompleteInput />`; override to add visual props (e.g. `placeholder`, `error`, `disabled`) or to render a custom-built input that forwards `ref` and `inputProps`. `params` contains `{ ref, inputProps, isClearable, onClearInput, isLoading }`. |
-| renderItem | `(item, { inputValue }) => ReactNode` | | Customize a single item's content. Default mirrors `getItemLabel`. |
-| selectOnFocus | boolean | `false` | If `true`, select the existing input text on focus, letting the user immediately type to replace the previous value. |
-| slotProps | object | | `slotProps.content` is spread on `<AutocompleteList>`; other keys (e.g. `slotProps.popper`) pass through to the internal list. |
-| slots | object | | Slot components forwarded to the internal list (e.g. `slots.popper` overrides the Popper). |
-| value | any | | Controlled selected item (or `null` for no selection). Pair with `onChange` to manage the value externally. When set, the input automatically syncs to `getItemLabel(value)` on every value change. Pass a referentially stable item (memoize if needed) to avoid spurious sync updates. |
-
-### AutocompleteInput
-
-`AutocompleteInput` accepts the `params` from `Autocomplete`'s `renderInput` (spread it directly) plus visual / HTML props:
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| autoFocus | boolean | | Auto-focus the input on mount. |
-| disabled | boolean | | Disable the underlying `<input>` and suppress all interactions. The native `disabled` attribute prevents events from reaching `Autocomplete`'s state machine, so the popup never opens. |
-| error | boolean | `false` | Show a red border to indicate an error state. |
-| id | string | | HTML `id` for the underlying `<input>`. |
-| inputProps | object | | Additional HTML attributes for the underlying `<input>`. To extend the hook-managed `params.inputProps`, merge them manually: `inputProps={{ ...params.inputProps, 'data-test': 'x' }}`. |
-| isClearable | boolean | | Supplied via `params`. Enables the clear-button end-adornment when the input has a value. |
-| isLoading | boolean | | Supplied via `params`. Replaces the chevron with a spinner. |
-| name | string | | HTML `name` for the underlying `<input>`. |
-| onClearInput | `(event?) => void` | | Supplied via `params`. Called by the clear-button end-adornment; matches `SearchInput`'s clear-button callback convention. |
-| placeholder | string | | Placeholder text for the underlying `<input>`. |
-| required | boolean | | Mark the underlying `<input>` as required. |
+- [`<Autocomplete />`](../../component-api/components/autocomplete/)
+- [`<AutocompleteInput />`](../../component-api/components/autocomplete-input/)

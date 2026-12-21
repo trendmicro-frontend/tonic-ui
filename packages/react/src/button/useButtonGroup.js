@@ -6,7 +6,7 @@ import { ButtonGroupContext } from './context';
  * @property {boolean} [disabled] - Whether all buttons are disabled.
  * @property {'horizontal' | 'vertical'} orientation - The orientation of the button group.
  * @property {'sm' | 'md' | 'lg'} size - The size of the button group.
- * @property {'emphasis' | 'primary' | 'default' | 'secondary' | 'ghost'} variant - The variant of the button group.
+ * @property {import('./Button').ButtonVariant} variant - The variant of the button group.
  */
 
 /**

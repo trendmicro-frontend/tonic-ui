@@ -50,12 +50,6 @@ To support accessibility and expected user experience, `ButtonBox` emulates the 
   - Triggers the `onClick` handler on **keyup**, matching the native `<button>` behavior.
   - Ignores auto-repeat events (`event.repeat`) to avoid unintentional repeated clicks.
 
-## Props
+## API
 
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| as | string \| ComponentType | 'div' | The HTML element or component to render. |
-| children | node | | The content of the button box. |
-| disabled | boolean | false | If `true`, the control is disabled. Sets `aria-disabled`; styleable via `_disabled`. |
-| onClick | function | | Callback fired when activated by a mouse click, the Enter key, or the Space key. |
-| tabIndex | number | 0 | The tab order. Removed (not focusable) when `disabled`. |
+- [`<ButtonBox />`](../../component-api/components/button-box/)

@@ -1,0 +1,34 @@
+# Menu API
+
+## Demos
+
+- [Menu](../../../components/menu/)
+
+## Import
+
+```js
+import { Menu } from '@tonic-ui/react';
+```
+
+## Props
+
+### Menu
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| anchorEl | ElementType | | The element to which the menu is attached. |
+| autoSelect | boolean | true | Whether to automatically select the first menu item when the menu is opened. |
+| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
+| closeOnInteractOutside | boolean | true | If `true`, closes the menu when clicking outside its toggle, content, and submenus, including portalled submenus. Moving focus alone does not close it. |
+| closeOnSelect | boolean | true | Whether to close the menu when the user selects a menu item. |
+| defaultActiveIndex | number | -1 | The index of the menu item to be selected by default. |
+| defaultIsOpen | boolean | false | Whether the menu is open by default. |
+| isOpen | boolean | | Whether the menu is open. |
+| matchWidth | boolean | false | If `true`, sizes the menu to match the toggle's width. |
+| offset | [skidding, distance] | [0, 0] | The skidding and distance of the menu. |
+| onClose | function | | Callback when the menu is closed. |
+| onInteractOutside | `(event: Event) => void` | | Called during document capture when clicking outside the open menu, even when `closeOnInteractOutside` is `false`. Call `event.preventDefault()` here to prevent closing; target and bubbling `onClick` handlers run after this decision. Automatic closing runs after click handlers; unmounting cancels a pending close. |
+| onOpen | function | | Callback when the menu is opened. |
+| placement | string | 'bottom-start' | The placement of the menu. One of: 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end' |
+| portalled | boolean | false | If `true`, renders the menu in a portal. |
+| returnFocusOnClose | boolean | true | If `true`, the menu will return the focus to the trigger element when closing. Otherwise, it will leave focus unchanged. |

@@ -1,0 +1,25 @@
+# SubmenuContent API
+
+## Demos
+
+- [Menu](../../../components/menu/)
+
+## Import
+
+```js
+import { SubmenuContent } from '@tonic-ui/react';
+```
+
+## Props
+
+### SubmenuContent
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode | | |
+| slots | object | `{}` | The slot components. Available slots: `popper`, `transition`. |
+| slotProps | object | `{}` | The props for each slot. Available slots: `popper`, `transition`. |
+| PopperComponent | ElementType | Popper | **Deprecated.** Use `slots.popper` instead. |
+| PopperProps | object | | **Deprecated.** Use `slotProps.popper` instead. |
+| TransitionComponent | ElementType | Collapse | **Deprecated.** Use `slots.transition` instead. |
+| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |

@@ -59,8 +59,8 @@ describe('MenuButton __sx cascade order', () => {
    *   - the fold order changes so that buttonStyle ends up after menuOverride
    *     (which would flip the cascade so text.accent wins again).
    */
-  it('menu override (text.primary) appears AFTER Button base (text.accent) in CSS for hover — override wins', () => {
-    renderMenuButton();
+  it.each(['secondary', 'outline'])('%s menu override (text.primary) appears AFTER Button base (text.accent) in CSS for hover — override wins', (variant) => {
+    renderMenuButton({ variant });
 
     const btn = document.querySelector('[data-testid="btn"]');
     const buttonClass = [...btn.classList].find((cls) => cls.startsWith('css-'));

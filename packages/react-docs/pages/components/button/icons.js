@@ -4,25 +4,25 @@ import { AddIcon, AngleRightIcon, SettingsIcon } from '@tonic-ui/react-icons';
 const App = () => (
   <Flex direction="column" rowGap="4x">
     <Flex columnGap="4x">
-      <Button variant="primary" width="8x" height="8x" borderRadius="circular">
+      <Button variant="solid" width="8x" height="8x" borderRadius="circular">
         <AddIcon />
       </Button>
-      <Button variant="primary" width="8x" height="8x">
+      <Button variant="solid" width="8x" height="8x">
         <AddIcon />
       </Button>
-      <Button variant="primary" borderRadius="2rem" columnGap="2x">
+      <Button variant="solid" borderRadius="2rem" columnGap="2x">
         <SettingsIcon />
         Settings
       </Button>
-      <Button variant="primary" columnGap="2x">
+      <Button variant="solid" columnGap="2x">
         <SettingsIcon />
         Settings
       </Button>
-      <Button variant="primary" borderRadius="2rem" columnGap="2x">
+      <Button variant="solid" borderRadius="2rem" columnGap="2x">
         Next
         <AngleRightIcon />
       </Button>
-      <Button variant="primary" columnGap="2x">
+      <Button variant="solid" columnGap="2x">
         Next
         <AngleRightIcon />
       </Button>
@@ -52,25 +52,25 @@ const App = () => (
       </Button>
     </Flex>
     <Flex columnGap="4x">
-      <Button variant="secondary" width="8x" height="8x" borderRadius="circular">
+      <Button variant="outline" width="8x" height="8x" borderRadius="circular">
         <AddIcon />
       </Button>
-      <Button variant="secondary" width="8x" height="8x">
+      <Button variant="outline" width="8x" height="8x">
         <AddIcon />
       </Button>
-      <Button variant="secondary" borderRadius="2rem" columnGap="2x">
+      <Button variant="outline" borderRadius="2rem" columnGap="2x">
         <SettingsIcon />
         Settings
       </Button>
-      <Button variant="secondary" columnGap="2x">
+      <Button variant="outline" columnGap="2x">
         <SettingsIcon />
         Settings
       </Button>
-      <Button variant="secondary" borderRadius="2rem" columnGap="2x">
+      <Button variant="outline" borderRadius="2rem" columnGap="2x">
         Next
         <AngleRightIcon />
       </Button>
-      <Button variant="secondary" columnGap="2x">
+      <Button variant="outline" columnGap="2x">
         Next
         <AngleRightIcon />
       </Button>

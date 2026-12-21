@@ -164,39 +164,8 @@ Keyboard shortcuts include:
 * Use `Ctrl` + `Shift`+`End` to select a range of nodes from the current node to the last node.
 * Use `Ctrl` + `a` to select all nodes.
 
-## Props
+## API
 
-### Tree
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| defaultExpanded | array | [] | An array of expanded node ids for initial state (uncontrolled). |
-| defaultSelected | array | [] | An array of selected node ids for initial state (uncontrolled). |
-| expanded | array | | An array of expanded node ids for controlled state. |
-| id | string | | The `id` prop used for accessibility purpose. If not provided, a random id will be generated. |
-| isSelectable | bool | false | Determines if the tree allows node selection. |
-| isUnselectable | bool | false | Determines if the tree allows node unselection. |
-| multiSelect | bool | false | If true, `ctrl` and `shift` will trigger multiselect. |
-| onNodeFocus | function | | A callback function invoked when a tree node is focused.<pre>`function(nodeId: string) => void`<br /> • `nodeId` The id of the focused node.</pre> |
-| onNodeSelect | function | | A callback function triggered when tree nodes are selected/unselected.<pre>`function(nodeIds: Array<string>) => void`<br /> • `nodeIds` An array of selected node ids.</pre> |
-| onNodeToggle | function | | A callback function triggered when tree nodes are expanded/collapsed.<pre>`function(nodeIds: Array<string>) => void`<br /> • `nodeIds` An array of expanded node ids.</pre> |
-| selected | array | | An array of selected node ids for controlled state. |
-
-### TreeItem
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| slots | object | `{}` | The slot components. Available slots: `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `transition`. |
-| TransitionComponent | ElementType | Collapse | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-| children | ReactNode | | The children of the tree item. |
-| disabled | bool | false | Determines if the tree item is disabled. |
-| nodeId | string | | `REQUIRED` The id of the node. |
-| render | `(context: TreeItemContext) => ReactNode` | | `REQUIRED` A function to render the tree item content.<br /><pre>type TreeItemContext = {'{'}<br />  nodeDepth: number;<br />  nodeId: string;<br />  isDisabled: boolean;<br />  isExpandable: boolean;<br />  isExpanded: boolean;<br />  isFocused: boolean;<br />  isSelected: boolean;<br />  select: () => void;<br />  selectRange: () => void;<br />  toggleExpansion: () => void;<br />  toggleSelection: () => void;<br />{'};'}</pre> |
-
-### TreeItemContent
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | Content of the tree item. |
+- [`<Tree />`](../../component-api/components/tree/)
+- [`<TreeItem />`](../../component-api/components/tree-item/)
+- [`<TreeItemContent />`](../../component-api/components/tree-item-content/)

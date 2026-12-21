@@ -129,16 +129,6 @@ To control the spacing to the edges of the screen, pass `sx` to the transition s
 
 {render('./faq-control-spacing-between-toasts')}
 
-## Props
+## API
 
-### ToastManager
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| slots | object | `{}` | The slot components. Available slots: `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `transition`. |
-| TransitionComponent | ElementType | ToastTransition | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
-| containerRef | RefObject | | A `ref` to the component where the toasts will be rendered. |
-| placement | string | 'bottom-right' | The default placement to place toasts. One of: 'top', 'top-right', 'top-left', 'bottom', 'bottom-left', 'bottom-right' |
+- [`<ToastManager />`](../../component-api/components/toast-manager/)

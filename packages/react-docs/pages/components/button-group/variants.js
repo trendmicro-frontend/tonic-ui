@@ -8,7 +8,7 @@ import {
 const App = () => {
   return (
     <Stack direction="column" spacing="3x">
-      <ButtonGroup variant="default">
+      <ButtonGroup variant="neutral">
         <Button>One</Button>
         <Divider orientation="vertical" />
         <Button>Two</Button>
@@ -16,7 +16,7 @@ const App = () => {
         <Button>Three</Button>
       </ButtonGroup>
       <ButtonGroup
-        variant="secondary"
+        variant="outline"
         sx={{
           '> *:not(:first-of-type)': {
             marginLeft: -1

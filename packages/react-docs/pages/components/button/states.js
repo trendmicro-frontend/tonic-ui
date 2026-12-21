@@ -16,12 +16,12 @@ const App = () => (
       <TextLabel textAlign="center">Disabled</TextLabel>
       <Button variant="emphasis">Emphasis</Button>
       <Button variant="emphasis" disabled>Emphasis</Button>
-      <Button variant="primary">Primary</Button>
-      <Button variant="primary" disabled>Primary</Button>
-      <Button variant="default">Default</Button>
-      <Button variant="default" disabled>Default</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="secondary" disabled>Secondary</Button>
+      <Button variant="solid">Solid</Button>
+      <Button variant="solid" disabled>Solid</Button>
+      <Button variant="neutral">Neutral</Button>
+      <Button variant="neutral" disabled>Neutral</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="outline" disabled>Outline</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="ghost" disabled>Ghost</Button>
     </Grid>

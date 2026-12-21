@@ -14,7 +14,15 @@ import { Button } from '@tonic-ui/react';
 
 ### Variants
 
-Use the `variant` prop to change the visual style of `Button`. You can set the value to `emphasis`, `primary`, `default`, `secondary`, or `ghost`.
+Choose a variant for the action. If you omit `variant`, the button uses `default` (the same style as `neutral`).
+
+| Variant | Equivalent name | When to use it |
+| :--- | :--- | :--- |
+| `emphasis` | — | Highlight an action in red. |
+| `solid` | `primary` | Highlight the main action, such as Save. |
+| `neutral` | `default` | Use a gray background for a standard action. |
+| `outline` | `secondary` | Use a border for a secondary action, such as Cancel. |
+| `ghost` | — | Show a low-emphasis action without a background. |
 
 {render('./variants')}
 
@@ -64,14 +72,6 @@ Icons are commonly used in toolbar buttons. You can use the `columnGap` style pr
 
 To create a custom button, you can use the style props for the [ButtonBase](../button-base) component.
 
-## Props
+## API
 
-### Button
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| disabled | boolean | | If `true`, the button will have a `disabled` attribute and not respond to user interactions.<br />You can pass the `_disabled` style prop to customize the visual appearance of the disabled state. |
-| selected | boolean | | If `true`, the button will have a `tabIndex="-1"` attribute and will not receive pointer events (i.e. `pointer-events: none;`).<br />You can pass the `_selected` style prop to customize the visual appearance of the selected state. |
-| size | string | 'md' | The size of the button. Acceptable values: 'sm', 'md', 'lg' |
-| variant | string | 'default' | The variant of the button style to use. Acceptable values: 'emphasis', 'primary', 'default', 'secondary', 'ghost' |
+- [`<Button />`](../../component-api/components/button/)

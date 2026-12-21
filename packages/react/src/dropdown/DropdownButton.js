@@ -10,7 +10,7 @@ import { useDropdownButtonStyle } from './styles';
  * @property {boolean} [disabled] - Whether the dropdown button is disabled.
  * @property {React.MouseEventHandler<HTMLButtonElement>} [onClick] - Callback when the dropdown button is clicked.
  * @property {React.KeyboardEventHandler<HTMLButtonElement>} [onKeyDown] - Callback when the user presses a key.
- * @property {'emphasis' | 'primary' | 'default' | 'secondary' | 'ghost'} [variant='secondary'] - The variant of the dropdown button.
+ * @property {import('../button/Button').ButtonVariant} [variant='secondary'] - The variant of the dropdown button.
  */
 
 /**

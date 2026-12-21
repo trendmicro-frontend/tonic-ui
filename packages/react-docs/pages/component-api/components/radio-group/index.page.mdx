@@ -1,0 +1,26 @@
+# RadioGroup API
+
+## Demos
+
+- [RadioGroup](../../../components/radio-group/)
+
+## Import
+
+```js
+import { RadioGroup } from '@tonic-ui/react';
+```
+
+## Props
+
+### RadioGroup
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
+| defaultValue | any | | The default value of the radio group. |
+| disabled | boolean | | If `true`, all radios will be disabled. |
+| name | string | | The name used to reference the value of the control. If you don't provide this prop, it falls back to a randomly generated name. |
+| onChange | function | | A callback called when the state of the radio changes. |
+| size | string | 'md' | The size (width and height) of the radio. One of: 'sm', 'md', 'lg' |
+| value | any | | The current selected value of the radio group. |
+| variantColor | string | | The color of the radio when it's checked. This should be one of the color keys in the theme (e.g. 'green', 'red'). |

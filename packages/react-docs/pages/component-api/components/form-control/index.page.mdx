@@ -1,0 +1,23 @@
+# FormControl API
+
+## Demos
+
+- [FormControl](../../../components/form-control/)
+
+## Import
+
+```js
+import { FormControl } from '@tonic-ui/react';
+```
+
+## Props
+
+### FormControl
+
+| Prop        | Type                       | Default    | Description                                                        |
+| ----------- | -------------------------- | ---------- | ------------------------------------------------------------------ |
+| error       | boolean                    | false      | If `true`, passes error state to child form elements that support the error prop (e.g., `FormInput`, `FormTextarea`), and displays `FormErrorMessage`. |
+| disabled    | boolean                    | false      | If `true`, passes disabled state to child form elements that support the disabled prop (e.g., `FormInput`, `FormTextarea`). |
+| readOnly    | boolean                    | false      | If `true`, passes read-only state to child form elements that support the readOnly prop (e.g., `FormInput`, `FormTextarea`). |
+| orientation | 'horizontal' \| 'vertical' | 'vertical' | The layout orientation of the form                                 |
+| children    | ReactNode                  | -          | Child component content                                            |

@@ -1,0 +1,31 @@
+# AutocompleteInput API
+
+## Demos
+
+- [Autocomplete](../../../components/autocomplete/)
+
+## Import
+
+```js
+import { AutocompleteInput } from '@tonic-ui/react';
+```
+
+## Props
+
+### AutocompleteInput
+
+`AutocompleteInput` accepts the `params` from `Autocomplete`'s `renderInput` (spread it directly) plus visual / HTML props:
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| autoFocus | boolean | | Auto-focus the input on mount. |
+| disabled | boolean | | Disable the underlying `<input>` and suppress all interactions. The native `disabled` attribute prevents events from reaching `Autocomplete`'s state machine, so the popup never opens. |
+| error | boolean | `false` | Show a red border to indicate an error state. |
+| id | string | | HTML `id` for the underlying `<input>`. |
+| inputProps | object | | Additional HTML attributes for the underlying `<input>`. To extend the hook-managed `params.inputProps`, merge them manually: `inputProps={{ ...params.inputProps, 'data-test': 'x' }}`. |
+| isClearable | boolean | | Supplied via `params`. Enables the clear-button end-adornment when the input has a value. |
+| isLoading | boolean | | Supplied via `params`. Replaces the chevron with a spinner. |
+| name | string | | HTML `name` for the underlying `<input>`. |
+| onClearInput | `(event?) => void` | | Supplied via `params`. Called by the clear-button end-adornment; matches `SearchInput`'s clear-button callback convention. |
+| placeholder | string | | Placeholder text for the underlying `<input>`. |
+| required | boolean | | Mark the underlying `<input>` as required. |

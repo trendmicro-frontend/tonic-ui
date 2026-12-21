@@ -5,6 +5,9 @@ import { Button } from '@tonic-ui/react';
 <Button>Click me</Button>;
 
 // With variant
+<Button variant="solid">Solid</Button>;
+<Button variant="neutral">Neutral</Button>;
+<Button variant="outline">Outline</Button>;
 <Button variant="primary">Primary</Button>;
 <Button variant="secondary">Secondary</Button>;
 <Button variant="default">Default</Button>;

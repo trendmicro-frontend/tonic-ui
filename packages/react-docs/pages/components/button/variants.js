@@ -4,12 +4,12 @@ import {
 } from '@tonic-ui/react';
 
 const App = () => (
-  <Flex display="inline-flex" direction="column" rowGap="4x">
-    <Button variant="emphasis">Emphasis Button</Button>
-    <Button variant="primary">Primary Button</Button>
-    <Button variant="default">Default Button</Button>
-    <Button variant="secondary">Secondary Button</Button>
-    <Button variant="ghost">Ghost Button</Button>
+  <Flex sx={{ flexWrap: 'wrap', gap: '4x' }}>
+    <Button variant="emphasis">Emphasis</Button>
+    <Button variant="solid">Solid</Button>
+    <Button variant="neutral">Neutral</Button>
+    <Button variant="outline">Outline</Button>
+    <Button variant="ghost">Ghost</Button>
   </Flex>
 );
 

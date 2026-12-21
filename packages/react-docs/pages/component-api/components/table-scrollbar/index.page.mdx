@@ -1,0 +1,34 @@
+# TableScrollbar API
+
+## Demos
+
+- [Table](../../../components/table/)
+
+## Import
+
+```js
+import { TableScrollbar } from '@tonic-ui/react';
+```
+
+## Props
+
+### TableScrollbar
+
+The `TableScrollbar` component has the same set of props as the [Scrollbar](../scrollbar/#props) component.
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode \| function | | The content of the scrollbar. |
+| width | number \| string | 'auto' | The width of the scrollbar. If set to 'auto', you can constrain the width using the `minWidth` and `maxWidth` props. |
+| height | number \| string | 'auto' | The height of the scrollbar. If set to 'auto', you can constrain the height using the `minHeight` and `maxHeight` props. |
+| minWidth | number \| string | | The minimum width of the scrollbar. |
+| maxWidth | number \| string | | The maximum width of the scrollbar. |
+| minHeight | number \| string | | The minimum height of the scrollbar. |
+| maxHeight | number \| string | | The maximum height of the scrollbar. |
+| minThumbWidth | number | 32 | The minimum width of the thumb in pixels. |
+| minThumbHeight | number | 32 | The minimum height of the thumb in pixels. |
+| onScroll | `(event: UIEvent) => void` | | A callback function that is called when the scrollbar is scrolled. |
+| onUpdate | function | | A callback function that is called when the scroll position or size of the content changes. The function is passed an object containing the following properties: `left`, `top`, `scrollLeft`, `scrollTop`, `scrollWidth`, `scrollHeight`, `clientWidth`, `clientHeight`. |
+| overflow | string | 'auto' | The overflow of the scrollable content. One of: 'auto', 'scroll', 'hidden'. |
+| overflowX | string | | The horizontal overflow of the scrollable content. One of: 'auto', 'scroll', 'hidden'. |
+| overflowY | string | | The vertical overflow of the scrollable content. One of: 'auto', 'scroll', 'hidden'. |

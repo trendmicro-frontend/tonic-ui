@@ -3,7 +3,7 @@ import {
 } from '@tonic-ui/react';
 
 const App = () => (
-  <Button>Default Button</Button>
+  <Button>Neutral</Button>
 );
 
 export default App;

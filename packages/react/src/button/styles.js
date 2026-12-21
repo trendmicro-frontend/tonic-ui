@@ -199,18 +199,18 @@ const ghostVariantStyle = ({
 
 // ---------------- Emphasis / Primary Button ----------------//
 const fillColorVariantStyle = ({
-  type, // 'emphasis' | 'primary'
+  type, // 'emphasis' | 'primary' | 'solid'
   theme,
 }) => {
   // normal
-  const backgroundColor = (type === 'primary') ? 'foreground.primary.enabled' : 'red.600';
+  const backgroundColor = type === 'emphasis' ? 'red.600' : 'foreground.primary.enabled';
   const color = 'text.fixed.dark.accent';
 
   // hover
-  const hoverBackgroundColor = (type === 'primary') ? 'foreground.primary.hovered' : 'red.500';
+  const hoverBackgroundColor = type === 'emphasis' ? 'red.500' : 'foreground.primary.hovered';
 
   // active
-  const activeBackgroundColor = (type === 'primary') ? 'foreground.primary.active' : 'red.700';
+  const activeBackgroundColor = type === 'emphasis' ? 'red.700' : 'foreground.primary.active';
 
   // focusVisible
   const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
@@ -313,6 +313,9 @@ const useButtonStyle = ({
   }[size];
 
   const variantStyle = {
+    solid: fillColorVariantStyle,
+    neutral: defaultVariantStyle,
+    outline: secondaryVariantStyle,
     secondary: secondaryVariantStyle,
     ghost: ghostVariantStyle,
     emphasis: fillColorVariantStyle,

@@ -1,0 +1,20 @@
+# EnvironmentProvider API
+
+## Demos
+
+- [Environment](../../../components/environment/)
+
+## Import
+
+```js
+import { EnvironmentProvider } from '@tonic-ui/react';
+```
+
+## Props
+
+### EnvironmentProvider
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode | | The content of the component. |
+| value | RootNode \| (() => RootNode) | `document` | The root node or a function that returns the root node. Can be a `Document`, `ShadowRoot`, or any `Node`. Use a function when the node might not be available during initial render. |

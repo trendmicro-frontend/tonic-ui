@@ -1,0 +1,23 @@
+# ModalContent API
+
+## Demos
+
+- [Modal](../../../components/modal/)
+
+## Import
+
+```js
+import { ModalContent } from '@tonic-ui/react';
+```
+
+## Props
+
+### ModalContent
+
+| Name | Type | Default | Description |
+| :--- | :--- | :------ | :---------- |
+| children | ReactNode | | |
+| slots | object | `{}` | The slot components. Available slots: `closeButton`, `transition`. |
+| slotProps | object | `{}` | The props for each slot. Available slots: `closeButton`, `transition`. |
+| TransitionComponent | ElementType | Fade | **Deprecated.** Use `slots.transition` instead. |
+| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |

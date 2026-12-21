@@ -44,17 +44,6 @@ The `disabled` attribute is not natively supported by the anchor (`<a>`) element
 
 {render('./attribute-disabled')}
 
-## Props
+## API
 
-### ExternalLink
-
-Accepts the same props as [Link](../link), and adds `target` and `rel`. The component renders the `children` followed by a trailing external link icon.
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | The link label. |
-| disabled | boolean | | If `true`, the link is displayed as disabled. |
-| onClick | function | | A callback called when the link is clicked. |
-| rel | string | 'noopener noreferrer' | The relationship between the current document and the linked resource. |
-| target | string | '_blank' | Where to open the linked resource. |
-| variant | string | 'default' | Defines the visual style of the link: <br />- 'default': For standalone links or navigation items.<br />- 'inline': For inline links within text or paragraphs.<br />- 'subtle': For links with reduced visual emphasis but still interactive. |
+- [`<ExternalLink />`](../../component-api/components/external-link/)

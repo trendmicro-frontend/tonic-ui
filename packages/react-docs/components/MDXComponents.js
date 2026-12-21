@@ -4,10 +4,14 @@ import {
   Highlight,
   Image,
   Link,
+  Tag,
   useColorStyle,
 } from '@tonic-ui/react';
 import { ensureString } from 'ensure-type';
+import NextLink from 'next/link';
+import { useRouter } from 'next/router';
 import { isValidElement } from 'react';
+import { routes } from '../config/sidebar-routes';
 import CodeBlock from './CodeBlock';
 import { useSearchQuery } from './SearchQueryProvider';
 
@@ -48,13 +52,26 @@ const ParagraphComponent = props => (
   />
 );
 
+const guideLinks = new Map();
+for (const { guide, path } of routes.find(section => section.title === 'Component API').routes) {
+  if (guide) {
+    guideLinks.set(guide, guideLinks.has(guide) ? '#api' : `/${path}`);
+  }
+}
+
+guideLinks.set('icons/svg-icon', guideLinks.get('components/svg-icon'));
+guideLinks.delete('components/svg-icon');
+
 const H1Component = props => {
+  const { pathname } = useRouter();
+  const guide = pathname.slice(1);
+  const api = guide === 'components/date-pickers' ? '#api' : guideLinks.get(guide);
   const [colorStyle] = useColorStyle();
 
-  return (
+  const heading = (
     <Box
       as="h1"
-      mt="8x"
+      mt={0}
       mb="2x"
       pb="2x"
       borderBottomStyle="solid"
@@ -67,6 +84,35 @@ const H1Component = props => {
       scrollMarginBlock="14x"
       {...props}
     />
+  );
+
+  if (!api) {
+    return heading;
+  }
+
+  return (
+    <Box sx={{ position: 'relative', '& h1': { paddingRight: '80px' } }}>
+      {heading}
+      <NextLink href={api} legacyBehavior passHref>
+        <Tag
+          as="a"
+          variant="outline"
+          sx={{
+            position: 'absolute',
+            right: 0,
+            top: '1x',
+            px: '3x',
+            borderRadius: '4px',
+            fontSize: 'sm',
+            color: 'text.primary',
+            textDecoration: 'none',
+            _hover: { color: 'text.accent', backgroundColor: colorStyle.background.highlighted },
+          }}
+        >
+          API
+        </Tag>
+      </NextLink>
+    </Box>
   );
 };
 

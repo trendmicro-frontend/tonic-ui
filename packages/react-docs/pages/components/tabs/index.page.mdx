@@ -123,45 +123,10 @@ Tabs also come with an `unstyled` variant. It's useful for doing customizations.
 * If a `tab` element has a popup menu, it has the property `aria-haspopup` set to either `menu` or `true`.
 * If the `tablist` element is vertically oriented, it has the property `aria-orientation` set to `vertical`. The default value of `aria-orientation` for a `tablist` element is `horizontal`.
 
-## Props
+## API
 
-### Tab
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode \| `({ getTabProps, disabled, index, isSelected }) => ReactNode` | | A function child can be used intead of a React element. This function is called with the following props:<br />• The `getTabProps` function returns the props for the tab.<br />• The `disabled` prop indicates whether the tab is disabled.<br />• The `index` prop is the index of the tab.<br />• The `isSelected` prop is a boolean value indicating whether the tab is selected. |
-| disabled | boolean | | Whether the tab is disabled. |
-| index | number \| string | | The index of the tab. An index number starting from 0 will be provided if not specified. |
-| onClick | (event) => void | | A callback for when the tab is clicked. |
-
-### Tabs
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
-| defaultIndex | number \| string | 0 | The default index of the tab to be selected in uncontrolled mode. |
-| disabled | boolean | | Whether the tabs should be disabled. |
-| index | number \| string | | The index of the tab to be selected in controlled mode. |
-| onChange | (index: number\|string) => void | | A callback function that is called when the index changes. |
-| orientation | string | 'horizontal' | The orientation of the tabs. One of: 'horizontal', 'vertical' |
-| variant | string | 'default' | The variant of the tabs. One of: 'default', 'filled', 'unstyled' |
-
-### TabList
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| aria-label | string | | A label for the tab list. |
-| children | ReactNode | | |
-
-### TabPanel
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode \| `({ getTabPanelProps, index, isSelected }) => ReactNode` | | A function child can be used intead of a React element. This function is called with the following props:<br />• The `getTabPanelProps` function returns the props for the tab panel.<br />• The `index` prop is the index of the tab panel.<br />• The `isSelected` prop is a boolean value indicating whether the corresponding tab is selected. |
-| index | number \| string | | The index of the tab panel. An index number starting from 0 will be provided if not specified. |
-
-### TabPanels
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
+- [`<Tab />`](../../component-api/components/tab/)
+- [`<Tabs />`](../../component-api/components/tabs/)
+- [`<TabList />`](../../component-api/components/tab-list/)
+- [`<TabPanel />`](../../component-api/components/tab-panel/)
+- [`<TabPanels />`](../../component-api/components/tab-panels/)

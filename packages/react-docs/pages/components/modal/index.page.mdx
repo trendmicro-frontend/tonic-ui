@@ -97,68 +97,12 @@ To ignore clicks on custom overlay content, call `event.preventDefault()` in `on
 />
 ```
 
-## Props
+## API
 
-### Modal
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| autoFocus | boolean | false | If `true`, the modal will automatically set focus on the first focusable element inside the modal when it is opened.<br />⚠️ This only works if `initialFocusRef` is not defined and `ensureFocus` is set to `true`. |
-| children | ReactNode \| `(context) => ReactNode` | | A function child can be used intead of a React element. This function is called with the context object. |
-| closeOnEsc | boolean | false | If `true`, closes the modal when the `Escape` key is pressed. |
-| closeOnInteractOutside | boolean | false | If `true`, closes the modal when clicking its container outside `ModalContent`. Moving focus alone does not close it. |
-| closeOnOutsideClick *(deprecated)* | boolean | false | If `true`, closes the modal when clicking outside the modal content.<br />⚠️️️️️️️️️ This prop is deprecated will be removed in a future release. Use `closeOnInteractOutside` instead. |
-| ensureFocus | boolean | false | If `true`, it ensures that the user's focus remains within the modal when it is open, preventing them from interacting with elements outside the modal. |
-| finalFocusRef | RefObject | | The `ref` of the element that should receive focus when the modal closes.<br />⚠️ This only works if `ensureFocus` is set to `true`. |
-| initialFocusRef | RefObject | | The `ref` of the element that should receive focus when the modal opens.<br />⚠️ This only works if `ensureFocus` is set to `true`. |
-| isClosable | boolean | false | If `true`, a close button will appear on the right side. |
-| isOpen | boolean | false | If `true`, the modal is shown. |
-| onClose | function | | Callback fired when the modal closes. |
-| onInteractOutside | function | | Called when clicking the container outside `ModalContent`, even when `closeOnInteractOutside` is `false`. Call `event.preventDefault()` to prevent closing. |
-| returnFocusOnClose | boolean | true | If `true`, the focus will be restored to the element that was focused on when the modal was initially opened.<br />⚠️ This only works if `ensureFocus` is set to `true`. |
-| size | string | 'auto' | Change the size of the modal. One of: 'auto', 'xs', 'sm', 'md', 'lg', 'xl', 'full' |
-| scrollBehavior | string | 'inside' | Control the scroll behavior of the modal if the content overflows. One of: 'inside', 'outside' |
-
-### ModalOverlay
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `transition`. |
-| TransitionComponent | ElementType | Fade | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-
-### ModalContent
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `closeButton`, `transition`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `closeButton`, `transition`. |
-| TransitionComponent | ElementType | Fade | **Deprecated.** Use `slots.transition` instead. |
-| TransitionProps | object | | **Deprecated.** Use `slotProps.transition` instead. |
-
-### ModalHeader
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### ModalBody
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### ModalFooter
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-
-### ModalCloseButton
-
-| Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
+- [`<Modal />`](../../component-api/components/modal/)
+- [`<ModalOverlay />`](../../component-api/components/modal-overlay/)
+- [`<ModalContent />`](../../component-api/components/modal-content/)
+- [`<ModalHeader />`](../../component-api/components/modal-header/)
+- [`<ModalBody />`](../../component-api/components/modal-body/)
+- [`<ModalFooter />`](../../component-api/components/modal-footer/)
+- [`<ModalCloseButton />`](../../component-api/components/modal-close-button/)

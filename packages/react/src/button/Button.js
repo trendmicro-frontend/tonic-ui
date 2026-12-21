@@ -11,13 +11,16 @@ const defaultVariant = 'default';
 const defaultOrientation = 'horizontal';
 
 /**
+ * @typedef {'emphasis' | 'solid' | 'neutral' | 'outline' | 'ghost' | 'primary' | 'default' | 'secondary'} ButtonVariant
+ */
+
+/**
  * @typedef {Object} ButtonProps
  * @property {React.ReactNode} [children]
  * @property {boolean} [disabled] - Disables the button and prevents user interactions.
  * @property {boolean} [selected] - Marks the button as selected and prevents interactions.
  * @property {'sm' | 'md' | 'lg'} [size='md'] - The size of the button.
- * @property {'emphasis' | 'primary' | 'default' | 'secondary' | 'ghost'} [variant='default'] - The
-variant of the button style to use.
+ * @property {ButtonVariant} [variant='default'] - The visual style of the button.
   */
 
 /**
