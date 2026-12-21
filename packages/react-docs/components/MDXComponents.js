@@ -103,8 +103,9 @@ const H1Component = props => {
             px: '3x',
             borderRadius: '4px',
             fontSize: 'sm',
+            color: 'text.primary',
             textDecoration: 'none',
-            _hover: { backgroundColor: colorStyle.background.highlighted },
+            _hover: { color: 'text.accent', backgroundColor: colorStyle.background.highlighted },
           }}
         >
           API
