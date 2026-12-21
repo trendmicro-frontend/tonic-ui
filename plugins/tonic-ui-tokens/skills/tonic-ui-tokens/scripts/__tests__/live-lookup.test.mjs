@@ -41,13 +41,13 @@ test('opaque gradients resolve to chart colors without implying design review', 
   assert.equal(Object.hasOwn(record, 'status'), false);
 });
 
-test('wildcard and exact paths retain composite border keys and units', () => {
+test('wildcard and exact paths retain numeric border width keys', () => {
   const [style, width] = matcher.matchThemeTokens('border.1.*').results;
   assert.equal(style.path, 'border.1.borderStyle');
   assert.equal(style.values.dark, 'solid');
   assert.equal(width.path, 'border.1.borderWidth');
-  assert.equal(width.values.dark, '1q');
-  assert.equal(width.values.light, '1q');
+  assert.equal(width.values.dark, 1);
+  assert.equal(width.values.light, 1);
   assert.deepEqual(matcher.matchThemeTokens('1.borderWidth').results, [width]);
   assert.deepEqual(matcher.matchThemeTokens("border.1.borderWidth").results, [width]);
 });

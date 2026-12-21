@@ -158,7 +158,7 @@ describe('Tonic UI token matcher', () => {
     assert.deepEqual(accent.figmaVariables, []);
     const [width] = matcher.matchThemeTokens('1.borderWidth').results;
     assert.equal(width.path, 'border.1.borderWidth');
-    assert.equal(width.values.dark, '1q');
+    assert.equal(width.values.dark, 1);
     const variableResult = matcher.matchFigmaVariables('semantic:Color/text/primary');
     const [variable] = variableResult.results;
     assert.equal(variable.variable.library, 'semantic');
