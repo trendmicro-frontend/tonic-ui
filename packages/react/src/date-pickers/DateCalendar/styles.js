@@ -124,7 +124,7 @@ const useDayStyle = ({
     height: '10x',
     color,
     borderStyle: 'solid',
-    borderWidth: '1.5q',
+    borderWidth: 1.5,
     borderRadius: 'sm',
     borderColor,
     cursor: isSelectable ? 'pointer' : 'default',

@@ -163,7 +163,8 @@ test('emits one variable per canonical name and only binds existing targets', ()
         expected.push(name);
       }
       for (const [key, child] of Object.entries(value)) {
-        collect(child, `${name}-${key.replace(/\./g, '-').replace(/[: ]/g, '_')}`);
+        const segment = key === '1.5' ? '1\\.5' : key.replace(/\./g, '-').replace(/[: ]/g, '_');
+        collect(child, `${name}-${segment}`);
       }
     }
   };

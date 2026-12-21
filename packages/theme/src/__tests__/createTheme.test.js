@@ -220,16 +220,16 @@ describe('v3 theme (default)', () => {
       }
     });
 
-    test.each(['px', 'rem'])('uses size keys for solid borders and outlines in %s themes', (unit) => {
+    test.each(['px', 'rem'])('resolves widths for solid borders and outlines in %s themes', (unit) => {
       const { border, outline, borderWidth, outlineWidth, size, space } = createTheme(unit);
       const widths = [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10];
       const aliases = { thinnest: 1, thinner: 1.5, thin: 2, thick: 3, thicker: 4, thickest: 5 };
       const expected = {};
       for (const width of widths) {
-        const key = `${width}q`;
+        const key = width === 1.5 ? width : `${width}q`;
         expect(border[width]).toEqual({ borderStyle: 'solid', borderWidth: key });
         expected[width] = unit === 'px' ? `${width}px` : `${width / 16}rem`.slice(1);
-        expect(size[key]).toBe(expected[width]);
+        expect(size[`${width}q`]).toBe(width === 1.5 ? undefined : expected[width]);
         expect(outline[width]).toEqual({ outlineStyle: 'solid', outlineWidth: key });
       }
       for (const [name, width] of Object.entries(aliases)) {

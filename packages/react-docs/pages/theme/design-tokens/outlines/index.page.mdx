@@ -69,7 +69,7 @@ Sets the thickness of the outline. Defaults to `medium` if absent.
 
 Use `outline` for a solid outline or `outlineWidth` for the width alone. Both accept `1`, `1.5`, and the integers from `2` through `10`. Set `outlineStyle` to make a width visible.
 
-`outlineWidth` looks in `theme.outlineWidth` first, then in `theme.size`. For example, `outline={1.5}` sets the width to `'1.5q'`, a size key. `outlineWidth={1.5}` uses `theme.outlineWidth[1.5]`.
+`outlineWidth` looks in `theme.outlineWidth` first, then in `theme.size`. For example, `outline={1.5}` and `outlineWidth={1.5}` both use `theme.outlineWidth[1.5]`.
 
 The default theme defines `thin` and `thick`. The browser determines `medium`. Use a CSS length such as `'2px'` for an exact width. Use `0` to set the width to zero. To remove the outline, set `outline="none"`, not `outlineWidth="none"`.
 

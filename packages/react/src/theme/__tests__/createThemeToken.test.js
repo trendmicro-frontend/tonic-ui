@@ -16,8 +16,8 @@ describe('theme.token', () => {
     expect(token.borderWidth('edge.thin').css()).toBe(useCSSVariables ? 'var(--app-borderWidth-edge-thin)' : '3px');
     expect(token.outlineWidth('edge').css()).toBe('4px');
     for (const scale of ['borderWidth', 'outlineWidth']) {
-      expect(token[scale](1.5).css()).toBe(useCSSVariables ? `var(--app-${scale}-1-5)` : '.09375rem');
-      expect(token[scale]('1.5q').css()).toBe(useCSSVariables ? 'var(--app-size-1-5q)' : '.09375rem');
+      expect(token[scale](1.5).css()).toBe(useCSSVariables ? `var(--app-${scale}-1\\.5)` : '.09375rem');
+      expect(token[scale]('2q').css()).toBe(useCSSVariables ? 'var(--app-size-2q)' : '.125rem');
       expect(token[scale]('none').css()).toBeUndefined();
       expect(token[scale](0).css()).toBe('0px');
       expect(token[scale]('2px').css()).toBe('2px');
@@ -237,7 +237,7 @@ describe('theme.token', () => {
     expect(token.space('inset').css()).toBe('0px');
     const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
     const { result } = renderHook(() => useTheme().token, { wrapper });
-    expect(result.current.space(3).sub(result.current.size(0.5)).css()).toBe('calc(12px - var(--tonic-size-0-5))');
+    expect(result.current.space(3).sub(result.current.size(0.5)).css()).toBe('calc(12px - var(--tonic-size-0\\.5))');
   });
 
   it('accepts percentages in size and spacing tokens and arithmetic operands', () => {

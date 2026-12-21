@@ -1,6 +1,7 @@
+import { borderWidth } from './borderWidths';
 import { color } from './colors';
+import { outlineWidth } from './outlineWidths';
 import { shadow } from './shadows';
-import { borderWidth, outlineWidth } from './widths';
 
 // Export aggregated tokens
 export { borderWidth, color, outlineWidth, shadow };

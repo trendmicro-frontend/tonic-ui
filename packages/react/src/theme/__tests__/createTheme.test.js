@@ -5,6 +5,31 @@ import { TONIC_THEME } from '../constants';
 import createTheme from '../createTheme';
 
 describe('createTheme', () => {
+  it('keeps decimal widths distinct from nested numeric keys in styles and main aliases', () => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'test' },
+      borderWidth: {
+        1: { 5: '8px' },
+        1.5: '3px',
+        edge: { main: '{borderWidth[1.5]}' },
+        nested: { main: '{borderWidth[1][5]}' },
+      },
+    });
+    const decimal = 'var(--test-borderWidth-1\\.5)';
+    const nested = 'var(--test-borderWidth-1-5)';
+    expect(theme.cssVariables['--test-borderWidth-1\\.5']).toBe('3px');
+    expect(theme.cssVariables['--test-borderWidth-1-5']).toBe('8px');
+    expect(theme.cssVariables['--test-borderWidth-edge-main']).toBe(decimal);
+    expect(theme.cssVariables['--test-borderWidth-nested-main']).toBe(nested);
+    const { container } = render(
+      <TonicProvider theme={theme} useCSSVariables>
+        <Box sx={{ borderWidth: 1.5, borderTopWidth: '[1][5]' }} />
+      </TonicProvider>
+    );
+    expect(container.firstChild).toHaveStyleRule('border-width', decimal);
+    expect(container.firstChild).toHaveStyleRule('border-top-width', nested);
+  });
+
   it.each([false, true])('warns for colliding mode aliases in either order (nested first: %s)', nestedFirst => {
     const previous = process.env.NODE_ENV;
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
@@ -207,10 +232,10 @@ describe('createTheme', () => {
       </TonicProvider>
     );
     const [composite, longhand] = container.children;
-    expect(composite).toHaveStyleRule('border-top-width', useCSSVariables ? 'var(--tonic-size-1-5q)' : '.09375rem');
+    expect(composite).toHaveStyleRule('border-top-width', useCSSVariables ? 'var(--tonic-borderWidth-1\\.5)' : '.09375rem');
     expect(composite).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-size-10q)' : '.625rem');
     expect(longhand).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-borderWidth-10)' : '.625rem');
-    expect(longhand).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-outlineWidth-1-5)' : '.09375rem');
+    expect(longhand).toHaveStyleRule('outline-width', useCSSVariables ? 'var(--tonic-outlineWidth-1\\.5)' : '.09375rem');
   });
 
   it('should create a default theme', () => {

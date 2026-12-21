@@ -68,7 +68,7 @@ Sets the thickness of the border. Defaults to `medium` if absent.
 
 Use `border` for a solid border or `borderWidth` for the width alone. Both accept `1`, `1.5`, and the integers from `2` through `10`. Set `borderStyle` to make a width visible.
 
-`borderWidth` and the side widths look in `theme.borderWidth` first, then in `theme.size`. For example, `border={1.5}` sets the width to `'1.5q'`, a size key. `borderWidth={1.5}` uses `theme.borderWidth[1.5]`.
+`borderWidth` and the side widths look in `theme.borderWidth` first, then in `theme.size`. For example, `border={1.5}` and `borderWidth={1.5}` both use `theme.borderWidth[1.5]`.
 
 The default theme defines `thin` and `thick`. The browser determines `medium`. Use a CSS length such as `'2px'` for an exact width. Use `0` to set the width to zero. To remove the border, set `border="none"`, not `borderWidth="none"`.
 

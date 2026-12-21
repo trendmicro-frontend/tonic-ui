@@ -1,6 +1,6 @@
 import { isNullish, isPlainObject } from '../assertion';
 import { get } from '../shared';
-import parsePath from './parsePath';
+import parsePath, { cssTokenPath } from './parsePath';
 import { resolveColorPath } from './resolveColorPath';
 import { attachDeprecatedThemeKeys, deprecatedThemeKeys, normalizeThemeKeys } from './themeKeys';
 
@@ -68,7 +68,7 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
       const localPath = domain === 'color' ? resolveColorPath(domainTheme, tokenPath) : tokenPath;
       let resolvedValue = get(domainTheme, localPath);
       const local = resolvedValue !== undefined;
-      let path = Array.isArray(localPath) ? localPath.join('.') : tokenPath;
+      let path = tokenPath;
       if (!local && Object.prototype.hasOwnProperty.call(globalTheme, tokenPath)) {
         resolvedValue = globalTheme[tokenPath];
         targetDomain = tokenPath;
@@ -81,7 +81,7 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
         resolvedValue = get(globalTheme, parts);
         targetDomain = parts[0];
         if (mainOwner && mainReferences) {
-          path = parts.join('.');
+          path = cssTokenPath(globalTheme, parts);
         }
       }
 
@@ -96,11 +96,7 @@ function resolveTokenReferences(value, allTokens, currentDomain = '', mainRefere
         }
 
         if (mainOwner && mainReferences && finalValue !== undefined && finalValue !== value) {
-          // Match get(): a literal key takes precedence over bracket notation.
-          if (local && path.includes('[') && !Object.prototype.hasOwnProperty.call(domainTheme, path)) {
-            path = parsePath(path).join('.');
-          }
-          mainReferences.set(mainOwner, local ? `${domain}.${path}` : path);
+          mainReferences.set(mainOwner, local ? `${domain}.${cssTokenPath(domainTheme, localPath)}` : path);
         }
 
         // Remove from visited only after complete resolution

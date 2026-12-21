@@ -1,6 +1,6 @@
 const createBorders = () => ({
   1: { borderStyle: 'solid', borderWidth: '1q' },
-  1.5: { borderStyle: 'solid', borderWidth: '1.5q' },
+  1.5: { borderStyle: 'solid', borderWidth: 1.5 },
   2: { borderStyle: 'solid', borderWidth: '2q' },
   3: { borderStyle: 'solid', borderWidth: '3q' },
   4: { borderStyle: 'solid', borderWidth: '4q' },

@@ -1,6 +1,6 @@
 const createOutlines = () => ({
   1: { outlineStyle: 'solid', outlineWidth: '1q' },
-  1.5: { outlineStyle: 'solid', outlineWidth: '1.5q' },
+  1.5: { outlineStyle: 'solid', outlineWidth: 1.5 },
   2: { outlineStyle: 'solid', outlineWidth: '2q' },
   3: { outlineStyle: 'solid', outlineWidth: '3q' },
   4: { outlineStyle: 'solid', outlineWidth: '4q' },

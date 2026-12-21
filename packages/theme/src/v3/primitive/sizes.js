@@ -1,4 +1,4 @@
-/** @type {Record<'rem' | 'px', Record<string, string> & { '1.5q': string }>} */
+/** @type {Record<'rem' | 'px', Record<string, string>>} */
 export const size = {
   rem: {
     '1q': '.0625rem',
@@ -57,7 +57,6 @@ export const size = {
     '48x': '12rem',
     '56x': '14rem',
     '64x': '16rem',
-    '1.5q': '.09375rem',
   },
   px: {
     '1q': '1px',
@@ -116,6 +115,5 @@ export const size = {
     '48x': '192px',
     '56x': '224px',
     '64x': '256px',
-    '1.5q': '1.5px',
   },
 };

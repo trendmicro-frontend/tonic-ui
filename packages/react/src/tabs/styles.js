@@ -140,7 +140,7 @@ const useTabStyle = ({
     const hoverBackgroundColor = 'foreground.subtle.hovered';
     const selectedBackgroundColor = 'foreground.subtle.selected';
 
-    const borderWidth = '1.5q';
+    const borderWidth = 1.5;
     const $borderWidth = token.borderWidth(borderWidth);
     const hoveredSelectedBorderWidth = '2q';
 
