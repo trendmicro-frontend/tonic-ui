@@ -1,0 +1,643 @@
+name: PR checks
+
+on:
+  workflow_call:
+    secrets:
+      DEPLOY_APP_ID:
+        required: false
+      DEPLOY_APP_PRIVATE_KEY:
+        required: false
+      CODECOV_TOKEN:
+        required: false
+      TONIC_UI_PR_ACCESS_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # Explicit bash enables errexit and pipefail for commands piped to tee.
+    shell: bash
+
+jobs:
+  pr-changeset:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tonic-ui-changeset-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install changeset parser
+        run: yarn add github-pr-changeset-cli@file:./scripts/github-pr-changeset-cli
+
+      - name: Update changeset comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { updateChangesetComment } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/github-pr-changeset-cli/index.mjs`);
+            await updateChangesetComment({ github, context });
+
+  pr-plugin-review:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      review: ${{ steps.plugin_review.outputs.review }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Plugin version review
+        id: plugin_review
+        env:
+          PLUGIN_BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci/render-ci-failure-report.mjs
+
+  pr-build:
+    runs-on: ubuntu-latest
+    outputs:
+      TONIC_UI_REACT_DOCS_VERSION: ${{ steps.step_setup_env.outputs.TONIC_UI_REACT_DOCS_VERSION }}
+      PREPARE_ARTIFACT_OUTCOME: ${{ steps.record_artifact.outputs.outcome }}
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          # Fetch the entire Git history to access the latest tag release
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Check installed versions
+        run: |
+          git --version
+          node --version
+          npm --version
+          yarn --version
+
+      - name: Configure environment variables
+        id: step_setup_env
+        run: |
+          TONIC_UI_REACT_VERSION=pr-${{ github.event.number }}
+          echo "CI_BRANCH=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_ENV"
+          echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> "$GITHUB_ENV"
+          echo "MATOMO_URL=//matomo.xdr.trendmicro.com" >> "$GITHUB_ENV"
+          echo "MATOMO_CONTAINER_ID=N8rpl9LU" >> "$GITHUB_ENV"
+          echo "TONIC_UI_REACT_DOCS_BASE_PATH=/tonic-ui-previews/${TONIC_UI_REACT_VERSION}" >> "$GITHUB_ENV"
+          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> "$GITHUB_ENV"
+
+          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      # Keep the token-bearing build output in the masked Actions log only.
+      - name: Build
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: yarn build
+
+      - name: Package test inputs
+        run: |
+          for template in packages/react-docs/pages/*/*/index.page.mdx.template; do
+            test -s "${template%.template}" || { echo "::error::Missing ${template%.template}"; exit 1; }
+          done
+          tar -czf "$RUNNER_TEMP/test-inputs.tar.gz" packages/*/dist packages/react-icons/@types \
+            packages/react-docs/pages packages/react-docs/public
+
+      - name: Upload test inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}/test-inputs.tar.gz
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Prepare artifact
+        id: prepare_artifact
+        run: |
+          set -euo pipefail
+          mkdir -p ${{ github.workspace }}/artifact
+          tar -zcvf ${{ github.workspace }}/artifact/react-docs.tar.gz --dereference --directory packages/react-docs/dist .
+          cp -af scripts/github-issue-comment-cli ${{ github.workspace }}/artifact/
+
+      - name: Record artifact preparation outcome
+        id: record_artifact
+        if: ${{ always() }}
+        run: echo 'outcome=${{ steps.prepare_artifact.outcome }}' >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-artifact
+          overwrite: true
+          path: |
+            artifact/react-docs.tar.gz
+            artifact/github-issue-comment-cli
+          if-no-files-found: error
+
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  pr-workspaces:
+    needs: pr-build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.test_workspaces.outcome }}
+      coverage: ${{ steps.coverage.outcome }}
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+    steps:
+      - name: Require successful build
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
+      - name: Test workspaces
+        id: test_workspaces
+        run: yarn test 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"
+
+      # Fail the producer so "Re-run failed jobs" retries the transfer.
+      - name: Upload workspace coverage
+        uses: actions/upload-artifact@v4
+        id: coverage
+        with:
+          name: workspace-coverage
+          path: packages/*/coverage/lcov.info
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  pr-lint:
+    needs: pr-build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+    steps:
+      - name: Require successful build
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
+      - name: Lint
+        run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
+
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  pr-tooling:
+    needs: pr-build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+      SCRIPTS_OUTCOME: ${{ steps.test_scripts.outcome }}
+      AI_OUTCOME: ${{ steps.validate_ai.outcome }}
+    steps:
+      - name: Require successful build
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
+      - name: Test scripts
+        id: test_scripts
+        run: yarn test:scripts 2>&1 | tee "$CI_LOG_DIR/test-scripts.log"
+
+      - name: Validate AI tooling
+        id: validate_ai
+        if: ${{ !cancelled() && (steps.test_scripts.outcome == 'success' || steps.test_scripts.outcome == 'failure') }}
+        env:
+          VALIDATION_BRANCH: ${{ github.base_ref }}
+          VALIDATION_MCP: '1'
+        run: yarn validate-ai-tooling 2>&1 | tee "$CI_LOG_DIR/validate.log"
+
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  pr-e2e:
+    needs: pr-build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    outputs:
+      LOG_ATTEMPT: ${{ github.run_attempt }}
+      LOG_URL: ${{ steps.logs.outputs.artifact-url }}
+      BROWSER_SETUP_OUTCOME: ${{ steps.install_browser.outcome }}
+      E2E_OUTCOME: ${{ steps.test_e2e.outcome }}
+    steps:
+      - name: Require successful build
+        env:
+          BUILD_RESULT: ${{ needs['pr-build'].result }}
+        run: |
+          if [[ "$BUILD_RESULT" != success ]]; then
+            echo "::error::Required build result: ${BUILD_RESULT:-missing}"
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
+      - name: Install browser dependencies
+        id: install_browser
+        run: yarn playwright install --with-deps chromium 2>&1 | tee "$CI_LOG_DIR/install-browser.log"
+
+      - name: Test browser integrations
+        id: test_e2e
+        env:
+          CI_COMMIT: ${{ github.event.pull_request.head.sha }}
+          CI_PULL_REQUEST_NUMBER: ${{ github.event.number }}
+          TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
+          TONIC_UI_REACT_DOCS_BASE_PATH: /tonic-ui-previews/${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
+        run: yarn test:e2e 2>&1 | tee "$CI_LOG_DIR/test-e2e.log"
+
+      - name: Upload CI failure logs
+        id: logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  pr-coverage:
+    needs: pr-workspaces
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      REQUIRED_REPORTS: |
+        ./packages/changelog-github/coverage/lcov.info
+        ./packages/codemod/coverage/lcov.info
+        ./packages/mcp/coverage/lcov.info
+        ./packages/react/coverage/lcov.info
+        ./packages/react-base/coverage/lcov.info
+        ./packages/react-hooks/coverage/lcov.info
+        ./packages/react-icons/coverage/lcov.info
+        ./packages/styled-system/coverage/lcov.info
+        ./packages/theme/coverage/lcov.info
+        ./packages/utils/coverage/lcov.info
+    steps:
+      - name: Require workspace tests and coverage transfer
+        run: |
+          test '${{ needs['pr-workspaces'].result }}' = success
+          test '${{ needs['pr-workspaces'].outputs.coverage }}' = success
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: workspace-coverage
+          path: packages
+
+      - name: Verify coverage files
+        run: |
+          for report in $REQUIRED_REPORTS; do
+            test -f "$report" || { echo "::error::Missing $report"; exit 1; }
+          done
+          reports=(./packages/*/coverage/lcov.info)
+          IFS=,
+          echo "files=${reports[*]}" >> "$GITHUB_OUTPUT"
+        id: reports
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        with:
+          fail_ci_if_error: true
+          disable_search: true
+          files: ${{ steps.reports.outputs.files }}
+
+  pr-report:
+    needs: [pr-changeset, pr-build, pr-workspaces, pr-lint, pr-tooling, pr-e2e, pr-coverage, pr-plugin-review, pr-deploy]
+    if: ${{ always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    # The report executes same-repository PR code with comment permissions; forks are excluded.
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    concurrency:
+      group: tonic-ui-ci-report-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Publish CI report
+        uses: actions/github-script@v7
+        env:
+          PLUGIN_REVIEW: ${{ needs['pr-plugin-review'].outputs.review }}
+          JOB_RESULTS: ${{ toJSON(needs) }}
+          DEPLOY_REQUIRED: ${{ github.actor != 'dependabot[bot]' }}
+        with:
+          script: |
+            const { reportCiFailure } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/ci/report-ci-failure.mjs`);
+            context.runAttempt = Number(process.env.GITHUB_RUN_ATTEMPT);
+            await reportCiFailure({ github, context });
+
+  pr-deploy:
+    needs: [pr-build, pr-workspaces]
+    runs-on: ubuntu-latest
+    if: >-
+      ${{ !cancelled() && github.actor != 'dependabot[bot]' &&
+          needs['pr-build'].result == 'success' &&
+          needs['pr-workspaces'].outputs.tests == 'success' &&
+          (needs['pr-workspaces'].result == 'success' ||
+           (needs['pr-workspaces'].result == 'failure' && needs['pr-workspaces'].outputs.coverage == 'failure')) }}
+    concurrency:
+      group: deploy-tonic-ui-previews
+      cancel-in-progress: false
+    steps:
+      - name: Mint GitHub App installation token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.DEPLOY_APP_ID || secrets.DEPLOY_APP_ID }}
+          private-key: ${{ secrets.DEPLOY_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: tonic-ui-previews
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Configure environment variables
+        env:
+          TONIC_UI_REACT_DOCS_VERSION: ${{ needs['pr-build'].outputs.TONIC_UI_REACT_DOCS_VERSION }}
+        run: |
+          echo "CI_COMMIT=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_ENV"
+          echo "CI_PULL_REQUEST_NUMBER=${{ github.event.number }}" >> "$GITHUB_ENV"
+          echo "TONIC_UI_PREVIEWS_PAGES_URL=https://trendmicro-frontend.github.io/tonic-ui-previews" >> "$GITHUB_ENV"
+          echo "TONIC_UI_REACT_DOCS_VERSION=${TONIC_UI_REACT_DOCS_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-artifact
+          path: artifact
+
+      - name: Extract artifact
+        run: |
+          mkdir -p artifact/react-docs
+          tar -zxvf artifact/react-docs.tar.gz --directory artifact/react-docs
+
+      - name: Deploy to tonic-ui-previews
+        env:
+          DEPLOY_TOKEN: ${{ steps.app-token.outputs.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          REMOTE="https://x-access-token:${DEPLOY_TOKEN}@github.com/${OWNER}/tonic-ui-previews.git"
+          TARGET_DIR="${RUNNER_TEMP}/tonic-ui-previews-docs"
+
+          for attempt in 1 2 3 4 5; do
+            rm -rf "${TARGET_DIR}"
+            # Publish to gh-pages; create it as an orphan branch on first deploy.
+            if git clone --depth 1 --branch gh-pages "${REMOTE}" "${TARGET_DIR}" 2>/dev/null; then
+              :
+            else
+              git clone --depth 1 "${REMOTE}" "${TARGET_DIR}"
+              git -C "${TARGET_DIR}" checkout --orphan gh-pages
+              git -C "${TARGET_DIR}" rm -rf . >/dev/null 2>&1 || true
+            fi
+
+            rm -rf "${TARGET_DIR:?}/${TONIC_UI_REACT_DOCS_VERSION}"
+            mkdir -p "${TARGET_DIR}/${TONIC_UI_REACT_DOCS_VERSION}"
+            cp -af artifact/react-docs/** "${TARGET_DIR}/${TONIC_UI_REACT_DOCS_VERSION}/"
+
+            # Disable Jekyll so Next.js _next/ assets are served
+            touch "${TARGET_DIR}/.nojekyll"
+
+            cd "${TARGET_DIR}"
+            git add -A
+            if git diff --cached --quiet; then
+              echo "No changes to publish."
+              break
+            fi
+            git commit -m "Deploy ${TONIC_UI_REACT_DOCS_VERSION} to gh-pages [skip ci]"
+            if git push origin gh-pages; then
+              echo "Pushed on attempt ${attempt}."
+              break
+            fi
+            echo "Push rejected (attempt ${attempt}); re-cloning and retrying..."
+            cd - >/dev/null
+            sleep $((attempt * 3))
+            if [ "${attempt}" -eq 5 ]; then
+              echo "::error::Failed to push to tonic-ui-previews after 5 attempts"
+              exit 1
+            fi
+          done
+
+          GIT_LOG_LAST_COMMIT_DATE=$(date -u '+%Y-%m-%d %H:%M:%S +0000')
+          echo "GIT_LOG_LAST_COMMIT_DATE=${GIT_LOG_LAST_COMMIT_DATE}" >> "$GITHUB_ENV"
+
+      - name: Comment preview URL on PR
+        run: |
+          echo '{ "name": "ci-comment", "private": true }' > package.json
+          yarn add github-issue-comment-cli@file:./artifact/github-issue-comment-cli
+          npx github-issue-comment-cli \
+            --token ${{ secrets.TONIC_UI_PR_ACCESS_TOKEN }} \
+            --pattern "## Tonic UI Preview" \
+            --owner trendmicro-frontend \
+            --repo tonic-ui \
+            --issue-number ${CI_PULL_REQUEST_NUMBER} \
+            --comment "## Tonic UI Preview\nOn ${GIT_LOG_LAST_COMMIT_DATE}, PR #${CI_PULL_REQUEST_NUMBER} (${CI_COMMIT}) was successfully deployed. You can view it at the following link:\n${TONIC_UI_PREVIEWS_PAGES_URL}/${TONIC_UI_REACT_DOCS_VERSION}/\n"

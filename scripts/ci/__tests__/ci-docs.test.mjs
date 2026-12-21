@@ -7,7 +7,12 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
 
-const workflow = type => parse(readFileSync(new URL(`../../../.github/workflows/ci-${type}.yml`, import.meta.url), 'utf8'));
+const workflow = type => {
+  const parsed = parse(readFileSync(new URL(`../../../.github/workflows/ci-${type}.yml`, import.meta.url), 'utf8'));
+  if (type !== 'pr') return parsed;
+  // PR jobs live in the reusable workflow behind the Checks gate.
+  return parse(readFileSync(new URL(`../../../${Object.values(parsed.jobs)[0].uses}`, import.meta.url), 'utf8'));
+};
 const run = (script, cwd, env) => spawnSync('bash', ['-eo', 'pipefail', '-c', script], { cwd, env, encoding: 'utf8' });
 
 test('the daily documentation build still runs on the default branch', () => {
