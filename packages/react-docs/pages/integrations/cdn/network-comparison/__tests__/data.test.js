@@ -1,4 +1,4 @@
-import { configurations, variants } from '../data';
+import { configurations, pageConfigs, variants } from '../data';
 
 const allConfigs = [...configurations, ...variants];
 
@@ -30,6 +30,34 @@ describe('CDN comparison data', () => {
         claimsFailure: !config.renders,
         renders: config.renders,
       });
+    });
+  });
+
+  it('uses unique benchmark IDs across configurations and variants', () => {
+    expect(new Set(allConfigs.map(config => config.id)).size).toBe(allConfigs.length);
+  });
+
+  it('includes each supported measurement exactly once', () => {
+    expect(pageConfigs.map(config => config.id).sort()).toEqual([
+      'app-bundled',
+      'esmsh-raw-standalone',
+      'esmsh-standalone',
+      'jsdelivr-esm',
+      'jsdelivr-standalone-jsdelivr-peers',
+      'self-hosted-standalone',
+    ]);
+  });
+
+  it.each(pageConfigs)('has usable request details for $id', (config) => {
+    expect(config).toMatchObject({
+      status: 'measured',
+      renders: true,
+      provider: expect.stringMatching(/\S/),
+      pageLabel: expect.stringMatching(/\S/),
+    });
+    expect(config.files.length).toBeGreaterThan(0);
+    config.files.forEach((file) => {
+      expect(file.path).toEqual(expect.stringMatching(/\S/));
     });
   });
 

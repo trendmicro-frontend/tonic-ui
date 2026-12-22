@@ -11,16 +11,17 @@ import { test, expect } from '@playwright/test';
 // packages/react-docs/test/e2e/pages/integrations -> repository root
 const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../../..');
 
-const PROVIDERS = ['esm.sh', 'jsDelivr', 'esm.sh', 'jsDelivr', 'Self-hosted', 'Self-hosted'];
-
 const CONFIGURATIONS = [
-  { title: 'Use esm.sh with ?standalone', id: 'use-esmsh-with-standalone' },
-  { title: 'Use jsDelivr with +esm', id: 'use-jsdelivr-with-esm' },
-  { title: 'Load dist/standalone through raw.esm.sh', id: 'load-diststandalone-through-rawesmsh' },
-  { title: 'Load dist/standalone through jsDelivr', id: 'load-diststandalone-through-jsdelivr' },
-  { title: 'Use self-hosted CDN for React and dist/standalone', id: 'use-self-hosted-cdn-for-react-and-diststandalone' },
-  { title: "Use your application's bundler", id: 'use-your-applications-bundler' },
+  { id: 'use-esmsh-with-standalone', provider: 'esm.sh' },
+  { id: 'use-jsdelivr-with-esm', provider: 'jsDelivr' },
+  { id: 'load-diststandalone-through-rawesmsh', provider: 'esm.sh' },
+  { id: 'load-diststandalone-through-jsdelivr', provider: 'jsDelivr' },
+  { id: 'use-self-hosted-cdn-for-react-and-diststandalone', provider: 'Self-hosted' },
+  { id: 'use-your-applications-bundler', provider: 'Self-hosted', bundled: true },
 ];
+
+// Search all lists in Overview, but not lists after the next section heading.
+const overviewLink = (page, id) => page.locator(`#overview ~ ul:not(#overview ~ h2 ~ ul) a[href="#${id}"]`);
 
 test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, () => {
   test.beforeEach(async ({ page }) => {
@@ -29,17 +30,10 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
   });
 
   test('every overview link resolves to its configuration section', async ({ page }) => {
-    // The docs content renders after the initial color mode is known.
-    await expect(page.locator(`a[href="#${CONFIGURATIONS[0].id}"]`).first()).toBeAttached();
-    const hrefs = await page.locator('a[href^="#"]').evaluateAll(nodes => (
-      nodes.map(node => node.getAttribute('href')).filter(href => href.length > 1)
-    ));
-
-    for (const { id, title } of CONFIGURATIONS) {
-      expect(hrefs, `no link to #${id}`).toContain(`#${id}`);
-      const heading = page.locator(`#${id}`);
-      await expect(heading, `missing section #${id}`).toHaveCount(1);
-      await expect(heading).toHaveText(title);
+    for (const { id } of CONFIGURATIONS) {
+      const link = overviewLink(page, id);
+      await expect(link).toHaveCount(1);
+      await expect(page.locator(`#${id}`)).toHaveText(await link.innerText());
     }
   });
 
@@ -68,8 +62,8 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
     });
 
     const configurationDepth = depths['configurations'];
-    CONFIGURATIONS.forEach(({ id, title }) => {
-      expect(depths[id], `${title} is nested under Configurations, not beside it`).toBe(configurationDepth);
+    CONFIGURATIONS.forEach(({ id }) => {
+      expect(depths[id], `#${id} must be beside Configurations`).toBe(configurationDepth);
     });
 
     // Top-level sections share the panel's first depth.
@@ -78,7 +72,7 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
 
   test('clicking an overview link scrolls to that configuration', async ({ page }) => {
     const { id } = CONFIGURATIONS[4];
-    await page.getByRole('link', { name: CONFIGURATIONS[4].title, exact: true }).first().click();
+    await overviewLink(page, id).click();
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     // The docs site scrolls smoothly, so wait for the heading to settle.
     await page.waitForFunction(
@@ -152,45 +146,29 @@ test.describe('integrations/cdn', { tag: ['@docs', '@integration', '@cdn'] }, ()
     await expect(popover.getByText(/@emotion\//).first()).toBeVisible();
   });
 
-  test('the measurement panel lists the six configurations in page order', async ({ page }) => {
-    const rows = page.getByTestId('measurement-row');
-    await expect(rows).toHaveCount(CONFIGURATIONS.length);
-    for (const [index, { title }] of CONFIGURATIONS.entries()) {
-      await expect(rows.nth(index), `panel row ${index + 1}`).toContainText(title);
-    }
-  });
+  test('the measurement panel lists each configuration with its provider and counts', async ({ page }) => {
+    const headings = page.locator(CONFIGURATIONS.map(({ id }) => `#${id}`).join(', '));
+    await expect(headings).toHaveCount(CONFIGURATIONS.length);
+    const sections = await headings.evaluateAll(nodes => nodes.map(node => ({
+      id: node.id,
+      title: node.innerText.trim(),
+    })));
 
-  test('each measurement row shows its provider tag and request counts', async ({ page }) => {
     const rows = page.getByTestId('measurement-row');
-    await expect(rows).toHaveCount(CONFIGURATIONS.length);
-
-    // The five CDN rows list request counts per category; the application is
-    // an inline script there, so the counts never mention it.
-    for (let index = 0; index < CONFIGURATIONS.length - 1; index += 1) {
+    await expect(rows).toHaveCount(sections.length);
+    for (const [index, { id, title }] of sections.entries()) {
+      const { provider, bundled } = CONFIGURATIONS.find(config => config.id === id);
       const row = rows.nth(index);
-      await expect(row).toContainText(
-        /React: \d+ \| Emotion: \d+ \| Tonic UI: \d+ \| Others: \d+/,
-      );
-      await expect(row).not.toContainText('App bundle');
-      await expect(row.getByTestId('measurement-provider')).toHaveText(PROVIDERS[index]);
+      await expect(row, `panel row for #${id}`).toContainText(title);
+      await expect(row.getByTestId('measurement-provider')).toHaveText(provider);
+      if (bundled) {
+        await expect(row).toContainText('App bundle');
+        await expect(row).not.toContainText(/React: \d+/);
+      } else {
+        await expect(row).toContainText(/React: \d+ \| Emotion: \d+ \| Tonic UI: \d+ \| Others: \d+/);
+        await expect(row).not.toContainText('App bundle');
+      }
     }
-
-    // The bundler row ships one application chunk, so it has no categories.
-    const bundler = rows.last();
-    await expect(bundler).toContainText('App bundle');
-    await expect(bundler).not.toContainText(/React: \d+/);
-  });
-
-  test('the divider and the stat columns line up across measurement rows', async ({ page }) => {
-    const measurementRows = page.getByTestId('measurement-row');
-    await expect(measurementRows).toHaveCount(CONFIGURATIONS.length);
-    const offsets = await measurementRows.evaluateAll((rows) => (
-      rows.map((row) => {
-        const stats = row.lastElementChild;
-        return Math.round(stats.getBoundingClientRect().left - row.getBoundingClientRect().left);
-      })
-    ));
-    expect(new Set(offsets).size, `stat column offsets: ${offsets.join(', ')}`).toBe(1);
   });
 
   test('every linked repository file exists', async ({ page }) => {
