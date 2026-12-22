@@ -20,7 +20,7 @@ const Layouts = () => (
     <ButtonGroup data-testid="equal" equalWidth>
       {() => (<><Button>One</Button><Button>Much longer</Button></>)}
     </ButtonGroup>
-    <ButtonGroup data-testid="fixed" equalWidth sx={{ width: 240 }}>
+    <ButtonGroup data-testid="fixed" equalWidth variant="outline" sx={{ width: 240 }}>
       <Button>One</Button><Button>Much longer</Button>
     </ButtonGroup>
     <ButtonGroup data-testid="full" equalWidth sx={{ width: '100%' }}>
