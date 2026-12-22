@@ -355,7 +355,12 @@ const PreComponent = ({ children, ...rest }) => {
 
 const CodeComponent = props => (
   <Code
-    sx={{ 'h1 &, h2 &, h3 &, h4 &, h5 &, h6 &': { fontSize: 'inherit' } }}
+    sx={{
+      'h1 &, h2 &, h3 &, h4 &, h5 &, h6 &': {
+        fontSize: 'inherit',
+        padding: '0 0.2em',
+      },
+    }}
     {...props}
   />
 );

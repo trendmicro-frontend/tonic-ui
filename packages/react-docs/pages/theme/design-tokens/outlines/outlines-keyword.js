@@ -19,7 +19,7 @@ const App = () => {
   const theme = useTheme();
   const outlineColor = 'border.secondary';
   const outlineStyle = 'solid';
-  const outlineWidths = ['thin', 'medium', 'thick'];
+  const outlineWidths = ['thinnest', 'thinner', 'thin', 'thick', 'thicker', 'thickest', 'medium'];
   const [outlineWidth, setOutlineWidth] = useState(outlineWidths[0]);
   const outlineColorValue = theme.get('color.' + outlineColor);
 
@@ -28,7 +28,7 @@ const App = () => {
       <Flex alignItems="center" mb="5x">
         <TextLabel>outlineWidth =</TextLabel>
         <Space width="2x" />
-        <Stack direction="row" spacing="2x">
+        <Stack direction="row" spacing="2x" flexWrap="wrap">
           {outlineWidths.map((width) => (
             <Button
               key={width}

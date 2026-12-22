@@ -21,6 +21,7 @@ const createPreset = (unit = 'rem') => {
   return {
     color: { ...flatColors, ...primitiveTokens.color, ...semanticTokens.color },
     border: { ...primitiveTokens.border },
+    borderWidth: { ...primitiveTokens.borderWidth, ...semanticTokens.borderWidth },
     fontFamily: { ...primitiveTokens.fontFamily },
     fontSize: { ...primitiveTokens.fontSize },
     fontWeight: { ...primitiveTokens.fontWeight },
@@ -34,6 +35,7 @@ const createPreset = (unit = 'rem') => {
     containerQueries: createContainerQueries(breakpoints),
     lineHeight: { ...primitiveTokens.lineHeight },
     outline: { ...primitiveTokens.outline },
+    outlineWidth: { ...primitiveTokens.outlineWidth, ...semanticTokens.outlineWidth },
     space: { ...primitiveTokens.space },
     size: { ...primitiveTokens.size },
     zIndex: { ...primitiveTokens.zIndex },

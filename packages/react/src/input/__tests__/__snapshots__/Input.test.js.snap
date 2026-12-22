@@ -26,10 +26,10 @@ exports[`Input should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-6x);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
@@ -214,10 +214,10 @@ exports[`Input should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-6x);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
@@ -403,7 +403,7 @@ exports[`Input should render correctly 1`] = `
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-6x);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-width: var(--tonic-borderWidth-1);
   border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
@@ -612,10 +612,10 @@ exports[`Input should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
@@ -800,10 +800,10 @@ exports[`Input should render correctly 1`] = `
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
@@ -989,7 +989,7 @@ exports[`Input should render correctly 1`] = `
   line-height: var(--tonic-lineHeight-sm);
   height: var(--tonic-size-8x);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-width: var(--tonic-borderWidth-1);
   border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 
@@ -1172,10 +1172,10 @@ exports[`Input should render correctly 1`] = `
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
   height: var(--tonic-size-10x);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
@@ -1360,10 +1360,10 @@ exports[`Input should render correctly 1`] = `
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
   height: var(--tonic-size-10x);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
 }
@@ -1549,7 +1549,7 @@ exports[`Input should render correctly 1`] = `
   line-height: var(--tonic-lineHeight-md);
   height: var(--tonic-size-10x);
   border-bottom-style: solid;
-  border-bottom-width: var(--tonic-size-1q);
+  border-bottom-width: var(--tonic-borderWidth-1);
   border-bottom-color: var(--tonic-color-border-interactive-primary-enabled);
 }
 

@@ -47,7 +47,7 @@ const useModalContentStyle = ({
   const colorModeStyle = {
     bg: 'background.high',
     color: 'text.primary',
-    borderWidth: '1q',
+    borderWidth: 1,
     borderStyle: 'solid',
     borderColor: 'border.tertiary',
     boxShadow: 'medium',
@@ -139,7 +139,7 @@ const useModalCloseButtonStyle = () => {
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: {
       // The close button applies a background color when hovered

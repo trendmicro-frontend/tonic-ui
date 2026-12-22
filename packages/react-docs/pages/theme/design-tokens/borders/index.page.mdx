@@ -6,13 +6,17 @@ import ThemeTokens from "@/components/ThemeTokens";
 
 ### Primitive tokens
 
-<ThemeTokens type="primitive" scales={[{ name: 'border', defaultIsExpanded: true }]} />
+<ThemeTokens type="primitive" scales={[{ name: 'border', defaultIsExpanded: true }, 'borderWidth']} />
+
+### Semantic tokens
+
+<ThemeTokens type="semantic" scales={[{ name: 'borderWidth', defaultIsExpanded: true }]} />
 
 ## Examples
 
 ### Composite tokens
 
-`theme.border[1]` contains `{ borderStyle: 'solid', borderWidth: '1q' }`. Pass the key to `border` to set both properties without changing the color. For example, `borderTop` applies the same token to the top edge only.
+`theme.border[1]` contains `{ borderStyle: 'solid', borderWidth: 1 }`. The width comes from `theme.borderWidth[1]`. Pass the key to `border` to set both properties without changing the color. For example, `borderTop` applies the same token to the top edge only.
 
 An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
 
@@ -60,11 +64,13 @@ Sets the style of the border. Defaults to `none` if absent.
 `<border-width>`
 Sets the thickness of the border. Defaults to `medium` if absent.
 
-### Keyword
+### Border widths
 
-Use `thin`, `medium`, or `thick` for `borderWidth`. Set `borderStyle` to make the border visible.
+Use `border` for a solid border or `borderWidth` for the width alone. Both accept `1`, `1.5`, and the integers from `2` through `10`. Set `borderStyle` to make a width visible.
 
-Note: Because the specification doesn't define the exact thickness denoted by each keyword, the precise result when using one of them is implementation-specific. Nevertheless, they always follow the pattern `thin ≤ medium ≤ thick`, and the values are constant within a single document.
+`borderWidth` and the side widths look in `theme.borderWidth` first, then in `theme.size`. For example, `border={1.5}` and `borderWidth={1.5}` both use `theme.borderWidth[1.5]`.
+
+The default theme defines `thin` and `thick`. The browser determines `medium`. Use a CSS length such as `'2px'` for an exact width. Use `0` to set the width to zero. To remove the border, set `border="none"`, not `borderWidth="none"`.
 
 {render('./borders-keyword')}
 

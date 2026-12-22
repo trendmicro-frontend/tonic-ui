@@ -79,7 +79,7 @@ const useDropdownChipRootStyle = () => {
   };
 };
 
-const getChipInset = token => token.space('2x').sub(token.size('1q'));
+const getChipInset = token => token.space('2x').sub(token.borderWidth(1));
 
 const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
   const { token } = useTheme();

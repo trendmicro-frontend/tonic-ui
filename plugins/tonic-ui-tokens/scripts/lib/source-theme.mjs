@@ -46,9 +46,9 @@ export function loadThemeSources(repoRoot) {
   const createTheme = load(join(repoRoot, 'packages/theme/src/createTheme.js')).default;
   const { createPrimitiveTokens } = load(join(repoRoot, 'packages/theme/src/v3/primitive/index.js'));
   const { createSemanticTokens } = load(join(repoRoot, 'packages/theme/src/v3/semantic/index.js'));
-  const { resolveTheme, toCSSVariable } = load(join(repoRoot, 'packages/utils/src/internal/index.js'));
+  const { resolveTheme, cssTokenPath, toCSSVariable } = load(join(repoRoot, 'packages/utils/src/internal/index.js'));
   const { mapThemeToCSSVariables } = load(join(repoRoot, 'packages/react/src/theme/utils/css-vars.js'));
-  return { createTheme, createPrimitiveTokens, createSemanticTokens, resolveTheme, toCSSVariable, mapThemeToCSSVariables, sourceHashes };
+  return { createTheme, createPrimitiveTokens, createSemanticTokens, resolveTheme, cssTokenPath, toCSSVariable, mapThemeToCSSVariables, sourceHashes };
 }
 
 function collectTokens(theme) {
@@ -111,7 +111,7 @@ export function buildTokenInventory(repoRoot) {
     if (values.dark === missing || values.light === missing) throw new Error(`Source token does not resolve by its path: ${path}`);
     const remValues = { dark: serializable(remModes.dark.get(parts, missing)), light: serializable(remModes.light.get(parts, missing)) };
     if (remValues.dark === missing || remValues.light === missing) throw new Error(`Rem source token does not resolve by its path: ${path}`);
-    const cssVariable = source.toCSSVariable(parts.join('.'), { prefix: 'tonic' });
+    const cssVariable = source.toCSSVariable(source.cssTokenPath(null, parts), { prefix: 'tonic' });
     const cssValue = cssVariables[cssVariable];
     const record = {
       path,

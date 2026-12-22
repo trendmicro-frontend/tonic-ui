@@ -75,7 +75,7 @@ const useDrawerContentStyle = ({
   const colorModeStyle = {
     color: 'text.accent',
     bg: 'background.high',
-    borderWidth: '1q',
+    borderWidth: 1,
     borderStyle: 'solid',
     boxShadow: 'medium',
     borderColor: 'border.fixed.dark.subtle',
@@ -160,7 +160,7 @@ const useDrawerCloseButtonStyle = () => {
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: {
       // The close button applies a background color when hovered

@@ -207,7 +207,7 @@ Keep `theme.get()` for values that you read in JavaScript. For CSS calculations,
 
 ```js
 const { token } = useTheme();
-const paddingBottom = token.space('2x').sub(token.size('1q')).css();
+const paddingBottom = token.space('2x').sub(token.borderWidth(1)).css();
 ```
 
 If a token can be absent, supply a literal default as the second argument, for example `token.size('1q', '1px')`. See [Using token expressions](../../customization/theme-tokens#using-token-expressions).
@@ -440,14 +440,15 @@ If a query helper call uses a nonzero number, use a breakpoint name when the thr
 
 Use `borderStyle="solid"` and a size token such as `borderWidth="1q"` to specify the border style and width separately.
 
-`Table` now uses `size['2q']` for the header divider and `size['1q']` for body and footer dividers. Overrides of `border[2]` and `border[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. Keywords such as `thin` keep the full padding because CSS cannot subtract them.
+`Table` uses `borderWidth[2]` for the header divider and `borderWidth[1]` for body and footer dividers. Overrides of `border[2]` and `border[1]` no longer change these dividers. Use `borderBottomWidth` on `TableCell` for a local override. The cell subtracts the divider width from its bottom padding. The default theme defines `thin` and `thick` as lengths. The CSS keyword `medium` keeps the full padding because CSS cannot subtract it.
 
 ### Other scales
 
-- `border` — v3 provides solid border presets `1` through `5` in both px and rem themes.
+- `border` and `outline` — v3 provides solid presets for `1`, `1.5`, and the integers from `2` through `10` in both px and rem themes.
+- `borderWidth` and `outlineWidth` — use the same numeric keys or a name such as `thinner`. Widths fall back to `size` for keys such as `'2q'`.
 - `radius` — v3 adds `xs` alongside `sm` / `md` / `lg`.
 - `shadow` — v3 adds semantic `low` / `medium` / `high` shadows (each with `main` / `down` / `up` / `left` / `right` and dark/light variants). Use the CSS value `none` instead of `shadows.none`.
-- Use `fontSize`, `lineHeight`, `outline`, `size`, `space`, and `zIndex` for the other scales.
+- Use `fontSize`, `lineHeight`, `size`, `space`, and `zIndex` for the other scales.
 
 See [Theme](../../theme) for the full token list.
 

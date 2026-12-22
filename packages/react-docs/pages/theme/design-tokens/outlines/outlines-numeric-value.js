@@ -18,9 +18,9 @@ const Block = (props) => {
 const App = () => {
   const theme = useTheme();
   const outlineColor = 'border.secondary';
-  const outlineKeys = [1, 2, 3, 4, 5];
+  const outlineKeys = [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const [outlineKey, setOutlineKey] = useState(outlineKeys[0]);
-  const outlineValue = theme.get('outline.' + outlineKey);
+  const outlineValue = theme.outline[outlineKey];
   const outlineColorValue = theme.get('color.' + outlineColor);
 
   return (
@@ -28,7 +28,7 @@ const App = () => {
       <Flex alignItems="center" mb="5x">
         <TextLabel>outline =</TextLabel>
         <Space width="2x" />
-        <Stack direction="row" spacing="2x">
+        <Stack direction="row" spacing="2x" flexWrap="wrap">
           {outlineKeys.map((width) => (
             <Button
               key={width}

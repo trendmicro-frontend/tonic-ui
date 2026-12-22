@@ -3,7 +3,11 @@ import { createTheme as createPreset } from '@tonic-ui/theme';
 import { resolveTheme } from '@tonic-ui/utils/internal';
 
 // The package resolver exposes the lookup interface, not the raw mode pairs.
-const resolvedPreset = resolveTheme(createPreset('px'));
+const preset = createPreset('px');
+declare const dimensionKey: string;
+const dynamicSize: string = preset.size[dimensionKey];
+const dynamicSpace: string = preset.space[dimensionKey];
+const resolvedPreset = resolveTheme(preset);
 const darkPreset = resolvedPreset.toColorMode('dark');
 const lookup: (path: string, fallback?: unknown) => unknown = darkPreset.get;
 // @ts-expect-error Only the supported color modes select a resolved view.

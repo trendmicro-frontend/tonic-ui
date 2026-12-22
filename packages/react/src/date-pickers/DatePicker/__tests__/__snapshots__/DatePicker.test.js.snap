@@ -27,7 +27,7 @@ exports[`DatePicker should render correctly 1`] = `
   height: var(--tonic-size-8x);
   background-color: var(--tonic-color-foreground-subtle-enabled);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-color: var(--tonic-color-border-interactive-primary-enabled);
   border-radius: var(--tonic-radius-sm);
   color: var(--tonic-color-text-primary);
@@ -231,7 +231,7 @@ exports[`DatePicker should render correctly 1`] = `
   width: 100%;
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
 }
 
 <div>

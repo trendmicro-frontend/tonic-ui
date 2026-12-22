@@ -3,6 +3,27 @@ import React from 'react';
 import { ThemeProvider, createTheme, useTheme } from '..';
 
 describe('theme.token', () => {
+  it.each([false, true])('uses the width scale that owns the length with CSS variables=%s', useCSSVariables => {
+    const theme = createTheme({
+      cssVariables: { prefix: 'app' },
+      borderWidth: { edge: { thin: '3px' }, '2px': '8px', 0: '5px' },
+      outlineWidth: { edge: 4 },
+      size: { edge: '6px', none: '7px', '2px': '9px' },
+    });
+    const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables={useCSSVariables}>{children}</ThemeProvider>;
+    const { result } = renderHook(() => useTheme(), { wrapper });
+    const { token } = result.current;
+    expect(token.borderWidth('edge.thin').css()).toBe(useCSSVariables ? 'var(--app-borderWidth-edge-thin)' : '3px');
+    expect(token.outlineWidth('edge').css()).toBe('4px');
+    for (const scale of ['borderWidth', 'outlineWidth']) {
+      expect(token[scale](1.5).css()).toBe(useCSSVariables ? `var(--app-${scale}-1\\.5)` : '.09375rem');
+      expect(token[scale]('2q').css()).toBe(useCSSVariables ? 'var(--app-size-2q)' : '.125rem');
+      expect(token[scale]('none').css()).toBeUndefined();
+      expect(token[scale](0).css()).toBe('0px');
+      expect(token[scale]('2px').css()).toBe('2px');
+    }
+  });
+
   it('uses the resolved CSS names for empty and escaped keys', () => {
     const theme = createTheme({
       cssVariables: { prefix: 'app' },
@@ -216,7 +237,7 @@ describe('theme.token', () => {
     expect(token.space('inset').css()).toBe('0px');
     const wrapper = ({ children }) => <ThemeProvider theme={theme} useCSSVariables>{children}</ThemeProvider>;
     const { result } = renderHook(() => useTheme().token, { wrapper });
-    expect(result.current.space(3).sub(result.current.size(0.5)).css()).toBe('calc(12px - var(--tonic-size-0-5))');
+    expect(result.current.space(3).sub(result.current.size(0.5)).css()).toBe('calc(12px - var(--tonic-size-0\\.5))');
   });
 
   it('accepts percentages in size and spacing tokens and arithmetic operands', () => {
@@ -345,7 +366,9 @@ describe('theme.token', () => {
     expect($inset.sub($borderWidth.scale(1.5)).css()).toBe('calc(12px - calc(0.5px * 1.5))');
     expect($inset.add(2).css()).toBe('calc(12px + 2px)');
     expect($inset.scale(0).css()).toBe('calc(12px * 0)');
-    expect($inset.scale(-1).css()).toBe('calc(12px * -1)');
+    expect($inset.negate().css()).toBe('calc(12px * -1)');
+    expect($inset.sub(16).negate().css()).toBe('calc(calc(12px - 16px) * -1)');
+    expect(token.size('missing').negate().css()).toBeUndefined();
     expect($inset.css()).toBe('12px');
   });
 

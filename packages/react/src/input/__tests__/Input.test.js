@@ -12,7 +12,7 @@ describe('Input', () => {
     ['flush', '0'],
     ['unstyled', '0'],
   ])('overlaps only the shared side borders of %s groups', (variant, overlap) => {
-    const theme = createTheme({ size: { '1q': 2 } });
+    const theme = createTheme({ borderWidth: { 1: 2 } });
     render(
       <TonicProvider theme={theme} useCSSVariables>
         <InputGroup variant={variant}>

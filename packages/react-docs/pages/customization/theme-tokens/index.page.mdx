@@ -13,7 +13,8 @@ If you only need a token, pass its key directly to the style prop. For example, 
 For calculations, **choose each value by what it measures**, not by the property that receives the result.
 
 - Use `token.space()` for padding, margin, and position offsets such as `top` and `inset`.
-- Use `token.size()` for width, height, icon size, and border width.
+- Use `token.size()` for width, height, and icon size.
+- Use `token.borderWidth()` and `token.outlineWidth()` for border and outline widths. Each checks its own scale before `size`. Pass a width key, such as `1.5`, `'thinner'`, or `'2q'`, or a CSS length such as `'2px'`.
 - For `gap`, `rowGap`, and `columnGap`, use `token.size()` to match the scale that these style props use in Tonic UI.
 
 The default theme gives the same value to `space['2x']` and `size['2x']`. A custom theme can change them independently. For example, increasing padding should not enlarge an icon or thicken its border.
@@ -53,7 +54,7 @@ function IconFrame({ children }) {
       display="inline-flex"
       borderStyle="solid"
       borderWidth={borderWidth}
-      p={token.space(p).sub(token.size(borderWidth)).css()}
+      p={token.space(p).sub(token.borderWidth(borderWidth)).css()}
     >
       {children}
     </Box>
@@ -61,7 +62,7 @@ function IconFrame({ children }) {
 }
 ```
 
-The result sets padding, but the amount you subtract is a border width. Use `token.size('1q')`, not `token.space('1q')`, so the calculation uses the same scale as `borderWidth`.
+The result sets padding, but the amount you subtract is a border width. Use `token.borderWidth('1q')` so the calculation uses the same scales as `borderWidth`.
 
 ## Using token expressions
 
@@ -79,18 +80,20 @@ const borderWidth = '1q';
 
 const $px = token.space(px);
 const $py = token.space(py);
-const $borderWidth = token.size(borderWidth);
+const $borderWidth = token.borderWidth(borderWidth);
 
 const paddingX = $px.sub($borderWidth).css();
 const paddingY = $py.sub($borderWidth).css();
 const inset = $py.add($borderWidth).css();
 const doubleBorder = $borderWidth.scale(2).css();
+const overlap = $borderWidth.negate().css();
 const darkText = theme.withColorMode('dark').token.color('text.primary').css();
 ```
 
 - `token.size(key)` and `token.space(key)` read lengths or percentages from `size` and `space`. Use percentages only for CSS properties that support them, such as `width` and `padding`, not `border-width`.
 - `.add()` and `.sub()` accept an expression, a CSS length, a percentage, or a number of pixels. Each operation returns a new expression. Use `token.size('1q')` for the theme token. The string `'1q'` alone means one quarter of a millimeter.
 - `.scale()` takes a finite, unitless multiplier.
+- `.negate()` reverses the sign of a length expression. Use it for a negative margin that matches a border width.
 - `token.color(key)` reads a color token. Color expressions support only `.css()`.
 
 If a token is missing, `token.size()`, `token.space()`, and `token.color()` use the optional second argument (`defaultValue`). Supply a literal value, not another token key. For sizes and spacing, use a CSS length, a percentage, or a number of pixels. For colors, use a CSS color string.

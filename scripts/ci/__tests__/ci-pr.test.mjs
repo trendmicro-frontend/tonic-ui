@@ -8,15 +8,14 @@ import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
 
 const workflow = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
-const [gate] = Object.values(workflow.jobs);
-const { jobs } = parse(readFileSync(new URL(`../../../${gate.uses}`, import.meta.url), 'utf8'));
+const { jobs } = workflow;
 const required = ['pr-build', 'pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-lint', 'pr-coverage'];
 
 // These workflow predicates use the common JS/Actions subset of boolean expressions.
-function runs(name, needs, { fork = false, actor = 'contributor', cancelled = false } = {}) {
+function runs(name, needs, { payload = {}, fork = false, actor = 'contributor', cancelled = false } = {}) {
   const job = jobs[name];
   const success = () => [].concat(job.needs ?? []).every((key) => needs[key]?.result === 'success');
-  const github = { actor, repository: 'owner/repo', event: { pull_request: { head: { repo: { full_name: fork ? 'fork/repo' : 'owner/repo' } } } } };
+  const github = { actor, repository: 'owner/repo', event: { ...payload, pull_request: { head: { repo: { full_name: fork ? 'fork/repo' : 'owner/repo' } } } } };
   if (!job.if) return success();
   return runInNewContext(job.if.replace(/^\$\{\{|\}\}$/g, ''), { github, needs, success, always: () => true, cancelled: () => cancelled });
 }
@@ -37,6 +36,31 @@ function simulate(name, failures) {
   }
   return { executed, failed, steps };
 }
+
+test('metadata edits neither run nor replace PR checks; retargets and pushes share a cancellation group', () => {
+  const event = (action, changes = {}, number = 7) => ({
+    action, number, changes: { base: { ref: { from: null } }, ...changes },
+  });
+  const render = (value, payload) => value.replace(/\$\{\{(.+?)\}\}/g, (_, expression) =>
+    runInNewContext(expression, { github: { event: payload } }));
+  const group = (payload) => render(workflow.concurrency.group, payload);
+  const push = event('synchronize');
+  const retarget = event('edited', { base: { ref: { from: 'release' } }, title: { from: 'old' } });
+  assert.equal(workflow.concurrency['cancel-in-progress'], true);
+  assert.notEqual(group(push), group(event('synchronize', {}, 8)));
+  for (const payload of [event('opened'), event('reopened'), push, retarget]) {
+    assert.ok(workflow.on.pull_request.types.includes(payload.action));
+    assert.equal(group(payload), group(push));
+    assert.equal(gate.name, 'Checks');
+    assert.equal(runInNewContext(gate.if.slice(3, -2), { github: { event: payload } }), true);
+  }
+  for (const changes of [{ title: { from: 'old' } }, { body: { from: 'old' } }]) {
+    const payload = event('edited', changes);
+    assert.notEqual(group(payload), group(push));
+    assert.equal(render(workflow['run-name'], payload), 'ci-pr (metadata only)');
+    assert.equal(runInNewContext(gate.if.slice(3, -2), { github: { event: payload } }), false);
+  }
+});
 
 test('coverage transfer failure is retriable without blocking preview after successful tests', () => {
   function workspace(failures) {
@@ -139,17 +163,14 @@ test('browser integrations use the preview path and version produced by the buil
   assert.equal(resolve(env.TONIC_UI_REACT_DOCS_BASE_PATH), '/tonic-ui-previews/pr-42');
 });
 
-test('metadata edits skip the single Checks gate; retargets and pushes still run', () => {
-  const enabled = (payload) => runInNewContext(
-    gate.if.replace(/^\$\{\{|\}\}$/g, ''),
-    { github: { event: payload } });
-  const event = (action, changes = {}) => ({ action, changes: { base: { ref: { from: null } }, ...changes } });
-  assert.deepEqual(Object.values(workflow.jobs).map(job => job.name), ['Checks']);
-  for (const payload of [event('opened'), event('synchronize'), event('edited', { base: { ref: { from: 'release' } } })]) {
-    assert.equal(enabled(payload), true, JSON.stringify(payload));
-  }
-  for (const changes of [{ title: { from: 'old' } }, { body: { from: 'old' } }]) {
-    assert.equal(enabled(event('edited', changes)), false);
+test('only opening, reopening and pushing start checks, with cancellation scoped to one PR', () => {
+  assert.deepEqual(workflow.on.pull_request.types.toSorted(), ['opened', 'reopened', 'synchronize']);
+  assert.equal(workflow.concurrency['cancel-in-progress'], true);
+  const group = (number, action) => workflow.concurrency.group.replace(/\$\{\{(.+?)\}\}/g, (_, expression) =>
+    runInNewContext(expression, { github: { event: { number, action } } }));
+  assert.notEqual(group(7, 'synchronize'), group(8, 'synchronize'));
+  for (const action of workflow.on.pull_request.types) {
+    assert.equal(group(7, action), group(7, 'synchronize'));
   }
 });
 

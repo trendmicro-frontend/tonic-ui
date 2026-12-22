@@ -253,7 +253,7 @@ const useButtonStyle = ({
   variant,
 }) => {
   const theme = useTheme();
-  const borderWidth = '1q';
+  const borderWidth = 1;
   const px = '3x';
   const baseStyle = {
     display: 'inline-flex',
@@ -265,7 +265,7 @@ const useButtonStyle = ({
     borderStyle: 'solid',
     borderWidth,
     borderRadius: 'sm',
-    px: theme.token.space(px).sub(theme.token.size(borderWidth)).css(),
+    px: theme.token.space(px).sub(theme.token.borderWidth(borderWidth)).css(),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
   const orientationStyle = {
@@ -344,7 +344,7 @@ const useButtonBaseStyle = ({ disabled }) => {
   };
 };
 
-const useButtonGroupStyle = ({ orientation }) => {
+const useButtonGroupStyle = ({ equalWidth, orientation, tracks }) => {
   const orientationStyle = {
     vertical: {
       flexDirection: 'column',
@@ -357,6 +357,12 @@ const useButtonGroupStyle = ({ orientation }) => {
   return {
     display: 'inline-flex',
     ...orientationStyle,
+    ...(equalWidth && {
+      display: 'inline-grid',
+      gridAutoFlow: 'column',
+      gridAutoColumns: 'minmax(0, 1fr)',
+      ...(tracks.includes('auto') && { gridTemplateColumns: tracks.join(' ') }),
+    }),
   };
 };
 

@@ -19,7 +19,7 @@ const App = () => {
   const theme = useTheme();
   const borderColor = 'border.secondary';
   const borderStyle = 'solid';
-  const borderWidths = ['thin', 'medium', 'thick'];
+  const borderWidths = ['thinnest', 'thinner', 'thin', 'thick', 'thicker', 'thickest', 'medium'];
   const [borderWidth, setBorderWidth] = useState(borderWidths[0]);
   const borderColorValue = theme.get('color.' + borderColor);
 
@@ -28,7 +28,7 @@ const App = () => {
       <Flex alignItems="center" mb="5x">
         <TextLabel>borderWidth =</TextLabel>
         <Space width="2x" />
-        <Stack direction="row" spacing="2x">
+        <Stack direction="row" spacing="2x" flexWrap="wrap">
           {borderWidths.map((width) => (
             <Button
               key={width}

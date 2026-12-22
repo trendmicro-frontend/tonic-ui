@@ -36,7 +36,7 @@ const useLinkStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: 0,
       outlineStyle: 'solid',
-      outlineWidth: '1q',
+      outlineWidth: 1,
     },
   };
   const variantStyle = { ...baseStyle };

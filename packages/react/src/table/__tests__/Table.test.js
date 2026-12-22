@@ -22,8 +22,8 @@ describe('Table', () => {
       </Table>
     );
 
-    expect(getByText('Header')).toHaveStyleRule('border-bottom-width', 'var(--tonic-size-2q)');
-    expect(getByText('Body')).toHaveStyleRule('border-bottom-width', 'var(--tonic-size-1q)');
+    expect(getByText('Header')).toHaveStyleRule('border-bottom-width', 'var(--tonic-borderWidth-2)');
+    expect(getByText('Body')).toHaveStyleRule('border-bottom-width', 'var(--tonic-borderWidth-1)');
   });
 
   it.each([['sm', '1x'], ['md', '2x'], ['lg', '3x']])('keeps %s cell spacing when the divider changes', (size, space) => {
@@ -34,7 +34,8 @@ describe('Table', () => {
             <TableCell borderBottomWidth="2q">Expanded</TableCell>
             <TableCell borderBottomWidth={0}>Dragging</TableCell>
             <TableCell borderBottomWidth="3px">Literal</TableCell>
-            <TableCell borderBottomWidth="thin">Keyword</TableCell>
+            <TableCell borderBottomWidth="thin">Semantic</TableCell>
+            <TableCell borderBottomWidth="medium">Keyword</TableCell>
             <TableCell borderBottomWidth="2q" pb="4x">Custom</TableCell>
           </TableRow>
         </TableBody>
@@ -44,7 +45,9 @@ describe('Table', () => {
     expect(getByText('Expanded')).toHaveStyleRule('padding-bottom', `calc(${padding} - var(--tonic-size-2q))`);
     expect(getByText('Dragging')).toHaveStyleRule('padding-bottom', padding);
     expect(getByText('Literal')).toHaveStyleRule('padding-bottom', `calc(${padding} - 3px)`);
-    expect(getByText('Keyword')).toHaveStyleRule('border-bottom-width', 'thin');
+    expect(getByText('Semantic')).toHaveStyleRule('border-bottom-width', 'var(--tonic-borderWidth-thin)');
+    expect(getByText('Semantic')).toHaveStyleRule('padding-bottom', `calc(${padding} - var(--tonic-borderWidth-thin))`);
+    expect(getByText('Keyword')).toHaveStyleRule('border-bottom-width', 'medium');
     expect(getByText('Keyword')).toHaveStyleRule('padding-bottom', padding);
     expect(getByText('Custom')).toHaveStyleRule('padding-bottom', 'var(--tonic-space-4x)');
   });
