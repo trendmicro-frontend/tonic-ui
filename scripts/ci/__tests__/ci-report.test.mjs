@@ -90,13 +90,6 @@ function fixture({ comments = [], runs = [], jobs = successJobs, attempts = {}, 
   return { github, report, comments };
 }
 
-test('matches reusable workflow jobs to their step results', async () => {
-  const jobs = successJobs.map(job => ({ ...job, name: `Checks / ${job.name}` }));
-  const { report, comments } = fixture({ jobs });
-  assert.equal(await report(), 'unchanged');
-  assert.deepEqual(comments, []);
-});
-
 test('ignores fork PRs before reading job results or contacting GitHub', async () => {
   const payload = { pull_request: { head: { repo: { full_name: 'outsider/repo' } } } };
   assert.equal(await reportCiFailure({ context: { ...context, payload }, env: {} }), 'skipped');
@@ -555,8 +548,7 @@ test('plugin paths and step names cannot alter report markup or mention users', 
 
 test('the report step publishes failed checks but propagates publication errors', async (t) => {
   const root = new URL('../../../', import.meta.url);
-  const caller = parse(readFileSync(new URL('.github/workflows/ci-pr.yml', root), 'utf8'));
-  const { jobs } = parse(readFileSync(new URL(Object.values(caller.jobs)[0].uses, root), 'utf8'));
+  const { jobs } = parse(readFileSync(new URL('.github/workflows/ci-pr.yml', root), 'utf8'));
   const { script } = jobs['pr-report'].steps.find((step) => step.with?.script).with;
   const AsyncFunction = (async () => {}).constructor;
   const publish = new AsyncFunction('github', 'context', 'process', 'core', script);

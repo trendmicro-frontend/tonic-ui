@@ -8,8 +8,7 @@ import { runInNewContext } from 'node:vm';
 import { parse } from 'yaml';
 
 const workflow = parse(readFileSync(new URL('../../../.github/workflows/ci-pr.yml', import.meta.url), 'utf8'));
-const [gate] = Object.values(workflow.jobs);
-const { jobs } = parse(readFileSync(new URL(`../../../${gate.uses}`, import.meta.url), 'utf8'));
+const { jobs } = workflow;
 const required = ['pr-build', 'pr-workspaces', 'pr-tooling', 'pr-e2e', 'pr-lint', 'pr-coverage'];
 
 // These workflow predicates use the common JS/Actions subset of boolean expressions.
@@ -148,8 +147,6 @@ test('only opening, reopening and pushing start checks, with cancellation scoped
   for (const action of workflow.on.pull_request.types) {
     assert.equal(group(7, action), group(7, 'synchronize'));
   }
-  assert.equal(gate.name, 'Checks');
-  assert.equal(gate.if, undefined);
 });
 
 test('script failure still runs validation; failed browser setup stops E2E', () => {
