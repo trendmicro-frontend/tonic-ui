@@ -1,6 +1,6 @@
-import { Alert, ButtonBase, Flex, Text, AlertIcon, AlertCloseButton, AlertContent } from '@tonic-ui/react';
+import { Alert, Button, ButtonBase, Flex, Text, AlertIcon, AlertCloseButton, AlertContent } from '@tonic-ui/react';
 import { ChevronDownIcon, ChevronUpIcon, SuccessIcon, InfoIcon, WarningMinorIcon, ErrorIcon } from '@tonic-ui/react-icons';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const alerts = [
   { variant: 'solid', severity: 'success', icon: <SuccessIcon size="4x" />, message: 'This is a success alert' },
@@ -11,8 +11,9 @@ const alerts = [
 const pageMin = alerts.length > 0 ? 1 : 0;
 const pageMax = alerts.length > 0 ? alerts.length : 0;
 
-const IconButton = (props) => (
+const IconButton = ({ buttonRef, ...props }) => (
   <ButtonBase
+    ref={buttonRef}
     color="text.secondary"
     _disabled={{
       color: 'text.disabled',
@@ -26,10 +27,27 @@ const IconButton = (props) => (
 
 const App = () => {
   const [page, setPage] = useState(pageMin);
+  const [state, setState] = useState('initial');
+  const previous = useRef(null);
+  const next = useRef(null);
   const alert = alerts[page - 1] || {};
+
+  if (state === 'closed') {
+    return <Button autoFocus onClick={() => setState('reopened')}>Show notices</Button>;
+  }
+
+  const goTo = (target) => {
+    setPage(target);
+    if (target === pageMin) {
+      next.current.focus();
+    } else if (target === pageMax) {
+      previous.current.focus();
+    }
+  };
 
   return (
     <Alert
+      onClose={() => setState('closed')}
       variant={
         alert.variant === 'solid' ? 'banner' : alert.variant === 'outline' ? 'surface' : alert.variant
       }
@@ -41,8 +59,11 @@ const App = () => {
           <Text>{alert.message}</Text>
           <Flex columnGap="2x" alignItems="center">
             <IconButton
+              buttonRef={previous}
+              aria-label="Previous alert"
+              autoFocus={state === 'reopened' && page > pageMin}
               disabled={page <= pageMin}
-              onClick={() => setPage(Math.max(pageMin, page - 1))}
+              onClick={() => goTo(page - 1)}
             >
               <ChevronUpIcon />
             </IconButton>
@@ -50,8 +71,11 @@ const App = () => {
               {page}/{pageMax}
             </Text>
             <IconButton
+              buttonRef={next}
+              aria-label="Next alert"
+              autoFocus={state === 'reopened' && page === pageMin}
               disabled={page >= pageMax}
-              onClick={() => setPage(Math.min(pageMax, page + 1))}
+              onClick={() => goTo(page + 1)}
             >
               <ChevronDownIcon />
             </IconButton>

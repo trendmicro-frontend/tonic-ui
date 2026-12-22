@@ -2,24 +2,24 @@ import { Alert, AlertCloseButton, AlertContent, AlertDescription, AlertIcon, Ale
 import { useState } from 'react';
 
 const App = () => {
-  const [visible, setVisible] = useState(true);
+  const [state, setState] = useState('initial');
   return (
     <Stack direction="column" spacing="4x">
       <Alert status="info">
         <AlertIcon />
         <AlertDescription>Information for the current task.</AlertDescription>
       </Alert>
-      {visible ? (
-        <Alert status="warning" onClose={() => setVisible(false)}>
+      {state !== 'closed' ? (
+        <Alert status="warning" onClose={() => setState('closed')}>
           <AlertIcon />
           <AlertContent>
             <AlertTitle>Review your changes</AlertTitle>
             <AlertDescription>Save the changes before leaving this page.</AlertDescription>
           </AlertContent>
-          <AlertCloseButton />
+          <AlertCloseButton autoFocus={state === 'reopened'} />
         </Alert>
       ) : (
-        <Button onClick={() => setVisible(true)}>Show message</Button>
+        <Button autoFocus onClick={() => setState('reopened')}>Show message</Button>
       )}
     </Stack>
   );

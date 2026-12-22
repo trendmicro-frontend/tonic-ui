@@ -2,24 +2,24 @@ import { Toast, ToastCloseButton, ToastContent, ToastDescription, ToastIcon, Toa
 import { useState } from 'react';
 
 const App = () => {
-  const [visible, setVisible] = useState(true);
+  const [state, setState] = useState('initial');
   return (
     <Stack direction="column" spacing="4x">
       <Toast status="info">
         <ToastIcon />
         <ToastDescription>Information for the current task.</ToastDescription>
       </Toast>
-      {visible ? (
-        <Toast status="warning" onClose={() => setVisible(false)}>
+      {state !== 'closed' ? (
+        <Toast status="warning" onClose={() => setState('closed')}>
           <ToastIcon />
           <ToastContent>
             <ToastTitle>Review your changes</ToastTitle>
             <ToastDescription>Save the changes before leaving this page.</ToastDescription>
           </ToastContent>
-          <ToastCloseButton />
+          <ToastCloseButton autoFocus={state === 'reopened'} />
         </Toast>
       ) : (
-        <Button onClick={() => setVisible(true)}>Show message</Button>
+        <Button autoFocus onClick={() => setState('reopened')}>Show message</Button>
       )}
     </Stack>
   );
