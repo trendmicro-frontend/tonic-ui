@@ -49,6 +49,9 @@ for (const orientation of ['horizontal', 'vertical']) {
       const edge = vertical ? 'border-top' : 'border-left';
       const opposite = vertical ? 'border-bottom' : 'border-right';
       const mixed = scope.getByTestId('mixed').getByRole('button');
+      // Hidden siblings must not flatten the outer corners in RTL.
+      await expect(mixed.first()).not.toHaveCSS('border-top-right-radius', '0px');
+      await expect(mixed.last()).not.toHaveCSS('border-bottom-left-radius', '0px');
       const axis = vertical ? 'block' : 'inline';
       for (const index of [0, 2, 4]) {
         await expect(mixed.nth(index)).not.toHaveCSS(`border-${axis}-end-color`, 'rgba(0, 0, 0, 0)');

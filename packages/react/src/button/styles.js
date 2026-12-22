@@ -339,11 +339,11 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
   return {
     ...style,
     gap: joined ? 0 : '1h',
-    '& > button:not(:first-child)': {
+    '& > button:not(:first-of-type)': {
       borderStartStartRadius: radius,
       [vertical ? 'borderStartEndRadius' : 'borderEndStartRadius']: radius,
     },
-    '& > button:not(:last-child)': {
+    '& > button:not(:last-of-type)': {
       borderEndEndRadius: radius,
       [vertical ? 'borderEndStartRadius' : 'borderStartEndRadius']: radius,
     },
