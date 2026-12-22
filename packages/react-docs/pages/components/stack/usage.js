@@ -59,14 +59,7 @@ const App = () => {
             direction
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['column', 'column-reverse', 'row', 'row-reverse'].map(value => (
             <Button
               key={value}
@@ -85,14 +78,7 @@ const App = () => {
             flexWrap
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['nowrap', 'wrap', 'wrap-reverse'].map(value => (
             <Button
               key={value}

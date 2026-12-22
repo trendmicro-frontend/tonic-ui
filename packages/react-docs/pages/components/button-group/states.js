@@ -53,14 +53,7 @@ const App = () => {
             Secondary
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {icons.map(([key, icon], index) => (
             <Button
               key={key}

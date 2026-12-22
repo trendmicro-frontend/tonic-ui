@@ -61,6 +61,7 @@ const Button = forwardRef((inProps, ref) => {
 
     // Only use `aria-selected` with these roles: `option`, `tab`, `menuitemradio`, `treeitem`, `gridcell`, `row`, `rowheader`, and `columnheader`.
     'data-selected': dataAttr(selected),
+    'data-variant': buttonGroupContext ? variant : undefined,
 
     type: 'button',
 

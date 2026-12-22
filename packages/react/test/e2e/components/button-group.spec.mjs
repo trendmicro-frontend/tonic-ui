@@ -37,6 +37,64 @@ test('equalWidth is independent of group width and preserves vertical layout', {
 });
 
 for (const orientation of ['horizontal', 'vertical']) {
+  for (const colorMode of ['light', 'dark']) {
+    test(`${orientation} joined edges and outline focus in ${colorMode} mode`, { tag: ['@button-group', '@focus'] }, async ({ page }) => {
+      const scope = await visit(page, 'button-group', { colorMode, orientation });
+      const subtle = await scope.getByTestId('joined').evaluate(el => getComputedStyle(el).borderLeftColor);
+      const vertical = orientation === 'vertical';
+      const edge = vertical ? 'border-top' : 'border-left';
+      const opposite = vertical ? 'border-bottom' : 'border-right';
+      for (const variant of ['neutral', 'ghost', 'solid', 'outline']) {
+        const buttons = scope.getByTestId(variant).getByRole('button');
+        const first = buttons.first();
+        const last = buttons.last();
+        const [a, b] = await buttons.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
+        expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(variant === 'outline' ? -1 : 0);
+        expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
+        await expect(last).toHaveCSS(`${edge}-width`, '1px');
+        await expect(last).toHaveCSS(`${edge}-style`, 'solid');
+        const color = await last.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), `${edge}-color`);
+        expect(color).not.toBe('rgba(0, 0, 0, 0)');
+        if (variant === 'solid') {
+          expect(color).not.toBe(subtle);
+          // Resolve color-mix() and rgba() alike, then check contrast against the actual fill.
+          const { alpha, fill, separator } = await last.evaluate((el, border) => {
+            const context = new OffscreenCanvas(1, 1).getContext('2d');
+            const paint = value => {
+              context.fillStyle = value;
+              context.fillRect(0, 0, 1, 1);
+              return [...context.getImageData(0, 0, 1, 1).data];
+            };
+            const alpha = paint(border)[3];
+            context.clearRect(0, 0, 1, 1);
+            const fill = paint(getComputedStyle(el).backgroundColor);
+            return { alpha, fill, separator: paint(border) };
+          }, color);
+          expect(alpha).toBeGreaterThan(0);
+          expect(alpha).toBeLessThan(255);
+          expect(separator).not.toEqual(fill);
+        } else if (variant === 'outline') {
+          await expect(first).toHaveCSS(`${opposite}-width`, '1px');
+          await expect(first).toHaveCSS(`${opposite}-color`, color);
+          await expect(last).toHaveCSS(`${opposite}-color`, color);
+          await last.focus();
+          await page.keyboard.press('Shift+Tab');
+          await expect(first).toBeFocused();
+          await expect(first).not.toHaveCSS('box-shadow', 'none');
+          const x = vertical ? a.left + a.width / 2 : a.right - 0.5;
+          const y = vertical ? a.bottom - 0.5 : a.top + a.height / 2;
+          expect(await first.evaluate((el, point) => el.contains(document.elementFromPoint(...point)), [x, y])).toBe(true);
+          await page.keyboard.press('Tab');
+          await expect(last).toBeFocused();
+          await expect(last).not.toHaveCSS(`${edge}-color`, color);
+          await expect(last).not.toHaveCSS('box-shadow', 'none');
+        } else {
+          expect(color).toBe(subtle);
+        }
+      }
+    });
+  }
+
   test(`${orientation} button spacing, corners and separators`, { tag: '@button-group' }, async ({ page }) => {
     const scope = await visit(page, 'button-group');
     const vertical = orientation === 'vertical';

@@ -1,53 +1,19 @@
 import {
   Button,
   ButtonGroup,
-  Stack,
+  Flex,
 } from '@tonic-ui/react';
 
-const App = () => {
-  return (
-    <Stack direction="row" spacing="4x">
-      <Stack spacing="4x" alignItems="center">
-        <ButtonGroup>
-          <Button>One</Button>
-          <Button>Two</Button>
-          <Button>Three</Button>
-        </ButtonGroup>
-        <ButtonGroup orientation="vertical">
-          <Button>One</Button>
-          <Button>Two</Button>
-          <Button>Three</Button>
-        </ButtonGroup>
-      </Stack>
-      <Stack spacing="4x" alignItems="center">
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
-          <Button>One</Button>
-          <Button>Two</Button>
-          <Button>Three</Button>
-        </ButtonGroup>
-        <ButtonGroup
-          orientation="vertical"
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginTop: -1
-            }
-          }}
-        >
-          <Button>One</Button>
-          <Button>Two</Button>
-          <Button>Three</Button>
-        </ButtonGroup>
-      </Stack>
-    </Stack>
-  );
-};
+const App = () => (
+  <Flex sx={{ flexWrap: 'wrap', gap: '4x' }}>
+    {['outline', 'solid', 'ghost'].map(variant => (
+      <ButtonGroup key={variant} orientation="vertical" variant={variant} role="group" aria-label={variant}>
+        <Button>One</Button>
+        <Button>Two</Button>
+        <Button>Three</Button>
+      </ButtonGroup>
+    ))}
+  </Flex>
+);
 
 export default App;

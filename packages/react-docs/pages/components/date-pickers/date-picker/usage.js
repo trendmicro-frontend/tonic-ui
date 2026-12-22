@@ -238,14 +238,7 @@ const App = () => {
             firstDayOfWeek
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          css={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {firstDayOfWeekOptions.map(value => (
             <Button
               key={value}
@@ -266,14 +259,7 @@ const App = () => {
             {dateOption === 'invalid' && 'value={new Date(\'\')}'}
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          css={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['none', 'today', 'invalid'].map(value => (
             <Button
               key={value}
@@ -322,14 +308,7 @@ const App = () => {
             shouldDisableDate
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          css={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['none', 'weekdays', 'weekends'].map(value => (
             <Button
               key={value}
@@ -352,14 +331,7 @@ const App = () => {
             inputFormat
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          css={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {inputFormats.map(value => (
             <Button
               key={value}

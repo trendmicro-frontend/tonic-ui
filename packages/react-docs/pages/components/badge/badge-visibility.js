@@ -25,14 +25,7 @@ const App = () => {
             <AlertIcon />
           </Badge>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           <Button
             aria-label="decrease"
             onClick={() => {
