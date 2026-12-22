@@ -1,18 +1,28 @@
 import {
   Button,
   ButtonGroup,
-  Divider,
+  Stack,
 } from '@tonic-ui/react';
 
 const App = () => {
   return (
-    <ButtonGroup>
-      <Button>One</Button>
-      <Divider orientation="vertical" />
-      <Button>Two</Button>
-      <Divider orientation="vertical" />
-      <Button>Three</Button>
-    </ButtonGroup>
+    <Stack spacing="4x" alignItems="flex-start">
+      <ButtonGroup layout="joined">
+        <Button>One</Button>
+        <Button>Two</Button>
+        <Button>Three</Button>
+      </ButtonGroup>
+      <ButtonGroup layout="compact">
+        <Button>One</Button>
+        <Button>Two</Button>
+        <Button>Three</Button>
+      </ButtonGroup>
+      <ButtonGroup layout="separate">
+        <Button>One</Button>
+        <Button>Two</Button>
+        <Button>Three</Button>
+      </ButtonGroup>
+    </Stack>
   );
 };
 

@@ -1,7 +1,6 @@
 import {
   Button,
   ButtonGroup,
-  Divider,
   Input,
   InputGroup,
   InputGroupAppend,
@@ -12,8 +11,6 @@ import {
 import { AngleDownIcon, SettingsIcon } from '@tonic-ui/react-icons';
 
 const App = () => {
-  const dividerColor = 'border.subtle';
-
   return (
     <Stack direction="column" spacing="4x">
       <InputGroup>
@@ -53,7 +50,6 @@ const App = () => {
           <Button borderRadius={0}>
             Action
           </Button>
-          <Divider orientation="vertical" borderLeftColor={dividerColor} />
           <Button>
             <SettingsIcon />
           </Button>

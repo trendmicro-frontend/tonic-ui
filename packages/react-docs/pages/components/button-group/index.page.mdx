@@ -10,13 +10,19 @@ import { ButtonGroup } from '@tonic-ui/react';
 
 ## Usage
 
-### Basic button group
+### Group layouts
+
+Set `layout` to control the spacing and corners between buttons:
+
+- `joined` (default): Buttons touch and have square inner corners. The group adds a separator between buttons.
+- `compact`: Buttons have a small gap and slightly rounded inner corners.
+- `separate`: Buttons keep their rounded corners and have a `2x` gap.
 
 {render('./basic')}
 
 ### Equal-width buttons
 
-Set `equalWidth` to give buttons in a horizontal group the same width. Use `sx={{ width: '100%' }}` to also make the group fill its parent. Vertical groups retain their existing stacked layout.
+Set `equalWidth` to give each direct child of a horizontal group the same width. To fill the parent, also set `sx={{ width: '100%' }}`. Vertical groups ignore `equalWidth`.
 
 {render('./equal-width')}
 
@@ -45,6 +51,10 @@ The following example shows different states (i.e. normal, disabled, and selecte
 * Use the `selected` prop to make the `Button` appear selected.
 
 {render('./states')}
+
+### Migrate from manual dividers
+
+Remove `Divider` elements between buttons. Use the default `joined` layout for built-in separators. In a horizontal group with `equalWidth`, each divider would occupy a full column.
 
 ## API
 

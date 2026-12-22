@@ -248,7 +248,6 @@ const fillColorVariantStyle = ({
 
 const useButtonStyle = ({
   isInButtonGroup = false,
-  orientation, // No default value if not specified
   size,
   variant,
 }) => {
@@ -268,32 +267,6 @@ const useButtonStyle = ({
     px: theme.token.space(px).sub(theme.token.borderWidth(borderWidth)).css(),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
-  const orientationStyle = {
-    'horizontal': {
-      _not: {
-        ':first-of-type': {
-          borderTopLeftRadius: 0,
-          borderBottomLeftRadius: 0,
-        },
-        ':last-of-type': {
-          borderTopRightRadius: 0,
-          borderBottomRightRadius: 0,
-        },
-      },
-    },
-    'vertical': {
-      _not: {
-        ':first-of-type': {
-          borderTopLeftRadius: 0,
-          borderTopRightRadius: 0,
-        },
-        ':last-of-type': {
-          borderBottomLeftRadius: 0,
-          borderBottomRightRadius: 0,
-        },
-      },
-    },
-  }[orientation];
   const sizeStyle = {
     lg: {
       minHeight: '10x',
@@ -325,7 +298,6 @@ const useButtonStyle = ({
 
   return {
     ...baseStyle,
-    ...orientationStyle,
     ...sizeStyle,
     ...variantStyle,
   };
@@ -344,22 +316,34 @@ const useButtonBaseStyle = ({ disabled }) => {
   };
 };
 
-const useButtonGroupStyle = ({ equalWidth, orientation, tracks }) => {
-  const orientationStyle = {
-    vertical: {
-      flexDirection: 'column',
-    },
-    horizontal: {
-      flexDirection: 'row',
-    },
-  }[orientation];
-
-  return {
+const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
+  const vertical = orientation === 'vertical';
+  const style = {
     display: 'inline-flex',
-    ...orientationStyle,
-    ...(equalWidth && {
-      ...equalWidthColumns,
-      ...(tracks.includes('auto') && { gridTemplateColumns: tracks.join(' ') }),
+    flexDirection: vertical ? 'column' : 'row',
+    ...(equalWidth && !vertical && equalWidthColumns),
+  };
+  if (layout === 'separate') {
+    return { ...style, gap: '2x' };
+  }
+
+  const joined = layout === 'joined';
+  const radius = joined ? 0 : 'xs';
+  return {
+    ...style,
+    gap: joined ? 0 : '1h',
+    '& > button:not(:first-child)': {
+      borderStartStartRadius: radius,
+      [vertical ? 'borderStartEndRadius' : 'borderEndStartRadius']: radius,
+    },
+    '& > button:not(:last-child)': {
+      borderEndEndRadius: radius,
+      [vertical ? 'borderEndStartRadius' : 'borderStartEndRadius']: radius,
+    },
+    ...(joined && {
+      '& > button + button:not(:focus-visible)': {
+        [vertical ? 'borderBlockStartColor' : 'borderInlineStartColor']: 'border.subtle',
+      },
     }),
   };
 };
