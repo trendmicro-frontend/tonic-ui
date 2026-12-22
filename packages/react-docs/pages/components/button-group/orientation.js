@@ -1,7 +1,6 @@
 import {
   Button,
   ButtonGroup,
-  Divider,
   Stack,
 } from '@tonic-ui/react';
 
@@ -11,16 +10,12 @@ const App = () => {
       <Stack spacing="4x" alignItems="center">
         <ButtonGroup>
           <Button>One</Button>
-          <Divider orientation="vertical" />
           <Button>Two</Button>
-          <Divider orientation="vertical" />
           <Button>Three</Button>
         </ButtonGroup>
         <ButtonGroup orientation="vertical">
           <Button>One</Button>
-          <Divider />
           <Button>Two</Button>
-          <Divider />
           <Button>Three</Button>
         </ButtonGroup>
       </Stack>
