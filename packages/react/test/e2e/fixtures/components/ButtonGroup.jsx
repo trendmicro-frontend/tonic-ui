@@ -4,12 +4,14 @@ import { Box, Button, ButtonGroup } from '../../../../src';
 const JoinedVariants = ({ orientation }) => (
   <Box data-testid="joined" sx={{ display: 'flex', gap: '3x', borderColor: 'border.subtle' }}>
     <ButtonGroup data-testid="mixed" orientation={orientation} dir="rtl">
+      <Box hidden />
       <Button variant="outline">One</Button>
       <Button variant="neutral">Two</Button>
       <Button variant="secondary">Three</Button>
       <Button variant="ghost">Four</Button>
       <Button variant="outline">Five</Button>
       <Button variant="solid">Six</Button>
+      <Box hidden />
     </ButtonGroup>
     {['neutral', 'ghost', 'solid', 'outline'].map(variant => (
       <ButtonGroup key={variant} data-testid={variant} orientation={orientation} variant={variant}>
@@ -40,10 +42,14 @@ const Layouts = () => (
     {['compact', 'separate'].map(layout => (
       <React.Fragment key={layout}>
         <ButtonGroup data-testid={`${layout}-horizontal`} equalWidth layout={layout}>
+          <Box hidden />
           <Button>One</Button><Button>Much longer</Button>
+          <Box hidden />
         </ButtonGroup>
         <ButtonGroup data-testid={`${layout}-vertical`} equalWidth layout={layout} orientation="vertical">
+          <Box hidden />
           <Button>One</Button><Button>Much longer</Button>
+          <Box hidden />
         </ButtonGroup>
       </React.Fragment>
     ))}
