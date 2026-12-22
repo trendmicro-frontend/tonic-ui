@@ -139,18 +139,17 @@ test('browser integrations use the preview path and version produced by the buil
   assert.equal(resolve(env.TONIC_UI_REACT_DOCS_BASE_PATH), '/tonic-ui-previews/pr-42');
 });
 
-test('metadata edits skip the single Checks gate; retargets and pushes still run', () => {
-  const enabled = (payload) => runInNewContext(
-    gate.if.replace(/^\$\{\{|\}\}$/g, ''),
-    { github: { event: payload } });
-  const event = (action, changes = {}) => ({ action, changes: { base: { ref: { from: null } }, ...changes } });
-  assert.deepEqual(Object.values(workflow.jobs).map(job => job.name), ['Checks']);
-  for (const payload of [event('opened'), event('synchronize'), event('edited', { base: { ref: { from: 'release' } } })]) {
-    assert.equal(enabled(payload), true, JSON.stringify(payload));
+test('only opening, reopening and pushing start checks, with cancellation scoped to one PR', () => {
+  assert.deepEqual(workflow.on.pull_request.types.toSorted(), ['opened', 'reopened', 'synchronize']);
+  assert.equal(workflow.concurrency['cancel-in-progress'], true);
+  const group = (number, action) => workflow.concurrency.group.replace(/\$\{\{(.+?)\}\}/g, (_, expression) =>
+    runInNewContext(expression, { github: { event: { number, action } } }));
+  assert.notEqual(group(7, 'synchronize'), group(8, 'synchronize'));
+  for (const action of workflow.on.pull_request.types) {
+    assert.equal(group(7, action), group(7, 'synchronize'));
   }
-  for (const changes of [{ title: { from: 'old' } }, { body: { from: 'old' } }]) {
-    assert.equal(enabled(event('edited', changes)), false);
-  }
+  assert.equal(gate.name, 'Checks');
+  assert.equal(gate.if, undefined);
 });
 
 test('script failure still runs validation; failed browser setup stops E2E', () => {
