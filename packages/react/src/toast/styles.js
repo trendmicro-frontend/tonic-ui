@@ -12,7 +12,7 @@ const multiline = ':has(> [data-tonic="ToastContent"])';
 const useToastStyle = ({ status }) => {
   const { token } = useTheme();
   const color = statusColors[status];
-  const borderWidth = '1x';
+  const borderWidth = 4;
   return {
     display: 'flex',
     alignItems: 'center',
@@ -33,7 +33,7 @@ const useToastStyle = ({ status }) => {
           borderInlineStartColor: color,
           borderInlineStartStyle: 'solid',
           borderInlineStartWidth: borderWidth,
-          paddingInlineStart: token.space('4x').sub(token.size(borderWidth)).css(),
+          paddingInlineStart: token.space('4x').sub(token.borderWidth(borderWidth)).css(),
         }
       : {}),
     [`*:where(&${multiline})`]: {
@@ -86,7 +86,7 @@ const useToastCloseButtonStyle = () => {
       outlineColor: 'component.keyboardFocused.outerFocusRing',
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: { color: 'text.primary' },
   };

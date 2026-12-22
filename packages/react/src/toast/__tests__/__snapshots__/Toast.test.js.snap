@@ -42,9 +42,9 @@ exports[`Toast should render correctly 1`] = `
   color: var(--tonic-color-text-primary);
   border-inline-start-color: var(--tonic-color-success-icon);
   border-inline-start-style: solid;
-  border-inline-start-width: var(--tonic-size-1x);
-  -webkit-padding-start: calc(var(--tonic-space-4x) - var(--tonic-size-1x));
-  padding-inline-start: calc(var(--tonic-space-4x) - var(--tonic-size-1x));
+  border-inline-start-width: var(--tonic-borderWidth-4);
+  -webkit-padding-start: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-4));
+  padding-inline-start: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-4));
 }
 
 *:where(.emotion-6:has(> [data-tonic="ToastContent"])) {
@@ -136,7 +136,7 @@ exports[`Toast should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-14:hover,

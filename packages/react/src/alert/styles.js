@@ -10,8 +10,8 @@ const useAlertStyle = ({ variant, status }) => {
   const family = statusFamily(status);
   const px = '4x';
   const py = '3x';
-  const borderWidth = banner ? '2q' : '1q';
-  const $borderWidth = token.size(borderWidth);
+  const borderWidth = banner ? 2 : 1;
+  const $borderWidth = token.borderWidth(borderWidth);
 
   return {
     display: 'flex',
@@ -74,7 +74,7 @@ const useAlertCloseButtonStyle = () => {
       outlineColor: 'component.keyboardFocused.outerFocusRing',
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: { color: 'text.accent' },
   };
