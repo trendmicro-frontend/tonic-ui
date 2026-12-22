@@ -1,4 +1,4 @@
-import { Alert, ButtonBase, Flex, Text } from '@tonic-ui/react';
+import { Alert, ButtonBase, Flex, Text, AlertIcon, AlertCloseButton, AlertContent } from '@tonic-ui/react';
 import { ChevronDownIcon, ChevronUpIcon, SuccessIcon, InfoIcon, WarningMinorIcon, ErrorIcon } from '@tonic-ui/react-icons';
 import { useState } from 'react';
 
@@ -30,29 +30,35 @@ const App = () => {
 
   return (
     <Alert
-      variant={alert.variant}
-      severity={alert.severity}
-      icon={alert.icon}
-      isClosable
+      variant={
+        alert.variant === 'solid' ? 'banner' : alert.variant === 'outline' ? 'surface' : alert.variant
+      }
+      status={alert.severity}
     >
-      <Flex justifyContent="space-between">
-        <Text>{alert.message}</Text>
-        <Flex columnGap="2x" alignItems="center">
-          <IconButton
-            disabled={page <= pageMin}
-            onClick={() => setPage(Math.max(pageMin, page - 1))}
-          >
-            <ChevronUpIcon />
-          </IconButton>
-          <Text color="text.primary">{page}/{pageMax}</Text>
-          <IconButton
-            disabled={page >= pageMax}
-            onClick={() => setPage(Math.min(pageMax, page + 1))}
-          >
-            <ChevronDownIcon />
-          </IconButton>
+      <AlertIcon>{alert.icon}</AlertIcon>
+      <AlertContent>
+        <Flex justifyContent="space-between">
+          <Text>{alert.message}</Text>
+          <Flex columnGap="2x" alignItems="center">
+            <IconButton
+              disabled={page <= pageMin}
+              onClick={() => setPage(Math.max(pageMin, page - 1))}
+            >
+              <ChevronUpIcon />
+            </IconButton>
+            <Text color="text.primary">
+              {page}/{pageMax}
+            </Text>
+            <IconButton
+              disabled={page >= pageMax}
+              onClick={() => setPage(Math.min(pageMax, page + 1))}
+            >
+              <ChevronDownIcon />
+            </IconButton>
+          </Flex>
         </Flex>
-      </Flex>
+      </AlertContent>
+      <AlertCloseButton />
     </Alert>
   );
 };

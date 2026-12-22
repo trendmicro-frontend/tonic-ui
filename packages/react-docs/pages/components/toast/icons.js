@@ -1,35 +1,28 @@
-import { Box, Button, Stack, Toast, useToastManager } from '@tonic-ui/react';
+import { Box, Button, Stack, Toast, useToastManager, ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 import { CheckCircleOIcon } from '@tonic-ui/react-icons';
 
 const ToastWithDefaultIcon = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="success"
-  >
-    This is a success toast.
+  <Toast onClose={onClose} status="success">
+    <ToastIcon />
+    <ToastDescription>This is a success toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithProprietaryIcon = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="success"
-    icon={<CheckCircleOIcon color="text.primary" />}
-  >
-    This is a success toast.
+  <Toast onClose={onClose} status="success">
+    <ToastIcon>
+      <CheckCircleOIcon color="text.primary" />
+    </ToastIcon>
+    <ToastDescription>This is a success toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithoutIcon = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="success"
-    icon={false}
-  >
-    This is a success toast.
+  <Toast onClose={onClose} status="success">
+    <ToastDescription>This is a success toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 

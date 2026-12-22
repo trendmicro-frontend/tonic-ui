@@ -16,7 +16,7 @@ import {
   Text,
   useColorMode,
   usePortalManager,
-} from '@tonic-ui/react';
+  AlertIcon, AlertContent } from '@tonic-ui/react';
 import * as icons from '@tonic-ui/react-icons';
 import { useState } from 'react';
 
@@ -55,8 +55,14 @@ const IconView = ({ component: IconComponent, name, ...rest }) => {
                 mb="4x"
                 color={deprecatedTextColor}
               >
-                <Alert variant="outline" severity="warning">
-                  <Text>The <Semibold>{name}</Semibold> component is deprecated and will be removed in the next major release. Use <Semibold>{IconComponent.displayName}</Semibold> instead.</Text>
+                <Alert variant="surface" status="warning">
+                  <AlertIcon />
+                  <AlertContent>
+                    <Text>
+                      The <Semibold>{name}</Semibold> component is deprecated and will be removed in the next
+                      major release. Use <Semibold>{IconComponent.displayName}</Semibold> instead.
+                    </Text>
+                  </AlertContent>
                 </Alert>
               </Flex>
             ) : null}

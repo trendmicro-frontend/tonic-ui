@@ -1,147 +1,102 @@
 import { useIconButtonStyle } from '../shared/styles';
+import { useTheme } from '../theme';
 
-const getAppearanceStyle = ({
-  appearance,
-}) => {
-  const backgroundColor = 'background.highest';
-  const color = 'text.primary';
-  const appearanceStyle = {
-    success: {
-      borderLeftColor: 'success.icon',
-      borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
-      pl: '3x',
-    },
-    info: {
-      borderLeftColor: 'info.icon',
-      borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
-      pl: '3x',
-    },
-    warning: {
-      borderLeftColor: 'minorWarning.icon',
-      borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
-      pl: '3x',
-    },
-    error: {
-      borderLeftColor: 'error.icon',
-      borderLeftStyle: 'solid',
-      borderLeftWidth: '1x',
-      pl: '3x',
-    },
-  }[appearance];
-
-  return {
-    backgroundColor,
-    color,
-    ...appearanceStyle,
-  };
+const statusColors = {
+  success: 'success.icon',
+  info: 'info.icon',
+  warning: 'minorWarning.icon',
+  error: 'error.icon',
 };
+const multiline = ':has(> [data-tonic="ToastContent"])';
 
-const useToastStyle = ({
-  appearance,
-}) => {
-  const appearanceStyle = getAppearanceStyle({ appearance });
-
+const useToastStyle = ({ status }) => {
+  const { token } = useTheme();
+  const color = statusColors[status];
+  const borderWidth = '1x';
   return {
     display: 'flex',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    boxSizing: 'border-box',
+    minWidth: 0,
+    maxWidth: '100%',
     position: 'relative',
+    overflowWrap: 'anywhere',
+    gap: '2x',
+    width: 'fit-content',
     px: '4x',
-    py: '4x',
-    ...appearanceStyle,
+    py: '3x',
+    borderRadius: 'md',
+    backgroundColor: 'background.highest',
+    color: 'text.primary',
+    ...(color
+      ? {
+          borderInlineStartColor: color,
+          borderInlineStartStyle: 'solid',
+          borderInlineStartWidth: borderWidth,
+          paddingInlineStart: token.space('4x').sub(token.size(borderWidth)).css(),
+        }
+      : {}),
+    [`*:where(&${multiline})`]: {
+      alignItems: 'flex-start',
+      width: 480,
+      py: '4x',
+    },
   };
 };
 
-const useToastIconStyle = ({
-  appearance,
-}) => {
-  const color = {
-    'success': 'success.icon',
-    'info': 'info.icon',
-    'warning': 'minorWarning.icon',
-    'error': 'error.icon',
-  }[appearance];
+const useToastIconStyle = ({ status }) => ({
+  color: statusColors[status],
+  display: 'inline-flex',
+  alignItems: 'center',
+  flexShrink: 0,
+  [`*:where([data-tonic="Toast"]${multiline} > &)`]: { height: '1lh' },
+});
 
+const useToastContentStyle = () => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1x',
+  flex: '1 1 auto',
+  minWidth: 0,
+});
+
+const useToastTitleStyle = () => ({
+  fontWeight: 'semibold',
+  color: 'text.primary',
+  minWidth: 0,
+});
+
+const useToastDescriptionStyle = () => ({
+  flex: '1 1 auto',
+  minWidth: 0,
+});
+
+const useToastCloseButtonStyle = () => {
+  const { token } = useTheme();
+  const size = '6x';
   return {
-    color,
-    display: 'inline-flex',
-    mr: '2x',
-    mt: '1h',
-  };
-};
-
-const useToastMessageStyle = ({
-  isClosable,
-}) => {
-  return {
-    pr: isClosable ? '10x' : 0,
-    width: '100%',
-  };
-};
-
-/**
- * Returns a style object for the close button in a toast component.
- *
- * If `isClosable` is true, the button will be positioned absolutely in the top-right corner of the toast.
- *
- * You can also control the position of the close button declaratively by using the `ToastCloseButton` component within an `Toast` component:
- *
- * ```jsx
- * <Toast appearance="success">
- *   <Text pr="10x">This is a success toast.</Text>
- *   <ToastCloseButton top={9} right={7} position="absolute" />
- * </Toast>
- * ```
- *
- * In this case, the `isClosable` prop is not needed and can be omitted.
- */
-const useToastCloseButtonStyle = ({
-  isClosable,
-  variant,
-}) => {
-  const color = 'text.tertiary';
-  const size = '8x';
-  const focusVisibleOutlineColor = 'component.keyboardFocused.outerFocusRing';
-  const hoverColor = 'text.primary';
-  const iconButtonStyle = useIconButtonStyle({ color, size });
-
-  const baseStyle = {
-    ...iconButtonStyle,
-    // Set the background color to transparent to prevent the parent opacity from being applied twice
+    ...useIconButtonStyle({ color: 'text.tertiary', size }),
+    flexShrink: 0,
+    marginInlineStart: 'auto',
+    [`*:where([data-tonic="Toast"]${multiline} > &)`]: {
+      marginBlock: `calc((1lh - ${token.size(size).css()}) / 2)`,
+    },
     backgroundColor: 'transparent',
     _focusVisible: {
-      outlineColor: focusVisibleOutlineColor,
+      outlineColor: 'component.keyboardFocused.outerFocusRing',
       outlineOffset: '-1h',
       outlineStyle: 'solid',
       outlineWidth: '1h',
     },
-    _hover: {
-      // The toast close button has no hover background since it varies by `appearance`
-      color: hoverColor,
-    },
+    _hover: { color: 'text.primary' },
   };
-
-  if (isClosable) {
-    const top = '10q'; // (52px - 32px) / 2 = 10px
-    const right = '2x';
-
-    return {
-      ...baseStyle,
-      position: 'absolute',
-      top,
-      right,
-    };
-  }
-
-  return baseStyle;
 };
 
 export {
   useToastStyle,
   useToastIconStyle,
-  useToastMessageStyle,
+  useToastContentStyle,
+  useToastTitleStyle,
+  useToastDescriptionStyle,
   useToastCloseButtonStyle,
 };

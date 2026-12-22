@@ -1,4 +1,4 @@
-import { Alert, AlertCloseButton, Button, Collapse, Flex, Stack, Text } from '@tonic-ui/react';
+import { Alert, AlertCloseButton, Button, Collapse, Flex, Stack, Text, AlertIcon, AlertContent } from '@tonic-ui/react';
 import { Light2OIcon } from '@tonic-ui/react-icons';
 import { useToggle } from '@tonic-ui/react-hooks';
 import { runIfFn } from '@tonic-ui/utils';
@@ -35,107 +35,80 @@ const App = () => {
       <CollapseToggle>
         {({ onClose }) => (
           <Alert
-            variant="outline"
-            severity="none"
-            icon={<Light2OIcon />}
+            variant="surface"
+            status="neutral"
             onClose={onClose}
             sx={{
-              borderImageSource: 'linear-gradient(90deg, var(--tonic-color-purple-600) 0%, var(--tonic-color-blue-500) 100%)',
+              borderImageSource:
+                'linear-gradient(90deg, var(--tonic-color-purple-600) 0%, var(--tonic-color-blue-500) 100%)',
               borderImageSlice: 1,
             }}
           >
-            <Flex
-              alignItems="center"
-              justifyContent="space-between"
-              mr="10x"
-            >
-              <Text>This is a promotion message.</Text>
-              <AlertOutlineActionButton my="-1x">
-                Action
-              </AlertOutlineActionButton>
-            </Flex>
-            <AlertCloseButton top={3} right={7} position="absolute" data-test="alert-close-button" />
+            <AlertIcon>
+              <Light2OIcon />
+            </AlertIcon>
+            <AlertContent>
+              <Flex alignItems="center" justifyContent="space-between">
+                <Text>This is a promotion message.</Text>
+                <AlertOutlineActionButton my="-1x">Action</AlertOutlineActionButton>
+              </Flex>
+            </AlertContent>
+            <AlertCloseButton data-test="alert-close-button" />
           </Alert>
         )}
       </CollapseToggle>
       <CollapseToggle>
         {({ onClose }) => (
-          <Alert
-            variant="outline"
-            severity="error"
-            onClose={onClose}
-          >
-            <Flex
-              alignItems="center"
-              justifyContent="space-between"
-              mr="10x"
-            >
-              <Text>This is an error message.</Text>
-              <AlertOutlineActionButton my="-1x">
-                Action
-              </AlertOutlineActionButton>
-            </Flex>
-            <AlertCloseButton top={3} right={7} position="absolute" data-test="alert-close-button" />
+          <Alert variant="surface" status="error" onClose={onClose}>
+            <AlertIcon />
+            <AlertContent>
+              <Flex alignItems="center" justifyContent="space-between">
+                <Text>This is an error message.</Text>
+                <AlertOutlineActionButton my="-1x">Action</AlertOutlineActionButton>
+              </Flex>
+            </AlertContent>
+            <AlertCloseButton data-test="alert-close-button" />
           </Alert>
         )}
       </CollapseToggle>
       <CollapseToggle>
         {({ onClose }) => (
-          <Alert
-            variant="outline"
-            severity="warning"
-            onClose={onClose}
-          >
-            <Flex
-              alignItems="center"
-              justifyContent="space-between"
-              mr="10x"
-            >
-              <Text>This is a warning message.</Text>
-              <AlertOutlineActionButton my="-1x">
-                Action
-              </AlertOutlineActionButton>
-            </Flex>
-            <AlertCloseButton top={3} right={7} position="absolute" data-test="alert-close-button" />
+          <Alert variant="surface" status="warning" onClose={onClose}>
+            <AlertIcon />
+            <AlertContent>
+              <Flex alignItems="center" justifyContent="space-between">
+                <Text>This is a warning message.</Text>
+                <AlertOutlineActionButton my="-1x">Action</AlertOutlineActionButton>
+              </Flex>
+            </AlertContent>
+            <AlertCloseButton data-test="alert-close-button" />
           </Alert>
         )}
       </CollapseToggle>
       <CollapseToggle>
         {({ onClose }) => (
-          <Alert
-            variant="outline"
-            severity="info"
-            onClose={onClose}
-          >
-            <Flex
-              alignItems="center"
-              justifyContent="space-between"
-              mr="10x"
-            >
-              <Text>This is an info message.</Text>
-              <AlertOutlineActionButton my="-1x">
-                Action
-              </AlertOutlineActionButton>
-            </Flex>
-            <AlertCloseButton top={3} right={7} position="absolute" data-test="alert-close-button" />
+          <Alert variant="surface" status="info" onClose={onClose}>
+            <AlertIcon />
+            <AlertContent>
+              <Flex alignItems="center" justifyContent="space-between">
+                <Text>This is an info message.</Text>
+                <AlertOutlineActionButton my="-1x">Action</AlertOutlineActionButton>
+              </Flex>
+            </AlertContent>
+            <AlertCloseButton data-test="alert-close-button" />
           </Alert>
         )}
       </CollapseToggle>
       <CollapseToggle>
         {({ onClose }) => (
-          <Alert
-            variant="outline"
-            severity="success"
-            onClose={onClose}
-          >
-            <Flex
-              alignItems="center"
-              justifyContent="space-between"
-              mr="10x"
-            >
-              <Text>This is a success message.</Text>
-            </Flex>
-            <AlertCloseButton top={3} right={7} position="absolute" data-test="alert-close-button" />
+          <Alert variant="surface" status="success" onClose={onClose}>
+            <AlertIcon />
+            <AlertContent>
+              <Flex alignItems="center" justifyContent="space-between">
+                <Text>This is a success message.</Text>
+              </Flex>
+            </AlertContent>
+            <AlertCloseButton data-test="alert-close-button" />
           </Alert>
         )}
       </CollapseToggle>

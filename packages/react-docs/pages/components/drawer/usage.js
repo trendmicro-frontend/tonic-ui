@@ -25,7 +25,7 @@ import {
   Text,
   TextLabel,
   Tooltip,
-} from '@tonic-ui/react';
+  AlertIcon, AlertCloseButton, AlertContent } from '@tonic-ui/react';
 import { EmailIcon, InfoOIcon, UserIcon } from '@tonic-ui/react-icons';
 import {
   useToggle,
@@ -372,8 +372,12 @@ const App = () => {
           {isBodyVisible ? (
             <DrawerBody>
               {isAlertVisible ? (
-                <Alert variant="outline" severity="info" mb="4x" isClosable onClose={() => toggleIsAlertVisible()}>
-                  <Text>This is an info alert</Text>
+                <Alert variant="surface" status="info" mb="4x" onClose={() => toggleIsAlertVisible()}>
+                  <AlertIcon />
+                  <AlertContent>
+                    <Text>This is an info alert</Text>
+                  </AlertContent>
+                  <AlertCloseButton />
                 </Alert>
               ) : null}
               <Tabs>

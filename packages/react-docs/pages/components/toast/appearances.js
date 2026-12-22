@@ -4,45 +4,37 @@ import {
   Stack,
   Toast,
   useToastManager,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 
 const ToastSuccess = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="success"
-  >
-    This is a success toast.
+  <Toast onClose={onClose} status="success">
+    <ToastIcon />
+    <ToastDescription>This is a success toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastInfo = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="info"
-  >
-    This is an info toast.
+  <Toast onClose={onClose} status="info">
+    <ToastIcon />
+    <ToastDescription>This is an info toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWarning = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="warning"
-  >
-    This is a warning toast.
+  <Toast onClose={onClose} status="warning">
+    <ToastIcon />
+    <ToastDescription>This is a warning toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastError = ({ onClose }) => (
-  <Toast
-    isClosable
-    onClose={onClose}
-    appearance="error"
-  >
-    This is an error toast.
+  <Toast onClose={onClose} status="error">
+    <ToastIcon />
+    <ToastDescription>This is an error toast.</ToastDescription>
+    <ToastCloseButton />
   </Toast>
 );
 

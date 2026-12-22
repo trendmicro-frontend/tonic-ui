@@ -1,1 +1,1 @@
-export const defaultAppearance = 'none';
+export const defaultStatus = 'none';

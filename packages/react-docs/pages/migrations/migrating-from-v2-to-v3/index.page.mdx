@@ -489,3 +489,21 @@ If you encounter any issues during the migration:
 - Check the [theme documentation](../../theme) for the complete list of tokens.
 - Refer to the [Migrating color tokens from v2 to v3](../migrating-color-tokens-from-v2-to-v3) guide for token-level details.
 - Open a GitHub issue for additional support.
+
+## Alert and Toast composition
+
+Alert and Toast no longer create an icon, message wrapper, or close button. Render the parts explicitly. Use `status` instead of Alert `severity` or Toast `appearance`. For Alert, replace `solid` with `banner` and `outline` with `surface`. The default Alert status changes from `success` to `info`. Use `subtle` for inline alerts.
+
+Replace `AlertMessage` and `ToastMessage` with the corresponding Description component. Use named Alert exports instead of `Alert.Icon`, `Alert.Message`, and `Alert.CloseButton`. Pass custom icon content directly to Icon instead of passing the root `icon` prop. Replace the root `isClosable`, `slots.closeButton`, and `slotProps.closeButton` with an explicit CloseButton and props on that component.
+
+```jsx
+import { Alert, AlertCloseButton, AlertDescription, AlertIcon } from '@tonic-ui/react';
+
+<Alert variant="surface" status="warning" onClose={handleClose}>
+  <AlertIcon />
+  <AlertDescription>Review this change.</AlertDescription>
+  <AlertCloseButton />
+</Alert>
+```
+
+For multiline messages, place the Title and Description components inside Content. Place other controls directly in the desired layout. Function children receive status and onClose (and variant for Alert). ToastManager placement, timing, and notification APIs remain unchanged.

@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Box, Button, Toast, ToastManager, useToastManager } from '@tonic-ui/react/src';
+import { Box, Button, Toast, ToastManager, useToastManager, ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react/src';
 import { warnDeprecatedProps } from '@tonic-ui/utils';
 import React, { useCallback } from 'react';
 
@@ -22,13 +22,10 @@ const TestComponent = () => {
   const toast = useToastManager();
   const handleClick = useCallback(() => {
     toast(({ onClose }) => (
-      <Toast
-        appearance="success"
-        isClosable
-        onClose={onClose}
-        data-testid="toast"
-      >
-        {message}
+      <Toast status="success" onClose={onClose} data-testid="toast">
+        <ToastIcon />
+        <ToastDescription>{message}</ToastDescription>
+        <ToastCloseButton />
       </Toast>
     ), { placement });
   }, [toast]);

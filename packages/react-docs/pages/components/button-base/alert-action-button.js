@@ -3,7 +3,7 @@ import {
   Button,
   Flex,
   Text,
-} from '@tonic-ui/react';
+  AlertIcon, AlertCloseButton, AlertContent } from '@tonic-ui/react';
 import { forwardRef } from 'react';
 
 const ActionButton = forwardRef((props, ref) => (
@@ -17,15 +17,15 @@ ActionButton.displayName = 'ActionButton';
 
 const App = () => {
   return (
-    <Alert variant="solid" severity="error" isClosable>
-      <Flex justifyContent="space-between">
-        <Text>
-          This is an alert notification with an action button.
-        </Text>
-        <ActionButton size="sm">
-          Action Button
-        </ActionButton>
-      </Flex>
+    <Alert variant="banner" status="error">
+      <AlertIcon />
+      <AlertContent>
+        <Flex justifyContent="space-between">
+          <Text>This is an alert notification with an action button.</Text>
+          <ActionButton size="sm">Action Button</ActionButton>
+        </Flex>
+      </AlertContent>
+      <AlertCloseButton />
     </Alert>
   );
 };
