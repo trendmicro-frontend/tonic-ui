@@ -3,6 +3,14 @@ import { Box, Button, ButtonGroup } from '../../../../src';
 
 const JoinedVariants = ({ orientation }) => (
   <Box data-testid="joined" sx={{ display: 'flex', gap: '3x', borderColor: 'border.subtle' }}>
+    <ButtonGroup data-testid="mixed" orientation={orientation} dir="rtl">
+      <Button variant="outline">One</Button>
+      <Button variant="neutral">Two</Button>
+      <Button variant="secondary">Three</Button>
+      <Button variant="ghost">Four</Button>
+      <Button variant="outline">Five</Button>
+      <Button variant="solid">Six</Button>
+    </ButtonGroup>
     {['neutral', 'ghost', 'solid', 'outline'].map(variant => (
       <ButtonGroup key={variant} data-testid={variant} orientation={orientation} variant={variant}>
         <Button>One</Button>
