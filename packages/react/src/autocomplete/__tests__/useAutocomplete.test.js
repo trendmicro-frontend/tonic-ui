@@ -141,6 +141,35 @@ describe.each([
     expect(onInputChange.mock.calls).toEqual([['ap'], ['Grape'], ['gra'], ['Grape']]);
   });
 
+  it('does not commit a replacement option at the previous keyboard index by default', () => {
+    const onChange = jest.fn();
+    const { rerender } = mount(<Component items={items} onChange={onChange} />);
+    const input = getInput();
+    press(input, 'ArrowUp');
+    flushTransitions();
+    expect(input).toHaveAttribute('aria-activedescendant', screen.getByRole('option', { name: 'Grape' }).id);
+    rerender(<Component items={[items[0], items[1], { label: 'Pear' }]} onChange={onChange} />);
+    expect(input).not.toHaveAttribute('aria-activedescendant');
+    press(input, 'Enter');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('resets keyboard navigation to the first enabled option when results change', () => {
+    const onChange = jest.fn();
+    const view = options => <Component items={options} autoHighlight onChange={onChange} />;
+    const { rerender } = mount(view(items));
+    const input = getInput();
+    press(input, 'ArrowUp');
+    flushTransitions();
+    rerender(view([...items]));
+    expect(input).toHaveAttribute('aria-activedescendant', screen.getByRole('option', { name: 'Grape' }).id);
+    const results = [items[1], { label: 'Pear' }, { label: 'Plum' }];
+    rerender(view(results));
+    expect(input).toHaveAttribute('aria-activedescendant', screen.getByRole('option', { name: 'Pear' }).id);
+    press(input, 'Enter');
+    expect(onChange.mock.calls).toEqual([[results[1]]]);
+  });
+
   it('honors ArrowUp on open and ignores Enter during composition', () => {
     const onChange = jest.fn();
     mount(<Component items={items} autoHighlight onChange={onChange} />);

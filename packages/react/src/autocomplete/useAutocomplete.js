@@ -1,7 +1,7 @@
 import { useClickOutside, useId, usePrevious } from '@tonic-ui/react-hooks';
 import { ariaAttr, callEventHandlers, dataAttr, isNullish, isPlainObject } from '@tonic-ui/utils';
 import { ensureFunction, ensureString } from 'ensure-type';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useEnvironment } from '../environment';
 import { mergeRefs } from '../utils/refs';
 
@@ -173,18 +173,22 @@ const useAutocomplete = ({
     return fn(items, { inputValue, getItemLabel });
   }, [filterItems, items, inputValue, getItemLabel]);
 
-  // When `autoHighlight` is enabled, force the highlight to the first item
-  // whenever the popup is open and the filtered list changes (typing) or the
-  // popup just (re)opened. Empty list resets to -1. This is what makes
-  // "press Enter to commit the top match" UX work without consumer keydown
-  // wiring — the synthetic "Add X" item in creatable patterns becomes the
-  // implicit Enter target as soon as it appears.
-  useEffect(() => {
-    if (autoHighlight && isOpen) {
-      // Opening with ArrowUp already chose the last enabled option.
-      setHighlightedIndex(current => current >= 0 && isKeyboardNavigationRef.current
-        ? current
-        : findEnabled(filteredItems, 0, 1));
+  // A filter can return a fresh array on every render. Preserve keyboard
+  // navigation only while the same options remain in the same order.
+  const previousItemsRef = useRef(filteredItems);
+  useLayoutEffect(() => {
+    const previous = previousItemsRef.current;
+    previousItemsRef.current = filteredItems;
+    if (!isOpen) {
+      return;
+    }
+    const changed = previous !== filteredItems && (
+      previous.length !== filteredItems.length || filteredItems.some((item, index) => item !== previous[index])
+    );
+    if (changed) {
+      setHighlightedIndex(autoHighlight ? findEnabled(filteredItems, 0, 1) : -1);
+    } else if (autoHighlight && !isKeyboardNavigationRef.current) {
+      setHighlightedIndex(findEnabled(filteredItems, 0, 1));
     }
   }, [autoHighlight, isOpen, filteredItems]);
 
@@ -232,6 +236,7 @@ const useAutocomplete = ({
 
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => {
+    isKeyboardNavigationRef.current = false;
     setIsOpen(false);
     setHighlightedIndex(-1);
   }, []);

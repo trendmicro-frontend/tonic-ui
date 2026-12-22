@@ -13,7 +13,7 @@ import usePagination from './usePagination';
  * @property {boolean} [disabled=false] - If `true`, the component is disabled.
  * @property {(page: number) => void} [onChange] - Callback fired when the page is changed. Signature: `function(page: number) => void`
  * @property {number} [page] - The current page.
- * @property {(props: import('./usePagination').PaginationItem & { onClick?: React.MouseEventHandler<HTMLButtonElement>, 'aria-label': string, 'aria-current'?: 'page', 'data-selected'?: string }) => React.ReactNode} [renderItem] - Render the item. Signature: `function(props) => ReactNode`
+ * @property {(props: import('./usePagination').PaginationItem & { onClick?: React.MouseEventHandler<HTMLButtonElement> }) => React.ReactNode} [renderItem] - Render a PaginationItem with the supplied control props and click handler.
  * @property {number} [siblingCount=1] - Number of always visible pages before and after the current page.
  * @property {{ first?: boolean, last?: boolean, previous?: boolean, next?: boolean }} [slot] - Whether to render the first-page, last-page, previous-page, and next-page buttons.
  */
@@ -54,7 +54,7 @@ const Pagination = forwardRef((inProps, ref) => {
     >
       {items.map(item => (
         <Fragment key={item.type === 'page' ? item.page : item.type}>
-          {renderItem({ ...getItemProps({ item }), ...item })}
+          {renderItem({ ...item, onClick: getItemProps({ item }).onClick })}
         </Fragment>
       ))}
     </Box>
