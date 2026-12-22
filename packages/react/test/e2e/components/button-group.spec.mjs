@@ -22,6 +22,10 @@ test('equalWidth is independent of group width and preserves vertical layout', {
     }
     if (id === 'fixed') {
       await expect(group).toHaveCSS('width', '240px');
+      expect([one.width, two.width]).toEqual([120, 120]);
+      const buttons = group.getByRole('button');
+      await expect(buttons.first()).not.toHaveCSS('border-right-color', 'rgba(0, 0, 0, 0)');
+      await expect(buttons.last()).toHaveCSS('border-left-color', 'rgba(0, 0, 0, 0)');
     }
     if (id === 'full') {
       await expect(group).toHaveCSS('width', '300px');

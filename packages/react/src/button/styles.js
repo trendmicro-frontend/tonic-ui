@@ -322,11 +322,12 @@ const filled = 'button:is([data-variant="solid"], [data-variant="primary"], [dat
 const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
   const { token } = useTheme();
   const vertical = orientation === 'vertical';
+  const equalColumns = equalWidth && !vertical;
   const edgeColor = vertical ? 'borderBlockStartColor' : 'borderInlineStartColor';
   const style = {
     display: 'inline-flex',
     flexDirection: vertical ? 'column' : 'row',
-    ...(equalWidth && !vertical && equalWidthColumns),
+    ...(equalColumns && equalWidthColumns),
   };
   if (layout === 'separate') {
     return { ...style, gap: '2x' };
@@ -346,9 +347,18 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
       [vertical ? 'borderEndStartRadius' : 'borderStartEndRadius']: radius,
     },
     ...(joined && {
-      [`& > ${outlined} + ${outlined}`]: {
-        [vertical ? 'marginBlockStart' : 'marginInlineStart']: token.borderWidth(1).negate().css(),
-      },
+      // Negative margins enlarge stretched grid items. Keep the border box intact instead.
+      ...(equalColumns
+        ? {
+            [`& > ${outlined} + ${outlined}:not(:focus-visible)`]: {
+              borderInlineStartColor: 'transparent',
+            },
+          }
+        : {
+            [`& > ${outlined} + ${outlined}`]: {
+              [vertical ? 'marginBlockStart' : 'marginInlineStart']: token.borderWidth(1).negate().css(),
+            },
+          }),
       '& > button + button:is([data-variant="neutral"], [data-variant="default"], [data-variant="ghost"]):not(:focus-visible)': {
         [edgeColor]: 'border.subtle',
       },
