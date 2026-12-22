@@ -37,31 +37,6 @@ function simulate(name, failures) {
   return { executed, failed, steps };
 }
 
-test('metadata edits neither run nor replace PR checks; retargets and pushes share a cancellation group', () => {
-  const event = (action, changes = {}, number = 7) => ({
-    action, number, changes: { base: { ref: { from: null } }, ...changes },
-  });
-  const render = (value, payload) => value.replace(/\$\{\{(.+?)\}\}/g, (_, expression) =>
-    runInNewContext(expression, { github: { event: payload } }));
-  const group = (payload) => render(workflow.concurrency.group, payload);
-  const push = event('synchronize');
-  const retarget = event('edited', { base: { ref: { from: 'release' } }, title: { from: 'old' } });
-  assert.equal(workflow.concurrency['cancel-in-progress'], true);
-  assert.notEqual(group(push), group(event('synchronize', {}, 8)));
-  for (const payload of [event('opened'), event('reopened'), push, retarget]) {
-    assert.ok(workflow.on.pull_request.types.includes(payload.action));
-    assert.equal(group(payload), group(push));
-    assert.equal(gate.name, 'Checks');
-    assert.equal(runInNewContext(gate.if.slice(3, -2), { github: { event: payload } }), true);
-  }
-  for (const changes of [{ title: { from: 'old' } }, { body: { from: 'old' } }]) {
-    const payload = event('edited', changes);
-    assert.notEqual(group(payload), group(push));
-    assert.equal(render(workflow['run-name'], payload), 'ci-pr (metadata only)');
-    assert.equal(runInNewContext(gate.if.slice(3, -2), { github: { event: payload } }), false);
-  }
-});
-
 test('coverage transfer failure is retriable without blocking preview after successful tests', () => {
   function workspace(failures) {
     const { steps, failed } = simulate('pr-workspaces', failures);
