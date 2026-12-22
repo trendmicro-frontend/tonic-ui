@@ -8,8 +8,7 @@ export async function collectJobs(github, context, needs) {
       owner, repo, run_id: context.runId, attempt_number: attempt, per_page: 100,
     });
     for (const job of attemptJobs) {
-      // GitHub prefixes reusable workflow jobs with the caller's display name.
-      const name = job.name.replace(/^Checks \/ /, '');
+      const { name } = job;
       const recorded = needs[name]?.outputs?.LOG_ATTEMPT;
       if (!jobs.has(name) && (!recorded || Number(recorded) === attempt)) {
         jobs.set(name, job);
