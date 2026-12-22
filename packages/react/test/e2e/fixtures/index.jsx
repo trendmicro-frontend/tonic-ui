@@ -14,6 +14,7 @@ import PopperFixture from './components/Popper';
 import AutocompleteFixture from './components/Autocomplete';
 import DatePickerFixture from './components/DatePicker';
 import DropdownFixture from './components/Dropdown';
+import ForcedColorsFixture from './components/ForcedColors';
 import NestedOutsideAction from './components/NestedOutsideAction';
 import OwnerDocumentFixture from './components/OwnerDocument';
 import ColorModeFixture from './components/ColorMode';
@@ -40,6 +41,7 @@ const fixtures = {
   autocomplete: AutocompleteFixture,
   'date-picker': DatePickerFixture,
   dropdown: DropdownFixture,
+  'forced-colors': ForcedColorsFixture,
   'color-mode': ColorModeFixture,
   table: TableFixture,
   'resize-handle': ResizeHandleFixture,

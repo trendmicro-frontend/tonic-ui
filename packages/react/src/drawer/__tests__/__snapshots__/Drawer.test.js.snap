@@ -132,6 +132,15 @@ exports[`Drawer should render correctly 1`] = `
   right: calc(.5rem - .0625rem);
 }
 
+@media (forced-colors: active) {
+  .emotion-12:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-12:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));

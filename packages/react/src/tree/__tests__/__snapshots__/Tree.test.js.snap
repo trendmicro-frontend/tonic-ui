@@ -82,6 +82,15 @@ exports[`Tree should render correctly 1`] = `
   background-color: var(--tonic-color-transparent);
 }
 
+@media (forced-colors: active) {
+  .emotion-8:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-10 {
   display: -webkit-inline-box;
   display: -webkit-inline-flex;

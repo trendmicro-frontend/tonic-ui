@@ -1,3 +1,4 @@
+import { forcedColorsOutline } from '../shared/styles';
 import { VARIANT_INLINE, VARIANT_SUBTLE } from './constants';
 
 const useLinkStyle = ({
@@ -37,6 +38,10 @@ const useLinkStyle = ({
       outlineOffset: 0,
       outlineStyle: 'solid',
       outlineWidth: '1q',
+      '@media (forced-colors: active)': {
+        ...forcedColorsOutline,
+        outlineOffset: '1h',
+      },
     },
   };
   const variantStyle = { ...baseStyle };

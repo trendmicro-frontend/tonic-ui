@@ -48,6 +48,15 @@ exports[`Accordion should render correctly 1`] = `
   padding-bottom: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
 }
 
+@media (forced-colors: active) {
+  .emotion-4:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-4:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));

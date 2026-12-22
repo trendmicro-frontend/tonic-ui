@@ -57,6 +57,15 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   outline: none;
 }
 
+@media (forced-colors: active) {
+  .emotion-4:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -119,11 +128,29 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   background-color: var(--tonic-color-transparent);
 }
 
+@media (forced-colors: active) {
+  .emotion-6:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-6:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
+}
+
+@media (forced-colors: active) {
+  .emotion-6:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-6:hover,
@@ -220,6 +247,15 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   -ms-user-select: none;
   user-select: none;
   width: 100%;
+}
+
+@media (forced-colors: active) {
+  .emotion-16:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-16:focus-visible {
@@ -394,6 +430,15 @@ exports[`DropdownChip opens the menu and matches the snapshot, with no a11y viol
   outline: none;
 }
 
+@media (forced-colors: active) {
+  .emotion-4:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-4:invalid,
 .emotion-4[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -483,6 +528,15 @@ exports[`DropdownChip opens the menu and matches the snapshot, with no a11y viol
   -ms-user-select: none;
   user-select: none;
   width: 100%;
+}
+
+@media (forced-colors: active) {
+  .emotion-12:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-12:focus-visible {

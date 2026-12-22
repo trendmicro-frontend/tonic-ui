@@ -26,6 +26,15 @@ exports[`Dropdown renders the default (unstyled) toggle and matches the snapshot
   display: inline-flex;
 }
 
+@media (forced-colors: active) {
+  .emotion-2:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-4 {
   position: absolute;
   z-index: var(--tonic-zIndex-dropdown);
@@ -89,6 +98,15 @@ exports[`Dropdown renders the default (unstyled) toggle and matches the snapshot
   -ms-user-select: none;
   user-select: none;
   width: 100%;
+}
+
+@media (forced-colors: active) {
+  .emotion-10:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-10:focus-visible {
@@ -157,6 +175,15 @@ exports[`Dropdown renders the default (unstyled) toggle and matches the snapshot
   -ms-user-select: none;
   user-select: none;
   width: 100%;
+}
+
+@media (forced-colors: active) {
+  .emotion-14:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-14:focus-visible {

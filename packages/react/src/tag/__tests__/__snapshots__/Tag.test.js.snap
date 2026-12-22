@@ -32,6 +32,15 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
   border-color: var(--tonic-color-foreground-negative-enabled);
@@ -88,11 +97,29 @@ exports[`Tag should combine size, variant, and isClosable 1`] = `
   margin-left: var(--tonic-space-2x);
 }
 
+@media (forced-colors: active) {
+  .emotion-2:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-2:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
+}
+
+@media (forced-colors: active) {
+  .emotion-2:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-2:hover,
@@ -186,6 +213,15 @@ exports[`Tag should render correctly 1`] = `
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -249,6 +285,15 @@ exports[`Tag should render with different sizes 1`] = `
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-0:invalid,
@@ -318,6 +363,15 @@ exports[`Tag should render with different sizes 2`] = `
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -383,6 +437,15 @@ exports[`Tag should render with different sizes 3`] = `
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-0:invalid,
@@ -452,6 +515,15 @@ exports[`Tag should render with different variants 1`] = `
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -516,6 +588,15 @@ exports[`Tag should render with different variants 2`] = `
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-0:invalid,
@@ -583,6 +664,15 @@ exports[`Tag should render with disabled state 1`] = `
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-0:invalid,
@@ -653,6 +743,15 @@ exports[`Tag should render with error state 1`] = `
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -721,6 +820,15 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:invalid,
 .emotion-0[aria-invalid=true] {
   background-color: var(--tonic-color-foreground-negative-enabled);
@@ -777,11 +885,29 @@ exports[`Tag should render with isClosable but without onClose handler 1`] = `
   margin-left: var(--tonic-space-2x);
 }
 
+@media (forced-colors: active) {
+  .emotion-2:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-2:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
+}
+
+@media (forced-colors: active) {
+  .emotion-2:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-2:hover,

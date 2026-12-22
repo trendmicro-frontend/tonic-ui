@@ -2,6 +2,7 @@ import { ariaAttr } from '@tonic-ui/utils';
 import { ensureArray, ensureString } from 'ensure-type';
 import React, { forwardRef } from 'react';
 import { Box } from '../box';
+import { forcedColorsFocus } from '../shared/styles';
 import { useTheme } from '../theme';
 import { defaultSize, defaultVariantColor } from './constants';
 import {
@@ -70,6 +71,7 @@ const RadioControlBox = forwardRef((inProps, ref) => {
         outlineColor: focusVisibleOutlineColor,
         outlineStyle: 'solid',
         outlineWidth: '1h',
+        ...forcedColorsFocus,
       },
       [getRadioControlBoxSelector(':disabled')]: {
         borderColor: disabledBorderColor,

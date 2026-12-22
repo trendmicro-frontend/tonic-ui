@@ -23,6 +23,15 @@ exports[`ExternalLink should render correctly 1`] = `
   outline-width: var(--tonic-size-1q);
 }
 
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline-color: Highlight;
+    outline-offset: var(--tonic-space-1h);
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-0:visited {
   color: var(--tonic-color-link-visited);
 }
@@ -74,6 +83,15 @@ exports[`ExternalLink should render correctly 1`] = `
   outline-offset: 0;
   outline-style: solid;
   outline-width: var(--tonic-size-1q);
+}
+
+@media (forced-colors: active) {
+  .emotion-4:focus-visible {
+    outline-color: Highlight;
+    outline-offset: var(--tonic-space-1h);
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-4:visited {

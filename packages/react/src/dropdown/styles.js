@@ -1,4 +1,4 @@
-import { getFocusRingShadow } from '../shared/styles';
+import { forcedColorsFocus, getFocusRingShadow } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // Content sizing behavior:
@@ -115,6 +115,7 @@ const useDropdownChipPillStyle = ({ disabled, isClosable }) => {
         borderColor: 'component.keyboardFocused.outerFocusRing',
         boxShadow: getFocusRingShadow(token),
         outline: 'none',
+        ...forcedColorsFocus,
       },
     },
   };

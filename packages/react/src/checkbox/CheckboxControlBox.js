@@ -2,6 +2,7 @@ import { ariaAttr } from '@tonic-ui/utils';
 import { ensureArray, ensureString } from 'ensure-type';
 import React, { forwardRef } from 'react';
 import { Box } from '../box';
+import { forcedColorsFocus } from '../shared/styles';
 import { useTheme } from '../theme';
 import { defaultSize, defaultVariantColor } from './constants';
 import IconChecked from './IconChecked';
@@ -86,6 +87,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
         outlineColor: focusVisibleOutlineColor,
         outlineStyle: 'solid',
         outlineWidth: '1h',
+        ...forcedColorsFocus,
       },
       [getCheckboxControlBoxSelector(':checked')]: {
         backgroundColor: checkedBackgroundColor,
@@ -104,6 +106,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
         outlineOffset: 0,
         outlineStyle: 'solid',
         outlineWidth: '1h',
+        ...forcedColorsFocus,
       },
       [getCheckboxControlBoxSelector(':checked:focus-visible:hover')]: {
         borderColor: checkedFocusVisibleBorderColor,
@@ -155,6 +158,7 @@ const CheckboxControlBox = forwardRef((inProps, ref) => {
         outlineOffset: 0,
         outlineStyle: 'solid',
         outlineWidth: '1h',
+        ...forcedColorsFocus,
       },
       [getCheckboxControlBoxSelector('[data-indeterminate]:disabled')]: {
         borderColor: disabledBorderColor,

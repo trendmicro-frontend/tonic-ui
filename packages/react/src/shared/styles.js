@@ -42,7 +42,21 @@ const getFocusRingShadow = (token, variant) => {
   return variant === 'secondary' ? `${shadow}, ${ring('3q', 'border.interactive.primary.enabled')}` : shadow;
 };
 
+// System colors preserve the keyboard indicator when forced colors suppress shadows.
+// The inset offset keeps the indicator inside clipped groups.
+const forcedColorsOutline = {
+  outlineColor: 'Highlight',
+  outlineOffset: '-1h',
+  outlineStyle: 'solid',
+  outlineWidth: 2,
+};
+const forcedColorsFocus = {
+  '@media (forced-colors: active)': forcedColorsOutline,
+};
+
 export {
+  forcedColorsFocus,
+  forcedColorsOutline,
   getFocusRingShadow,
   useIconButtonStyle,
 };

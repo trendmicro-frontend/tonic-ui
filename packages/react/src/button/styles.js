@@ -1,6 +1,6 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { ensureBoolean } from 'ensure-type';
-import { getFocusRingShadow } from '../shared/styles';
+import { forcedColorsOutline, getFocusRingShadow } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // ---------------- Default Button ----------------//
@@ -341,6 +341,9 @@ const useButtonBaseStyle = ({ disabled }) => {
     cursor: ensureBoolean(disabled) ? 'not-allowed' : 'pointer',
     outline: 0,
     padding: 0,
+    '@media (forced-colors: active)': {
+      '&:focus-visible': forcedColorsOutline,
+    },
   };
 };
 

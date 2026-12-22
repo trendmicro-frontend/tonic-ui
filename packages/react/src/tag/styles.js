@@ -1,4 +1,4 @@
-import { useIconButtonStyle } from '../shared/styles';
+import { forcedColorsFocus, useIconButtonStyle } from '../shared/styles';
 import { useTheme } from '../theme';
 
 const getSolidTagStyle = ({
@@ -25,6 +25,7 @@ const getSolidTagStyle = ({
       outlineOffset: '-1h',
       outlineStyle: 'solid',
       outlineWidth: '1h',
+      ...forcedColorsFocus,
     },
     _invalid: {
       _hover: {
@@ -65,6 +66,7 @@ const getOutlineTagStyle = ({
       outlineOffset: '-1h',
       outlineStyle: 'solid',
       outlineWidth: '1h',
+      ...forcedColorsFocus,
     },
     _invalid: {
       borderColor: invalidBorderColor,
@@ -157,6 +159,7 @@ const useTagCloseButtonStyle = ({
       outlineOffset: '-1q',
       outlineStyle: 'solid',
       outlineWidth: '1q',
+      ...forcedColorsFocus,
     },
     _hover: {
       // The close button applies a background color when hovered

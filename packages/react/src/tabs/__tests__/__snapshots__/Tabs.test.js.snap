@@ -54,6 +54,15 @@ exports[`Tabs should render correctly 1`] = `
   outline: 0;
 }
 
+@media (forced-colors: active) {
+  .emotion-4:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 .emotion-4:focus-visible {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
@@ -108,6 +117,15 @@ exports[`Tabs should render correctly 1`] = `
   border-bottom-color: var(--tonic-color-transparent);
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1h);
+}
+
+@media (forced-colors: active) {
+  .emotion-6:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-6:focus-visible {
@@ -165,6 +183,15 @@ exports[`Tabs should render correctly 1`] = `
   border-bottom-style: solid;
   border-bottom-width: var(--tonic-size-1h);
   outline: 0;
+}
+
+@media (forced-colors: active) {
+  .emotion-8:focus-visible {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 .emotion-8:focus-visible {

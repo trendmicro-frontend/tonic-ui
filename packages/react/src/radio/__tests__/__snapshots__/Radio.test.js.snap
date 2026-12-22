@@ -67,6 +67,15 @@ input[type="radio"]:focus-visible+.emotion-4 {
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  input[type="radio"]:focus-visible+.emotion-4 {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 input[type="radio"]:disabled+.emotion-4 {
   border-color: var(--tonic-color-border-interactive-primary-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
@@ -151,6 +160,15 @@ input[type="radio"]:focus-visible+.emotion-14 {
   outline-width: var(--tonic-size-1h);
 }
 
+@media (forced-colors: active) {
+  input[type="radio"]:focus-visible+.emotion-14 {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
+}
+
 input[type="radio"]:disabled+.emotion-14 {
   border-color: var(--tonic-color-border-interactive-primary-disabled);
   background-color: var(--tonic-color-foreground-subtle-disabled);
@@ -224,6 +242,15 @@ input[type="radio"]:focus-visible+.emotion-24 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
   outline-width: var(--tonic-size-1h);
+}
+
+@media (forced-colors: active) {
+  input[type="radio"]:focus-visible+.emotion-24 {
+    outline-color: Highlight;
+    outline-offset: calc(0px - var(--tonic-space-1h));
+    outline-style: solid;
+    outline-width: 2px;
+  }
 }
 
 input[type="radio"]:disabled+.emotion-24 {
