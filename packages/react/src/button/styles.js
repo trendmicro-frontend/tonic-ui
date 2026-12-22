@@ -1,6 +1,6 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { ensureBoolean } from 'ensure-type';
-import { getFocusRingShadow } from '../shared/styles';
+import { equalWidthColumns, getFocusRingShadow } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // ---------------- Default Button ----------------//
@@ -358,9 +358,7 @@ const useButtonGroupStyle = ({ equalWidth, orientation, tracks }) => {
     display: 'inline-flex',
     ...orientationStyle,
     ...(equalWidth && {
-      display: 'inline-grid',
-      gridAutoFlow: 'column',
-      gridAutoColumns: 'minmax(0, 1fr)',
+      ...equalWidthColumns,
       ...(tracks.includes('auto') && { gridTemplateColumns: tracks.join(' ') }),
     }),
   };

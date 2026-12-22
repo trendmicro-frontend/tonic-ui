@@ -3,6 +3,7 @@ import React, { Children, Fragment, forwardRef, isValidElement } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { Divider } from '../divider';
+import { equalWidthColumns } from '../shared/styles';
 import useShallowMemo from '../utils/useShallowMemo';
 import { ButtonGroupContext } from './context';
 import { useButtonGroupStyle } from './styles';
@@ -17,7 +18,7 @@ const getEqualWidthTracks = (children) => Children.toArray(children).flatMap(chi
   if (isValidElement(child) && child.type === Fragment) {
     return getEqualWidthTracks(child.props.children);
   }
-  return isValidElement(child) && child.type === Divider ? ['auto'] : ['minmax(0, 1fr)'];
+  return isValidElement(child) && child.type === Divider ? ['auto'] : [equalWidthColumns.gridAutoColumns];
 });
 
 /**
