@@ -7,6 +7,10 @@ import { Button, ButtonGroup } from '@tonic-ui/react';
   <Button>Button 2</Button>
 </ButtonGroup>;
 
+<ButtonGroup equalWidth sx={{ width: '100%' }}>
+  <Button>Equal width</Button>
+</ButtonGroup>;
+
 // With orientation
 <ButtonGroup orientation="horizontal">
   <Button>Button 1</Button>

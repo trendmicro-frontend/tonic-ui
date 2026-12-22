@@ -25,6 +25,7 @@ import GrowFixture from './components/Grow';
 import InputControlFixture from './components/InputControl';
 import DateCalendarFixture from './components/DateCalendar';
 import ContainerQueriesFixture from './components/ContainerQueries';
+import ButtonGroupFixture from './components/ButtonGroup';
 
 const params = new URLSearchParams(window.location.search);
 const component = params.get('component') || 'menu';
@@ -49,6 +50,7 @@ const fixtures = {
   'input-control': InputControlFixture,
   'date-calendar': DateCalendarFixture,
   'container-queries': ContainerQueriesFixture,
+  'button-group': ButtonGroupFixture,
 };
 
 const FixturePage = () => {
