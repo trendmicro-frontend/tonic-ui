@@ -14,6 +14,12 @@ import { ButtonGroup } from '@tonic-ui/react';
 
 {render('./basic')}
 
+### Equal-width buttons
+
+Set `equalWidth` to give buttons in a horizontal group the same width. Use `sx={{ width: '100%' }}` to also make the group fill its parent. Vertical groups retain their existing stacked layout.
+
+{render('./equal-width')}
+
 ### Group variants
 
 Set `variant` on `ButtonGroup` to apply a [button variant](../button/#variants) to all buttons. Set `variant` on an individual button to override the group style.

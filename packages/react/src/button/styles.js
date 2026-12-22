@@ -344,7 +344,7 @@ const useButtonBaseStyle = ({ disabled }) => {
   };
 };
 
-const useButtonGroupStyle = ({ orientation }) => {
+const useButtonGroupStyle = ({ equalWidth, orientation, tracks }) => {
   const orientationStyle = {
     vertical: {
       flexDirection: 'column',
@@ -357,6 +357,12 @@ const useButtonGroupStyle = ({ orientation }) => {
   return {
     display: 'inline-flex',
     ...orientationStyle,
+    ...(equalWidth && {
+      display: 'inline-grid',
+      gridAutoFlow: 'column',
+      gridAutoColumns: 'minmax(0, 1fr)',
+      ...(tracks.includes('auto') && { gridTemplateColumns: tracks.join(' ') }),
+    }),
   };
 };
 
