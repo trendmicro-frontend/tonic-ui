@@ -22,7 +22,7 @@ const DropdownButton = forwardRef((inProps, ref) => {
     variant = 'secondary',
     ...rest
   } = useDefaultProps({ props: inProps, name: 'DropdownButton' });
-  const styleProps = useDropdownButtonStyle({ variant });
+  const styleProps = useDropdownButtonStyle();
 
   return (
     <MenuButton

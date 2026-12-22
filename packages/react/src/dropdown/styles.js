@@ -35,31 +35,16 @@ const getDropdownContentStyle = ({ matchWidth, portalled, contentWidth, toggleWi
   };
 };
 
-const useDropdownButtonStyle = ({ variant }) => {
-  const baseStyle = {
-    display: 'inline-flex',
-    columnGap: '1x',
-    justifyContent: 'space-between',
-    maxWidth: '100%',
-    width: '100%',
-    '> :first-of-type': {
-      minWidth: 0, // Override the default `minWidth: auto` for flex items to enable text truncation
-    },
-  };
-
-  // Override the hover/active color from Button's `text.accent` (gray 96%) to the softer
-  // `text.primary` (gray 80%). Not redundant: a menu button intentionally keeps the primary
-  // label color on hover/active instead of emphasizing to accent like a plain Button.
-  const variantStyle = (variant === 'ghost' || variant === 'outline' || variant === 'secondary') && {
-    '&:hover': { color: 'text.primary' },
-    '&:active': { color: 'text.primary' },
-  };
-
-  return {
-    ...baseStyle,
-    ...variantStyle,
-  };
-};
+const useDropdownButtonStyle = () => ({
+  display: 'inline-flex',
+  columnGap: '1x',
+  justifyContent: 'space-between',
+  maxWidth: '100%',
+  width: '100%',
+  '> :first-of-type': {
+    minWidth: 0,
+  },
+});
 
 // The chip is a `Tag` pill that is itself the dropdown toggle: the whole pill is
 // focusable and clickable. The close button is a sibling overlay instead of a
