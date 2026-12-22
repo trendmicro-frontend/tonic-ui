@@ -59,10 +59,7 @@ const App = () => {
         <Box mb="2x">
           <Code>{`closeBehavior="${closeBehavior}"`}</Code>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{ '> *:not(:first-of-type)': { marginLeft: -1 } }}
-        >
+        <ButtonGroup variant="secondary">
           {['restore', 'clear', 'keep'].map((value) => (
             <Button
               key={value}

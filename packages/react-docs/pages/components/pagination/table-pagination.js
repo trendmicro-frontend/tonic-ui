@@ -58,14 +58,7 @@ const App = () => {
       <Space width="2x" />
       <Text>{totalPages}</Text>
       <Space width="2x" />
-      <ButtonGroup
-        variant="secondary"
-        sx={{
-          '> *:not(:first-of-type)': {
-            marginLeft: -1
-          }
-        }}
-      >
+      <ButtonGroup variant="secondary">
         <Button
           width="8x"
           disabled={isPrevPageDisabled}

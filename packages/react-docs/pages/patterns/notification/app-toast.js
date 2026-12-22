@@ -103,9 +103,6 @@ const App = () => {
         variant="secondary"
         sx={{
           flexGrow: 1,
-          '> *:not(:first-of-type)': {
-            marginLeft: -1
-          },
           '> *': {
             columnGap: '2x',
           },

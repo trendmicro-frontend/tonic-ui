@@ -30,6 +30,8 @@ Set `equalWidth` to give each direct child of a horizontal group the same width.
 
 Set `variant` on `ButtonGroup` to apply a [button variant](../button/#variants) to all buttons. Set `variant` on an individual button to override the group style.
 
+In a joined group, adjacent `outline` buttons share one border. The `neutral`, `ghost`, and `solid` variants have built-in separators. Do not add negative margins.
+
 {render('./variants')}
 
 ### Group sizes
@@ -40,7 +42,7 @@ Use the `size` prop to change the size of the `ButtonGroup`. You can set the val
 
 ### Group orientation
 
-Make a set of buttons appear vertically stacked rather than horizontally, by adding `orientation="vertical"` to the `ButtonGroup` component.
+Set `orientation="vertical"` to stack the buttons. In the joined layout, each separator spans the width of the group.
 
 {render('./orientation')}
 
@@ -51,6 +53,12 @@ The following example shows different states (i.e. normal, disabled, and selecte
 * Use the `selected` prop to make the `Button` appear selected.
 
 {render('./states')}
+
+### Loading
+
+While an action is in progress, disable only its button and set `aria-busy="true"`. Add a [Spinner](../spinner/) and a label that describes the action.
+
+{render('./loading')}
 
 ### Migrate from manual dividers
 

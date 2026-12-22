@@ -145,14 +145,7 @@ const App = () => {
             layout
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['flexbox', 'table'].map(value => (
             <Button
               key={value}
@@ -178,14 +171,7 @@ const App = () => {
             variant
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['default', 'outline'].map(value => (
             <Button
               key={value}
@@ -204,14 +190,7 @@ const App = () => {
             size
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['sm', 'md', 'lg'].map(value => (
             <Button
               key={value}

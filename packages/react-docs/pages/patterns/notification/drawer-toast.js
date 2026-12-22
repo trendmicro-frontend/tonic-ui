@@ -172,14 +172,7 @@ const DrawerExample = forwardRef((
               <Skeleton width={240} />
             </Stack>
           </Box>
-          <ButtonGroup
-            variant="secondary"
-            sx={{
-              '> *:not(:first-of-type)': {
-                marginLeft: -1
-              }
-            }}
-          >
+          <ButtonGroup variant="secondary">
             <Button columnGap="2x" onClick={handleClickAddToastByAppearance('success')}>
               <SuccessIcon />
               Success

@@ -1,7 +1,18 @@
 import React from 'react';
 import { Box, Button, ButtonGroup } from '../../../../src';
 
-const ButtonGroupFixture = () => (
+const JoinedVariants = ({ orientation }) => (
+  <Box data-testid="joined" sx={{ display: 'flex', gap: '3x', borderColor: 'border.subtle' }}>
+    {['neutral', 'ghost', 'solid', 'outline'].map(variant => (
+      <ButtonGroup key={variant} data-testid={variant} orientation={orientation} variant={variant}>
+        <Button>One</Button>
+        <Button>Two</Button>
+      </ButtonGroup>
+    ))}
+  </Box>
+);
+
+const Layouts = () => (
   <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3x', alignItems: 'flex-start', width: 300 }}>
     <ButtonGroup data-testid="natural">
       <Button>One</Button><Button>Much longer</Button>
@@ -30,5 +41,9 @@ const ButtonGroupFixture = () => (
     ))}
   </Box>
 );
+
+const ButtonGroupFixture = ({ params }) => params.has('orientation')
+  ? <JoinedVariants orientation={params.get('orientation')} />
+  : <Layouts />;
 
 export default ButtonGroupFixture;
