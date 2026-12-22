@@ -7,7 +7,6 @@ exports[`Code should render correctly 1`] = `
   color: var(--tonic-color-text-accent);
   font-family: var(--tonic-fontFamily-mono);
   font-size: var(--tonic-fontSize-sm);
-  font-weight: var(--tonic-fontWeight-normal);
   padding-left: var(--tonic-space-1x);
   padding-right: var(--tonic-space-1x);
   padding-top: var(--tonic-space-1h);

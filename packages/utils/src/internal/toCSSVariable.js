@@ -24,10 +24,12 @@ export const toCSSVariable = (name, options) => {
   } = { ...options };
 
   const variableName = ([prefix, name].filter(Boolean).join(delimiter))
-    .replace(/\./g, delimiter) // dots → hyphen (hierarchy)
-    .replace(/:/g, '_') // colons → underscore (variants)
-    .replace(/\s+/g, '_') // spaces → underscore
-    .replace(/[^a-zA-Z0-9-_]/g, '_'); // replace non-alphanumeric, non-hyphen, non-underscore characters
+    .replace(/\\\.|\.|\s+|[^a-zA-Z0-9_-]/g, match => {
+      if (match === '\\.') {
+        return match;
+      }
+      return match === '.' ? delimiter : '_';
+    });
 
   return `--${variableName}`;
 };

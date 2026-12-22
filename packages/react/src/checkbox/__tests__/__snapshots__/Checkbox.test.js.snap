@@ -48,7 +48,7 @@ exports[`Checkbox should render correctly 1`] = `
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-borderWidth-1\\.5);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-3x);
   height: var(--tonic-size-3x);
@@ -85,7 +85,7 @@ input[type="checkbox"]:disabled+.emotion-4 {
 input[type="checkbox"]:focus-visible+.emotion-4 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"]:checked+.emotion-4 {
@@ -106,7 +106,7 @@ input[type="checkbox"]:checked:focus-visible+.emotion-4 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"]:checked:focus-visible:hover+.emotion-4 {
@@ -168,7 +168,7 @@ input[type="checkbox"]:checked:disabled+.emotion-4 {
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-borderWidth-1\\.5);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-4x);
   height: var(--tonic-size-4x);
@@ -205,7 +205,7 @@ input[type="checkbox"]:disabled+.emotion-14 {
 input[type="checkbox"]:focus-visible+.emotion-14 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"]:checked+.emotion-14 {
@@ -226,7 +226,7 @@ input[type="checkbox"]:checked:focus-visible+.emotion-14 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"]:checked:focus-visible:hover+.emotion-14 {
@@ -279,7 +279,7 @@ input[type="checkbox"]:checked:disabled+.emotion-14 {
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-borderWidth-1\\.5);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-6x);
   height: var(--tonic-size-6x);
@@ -316,7 +316,7 @@ input[type="checkbox"]:disabled+.emotion-24 {
 input[type="checkbox"]:focus-visible+.emotion-24 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"]:checked+.emotion-24 {
@@ -337,7 +337,7 @@ input[type="checkbox"]:checked:focus-visible+.emotion-24 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"]:checked:focus-visible:hover+.emotion-24 {
@@ -390,7 +390,7 @@ input[type="checkbox"]:checked:disabled+.emotion-24 {
   user-select: none;
   position: relative;
   border-style: solid;
-  border-width: calc(var(--tonic-size-1q) * 1.5);
+  border-width: var(--tonic-borderWidth-1\\.5);
   border-radius: var(--tonic-radius-sm);
   width: var(--tonic-size-4x);
   height: var(--tonic-size-4x);
@@ -425,7 +425,7 @@ input[type="checkbox"][data-indeterminate]:focus-visible+.emotion-44 {
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 input[type="checkbox"][data-indeterminate]:disabled+.emotion-44 {

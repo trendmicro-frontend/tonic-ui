@@ -24,7 +24,7 @@ const getSolidTagStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _invalid: {
       _hover: {
@@ -64,7 +64,7 @@ const getOutlineTagStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _invalid: {
       borderColor: invalidBorderColor,
@@ -88,9 +88,9 @@ const useTagStyle = ({
 }) => {
   const theme = useTheme();
   const { token } = theme;
-  const borderWidth = '1q';
+  const borderWidth = 1;
   const px = '2x';
-  const $borderWidth = token.size(borderWidth);
+  const $borderWidth = token.borderWidth(borderWidth);
   const baseStyle = {
     alignItems: 'center',
     borderColor: 'transparent',
@@ -156,7 +156,7 @@ const useTagCloseButtonStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1q',
       outlineStyle: 'solid',
-      outlineWidth: '1q',
+      outlineWidth: 1,
     },
     _hover: {
       // The close button applies a background color when hovered

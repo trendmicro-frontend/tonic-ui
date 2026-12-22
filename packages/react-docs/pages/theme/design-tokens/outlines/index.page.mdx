@@ -6,13 +6,17 @@ import ThemeTokens from "@/components/ThemeTokens";
 
 ### Primitive tokens
 
-<ThemeTokens type="primitive" scales={[{ name: 'outline', defaultIsExpanded: true }]} />
+<ThemeTokens type="primitive" scales={[{ name: 'outline', defaultIsExpanded: true }, 'outlineWidth']} />
+
+### Semantic tokens
+
+<ThemeTokens type="semantic" scales={[{ name: 'outlineWidth', defaultIsExpanded: true }]} />
 
 ## Examples
 
 ### Composite tokens
 
-`theme.outline[1]` contains `{ outlineStyle: 'solid', outlineWidth: '1q' }`. Pass the key to `outline` to set both properties without changing the color.
+`theme.outline[1]` contains `{ outlineStyle: 'solid', outlineWidth: 1 }`. The width comes from `theme.outlineWidth[1]`. Pass the key to `outline` to set both properties without changing the color.
 
 An explicit longhand overrides the corresponding token value in the same style layer and breakpoint. The following example keeps the token width and changes the style to `dashed`:
 
@@ -61,11 +65,13 @@ Sets the style of the outline. Defaults to `none` if absent.
 `<outline-width>`
 Sets the thickness of the outline. Defaults to `medium` if absent.
 
-### Keyword
+### Outline widths
 
-Use `thin`, `medium`, or `thick` for `outlineWidth`. Set `outlineStyle` to make the outline visible.
+Use `outline` for a solid outline or `outlineWidth` for the width alone. Both accept `1`, `1.5`, and the integers from `2` through `10`. Set `outlineStyle` to make a width visible.
 
-Note: Because the specification doesn't define the exact thickness denoted by each keyword, the precise result when using one of them is implementation-specific. Nevertheless, they always follow the pattern `thin ≤ medium ≤ thick`, and the values are constant within a single document.
+`outlineWidth` looks in `theme.outlineWidth` first, then in `theme.size`. For example, `outline={1.5}` and `outlineWidth={1.5}` both use `theme.outlineWidth[1.5]`.
+
+The default theme defines `thin` and `thick`. The browser determines `medium`. Use a CSS length such as `'2px'` for an exact width. Use `0` to set the width to zero. To remove the outline, set `outline="none"`, not `outlineWidth="none"`.
 
 {render('./outlines-keyword')}
 

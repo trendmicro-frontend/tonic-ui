@@ -6,17 +6,16 @@ import { Checkbox, CheckboxGroup, TonicProvider, createTheme } from '@tonic-ui/r
 import React, { useEffect, useRef } from 'react';
 
 describe('Checkbox', () => {
-  it.each([true, false])('scales the control border with CSS variables enabled: %s', (useCSSVariables) => {
-    const theme = createTheme({ size: { '1q': '2px' } });
+  it.each([true, false])('uses the 1.5 control border with CSS variables enabled: %s', (useCSSVariables) => {
+    const theme = createTheme();
     const { container } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
         <Checkbox>Option</Checkbox>
       </TonicProvider>
     );
     const control = container.querySelector('input[type="checkbox"] + [role="checkbox"]');
-    const size = useCSSVariables ? 'var(--tonic-size-1q)' : '2px';
     expect(control).toHaveStyleRule('border-style', 'solid');
-    expect(control).toHaveStyleRule('border-width', `calc(${size} * 1.5)`);
+    expect(control).toHaveStyleRule('border-width', useCSSVariables ? 'var(--tonic-borderWidth-1\\.5)' : '.09375rem');
   });
 
   it('should render correctly', async () => {

@@ -71,6 +71,36 @@ test('later sx layers override earlier longhands, including nested selectors', (
     .toEqual({ '&:hover': { borderStyle: 'solid', borderWidth: '1px' } });
 });
 
+test.each([false, true])('resolves dedicated widths before size with CSS variables=%s', useCSSVariables => {
+  const custom = {
+    ...theme,
+    useCSSVariables,
+    cssVariablePrefix: 'app',
+    borderWidth: { '1q': '3px', edge: { thin: '2px' }, '2px': '9px', 0: '8px' },
+    outlineWidth: { '1q': '4px', edge: { _dark: 2, _light: 3 } },
+    size: { ...theme.size, none: '5px', '2px': '7px' },
+    cssVariables: {
+      '--app-borderWidth-1q': '3px',
+      '--app-borderWidth-edge-thin': '2px',
+      '--app-outlineWidth-1q': '4px',
+      '--app-size-2q': '2px',
+    },
+  };
+  const resolve = props => system({ theme: custom, __colorMode: 'dark', ...props });
+  expect(resolve({ borderInlineStart: 1, outline: 'focus' })).toMatchObject({
+    borderInlineStartWidth: useCSSVariables ? 'var(--app-borderWidth-1q)' : '3px',
+    outlineWidth: useCSSVariables ? 'var(--app-outlineWidth-1q)' : '4px',
+  });
+  expect(resolve({ borderBlockWidth: 'edge.thin', borderLeftWidth: '2q', outlineWidth: 'edge' })).toEqual({
+    borderBlockWidth: useCSSVariables ? 'var(--app-borderWidth-edge-thin)' : '2px',
+    borderLeftWidth: useCSSVariables ? 'var(--app-size-2q)' : '2px',
+    outlineWidth: '2px',
+  });
+  expect(resolve({ borderWidth: 0, outlineWidth: '0', borderRightWidth: '2px' }))
+    .toEqual({ borderWidth: 0, outlineWidth: '0', borderRightWidth: '2px' });
+  expect(resolve({ borderWidth: 'none', outlineWidth: 'none' })).toEqual({});
+});
+
 test('uses the width variable, not the composite key as a CSS value', () => {
   const variables = { ...theme, useCSSVariables: true, cssVariablePrefix: 'local', cssVariables: { '--local-size-1q': '1px' } };
   expect(sx({ border: 1 })({ theme: variables })).toEqual({ borderStyle: 'solid', borderWidth: 'var(--local-size-1q)' });

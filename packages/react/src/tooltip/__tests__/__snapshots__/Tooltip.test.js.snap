@@ -30,10 +30,10 @@ exports[`Tooltip should render correctly 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);

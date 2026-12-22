@@ -69,7 +69,7 @@ const RadioControlBox = forwardRef((inProps, ref) => {
       [getRadioControlBoxSelector(':focus-visible')]: {
         outlineColor: focusVisibleOutlineColor,
         outlineStyle: 'solid',
-        outlineWidth: '1h',
+        outlineWidth: 2,
       },
       [getRadioControlBoxSelector(':disabled')]: {
         borderColor: disabledBorderColor,

@@ -211,15 +211,32 @@ describe('v3 theme (default)', () => {
       });
     });
 
-    test.each(['px', 'rem'])('uses size keys for solid borders and outlines in %s themes', (unit) => {
-      const { border, outline, size } = createTheme(unit);
-      expect(Object.keys(border)).toHaveLength(5);
-      for (let width = 1; width <= 5; width++) {
-        const key = `${width}q`;
-        expect(border[width]).toEqual({ borderStyle: 'solid', borderWidth: key });
-        expect(size[key]).toBeDefined();
-        expect(outline[width]).toEqual({ outlineStyle: 'solid', outlineWidth: key });
+    test.each(['px', 'rem'])('resolves every size and spacing step through 32x in %s', (unit) => {
+      const { size, space } = createTheme(unit);
+      for (let step = 1; step <= 32; step++) {
+        const expected = unit === 'px' ? `${step * 4}px` : `${step / 4}rem`.replace(/^0/, '');
+        expect(size[`${step}x`]).toBe(expected);
+        expect(space[`${step}x`]).toBe(expected);
       }
+    });
+
+    test.each(['px', 'rem'])('resolves widths for solid borders and outlines in %s themes', (unit) => {
+      const { border, outline, borderWidth, outlineWidth, size, space } = createTheme(unit);
+      const widths = [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const aliases = { thinnest: 1, thinner: 1.5, thin: 2, thick: 3, thicker: 4, thickest: 5 };
+      const expected = {};
+      for (const width of widths) {
+        expect(border[width]).toEqual({ borderStyle: 'solid', borderWidth: width });
+        expected[width] = unit === 'px' ? `${width}px` : `${width / 16}rem`.slice(1);
+        expect(size[`${width}q`]).toBe(width === 1.5 ? undefined : expected[width]);
+        expect(outline[width]).toEqual({ outlineStyle: 'solid', outlineWidth: width });
+      }
+      for (const [name, width] of Object.entries(aliases)) {
+        expected[name] = expected[width];
+      }
+      expect(borderWidth).toEqual(expected);
+      expect(outlineWidth).toEqual(expected);
+      expect(space['1.5q']).toBeUndefined();
     });
 
     test.each(['px', 'rem'])('keeps viewport widths in rem with %s tokens and freezes the snapshot', (unit) => {
@@ -256,11 +273,6 @@ describe('v3 theme (default)', () => {
         toast: 1700,
         tooltip: 1800
       });
-    });
-
-    test('size should equal space', () => {
-      const { size, space } = createTheme('rem');
-      expect(size).toEqual(space);
     });
   });
 

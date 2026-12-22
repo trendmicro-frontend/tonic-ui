@@ -25,7 +25,7 @@ First change the scale name. Keep the component prop, custom prefix, root select
 | `radii` | `radius` | `--tonic-radii-md` | `--tonic-radius-md` |
 | `zIndices` | `zIndex` | `--tonic-zIndices-modal` | `--tonic-zIndex-modal` |
 
-Keep `space` unchanged, including `--tonic-space-1x`. Keep `breakpoints` and `containerQueries`. Border and outline presets contain style and width keys. A width such as `1q` comes from `size`, not a separate `borderWidths` scale. The `width`, `borderRadius` and `boxShadow` props keep their names. If you supply a custom `letterSpacings` scale, rename it to `letterSpacing`. The default theme does not emit custom properties for this scale.
+Keep `space` unchanged, including `--tonic-space-1x`. Keep `breakpoints` and `containerQueries`. Border and outline presets contain style and width keys. Widths use `borderWidth` or `outlineWidth` first, then `size` for keys such as `1q`. The `width`, `borderRadius` and `boxShadow` props keep their names. If you supply a custom `letterSpacings` scale, rename it to `letterSpacing`. The default theme does not emit custom properties for this scale.
 
 Preserve camelCase and hierarchy hyphens. Colons and spaces in keys become underscores. For example, a custom `brand:accent` color produces `--tonic-color-brand_accent`. Keep the `-main`, `-dark` and `-light` suffixes. The unsuffixed `--tonic-color-text-primary` variable selects the active mode. If your prefix is `app`, change `--app-fontSizes-md` to `--app-fontSize-md`. Keep your configured `rootSelector` and `[data-color-scheme]` selectors.
 

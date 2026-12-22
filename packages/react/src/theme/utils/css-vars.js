@@ -1,5 +1,5 @@
 import { isNullish } from '@tonic-ui/utils';
-import { toCSSVariable } from '@tonic-ui/utils/internal';
+import { cssTokenKey, toCSSVariable } from '@tonic-ui/utils/internal';
 import { ensureString } from 'ensure-type';
 
 // Ignore quoted CSS text and double braces when checking for unresolved references.
@@ -32,7 +32,8 @@ const processColorModeTokens = (obj, path, context, source = '') => {
   const result = {};
 
   for (const [key, value] of Object.entries(obj)) {
-    const currentPath = path ? `${path}.${key}` : key;
+    const segment = cssTokenKey(key);
+    const currentPath = path ? `${path}.${segment}` : segment;
 
     const origin = context.sources && (key.includes('.')
       ? `${source}[${JSON.stringify(key)}]`

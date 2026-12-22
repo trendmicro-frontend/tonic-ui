@@ -89,7 +89,7 @@ const usePopoverContentStyle = ({
     backgroundColor: 'background.highest',
     color: 'text.primary',
     boxShadow: 'high',
-    borderWidth: '1q',
+    borderWidth: 1,
     fontSize: 'sm',
     lineHeight: 'sm',
     p: '3x',

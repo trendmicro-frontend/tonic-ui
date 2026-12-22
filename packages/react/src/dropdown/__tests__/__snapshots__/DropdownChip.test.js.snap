@@ -30,19 +30,19 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   border-color: var(--tonic-color-transparent);
   border-radius: var(--tonic-radius-lg);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
-  padding-right: calc(calc(calc(var(--tonic-space-2x) - var(--tonic-size-1q)) + var(--tonic-size-4x)) + var(--tonic-space-2x));
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1));
+  padding-right: calc(calc(calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1)) + var(--tonic-size-4x)) + var(--tonic-space-2x));
   font-size: var(--tonic-fontSize-xs);
   line-height: var(--tonic-lineHeight-xs);
   min-height: var(--tonic-size-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-borderWidth-1));
   background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
@@ -95,7 +95,7 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   outline: 0;
   padding: 0;
   position: absolute;
-  right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  right: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1));
   top: 50%;
   -webkit-transform: translateY(-50%);
   -moz-transform: translateY(-50%);
@@ -123,7 +123,7 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1q));
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-6:hover,
@@ -226,7 +226,7 @@ exports[`DropdownChip makes the whole pill the toggle, with the close button as 
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-16[aria-selected=true],
@@ -367,19 +367,19 @@ exports[`DropdownChip opens the menu and matches the snapshot, with no a11y viol
   border-color: var(--tonic-color-transparent);
   border-radius: var(--tonic-radius-lg);
   border-style: solid;
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
   position: relative;
-  padding-left: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
-  padding-right: calc(var(--tonic-space-2x) - var(--tonic-size-1q));
+  padding-left: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1));
+  padding-right: calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1));
   font-size: var(--tonic-fontSize-xs);
   line-height: var(--tonic-lineHeight-xs);
   min-height: var(--tonic-size-6x);
-  padding-top: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
-  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-size-1q));
+  padding-top: calc(var(--tonic-space-1h) - var(--tonic-borderWidth-1));
+  padding-bottom: calc(var(--tonic-space-1h) - var(--tonic-borderWidth-1));
   background-color: var(--tonic-color-component-tags-foreground-gray);
   color: var(--tonic-color-text-primary);
 }
@@ -489,7 +489,7 @@ exports[`DropdownChip opens the menu and matches the snapshot, with no a11y viol
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-12[aria-selected=true],

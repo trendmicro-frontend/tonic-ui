@@ -25,13 +25,22 @@ export default function parsePath(path) {
   return parts;
 }
 
-// Match get(): a literal key takes precedence over bracket notation.
+// Encode decimal keys before joining segments so [1.5] stays distinct from [1][5].
+export const cssTokenKey = key => {
+  const text = String(key);
+  return /^-?\d+\.\d+[a-z]*$/i.test(text) ? text.replace('.', '\\.') : text;
+};
+
+// Match get(): a literal key takes precedence over path notation.
 export const cssTokenPath = (scale, path) => {
   if (Array.isArray(path)) {
-    return path.join('.');
+    return path.map(cssTokenKey).join('.');
   }
-  if (typeof path === 'string' && path.includes('[') && !Object.prototype.hasOwnProperty.call(scale, path)) {
-    return parsePath(path).join('.');
+  if (typeof path !== 'string' || (!path.includes('.') && !path.includes('['))) {
+    return cssTokenKey(path ?? '');
   }
-  return String(path ?? '');
+  if (Object.prototype.hasOwnProperty.call(scale, path)) {
+    return cssTokenKey(path);
+  }
+  return path.includes('[') ? parsePath(path).map(cssTokenKey).join('.') : path;
 };

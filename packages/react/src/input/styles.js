@@ -65,7 +65,7 @@ const getInputOutlineStyle = () => {
   return {
     backgroundColor,
     borderStyle: 'solid',
-    borderWidth: '1q',
+    borderWidth: 1,
     borderColor,
     borderRadius: 'sm',
     color,
@@ -238,7 +238,7 @@ const getInputControlOutlineStyle = inputState => {
   return {
     backgroundColor,
     borderStyle: 'solid',
-    borderWidth: '1q',
+    borderWidth: 1,
     borderColor,
     borderRadius: 'sm',
     color,
@@ -385,7 +385,7 @@ const getInputControlVariantStyle = ({
 const getInputGroupAddonOutlineStyle = () => {
   return {
     borderStyle: 'solid',
-    borderWidth: '1q',
+    borderWidth: 1,
     borderColor,
     borderRadius: 'sm',
     color,
@@ -447,8 +447,8 @@ const useInputStyle = ({
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
   const px = '3x';
-  const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
+  const borderWidth = 1;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.borderWidth(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -527,7 +527,7 @@ const useInputBaseStyle = () => {
 
 const getGroupOverlap = (token, variant) => (
   variant === VARIANT_OUTLINE || variant === VARIANT_FILLED
-    ? token.size('1q').scale(-1).css()
+    ? token.borderWidth(1).negate().css()
     : 0
 );
 
@@ -564,8 +564,8 @@ const useInputGroupAddonStyle = ({
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
   const px = '3x';
-  const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
+  const borderWidth = 1;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.borderWidth(borderWidth)).css() : undefined;
   const baseStyle = {
     position: 'relative',
     display: 'flex',
@@ -766,8 +766,8 @@ const useInputControlInputStyle = ({
   const hasBorder = variant === VARIANT_OUTLINE || variant === VARIANT_FILLED;
   const { token } = useTheme();
   const px = '3x';
-  const borderWidth = '1q';
-  const borderedPaddingX = hasBorder ? token.space(px).sub(token.size(borderWidth)).css() : undefined;
+  const borderWidth = 1;
+  const borderedPaddingX = hasBorder ? token.space(px).sub(token.borderWidth(borderWidth)).css() : undefined;
   const baseStyle = {
     cursor: inputState?.disabled ? 'not-allowed' : undefined,
     width: '100%',

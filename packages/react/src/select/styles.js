@@ -11,7 +11,7 @@ const getOutlinedStyle = (filled = false) => {
   return {
     backgroundColor,
     borderStyle: 'solid',
-    borderWidth: '1q',
+    borderWidth: 1,
     borderColor: 'border.interactive.primary.enabled',
     color,
     _hover: {
@@ -87,7 +87,7 @@ const useSelectStyle = ({
 }) => {
   const { token } = useTheme();
   const py = '3h';
-  const borderWidth = '1q';
+  const borderWidth = 1;
   const sizeStyle = (() => {
     const defaultSize = 'md';
     const style = {
@@ -97,7 +97,7 @@ const useSelectStyle = ({
         lineHeight: 'sm',
         pl: '3x',
         pr: '8x',
-        py: token.space(py).sub(token.size(borderWidth)).css(),
+        py: token.space(py).sub(token.borderWidth(borderWidth)).css(),
         width: '100%',
       },
     }[defaultSize];

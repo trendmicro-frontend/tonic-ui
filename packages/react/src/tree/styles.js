@@ -35,7 +35,7 @@ const useTreeItemContentStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
   };
 };

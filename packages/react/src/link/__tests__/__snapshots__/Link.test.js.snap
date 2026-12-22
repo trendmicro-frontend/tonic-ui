@@ -20,7 +20,7 @@ exports[`Link should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-0:visited {
@@ -60,7 +60,7 @@ exports[`Link should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-2:visited {
@@ -100,7 +100,7 @@ exports[`Link should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-4:visited {
@@ -140,7 +140,7 @@ exports[`Link should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-6:visited {
@@ -191,7 +191,7 @@ exports[`Link should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-8:visited {
@@ -242,7 +242,7 @@ exports[`Link should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: 0;
   outline-style: solid;
-  outline-width: var(--tonic-size-1q);
+  outline-width: var(--tonic-outlineWidth-1);
 }
 
 .emotion-10:visited {

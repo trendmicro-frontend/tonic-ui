@@ -18,7 +18,16 @@ Use the current repository assets as evidence. These are implementation conventi
 - The `svg/` directory is flat; every `svg/*.svg` file is an active source asset. Deprecated exports come from the `deprecatedIconNames` list in `scripts/build-icons.mjs`; their components in `src/icons/deprecated/` delegate to the active component, so deprecated geometry is active geometry. Exclude deprecated exports from references and measurements.
 - Identify the object and its distinguishing state. Compare at least one active silhouette and one related detail. If an existing glyph already conveys the same meaning, recommend reuse. Preserve names and deprecation status unless the request explicitly changes them.
 - Design a filled and an outline variant together unless the request limits the scope. Use `name.svg` → `NameIcon` and `name-o.svg` → `NameOIcon` in the same family. Check both names for collisions before generation, including the acronym overrides in `transformIconName` (for example `url` → `URLIcon`) and the `deprecatedIconNames` list in `scripts/build-icons.mjs`.
-- Keep the same silhouette, optical center, and distinguishing detail across the pair. Cut the detail out of the filled body. Draw it as a positive shape inside the outline. Adjust the inner contour for clear gaps at small sizes instead of applying a stroke to the filled path.
+- Keep the same silhouette, optical center, and distinguishing detail across the pair. For an internal detail, use a cutout in the filled body and a positive shape in the outline. Keep separate modifiers unchanged.
+
+## Adapt an Agentic UX design
+
+Use Agentic UX icons as a reference, not as the Tonic UI specification. For a 32 × 32 template, halve the geometry for the 16 × 16 viewBox, then match active Tonic UI peers at 16 px. Do not import Agentic display sizes.
+
+- **Variants:** A 2-unit outline maps to 1 unit. If filling the body hides its meaning, try a heavier line (2.5 → 1.25 units). Adjust to the family: `circle-o.svg` has a 1.5-unit rim. Expand strokes before export.
+- **Corners:** Start at 2.5 units for an inside stroke (5 on the template). Reduce for centered strokes or smaller shapes (3 → 1.5 units). Match the peer's visible curve.
+- **Dots:** For round-dot-only designs, a 4-unit diameter maps to 2 units. A centered 1-unit stroke maps to 0.5 units for the filled variant. Preserve local shapes: `more.svg` uses 3-unit squares, not round dots.
+- **Modifiers:** Keep the small symbol identical across variants. Start at the lower right and move it to the upper right or lower left if it obscures the main object.
 
 ## Draw
 

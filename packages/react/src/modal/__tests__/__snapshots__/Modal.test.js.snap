@@ -40,7 +40,7 @@ exports[`Modal should render correctly 1`] = `
   position: relative;
   background: var(--tonic-color-background-high);
   color: var(--tonic-color-text-primary);
-  border-width: var(--tonic-size-1q);
+  border-width: var(--tonic-borderWidth-1);
   border-style: solid;
   border-color: var(--tonic-color-border-tertiary);
   box-shadow: var(--tonic-shadow-medium);
@@ -94,7 +94,7 @@ exports[`Modal should render correctly 1`] = `
   padding-top: var(--tonic-space-4x);
   padding-bottom: var(--tonic-space-4x);
   border-top-style: solid;
-  border-top-width: var(--tonic-size-1q);
+  border-top-width: var(--tonic-borderWidth-1);
   border-top-color: var(--tonic-color-border-subtle);
 }
 
@@ -138,7 +138,7 @@ exports[`Modal should render correctly 1`] = `
   outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
   outline-offset: calc(0px - var(--tonic-space-1h));
   outline-style: solid;
-  outline-width: var(--tonic-size-1h);
+  outline-width: var(--tonic-outlineWidth-2);
 }
 
 .emotion-12:hover,

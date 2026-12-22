@@ -24,7 +24,9 @@ yarn workspace @tonic-ui/react-docs test:e2e
 
 The demo config builds the real demo applications into `.e2e/site/demos/`, then starts their production Vite preview. Build commands must succeed before preview starts. Remote modules and sub-apps use the configured origin. Do not start a server manually.
 
-Documentation-page specs use the Next.js dev server started by `pages/playwright.config.mjs` on port 3129 (`E2E_PAGES_PORT` overrides it). The config regenerates template-based docs pages before building the search index in `.e2e/search/`, so it works on a fresh checkout without a production docs build. Its `.e2e/next/` output is separate from the `.next/` directory used by a developer's `yarn dev`. Demo builds are not needed. These tests do not cover the production static export.
+Documentation-page specs use the Next.js dev server started by `pages/playwright.config.mjs` on port 3129 (`E2E_PAGES_PORT` overrides it). The config regenerates template-based docs pages before building the search index in `.e2e/search/`, so it works on a fresh checkout without a production docs build. Its `.e2e/next/` output is separate from the `.next/` directory used by a developer's `yarn dev`. Demo builds are not needed.
+
+To test an existing production export in `dist/`, set `E2E_PAGES_PREBUILT=1`. Set `TONIC_UI_REACT_DOCS_BASE_PATH` to the base path used to build the export. CI uses this mode with the export from its build job.
 
 CDN-first scenarios need network access. Local-only and outage scenarios control browser CDN requests, but the demo build can still retrieve CDN metadata.
 
@@ -35,7 +37,7 @@ Two folders, two Playwright configs, so a project name only has to be unique ins
 | Folder | Kind | Config | Server |
 | :--- | :--- | :--- | :--- |
 | `demos/` | reference apps built into the docs site | `demos/playwright.config.mjs` | demo builds + Vite preview |
-| `pages/` | documentation pages and search | `pages/playwright.config.mjs` | the Next.js dev server |
+| `pages/` | documentation pages and search | `pages/playwright.config.mjs` | Next.js dev server or prebuilt static export |
 
 - `demos/*.spec.mjs`: one spec per demo. `demos/index.mjs` lists build commands and `/demos/…` paths explicitly. Project names follow the example folder, e.g. `cdn-with-local-fallback`.
 - `pages/**/*.spec.mjs`: documentation contracts discovered by `pages/index.mjs`. Page-specific specs mirror their route: `pages/<route>.spec.mjs` covers `packages/react-docs/pages/<route>/index.page.mdx` and becomes project `<route>` served from `/<route>/`. The cross-page `search.spec.mjs` is an exception: its `search` project tests search from other documentation pages.

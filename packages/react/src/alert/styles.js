@@ -174,10 +174,10 @@ const useAlertStyle = ({
   }
 
   if (variant === 'outline') {
-    const borderWidth = '1q';
+    const borderWidth = 1;
     const $px = theme.token.space(px);
     const $py = theme.token.space(py);
-    const $borderWidth = theme.token.size(borderWidth);
+    const $borderWidth = theme.token.borderWidth(borderWidth);
     const severityStyle = getOutlineStyle({ severity });
     return {
       ...baseStyle,
@@ -314,7 +314,7 @@ const useAlertCloseButtonStyle = ({
       outlineColor: focusVisibleOutlineColor,
       outlineOffset: '-1h',
       outlineStyle: 'solid',
-      outlineWidth: '1h',
+      outlineWidth: 2,
     },
     _hover: {
       // The alert close button has no hover background since it varies by `severity`
@@ -323,11 +323,11 @@ const useAlertCloseButtonStyle = ({
   };
 
   if (isClosable) {
-    const borderWidth = variant === 'outline' ? '1q' : undefined;
+    const borderWidth = variant === 'outline' ? 1 : undefined;
     const offset = key => {
       const $inset = token.space(key);
       if (borderWidth) {
-        return $inset.sub(token.size(borderWidth)).css();
+        return $inset.sub(token.borderWidth(borderWidth)).css();
       }
       // Let the position prop resolve the original key if a length like 1q is also a spacing key.
       const value = $inset.css();

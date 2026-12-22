@@ -41,7 +41,7 @@ describe('DropdownChip sx override', () => {
 
   it('reserves room for the close button overlay on the pill', () => {
     const { container } = renderChip({ isClosable: true, onClose: () => {} });
-    expect(getPill(container)).toHaveStyleRule('padding-right', 'calc(calc(calc(var(--tonic-space-2x) - var(--tonic-size-1q)) + var(--tonic-size-4x)) + var(--tonic-space-2x))');
+    expect(getPill(container)).toHaveStyleRule('padding-right', 'calc(calc(calc(var(--tonic-space-2x) - var(--tonic-borderWidth-1)) + var(--tonic-size-4x)) + var(--tonic-space-2x))');
   });
 
   it('consumer override: sx beats its own base width style', () => {
