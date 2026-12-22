@@ -7,7 +7,7 @@
 ## Import
 
 ```js
-import { Autocomplete } from '@tonic-ui/react';
+import { Autocomplete, useAutocomplete } from '@tonic-ui/react';
 ```
 
 ## Props
@@ -16,7 +16,7 @@ import { Autocomplete } from '@tonic-ui/react';
 
 | Name | Type | Default | Description |
 | :--- | :--- | :------ | :---------- |
-| autoHighlight | boolean | `false` | If `true`, the first option is automatically highlighted whenever the filtered list changes or the popup (re)opens. Pressing `Enter` then commits the top match without arrowing first. |
+| autoHighlight | boolean | `false` | If `true`, the first enabled option is automatically highlighted whenever the filtered list changes or the popup (re)opens. Pressing `Enter` then commits the top match without arrowing first. |
 | closeBehavior | `'restore' \| 'clear' \| 'keep'` | `'restore'` | Controls what happens to the input text when the popup closes (blur, click-outside, or Escape) and the typed text differs from the last committed label. This prop does not keep the popup open: `'restore'` reverts to the last committed label; `'clear'` resets to `''` and fires `onChange(null)` so consumers can clear their selection state; `'keep'` leaves the unfinished text in the input and does not fire `onChange`. |
 | defaultValue | any | `null` | Initial selected item in uncontrolled mode. Pair with `onChange` to read selection updates without managing `value` externally. The input is seeded with `getItemLabel(defaultValue)`. Ignored when `value` is controlled. |
 | filterItems | `(items, { inputValue, getItemLabel }) => items` | | Default: case-insensitive label match (uses `getItemLabel` to stringify each item). The returned array can also include synthetic items (e.g. `Add "X"`) — see the [Creatable](../../../components/autocomplete/#creatable) section for the recipe. |
@@ -40,3 +40,26 @@ import { Autocomplete } from '@tonic-ui/react';
 | slotProps | object | | `slotProps.content` is spread on `<AutocompleteList>`; other keys (e.g. `slotProps.popper`) pass through to the internal list. |
 | slots | object | | Slot components forwarded to the internal list (e.g. `slots.popper` overrides the Popper). |
 | value | any | | Controlled selected item (or `null` for no selection). Pair with `onChange` to manage the value externally. When set, the input automatically syncs to `getItemLabel(value)` on every value change. Pass a referentially stable item (memoize if needed) to avoid spurious sync updates. |
+
+
+## useAutocomplete
+
+Call `useAutocomplete({ items, ...options })` with the items array. The hook accepts the selection, input, filtering, navigation, and visibility options in the preceding table. Presentation options such as positioning, slots, and styling are not part of the hook.
+
+| Getter | Element | Description |
+| :--- | :--- | :--- |
+| `getRootProps(ownProps?)` | Wrapper | Merge your ref with `anchorRef`. |
+| `getInputProps(ownProps?)` | Input | Supply the text, combobox role, ARIA attributes, and interaction handlers. Give the input an accessible name. |
+| `getListProps(ownProps?)` | List | Merge your ref with `contentRef`; supply the listbox role, ID, and mouse handlers. |
+| `getItemProps({ index, item })` | Option | Merge `item.props` with the option role, ID, highlight state, and mouse handlers. |
+
+Pass additional props and refs to the getters. Your event handlers run first. Call `event.preventDefault()` to cancel an internal handler. Set `item.props.disabled` to true to prevent selection.
+
+| Returned value | Description |
+| :--- | :--- |
+| `value`, `inputValue` | Selected item or null, and current input text. |
+| `filteredItems`, `highlightedIndex` | Matching items and active item's index (-1 when none). |
+| `isOpen`, `listId` | Whether to show the list and the ID connecting it to the input. |
+| `anchorRef`, `contentRef` | Refs to the wrapper and list. |
+| `open()`, `close()` | Show or hide the list; closing resets the highlight without applying the dismissal policy. |
+| `clearValue()` | Clear the selection and text and return focus to the input. |

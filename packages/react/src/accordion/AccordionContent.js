@@ -5,7 +5,7 @@ import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { Collapse } from '../transitions';
 import { useSlot } from '../slot';
-import useAccordionItem from './useAccordionItem';
+import useAccordionItemContext from './useAccordionItemContext';
 
 /**
  * @typedef {Object} AccordionContentProps
@@ -46,7 +46,7 @@ const AccordionContent = forwardRef((inProps, ref) => {
     }, TransitionProps !== undefined);
   }
 
-  const context = useAccordionItem(); // context might be an undefined value
+  const context = useAccordionItemContext(); // context might be an undefined value
 
   const [TransitionSlot, transitionSlotProps] = useSlot({
     name: 'transition',

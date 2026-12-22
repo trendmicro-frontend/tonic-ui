@@ -7,7 +7,7 @@ import { useDefaultProps } from '../default-props';
 import { VisuallyHidden } from '../visually-hidden';
 import CheckboxControlBox from './CheckboxControlBox';
 import { defaultSize, defaultVariantColor } from './constants';
-import useCheckboxGroup from './useCheckboxGroup';
+import useCheckboxGroupContext from './useCheckboxGroupContext';
 import { useCheckboxStyle } from './styles';
 
 /**
@@ -64,7 +64,7 @@ const Checkbox = forwardRef((inProps, ref) => {
 
   const inputRef = useRef();
   const combinedInputRef = useMergeRefs(inputRefProp, inputRef);
-  const checkboxGroupContext = useCheckboxGroup();
+  const checkboxGroupContext = useCheckboxGroupContext();
   let warningMessage = '';
 
   if (checkboxGroupContext) {

@@ -7,8 +7,8 @@ import { useDefaultProps } from '../default-props';
 import { Popper } from '../popper';
 import { Collapse } from '../transitions';
 import { useSubmenuContentStyle } from './styles';
-import useMenu from './useMenu';
-import useSubmenu from './useSubmenu';
+import useMenuContext from './useMenuContext';
+import useSubmenuContext from './useSubmenuContext';
 
 /**
  * @typedef {Object} SubmenuContentProps
@@ -73,8 +73,8 @@ const SubmenuContent = forwardRef((inProps, ref) => {
   const nodeRef = useRef(null);
   const combinedRef = useMergeRefs(nodeRef, ref);
   const mouseLeaveTimeoutRef = useRef();
-  const menuContext = useMenu(); // context might be an undefined value
-  const submenuContext = useSubmenu(); // context might be an undefined value
+  const menuContext = useMenuContext(); // context might be an undefined value
+  const submenuContext = useSubmenuContext(); // context might be an undefined value
   const {
     submenuContentRefs,
   } = { ...menuContext };

@@ -1,6 +1,6 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { useTheme } from '../theme';
-import useInputGroup from './useInputGroup';
+import useInputGroupContext from './useInputGroupContext';
 import {
   VARIANT_OUTLINE,
   VARIANT_FILLED,
@@ -616,7 +616,7 @@ const useInputGroupAddonStyle = ({
 
 const useGroupOverlap = () => {
   const { token } = useTheme();
-  const group = useInputGroup();
+  const group = useInputGroupContext();
   return getGroupOverlap(token, group?.variant);
 };
 

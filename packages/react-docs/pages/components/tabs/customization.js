@@ -12,15 +12,11 @@ import {
   Tabs,
   Text,
   TextLabel,
-  useTabs,
 } from '@tonic-ui/react';
 import { ChevronRightIcon, HomeIcon, SettingsIcon, WorkspaceIcon } from '@tonic-ui/react-icons';
 import { useState } from 'react';
 
-const CustomTabList = (props) => {
-  const context = useTabs();
-  const orientation = context.orientation;
-
+const CustomTabList = ({ orientation, ...props }) => {
   let styleProps = {
     position: 'relative',
   };
@@ -55,9 +51,7 @@ const CustomTabList = (props) => {
   );
 };
 
-const CustomTab = ({ children, ...rest }) => {
-  const context = useTabs();
-  const orientation = context.orientation;
+const CustomTab = ({ children, orientation, ...rest }) => {
   const baseStyle = {
     color: 'text.secondary',
     px: '4x',
@@ -181,18 +175,18 @@ const App = () => {
         orientation={orientation}
         variant="unstyled"
       >
-        <CustomTabList>
-          <CustomTab>
+        <CustomTabList orientation={orientation}>
+          <CustomTab orientation={orientation}>
             <HomeIcon />
             <Space width="2x" />
             HOME
           </CustomTab>
-          <CustomTab>
+          <CustomTab orientation={orientation}>
             <WorkspaceIcon />
             <Space width="2x" />
             WORKSPACE
           </CustomTab>
-          <CustomTab>
+          <CustomTab orientation={orientation}>
             <SettingsIcon />
             <Space width="2x" />
             SETTINGS

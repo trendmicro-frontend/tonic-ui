@@ -116,7 +116,7 @@ Do not wrap `SubmenuTrigger` in a `MenuItem` — it is itself the item. The JSDo
 Replacement examples (guide, "Replace deprecated `usePortal` with `portalled`"): `<Popper portalled />`, `<Menu portalled>`, `<Submenu portalled>`, `<Tooltip portalled>`, `<OverflowTooltip portalled>`, `<Popover portalled>` (or on `PopoverContent`), `<DatePicker portalled />`, `<Autocomplete portalled />`, `<Dropdown portalled />`.
 
 **R2 · `portalled` is threaded from the root component down — NEC to place it correctly.**
-`Menu`, `Submenu`, `Popover`, `Tooltip`, `DatePicker`, `Dropdown`, `Autocomplete` accept `portalled` and pass it to their content/popper (`useMenu.js`, `useSubmenu()` context consuming `portalled` in `MenuContent`/`SubmenuContent`, `packages/react/src/dropdown/Dropdown.js`). Old code set it inside `PopperProps={{ usePortal: true }}`; in v3 prefer the root-level prop. `Popper` also exposes `portalProps` for the portal itself.
+`Menu`, `Submenu`, `Popover`, `Tooltip`, `DatePicker`, `Dropdown`, `Autocomplete` accept `portalled` and pass it to their content/popper (`useMenuContext.js`, `useSubmenuContext()` internal context consuming `portalled` in `MenuContent`/`SubmenuContent`, `packages/react/src/dropdown/Dropdown.js`). Old code set it inside `PopperProps={{ usePortal: true }}`; in v3 prefer the root-level prop. `Popper` also exposes `portalProps` for the portal itself.
 
 **R3 · `anchorEl` is deprecated in favor of `referenceRef` — DEP.**
 `packages/react/src/popper/Popper.js` warns `anchorEl` → `referenceRef` with `willRemove: true`.
@@ -243,3 +243,8 @@ For each rule the plan touches, record one of **PASS / FAIL / NOT_APPLICABLE / U
 6. Custom `colorStyle` (if any) still drives the intended severity/risk appearance.
 7. Global CSS scope is correct for the app's embedding context (standalone vs. widget).
 8. Any "not exercised" surface is reported as **UNVERIFIED**, not PASS.
+
+
+### Public behavior hooks and internal contexts
+
+In v3, component context readers are internal and named `use<Component>Context`. Replace root imports of the old readers with supported function children or controlled state. Do not deep-import context readers. `usePagination` returns descriptors without handlers, plus `page`, `setPage`, `getRootProps`, and `getItemProps`. Use the getter for native buttons instead of `item.onClick`. `useAutocomplete` is the public, provider-free combobox behavior hook.

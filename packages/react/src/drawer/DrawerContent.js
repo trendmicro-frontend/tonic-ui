@@ -9,7 +9,7 @@ import DrawerCloseButton from './DrawerCloseButton';
 import {
   useDrawerContentStyle,
 } from './styles';
-import useDrawer from './useDrawer';
+import useDrawerContext from './useDrawerContext';
 
 /**
  * @typedef {Object} DrawerContentProps
@@ -52,7 +52,7 @@ const DrawerContent = forwardRef((inProps, ref) => {
   }
 
   const [, safeToRemove] = useAnimatePresence();
-  const drawerContext = useDrawer(); // context might be an undefined value
+  const drawerContext = useDrawerContext(); // context might be an undefined value
   const {
     closeOnEsc,
     closeOnInteractOutside,

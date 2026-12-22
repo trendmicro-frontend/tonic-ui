@@ -9,7 +9,7 @@ import { useSlot } from '../slot';
 import InputBase from './InputBase';
 import { defaultSize, defaultVariant } from './constants';
 import { useInputControlBaseStyle, useInputControlInputStyle } from './styles';
-import useInputGroup from './useInputGroup';
+import useInputGroupContext from './useInputGroupContext';
 
 /**
  * @typedef {Object} InputControlRenderProps
@@ -125,7 +125,7 @@ const InputControl = forwardRef((inProps, ref) => {
   const combinedInputRef = useMergeRefs(nodeRef, inputRefProp);
   const [focused, setFocused] = useState(false);
   const [valid, setValid] = useState(true);
-  const inputGroupContext = useInputGroup();
+  const inputGroupContext = useInputGroupContext();
   const {
     size: inputGroupSize,
     variant: inputGroupVariant,

@@ -29,7 +29,7 @@ describe('Pagination', () => {
 
     expect(pageItems.length).toBe(5);
     expect(pageItem0).not.toHaveAttribute('aria-current');
-    expect(pageItem1).toHaveAttribute('aria-current', 'true');
+    expect(pageItem1).toHaveAttribute('aria-current', 'page');
 
     // Only use `aria-selected` with these roles: `option`, `tab`, `menuitemradio`, `treeitem`, `gridcell`, `row`, `rowheader`, and `columnheader`.
     expect(pageItem1).toHaveAttribute('data-selected', '');

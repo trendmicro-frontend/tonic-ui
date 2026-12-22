@@ -6,7 +6,7 @@ import { useSlot } from '../../slot';
 import { Collapse } from '../../transitions';
 import { Popper } from '../../popper';
 import { useDatePickerContentStyle } from './styles';
-import useDatePicker from './useDatePicker';
+import useDatePickerContext from './useDatePickerContext';
 
 const DatePickerContent = forwardRef((
   {
@@ -56,7 +56,7 @@ const DatePickerContent = forwardRef((
 
   const nodeRef = useRef(null);
   const combinedRef = useMergeRefs(nodeRef, ref);
-  const datePickerContext = useDatePicker(); // context might be an undefined value
+  const datePickerContext = useDatePickerContext(); // context might be an undefined value
   const {
     isOpen,
     datePickerContentId,

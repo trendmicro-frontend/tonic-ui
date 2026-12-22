@@ -5,7 +5,7 @@ import React, { forwardRef, useState } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import config from '../shared/config';
-import useTabs from './useTabs';
+import useTabsContext from './useTabsContext';
 import { useTabPanelStyle } from './styles';
 
 const isIndexEqual = (index1, index2) => !isNullOrUndefined(index1) && !isNullOrUndefined(index2) && (index1 === index2);
@@ -26,7 +26,7 @@ const TabPanel = forwardRef((inProps, ref) => {
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TabPanel' });
   const [index, setIndex] = useState(indexProp);
-  const context = useTabs();
+  const context = useTabsContext();
   const registerTabPanel = ensureFunction(context?.registerTabPanel);
   const unregisterTabPanel = ensureFunction(context?.unregisterTabPanel);
   const tabId = `${config.name}:Tab-${index}`;

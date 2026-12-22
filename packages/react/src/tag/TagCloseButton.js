@@ -4,7 +4,7 @@ import React, { forwardRef } from 'react';
 import { ButtonBase } from '../button';
 import { useDefaultProps } from '../default-props';
 import { useTagCloseButtonStyle } from './styles';
-import useTag from './useTag';
+import useTagContext from './useTagContext';
 
 /**
  * @typedef {Object} TagCloseButtonProps
@@ -20,7 +20,7 @@ const TagCloseButton = forwardRef((inProps, ref) => {
     onClick: onClickProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TagCloseButton' });
-  const tagContext = useTag(); // context might be an undefined value
+  const tagContext = useTagContext(); // context might be an undefined value
   const {
     disabled,
     // The `isClosable` prop determines whether the close button should be displayed and allows for control over its positioning

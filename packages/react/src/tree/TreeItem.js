@@ -10,11 +10,11 @@ import { useSlot } from '../slot';
 import { Descendant, useDescendant } from '../utils/descendant';
 import { TreeItemContext } from './context';
 import { useTreeItemStyle } from './styles';
-import useTree from './useTree';
+import useTreeContext from './useTreeContext';
 
 /**
  * The context object passed to the `render` prop function.
- * @typedef {import('./useTreeItem').TreeItemContextValue} TreeItemRenderContext
+ * @typedef {import('./useTreeItemContext').TreeItemContextValue} TreeItemRenderContext
  */
 
 /**
@@ -23,7 +23,7 @@ import useTree from './useTree';
  * @property {boolean} [disabled] - If `true`, the tree item is disabled.
  * @property {string} [id] - The `id` attribute of the tree item. If not provided, it is derived from the parent `Tree` id and the `nodeId` prop.
  * @property {string} nodeId - The unique id of the tree item node within the `Tree`.
- * @property {(context: TreeItemRenderContext) => React.ReactNode} render - Renders the content of the tree item. It receives the tree item context (the `useTreeItem` value) as argument.
+ * @property {(context: TreeItemRenderContext) => React.ReactNode} render - Renders the content of the tree item. It receives the tree item context (the `useTreeItemContext` value) as argument.
  * @property {{ transition?: object }} [slotProps] - Props forwarded to the internal transition slot.
  * @property {{ transition?: React.ElementType }} [slots] - Slot components. `slots.transition` replaces the default `Collapse`.
  * @property {React.ElementType} [TransitionComponent=Collapse] - **Deprecated.** Use `slots.transition` instead. The component used for the transition.
@@ -80,7 +80,7 @@ const TreeItem = forwardRef((inProps, ref) => {
     toggleExpansion,
     treeId,
     unregisterNode,
-  } = useTree();
+  } = useTreeContext();
   const contentRef = useRef();
   const [element, setElement] = useState(null);
   const combinedRef = useMergeRefs(setElement, ref);

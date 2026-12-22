@@ -13,7 +13,7 @@ import usePagination from './usePagination';
  * @property {boolean} [disabled=false] - If `true`, the component is disabled.
  * @property {(page: number) => void} [onChange] - Callback fired when the page is changed. Signature: `function(page: number) => void`
  * @property {number} [page] - The current page.
- * @property {(props: { type: 'page' | 'first' | 'last' | 'previous' | 'next' | 'start-ellipsis' | 'end-ellipsis'; page: number; isSelected: boolean; onClick: React.MouseEventHandler<HTMLButtonElement> }) => React.ReactNode} [renderItem] - Render the item. Signature: `function(props) => ReactNode`
+ * @property {(props: import('./usePagination').PaginationItem & { onClick?: React.MouseEventHandler<HTMLButtonElement>, 'aria-label': string, 'aria-current'?: 'page', 'data-selected'?: string }) => React.ReactNode} [renderItem] - Render the item. Signature: `function(props) => ReactNode`
  * @property {number} [siblingCount=1] - Number of always visible pages before and after the current page.
  * @property {{ first?: boolean, last?: boolean, previous?: boolean, next?: boolean }} [slot] - Whether to render the first-page, last-page, previous-page, and next-page buttons.
  */
@@ -34,7 +34,7 @@ const Pagination = forwardRef((inProps, ref) => {
     slot,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'Pagination' });
-  const { items } = usePagination({
+  const { items, getRootProps, getItemProps } = usePagination({
     boundaryCount,
     count,
     defaultPage,
@@ -50,11 +50,11 @@ const Pagination = forwardRef((inProps, ref) => {
     <Box
       ref={ref}
       {...styleProps}
-      {...rest}
+      {...getRootProps(rest)}
     >
-      {items.map((item, index) => (
-        <Fragment key={`${item.type}-${item.page}`}>
-          {renderItem({ ...item })}
+      {items.map(item => (
+        <Fragment key={item.type === 'page' ? item.page : item.type}>
+          {renderItem({ ...getItemProps({ item }), ...item })}
         </Fragment>
       ))}
     </Box>

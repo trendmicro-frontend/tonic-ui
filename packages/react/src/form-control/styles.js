@@ -1,7 +1,7 @@
-import useFormControl from './useFormControl';
+import useFormControlContext from './useFormControlContext';
 
 const useFormLabelStyle = () => {
-  const { orientation } = useFormControl() || {};
+  const { orientation } = useFormControlContext() || {};
 
   const styles = {
     display: 'inline-flex',
@@ -24,7 +24,7 @@ const useFormLabelRequiredStyle = () => {
 };
 
 const useFormHelperTextStyle = () => {
-  const { orientation } = useFormControl() || {};
+  const { orientation } = useFormControlContext() || {};
 
   const styles = {
     color: 'text.secondary',
@@ -39,7 +39,7 @@ const useFormHelperTextStyle = () => {
 };
 
 const useFormErrorMessageStyle = () => {
-  const { orientation } = useFormControl() || {};
+  const { orientation } = useFormControlContext() || {};
 
   const styles = {
     color: 'error.text',
@@ -77,7 +77,7 @@ const useFormCharacterCountColors = ({ isOverLimit = false } = {}) => {
  * @returns {{ fontSize: string, marginLeft: string, gridColumn?: string }} Style properties for the character count element.
  */
 const useFormCharacterCountStyle = () => {
-  const { orientation } = useFormControl() || {};
+  const { orientation } = useFormControlContext() || {};
 
   const styles = {
     fontSize: 'sm',

@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import useFormControl from './useFormControl';
+import useFormControlContext from './useFormControlContext';
 
 /**
  * Default mapper that handles most common use cases
@@ -18,7 +18,7 @@ const defaultMapper = (context) => ({
  */
 const withFormControl = (Component, mapContextToProps = defaultMapper) => {
   const WrappedComponent = forwardRef((props, ref) => {
-    const context = useFormControl();
+    const context = useFormControlContext();
 
     let injectedProps = {};
 

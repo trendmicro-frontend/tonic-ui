@@ -4,7 +4,7 @@ import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import AccordionToggle from './AccordionToggle';
 import AccordionToggleIcon from './AccordionToggleIcon';
-import useAccordionItem from './useAccordionItem';
+import useAccordionItemContext from './useAccordionItemContext';
 import { useAccordionHeaderStyle } from './styles';
 
 /**
@@ -21,7 +21,7 @@ const AccordionHeader = forwardRef((inProps, ref) => {
     disabled: disabledProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'AccordionHeader' });
-  const context = useAccordionItem(); // context might be an undefined value
+  const context = useAccordionItemContext(); // context might be an undefined value
   const disabled = ensureBoolean(disabledProp ?? context?.disabled);
   const styleProps = useAccordionHeaderStyle();
 

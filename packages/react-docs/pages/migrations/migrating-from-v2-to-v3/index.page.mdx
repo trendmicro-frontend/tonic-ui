@@ -490,3 +490,13 @@ If you encounter any issues during the migration:
 - Check the [theme documentation](../../theme) for the complete list of tokens.
 - Refer to the [Migrating color tokens from v2 to v3](../migrating-color-tokens-from-v2-to-v3) guide for token-level details.
 - Open a GitHub issue for additional support.
+
+## Component behavior hooks
+
+Component context readers are internal implementation details, not standalone behavior hooks. The package no longer exports `useAccordion`, `useAccordionItem`, `useButtonGroup`, `useCheckboxGroup`, `useDrawer`, `useFormControl`, `useInputGroup`, `useMenu`, `useSubmenu`, `useModal`, `usePopover`, `useRadioGroup`, `useTabs`, `useTree`, or `useTreeItem`.
+
+Use function children where supported, or manage controlled values in your application and pass the values and handlers to children. Do not import internal `use<Component>Context` files.
+
+`usePagination` remains public. Its items are now page descriptors without event handlers. Replace `item.onClick` or spreads on native buttons with `getItemProps({ item })`. Call `setPage(page)` for programmatic changes. When the page count is zero, the hook returns page zero and no items. Requests for the current page, invalid page numbers, and disabled controls do not call `onChange`. The current page exposes `aria-current="page"` instead of `"true"`.
+
+The new [useAutocomplete](../../components/autocomplete/#headless-autocomplete) hook exposes combobox behavior without a component provider.

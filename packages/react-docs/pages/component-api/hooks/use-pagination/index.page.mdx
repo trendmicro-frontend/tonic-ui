@@ -27,4 +27,10 @@ import { usePagination } from '@tonic-ui/react';
 
 ### Returns
 
-Returns an object with the pagination items.
+| Name | Description |
+| :--- | :---------- |
+| `items` | Ordered descriptors with `type`, `page`, `selected`, and `disabled`. Each `page` is a target page number. |
+| `page` | The current page, limited to the available range. When `count` is zero, `page` is zero and `items` is empty. |
+| `setPage(page)` | Request another page. Disabled, repeated, and invalid page requests do not trigger a change. |
+| `getRootProps(props?)` | Return navigation props. The optional props can override the default accessible label, Pagination. |
+| `getItemProps({ item, ...props })` | Return native button props for a page, navigation control, or ellipsis. |

@@ -4,7 +4,7 @@ import { ensureFunction } from 'ensure-type';
 import React, { forwardRef, useRef } from 'react';
 import { Box } from '../../box';
 import { useDefaultProps } from '../../default-props';
-import useSubmenu from '../useSubmenu';
+import useSubmenuContext from '../useSubmenuContext';
 import {
   useSubmenuToggleStyle,
 } from './styles';
@@ -44,7 +44,7 @@ const SubmenuToggle = forwardRef((inProps, ref) => {
     ...rest
   } = useDefaultProps({ props: inProps, name: 'SubmenuToggle' });
   const mouseLeaveTimeoutRef = useRef();
-  const submenuContext = useSubmenu(); // context might be an undefined value
+  const submenuContext = useSubmenuContext(); // context might be an undefined value
   const {
     focusOnFirstItem,
     isHoveringSubmenuContentRef,

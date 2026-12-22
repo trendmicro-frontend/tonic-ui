@@ -6,7 +6,7 @@ import { Box } from '../../box';
 import {
   useDatePickerToggleStyle,
 } from './styles';
-import useDatePicker from './useDatePicker';
+import useDatePickerContext from './useDatePickerContext';
 
 /**
  * @typedef {Object} DatePickerToggleProps
@@ -29,7 +29,7 @@ const DatePickerToggle = forwardRef((
   },
   ref,
 ) => {
-  const datePickerContext = useDatePicker(); // context might be an undefined value
+  const datePickerContext = useDatePickerContext(); // context might be an undefined value
   const {
     datePickerContentId,
     datePickerToggleId,

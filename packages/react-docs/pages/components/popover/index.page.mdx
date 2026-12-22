@@ -17,7 +17,6 @@ import {
   PopoverHeader,
   PopoverBody,
   PopoverFooter,
-  usePopover,
 } from '@tonic-ui/react';
 ```
 
@@ -163,7 +162,7 @@ Note that this prop only works when the `trigger` prop is set to `"hover"`.
 
 ### Context API
 
-To access the internal state of the popover, you can use the Function as Child Component (FaCC) pattern or use the `usePopover` hook.
+Pass a function as the child of `Popover` to read its state.
 
 {render('./function-as-child-component')}
 

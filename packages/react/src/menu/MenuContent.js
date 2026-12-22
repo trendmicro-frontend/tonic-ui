@@ -7,7 +7,7 @@ import { useDefaultProps } from '../default-props';
 import { Popper } from '../popper';
 import { Collapse } from '../transitions';
 import { useMenuContentStyle } from './styles';
-import useMenu from './useMenu';
+import useMenuContext from './useMenuContext';
 import useDeferredCallback from '../utils/useDeferredCallback';
 
 /**
@@ -79,7 +79,7 @@ const MenuContent = forwardRef((inProps, ref) => {
   }
   const nodeRef = useRef(null);
   const combinedRef = useMergeRefs(nodeRef, ref);
-  const menuContext = useMenu(); // context might be an undefined value
+  const menuContext = useMenuContext(); // context might be an undefined value
   const {
     closeOnInteractOutside,
     isOpen,
