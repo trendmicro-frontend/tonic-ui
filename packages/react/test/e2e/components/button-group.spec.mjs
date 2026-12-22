@@ -48,6 +48,12 @@ for (const orientation of ['horizontal', 'vertical']) {
       const vertical = orientation === 'vertical';
       const edge = vertical ? 'border-top' : 'border-left';
       const opposite = vertical ? 'border-bottom' : 'border-right';
+      const mixed = scope.getByTestId('mixed').getByRole('button');
+      const axis = vertical ? 'block' : 'inline';
+      for (const index of [0, 2, 4]) {
+        await expect(mixed.nth(index)).not.toHaveCSS(`border-${axis}-end-color`, 'rgba(0, 0, 0, 0)');
+        await expect(mixed.nth(index + 1)).toHaveCSS(`border-${axis}-start-color`, 'rgba(0, 0, 0, 0)');
+      }
       for (const variant of ['neutral', 'ghost', 'solid', 'outline']) {
         const buttons = scope.getByTestId(variant).getByRole('button');
         const first = buttons.first();
