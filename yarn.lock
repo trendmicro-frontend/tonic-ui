@@ -6986,6 +6986,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tonic-ui/react-icons@workspace:packages/react-icons"
   dependencies:
+    "@babel/parser": "npm:^7.24.0"
     "@babel/plugin-transform-runtime": "npm:^7.24.0"
     "@babel/preset-env": "npm:^7.24.0"
     "@babel/preset-react": "npm:^7.23.3"

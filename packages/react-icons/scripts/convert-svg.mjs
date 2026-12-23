@@ -2,14 +2,30 @@ import { transform } from '@svgr/core';
 import jsxPlugin from '@svgr/plugin-jsx';
 
 const rootMetadata = new Set(['xmlns', 'xmlnsXlink', 'version', 'width', 'height', 'viewBox']);
-const geometry = new Set(['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line', 'use']);
-
 const hasArtwork = (node) => {
   const tag = node.openingElement?.name.name;
-  if (geometry.has(tag)) {
-    return tag !== 'path' || node.openingElement.attributes.some(attr => attr.name.name === 'd' && attr.value?.value?.trim());
+  if (['svg', 'g', 'a', 'switch'].includes(tag)) {
+    return node.children.some(hasArtwork);
   }
-  return ['svg', 'g', 'a', 'switch'].includes(tag) && node.children.some(hasArtwork);
+  const value = (key) => {
+    const attr = node.openingElement?.attributes.find(item => item.name.name === key)?.value;
+    return String(attr?.value ?? attr?.expression?.value ?? '').trim();
+  };
+  const positive = key => parseFloat(value(key)) > 0;
+  switch (tag) {
+    case 'path': return Boolean(value('d'));
+    case 'circle': return positive('r');
+    case 'ellipse': return positive('rx') && positive('ry');
+    case 'rect': return positive('width') && positive('height');
+    case 'line': return (value('x1') || '0') !== (value('x2') || '0') || (value('y1') || '0') !== (value('y2') || '0');
+    case 'polygon':
+    case 'polyline': {
+      const points = value('points').split(/[\s,]+/);
+      return points.length >= (tag === 'polygon' ? 6 : 4) && points.length % 2 === 0 && points.every(part => part && Number.isFinite(Number(part)));
+    }
+    case 'use': return Boolean(value('href') || value('xlinkHref'));
+    default: return false;
+  }
 };
 
 // Keep the package's SVG root, accessibility attributes and metadata.
