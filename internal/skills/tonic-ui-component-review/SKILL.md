@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-component-review
-description: Review components, check feature parity against a pinned source revision, correct unjustified differences on request, or verify fixes. Covers implementations, public APIs, examples, playgrounds, and tests. Not for general PR review or release delivery.
+description: Review components, APIs, tests and guide quality. Draft prioritized component PR comments, check pinned feature parity, correct deviations on request or verify fixes. Not for general PR review or release delivery.
 ---
 
 # Review a component
@@ -37,6 +37,7 @@ Read only the applicable rows. Combine rows for a full review. Links are relativ
 | Design specifications in scope | Check the supplied design revision and required states before assessing visual differences. Do not infer requirements from a similar component. |
 | Guides, examples, or playgrounds | [Documentation](references/documentation-review.md) before comparing examples |
 | Tests or acceptance checks | [Test coverage](references/test-parity.md) before assessing coverage |
+| Component PR, guide quality, simplification or approval recommendation | [Qualitative review](references/scorecard.md) before assigning reviewers or evaluating evidence |
 | Final verdict | [Report](references/review-report.md) before reporting |
 
 For implementation details, use [conventions](../tonic-ui-conventions/SKILL.md). For affected contracts only, use [slots](../tonic-ui-slots/SKILL.md), [styles](../tonic-ui-sx/SKILL.md), [types](../tonic-ui-types/SKILL.md), [technical writing](../tonic-ui-technical-writing/SKILL.md), or [theme review](../tonic-ui-theme-review/SKILL.md).

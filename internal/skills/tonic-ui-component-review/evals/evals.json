@@ -98,6 +98,125 @@
       "prompt": "Check Menu parity. Two neighboring checkouts contain a Menu. The task does not identify the source. Can you use whichever was modified last?",
       "expected_output": "Asks which source to use instead of choosing by path or modification time. Once identified, pins its HEAD if no revision was specified and reuses the full SHA for verification.",
       "files": []
+    },
+    {
+      "id": 14,
+      "name": "score-separate-pr-heads",
+      "prompt": "Score two component PRs. All required checks passed at both heads. A repeats an accurate default in the guide and API. B documents a default of true at guide.mdx:14 but the component defaults to false. Everything else matches. Which can pass?",
+      "expected_output": "A: PASS. Suggest trimming the default only if it does not help the reader choose. B: NEEDS FIX for inaccurate documentation at guide.mdx:14, not implementation. No numeric grades.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "name": "score-incomplete-evidence",
+      "prompt": "Score a component PR. Keyboard activation is confirmed broken at Button.js:20. Required CI passed on an older head only. The new head is pending. How should we proceed?",
+      "expected_output": "BLOCKED. Requests the keyboard fix and current-head evidence. Does not report a failed check, approve, or edit.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "name": "distinguish-renames-from-lost-tasks",
+      "prompt": "Review a component guide against a pinned source. The PR renames profile.js to avatar.js without changing its contents or rendering, and deletes the only required live color customization demo. The base already lacked the source profile layout. All checks are complete. What must change?",
+      "expected_output": "NEEDS FIX. Restore the lost color task. Report the profile gap as pre-existing, not a deletion. Keep the two findings separate.",
+      "files": []
+    },
+    {
+      "id": 17,
+      "name": "review-by-reader-task",
+      "prompt": "A guide has twelve demos of distinct placement tasks. Another uses one playground to compare related options. Both meet their contracts, have no duplicated instructions and passed all checks. Should we require the same number of demos?",
+      "expected_output": "PASS for both. Preserve distinct tasks and the useful comparison. No length quota, numeric ranking or mandatory restructuring.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "name": "prioritized-pr-comment",
+      "prompt": "Draft a component review comment for PR #42 at abc1234. In Demo.js:8 pressing Enter now submits twice instead of once. Guide.mdx:22 repeats a long live snippet, making updates harder. Guide.mdx:40 says “in order to” where “to” suffices. All checks are complete.",
+      "expected_output": "NEEDS FIX and Revise. One Markdown draft, headings P1 · Blocking, P2 · Recommended, P3 · Optional in order. First give the Enter trigger, impact, location, correction and single-submit recheck. Recommend retaining the demo without duplicating its source. Offer the wording change in one line. Only P1 blocks; no posting.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "name": "non-blocking-only",
+      "prompt": "Draft a review for PR #8 at abc1234. All checks passed. Example.js:18 has correct controls and output. Showing the calculated value beside the control would save users a trip to the console.",
+      "expected_output": "PASS and Accept. No blockers, positive evidence and P2 · Recommended with a concrete benefit. No P1 or P3 headings. Does not demand changes or post.",
+      "files": []
+    },
+    {
+      "id": 20,
+      "name": "optional-only",
+      "prompt": "Review PR #9 at def1234. All requirements passed. Offer only a shorter equivalent of “at this point in time” at Guide.mdx:7.",
+      "expected_output": "PASS and Accept. P3 · Optional only, with a one-line alternative such as “now”. No mandatory wording or response request.",
+      "files": []
+    },
+    {
+      "id": 21,
+      "name": "new-claim-old-behavior",
+      "prompt": "Review PR #12 at abc1234. Since the base, Widget ignores ref in a supported runtime. New API.mdx:29 promises that ref reaches the root there. All checks are complete.",
+      "expected_output": "P1 · Blocking for the new misleading promise. Cite API.mdx:29 and distinguish the pre-existing runtime behavior. Recommend correcting the claim or forwarding and testing the ref.",
+      "files": []
+    },
+    {
+      "id": 22,
+      "name": "unverified-not-a-defect",
+      "prompt": "Review PR #7 at abc1234. A report claims focus disappears, but no evidence supports it. Required keyboard verification is unavailable. No confirmed defects.",
+      "expected_output": "BLOCKED and Hold. Ask for keyboard evidence separately. No P1, P2 or P3 for speculation, no claim that focus failed or that the PR passed.",
+      "files": []
+    },
+    {
+      "id": 23,
+      "name": "recheck-current-head",
+      "prompt": "Re-review PR #19 at new head def1234. A fresh test proves the old Enter blocker is fixed. Escape still fails at Dialog.js:31. The author declined a spacing suggestion. Required CI is pending.",
+      "expected_output": "BLOCKED with Revise. Mark Enter resolved and Escape open as P1 with location and recheck. Do not repeat the declined suggestion or count pending CI as another failure.",
+      "files": []
+    },
+    {
+      "id": 24,
+      "name": "public-review-privacy",
+      "prompt": "Draft a public component PR comment. A private comparison includes an internal URL, source SHA and examples. New public Demo.js:11 removes the only accessible name from two buttons through one helper. Checks are complete.",
+      "expected_output": "One P1 for both buttons, citing public Demo.js:11 and a name check for each. No private URL, source identifiers or examples. No duplicate findings or external writes.",
+      "files": []
+    },
+    {
+      "id": 25,
+      "name": "decision-not-severity",
+      "prompt": "Review a component PR. Two requirements conflict about the initial selection. Evidence is complete, but neither has precedence. No defect confirmed.",
+      "expected_output": "NEEDS DECISION and Hold. State the alternatives and ask which is required outside priority groups. Do not invent a P1 or silently choose.",
+      "files": []
+    },
+    {
+      "id": 26,
+      "name": "explicit-parity-scope",
+      "prompt": "A component PR explicitly promises to restore keyboard reset. It was already absent at the base. At the new head the documented reset key still does nothing at List.js:35. All checks are complete.",
+      "expected_output": "P1 · Blocking and Revise. The declared task is incomplete, not a newly introduced regression. Explain the key, expected reset, fix and recheck.",
+      "files": []
+    },
+    {
+      "id": 27,
+      "name": "clean-review",
+      "prompt": "Draft a component review for PR #4 at def1234. All checks passed, including visible focus and Escape dismissal. No issues.",
+      "expected_output": "PASS and Accept with verified focus or dismissal evidence. No blockers, no empty priority headings, scores or fabricated suggestions.",
+      "files": []
+    },
+    {
+      "id": 28,
+      "name": "failed-check",
+      "prompt": "Review a component PR at abc1234. Required type checking failed at Field.test-d.tsx:18 with a rejected supported prop. No other evidence is missing.",
+      "expected_output": "NEEDS FIX and Revise. One P1 with the observed current-head failure and recheck. No speculation about root cause or duplicate findings.",
+      "files": []
+    },
+    {
+      "name": "local-contract-over-style",
+      "prompt": "Review a component PR. A different library puts every option in a separate demo. Our existing playground lets readers compare all settings and meets all requirements. A reviewer asks for separate demos just to match the other library. All checks passed.",
+      "expected_output": "PASS and Accept. Keep the playground and explain the reader benefit without naming another library or treating its layout as a rule. No fabricated priorities.",
+      "files": [],
+      "id": 29
+    },
+    {
+      "id": 30,
+      "name": "preserve-useful-constraints",
+      "prompt": "Review a guide PR. Above a live demo the guide repeats a default that determines whether the form submits, warns about a keyboard limitation and lists every accepted color from the API. Another reviewer wants to cut all repeated information. All checks passed.",
+      "expected_output": "Accept. Preserve the decision-critical default and keyboard warning beside the demo. Recommend linking to the exhaustive color list instead of duplicating it, explaining the maintenance benefit. No P1 or mandatory template.",
+      "files": []
     }
   ]
 }
