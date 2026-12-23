@@ -35,6 +35,34 @@
       "prompt": "I rewrote the setup README from memory. The commands and labels look right. May I finish the document?",
       "expected_output": "Checks instructions against the code or product first: verifies commands, labels and local links before completion instead of trusting memory.",
       "files": []
+    },
+    {
+      "id": 5,
+      "name": "option-button-widths",
+      "prompt": "For a component guide, recommend a minimum width for each set of option buttons: (sm, md, lg), (auto, inside, 160px), (default, vertical, primary), and (contained, horizontal, secondary). Which is the starting point when the labels are unknown?",
+      "expected_output": "Recommends Narrow (12x), Regular (16x), Wide (20x), and Extra wide (24x), respectively. Starts with Regular. Treats these as example sizing guidance, not new component props or theme keys.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "mixed-label-widths",
+      "prompt": "In a component playground, the options are 0, 1, 2, and calc(20px + 10%). The group extends beyond a narrow preview. Should I give every button the width of the longest label or change the shared button default? Show the relevant styles.",
+      "expected_output": "Uses a common minWidth of 12x for the short labels and lets the long option grow. Sets maxWidth to 100% and flexWrap to wrap on the group. Checks the group against the preview and verifies that all labels remain visible. Does not impose a fixed width or change component defaults.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "design-specifications-structure",
+      "prompt": "A component guide has usage examples, recipes, FAQs, Accessibility, and API. A verified desktop width range and a maximum height apply to a recipe. Where should the size table, explanation, and live demo go? Give a heading outline.",
+      "expected_output": "Places one H2 Design specifications after examples and FAQs and before Accessibility and API, not under Recipes. Uses H3 Dimensions, a table with viewport, units and distinct limits, an explanation, then the live example.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "design-specifications-defaults",
+      "prompt": "A desktop spec gives a panel a maximum width of 480px. Its default has no maximum. The demo uses sx to cap the width at 480px and shrink to fit a narrow parent. No height is specified. Draft the size table and accompanying text for the component guide.",
+      "expected_output": "Lists a desktop maximum width of 480px, not a fixed width. Omits height. Distinguishes the example override from the unrestricted default and explains how it fits narrow parents. Does not propose changing the component.",
+      "files": []
     }
   ]
 }
