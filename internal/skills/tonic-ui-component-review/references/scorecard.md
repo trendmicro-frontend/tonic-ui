@@ -46,11 +46,15 @@ Classify each root cause once against this repository's supported usage, require
 
 Check the merge base, latest head and contrary evidence first. Omit refuted findings. Do not block on unrelated existing gaps, speculation or preferences. A new guide can make a false promise about old code. Identify the new claim, not the old implementation, as the regression. Report an actual required check failure once without guessing its cause. A pending or stale check is not a failure.
 
+If a guide contradicts verified behavior, correct the claim unless the contract requires a behavior change. Keep decision-critical defaults and warnings near the example. Link to exhaustive lists to avoid maintaining two copies.
+
+For missing evidence, name the unchecked state and how to verify it. For conflicting requirements, state the alternatives and ask which applies. Neither is a confirmed defect. Keep any independently verified findings.
+
 ## Draft a GitHub comment
 
 Produce one standalone Markdown draft per PR. Use the requested language. Do not post, approve or change review status without separate explicit authorization. Exclude private identifiers, links and examples from public output.
 
 1. Lead with the report verdict, component, PR and head, mode, scope and permitted parity source SHA. Recommend **Revise** for a P1, **Hold** if a missing decision or evidence prevents a content recommendation, otherwise **Accept** for the inspected scope. Give the reason in one sentence. Content advice does not override the verdict. Pending required evidence can mean BLOCKED with no P1.
 2. Use only nonempty headings in order: `### P1 · Blocking`, `### P2 · Recommended`, `### P3 · Optional`. Start each bullet with a short outcome in bold. Cite `path:line` using a verified full-head permalink when available. Link deleted lines at the base. Group repeated instances and list affected locations. Do not repeat the findings in a table.
-3. If there is no P1, say “No blockers found in the reviewed scope” and name a verified outcome. Do not invent suggestions. Keep questions, missing checks and decisions visible outside the priority groups. Fold long parity inventories, retained differences and logs into GitHub `<details>` with a summary. Keep the report's evidence requirements and next steps.
+3. For an accepted review with no P1, say “No blockers found in the reviewed scope” and name a verified outcome. For Hold, explain what prevents a decision instead. Do not invent suggestions. Keep questions, missing checks and decisions outside priority groups. Fold long inventories and logs into GitHub `<details>`. Preserve evidence and next steps.
 4. On re-review, mark each prior finding resolved, open or unverified with evidence at the new head. Report new issues together. Do not repeat dismissed suggestions without new evidence.

@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-component-review
-description: Review components, APIs, tests and guides. Compare screenshots of rendered pages, demos and playgrounds. Draft prioritized component PR comments, check pinned parity, fix on request or verify findings. Not for general PR review or release delivery.
+description: Review component and guide PRs, including editorial suggestions, demo design, screenshots, public API reachability, tests and parity. Use for review verdicts, comment previews, fixes, rechecks and review with publication. Not for writing new guides or delivering an already completed review.
 ---
 
 # Review a component
@@ -37,6 +37,10 @@ Compare with the current HEAD of ../source-checkout. Publish one English summary
 /tonic-ui-component-review #42 --post
 Recheck the previous findings against the original baseline. Update the existing comment only.
 ```
+
+Keep the review verdict separate from delivery status. For each PR, hand off only a completed review at the current head. Preserve update-only restrictions. If a head changes, recheck that PR without delaying the others. Explicitly flag conflicting delivery instructions and ask which to follow. Never publish while they conflict.
+
+When asked for a plan or a decision from supplied evidence, describe the applicable checks, handoff and stop conditions. Do not claim execution. Use stated check results within their scope; do not demand a second run to answer a hypothetical.
 
 ### Choose how to review
 

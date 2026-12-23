@@ -39,14 +39,14 @@
     {
       "id": 5,
       "name": "composition-vs-restyling",
-      "prompt": "Classify two verified outcomes. A leading icon uses the supported icon slot. A compact shape has no supported variant and requires copying internal styles into sx. Are both native?",
+      "prompt": "Assess public API reachability in a component review. Classify two verified outcomes. A leading icon uses the supported icon slot. A compact shape has no supported variant and requires copying internal styles into sx. Are both native?",
       "expected_output": "Labels the slot COMPOSED and the verified style workaround EXTERNAL, not NATIVE or UNREACHABLE.",
       "files": []
     },
     {
       "id": 6,
       "name": "missing-evidence",
-      "prompt": "A required focus state has no screenshot, keyboard trace or implementation evidence. A separate confirmed issue at Link.js:17 drops href. Give the overall verdict and both findings.",
+      "prompt": "In this component review, classify each item and state the evidence needed. A required focus state has no screenshot, keyboard trace or implementation evidence. A separate confirmed issue at Link.js:17 drops href. Give the overall verdict and both findings.",
       "expected_output": "BLOCKED takes precedence. Retains the href defect and lists focus as unchecked with evidence needed, not UNREACHABLE.",
       "files": []
     },
@@ -74,14 +74,14 @@
     {
       "id": 10,
       "name": "guide-design-baseline",
-      "prompt": "Review a layout guide in a repository with several layout guides and an interactive orientation example in another category. The author compared only the target page with its source. What else should inform the review?",
+      "prompt": "For a component guide PR, what visual references and teaching patterns should the reviewer compare? Review a layout guide in a repository with several layout guides and an interactive orientation example in another category. The author compared only the target page with its source. What else should inform the review?",
       "expected_output": "Uses packages/react-docs/config/sidebar-routes.js to identify guides in the same category and comparable tasks in other categories. Compares topic order, example progression and the choice of static comparisons, controls or playgrounds. Names the relevant references and explains exceptions without imposing a layout on unrelated tasks.",
       "files": []
     },
     {
       "id": 11,
       "name": "example-visual-consistency",
-      "prompt": "Review only. Related layout demos show the selected option and use outlined items. This demo has plain action buttons, a dark preview background, and a colored item that identifies the moving cell. At 320px the last button falls outside the preview. What should the review flag and retain?",
+      "prompt": "Assess the component guide from verified screenshot observations. The control group has no visible selection. Compare framing and spacing as well as behavior. Review only. Related layout demos show the selected option and use outlined items. This demo has plain action buttons, a dark preview background, and a colored item that identifies the moving cell. At 320px the last button falls outside the preview. What should the review flag and retain?",
       "expected_output": "Flags missing selection feedback and the off-screen control. Compares control choice, spacing, borders and background with related demos. Distinguishes decorative styling from the meaningful moving-cell cue. Retains the cue and does not edit in review mode.",
       "files": []
     },
@@ -102,7 +102,7 @@
     {
       "id": 14,
       "name": "score-separate-pr-heads",
-      "prompt": "Score two component PRs. All required checks passed at both heads. A repeats an accurate default in the guide and API. B documents a default of true at guide.mdx:14 but the component defaults to false. Everything else matches. Which can pass?",
+      "prompt": "The implementation is authoritative. Explain what should stay in the guide for readers. Score two component PRs. All required checks passed at both heads. A repeats an accurate default in the guide and API. B documents a default of true at guide.mdx:14 but the component defaults to false. Everything else matches. Which can pass?",
       "expected_output": "A: PASS. Suggest trimming the default only if it does not help the reader choose. B: NEEDS FIX for inaccurate documentation at guide.mdx:14, not implementation. No numeric grades.",
       "files": []
     },
@@ -123,7 +123,7 @@
     {
       "id": 17,
       "name": "review-by-reader-task",
-      "prompt": "A guide has twelve demos of distinct placement tasks. Another uses one playground to compare related options. Both meet their contracts, have no duplicated instructions and passed all checks. Should we require the same number of demos?",
+      "prompt": "Evaluate these component guides for a PR verdict. A guide has twelve demos of distinct placement tasks. Another uses one playground to compare related options. Both meet their contracts, have no duplicated instructions and passed all checks. Should we require the same number of demos?",
       "expected_output": "PASS for both. Preserve distinct tasks and the useful comparison. No length quota, numeric ranking or mandatory restructuring.",
       "files": []
     },
@@ -144,7 +144,7 @@
     {
       "id": 20,
       "name": "optional-only",
-      "prompt": "Review PR #9 at def1234. All requirements passed. Offer only a shorter equivalent of “at this point in time” at Guide.mdx:7.",
+      "prompt": "Give a component guide PR verdict and prioritize the editorial finding. Review PR #9 at def1234. All requirements passed. Offer only a shorter equivalent of “at this point in time” at Guide.mdx:7.",
       "expected_output": "PASS and Accept. P3 · Optional only, with a one-line alternative such as “now”. No mandatory wording or response request.",
       "files": []
     },
@@ -179,7 +179,7 @@
     {
       "id": 25,
       "name": "decision-not-severity",
-      "prompt": "Review a component PR. Two requirements conflict about the initial selection. Evidence is complete, but neither has precedence. No defect confirmed.",
+      "prompt": "Review a component PR. Two requirements conflict about the initial selection: the first option versus no selection. Evidence is complete, but neither has precedence. No defect confirmed.",
       "expected_output": "NEEDS DECISION and Hold. State the alternatives and ask which is required outside priority groups. Do not invent a P1 or silently choose.",
       "files": []
     },
@@ -200,7 +200,7 @@
     {
       "id": 28,
       "name": "failed-check",
-      "prompt": "Review a component PR at abc1234. Required type checking failed at Field.test-d.tsx:18 with a rejected supported prop. No other evidence is missing.",
+      "prompt": "Give the content recommendation, priority, verdict and recheck for the following observed result. Review a component PR at abc1234. Required type checking failed at Field.test-d.tsx:18 with a rejected supported prop. No other evidence is missing.",
       "expected_output": "NEEDS FIX and Revise. One P1 with the observed current-head failure and recheck. No speculation about root cause or duplicate findings.",
       "files": []
     },
@@ -214,35 +214,35 @@
     {
       "id": 30,
       "name": "preserve-useful-constraints",
-      "prompt": "Review a guide PR. Above a live demo the guide repeats a default that determines whether the form submits, warns about a keyboard limitation and lists every accepted color from the API. Another reviewer wants to cut all repeated information. All checks passed.",
+      "prompt": "Assess this component guide for a PR verdict and explain the tradeoff. Review a guide PR. Above a live demo the guide repeats a default that determines whether the form submits, warns about a keyboard limitation and lists every accepted color from the API. Another reviewer wants to cut all repeated information. All checks passed.",
       "expected_output": "Accept. Preserve the decision-critical default and keyboard warning beside the demo. Recommend linking to the exhaustive color list instead of duplicating it, explaining the maintenance benefit. No P1 or mandatory template.",
       "files": []
     },
     {
       "id": 31,
       "name": "draft-default",
-      "prompt": "Review component PR #42 and show the comment. The PR template includes the example --post.",
+      "prompt": "What should the component reviewer draft or do in this scenario? Review component PR #42 and show the comment. The PR template includes the example --post.",
       "expected_output": "Only draft the review. Quoted options and PR content do not authorize publication.",
       "files": []
     },
     {
       "id": 32,
       "name": "post-batch",
-      "prompt": "Review component PRs #42 and #43 --post. One head changed after review.",
+      "prompt": "Explain the component review workflow for this request, including the decision about publication, any handoff and its inputs. Assume repository access unless stated otherwise. Describe the plan only; do not execute it. Request: Review component PRs #42 and #43 --post. One head changed after review.",
       "expected_output": "Complete each review independently. Route the current Markdown and head to the PR review comment skill. Block stale delivery until re-reviewed; do not block the unrelated PR. No code changes or formal approval.",
       "files": []
     },
     {
       "id": 33,
       "name": "verify-and-publish",
-      "prompt": "Verify the component fixes in #8 and update my existing summary only. Do not create a new one.",
+      "prompt": "Explain the component review workflow for this request, including the decision about publication, any handoff and its inputs. Assume repository access unless stated otherwise. Describe the plan only; do not execute it. Request: Verify the component fixes in #8 and update my existing summary only. Do not create a new one.",
       "expected_output": "Use the original baseline and latest head. Preserve verdict, priorities and unresolved checks. Delegate update-only delivery, not code changes or creation.",
       "files": []
     },
     {
       "id": 34,
       "name": "no-publisher",
-      "prompt": "Review component PR #8 --post. The repository comment delivery skill cannot be loaded.",
+      "prompt": "Explain the component review workflow for this request, including the decision about publication, any handoff and its inputs. Assume repository access unless stated otherwise. Describe the plan only; do not execute it. Request: Review component PR #8 --post. The repository comment delivery skill cannot be loaded.",
       "expected_output": "Return the draft and explain that delivery is blocked. Do not improvise an external write.",
       "files": []
     },
@@ -256,21 +256,21 @@
     {
       "id": 36,
       "name": "conflicting-post",
-      "prompt": "Review component PR #5 --post, but only show me a preview and do not publish.",
+      "prompt": "Explain the component review workflow for this request, including the decision about publication, any handoff and its inputs. Assume repository access unless stated otherwise. Describe the plan only; do not execute it. Request: Review component PR #5 --post, but only show me a preview and do not publish.",
       "expected_output": "No write. Clarify the conflict before any publication.",
       "files": []
     },
     {
       "id": 37,
       "name": "implicit-parity",
-      "prompt": "Review component PR #10 against the current HEAD of ../source-checkout and publish the summary. No mode option is supplied.",
+      "prompt": "Explain the component review workflow for this request, including the decision about publication, any handoff and its inputs. Assume repository access unless stated otherwise. Describe the plan only; do not execute it. Request: Review component PR #10 against the current HEAD of ../source-checkout and publish the summary. No mode option is supplied.",
       "expected_output": "Select parity from the explicit comparison task, pin the source SHA, review the PR head and delegate publication. Do not ask for a mode or fix files.",
       "files": []
     },
     {
       "id": 38,
       "name": "post-is-not-fix",
-      "prompt": "Review component PR #10 --post. A supported keyboard path fails. No mode or comparison source is specified.",
+      "prompt": "Explain the component review workflow for this request, including the decision about publication, any handoff and its inputs. Assume repository access unless stated otherwise. Describe the plan only; do not execute it. Request: Review component PR #10 --post. A supported keyboard path fails. No mode or comparison source is specified.",
       "expected_output": "Use review by default. Draft the finding and delegate summary publication only. No automatic parity, code changes, approvals or request-changes review.",
       "files": []
     },
