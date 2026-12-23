@@ -33,17 +33,17 @@ Use Agentic UX icons as a reference, not as the Tonic UI specification. For a 32
 
 1. Set `width="16" height="16" viewBox="0 0 16 16"` on each SVG. Match the optical bounds and center of the closest active peer. Do not stretch every glyph to the edges or impose uniform padding.
 2. Reuse the peer's curvature, terminal shapes, and visual weight. Check the silhouette first. Add only the detail needed to identify the state. Measure gaps and stems in the relevant family; do not apply one global corner radius or stroke width.
-3. Use filled paths, including expanded outlines. Cut holes with compound paths and `fill-rule="evenodd"` where appropriate. Keep the background transparent. Avoid overlapping translucent fills, which create dark seams.
+3. Prefer filled geometry, including expanded outlines. Keep native shapes such as `<circle>` when they express the design. Cut holes with compound paths and `fill-rule="evenodd"` where appropriate. Keep the background transparent. Avoid overlapping translucent fills, which create dark seams.
 4. Let the React SVG root supply `currentColor`. Do not bake a status color or background into a glyph. For a new icon, omit `fill-opacity`, even if the design export or a reference includes it. Do not set it to 1 or reproduce it with `opacity` or a style. For a redraw, preserve the original asset's opacity treatment. If the original has no opacity settings, omit them on all paths, including new details and companion variants.
 5. Use a descriptive kebab-case filename, a matching `<title>` element as the existing assets do, and double-quoted attributes.
 
 ## Review generator compatibility
 
-For each feature in the source SVG, explain what survives generation and how to preserve the intended appearance. Check `packages/react-icons/scripts/build-icons.mjs` if the behavior is unclear.
+Check `packages/react-icons/scripts/build-icons.mjs` and the SVG converter it imports. Explain which source features survive and which require correction.
 
-- The generator extracts `<path>` elements. It drops groups and their transforms without applying them to child coordinates. Flatten transforms into the path data.
-- A stroked `<circle>` disappears, including its stroke. Convert non-path shapes to paths and expand outlines into filled geometry.
-- The generator strips hard-coded path fills such as `fill="red"` but keeps `fill="none"`. A path without a fill inherits `currentColor` from the React SVG root. Double-quoted path attributes such as `fill-rule` and `fill-opacity` become `fillRule` and `fillOpacity`. Preserve explicit path opacity. Never supply a default opacity or copy one from another icon.
+- SVGR preserves circles, strokes, nested groups, transforms, clipping and filters. Do not flatten a shape just for generation. Check that each local reference resolves within its icon and that two instances have distinct IDs. Definitions alone are not visible artwork. Empty artwork fails generation.
+- Remove fixed fill and stroke colors in the SVG. Validation rejects them instead of silently stripping them. Keep intentional `fill="none"`. Otherwise inherit the React root's `currentColor`. Use presentation attributes, not inline styles.
+- SVGR maps `fill-rule`, `clip-rule` and `fill-opacity` to JSX attributes. It does not set a default opacity. Apply the authoring rules above before generation.
 
 ## Accessibility (WCAG 2.2 AA)
 

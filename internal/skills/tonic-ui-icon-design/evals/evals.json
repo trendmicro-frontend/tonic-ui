@@ -12,7 +12,7 @@
       "id": 1,
       "name": "single-variant-review",
       "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a stroked circle, and a hard-coded red path. Will it survive the Tonic UI icon generator? Explain what happens to each feature during extraction and recommend a compatible asset without editing files.",
-      "expected_output": "Explains that extraction drops the group transform and the entire stroked circle and the hard-coded fill is discarded. Recommends width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\" on the asset, flattened filled paths, and inherited color. Does not generate a filled counterpart or change files.",
+      "expected_output": "Explains that SVGR supports the group transform and stroked circle. The fixed red fill fails validation. Remove the color in the source to inherit currentColor. Recommend width=\"16\", height=\"16\" and viewBox=\"0 0 16 16\". Do not generate a counterpart or edit files.",
       "files": []
     },
     {
@@ -54,7 +54,7 @@
       "id": 7,
       "name": "path-attribute-review",
       "prompt": "Review only. One path has fill=\"none\". Another has fill=\"red\", fill-rule=\"evenodd\" and fill-opacity=\"0.5\". Both have valid double-quoted d attributes. Which attributes survive generation, and how will the generated paths be filled?",
-      "expected_output": "Both paths retain d. The first keeps fill=\"none\". The second loses the red fill and inherits currentColor, but retains the evenodd rule and half opacity as fillRule and fillOpacity.",
+      "expected_output": "The fixed red fill blocks generation. After removing that fill in the source, both d values survive. The first retains fill=\"none\" and the second inherits currentColor. SVGR preserves the evenodd rule and explicit half opacity as fillRule and fillOpacity. Distinguish generator support from the rule to omit fill-opacity on new icons.",
       "files": []
     },
     {
@@ -62,6 +62,13 @@
       "name": "new-icon-fill-opacity",
       "prompt": "A new icon uses a reference with fill-opacity=\"0.8\" on every path. The design export includes it too. Should I keep this value, replace it with 1, or set it in the generator? Review only.",
       "expected_output": "Omit fill-opacity entirely on new icons, even when present in the reference or export. Do not replace it with 1, move it to opacity or a style, or introduce a generator default. Leave files unchanged.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "scoped-svg-definitions",
+      "prompt": "Review only. A new icon uses a circle in a transformed group clipped with url(#edge). The matching clipPath contains a rect. What must survive generation if the icon appears twice? Would an SVG containing just those definitions be valid artwork?",
+      "expected_output": "Preserve the circle, group transform and clipPath with its nested rect. Each instance needs distinct IDs and matching local references. Definitions alone fail generation. Do not edit files.",
       "files": []
     }
   ]
