@@ -12,7 +12,7 @@ import {
   useColorMode,
   useColorStyle,
   useTheme,
-} from '@tonic-ui/react';
+  AlertIcon as NotificationAlertIcon, AlertContent } from '@tonic-ui/react';
 import { AlertIcon, AngleDownIcon, AngleUpIcon, ClockIcon, Light2OIcon } from '@tonic-ui/react-icons';
 import { useToggle } from '@tonic-ui/react-hooks';
 import { createTransitionStyle, runIfFn } from '@tonic-ui/utils';
@@ -198,33 +198,30 @@ const AlertView = () => {
     <CollapseToggle>
       {({ onClose }) => (
         <Alert
-          variant={alert.variant}
-          severity={alert.severity}
-          icon={alert.icon}
+          variant={
+            alert.variant === 'solid' ? 'banner' : alert.variant === 'outline' ? 'surface' : alert.variant
+          }
+          status={alert.severity}
           onClose={onClose}
           sx={alert.sx}
         >
-          <Flex
-            alignItems="center"
-            justifyContent="space-between"
-            columnGap="4x"
-            mr="10x"
-          >
-            <Text>{alert.message}</Text>
-            <Flex columnGap="4x">
-              <AlertSolidActionButton my="-1x">
-                Action
-              </AlertSolidActionButton>
-              <AlertPagination
-                page={page}
-                count={alerts.length}
-                onPrevious={() => setPage(Math.max(1, page - 1))}
-                onNext={() => setPage(Math.min(alerts.length, page + 1))}
-                my="-2x"
-              />
+          <NotificationAlertIcon>{alert.icon}</NotificationAlertIcon>
+          <AlertContent>
+            <Flex alignItems="center" justifyContent="space-between" columnGap="4x">
+              <Text>{alert.message}</Text>
+              <Flex columnGap="4x">
+                <AlertSolidActionButton my="-1x">Action</AlertSolidActionButton>
+                <AlertPagination
+                  page={page}
+                  count={alerts.length}
+                  onPrevious={() => setPage(Math.max(1, page - 1))}
+                  onNext={() => setPage(Math.min(alerts.length, page + 1))}
+                  my="-2x"
+                />
+              </Flex>
             </Flex>
-          </Flex>
-          <AlertCloseButton top={3} right={7} position="absolute" data-test="alert-close-button" />
+          </AlertContent>
+          <AlertCloseButton data-test="alert-close-button" />
         </Alert>
       )}
     </CollapseToggle>

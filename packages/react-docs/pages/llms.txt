@@ -320,6 +320,10 @@
 [AccordionToggleIcon API]({{PAGE_BASE}}/component-api/components/accordion-toggle-icon/): <classification>Look up the AccordionToggleIcon props.</classification>
 [Alert API]({{PAGE_BASE}}/component-api/components/alert/): <classification>Look up the Alert props.</classification>
 [AlertCloseButton API]({{PAGE_BASE}}/component-api/components/alert-close-button/): <classification>Look up the AlertCloseButton props.</classification>
+[AlertTitle API]({{PAGE_BASE}}/component-api/components/alert-title/): <classification>Look up the AlertTitle props.</classification>
+[AlertIcon API]({{PAGE_BASE}}/component-api/components/alert-icon/): <classification>Look up the AlertIcon props.</classification>
+[AlertDescription API]({{PAGE_BASE}}/component-api/components/alert-description/): <classification>Look up the AlertDescription props.</classification>
+[AlertContent API]({{PAGE_BASE}}/component-api/components/alert-content/): <classification>Look up the AlertContent props.</classification>
 [Autocomplete API]({{PAGE_BASE}}/component-api/components/autocomplete/): <classification>Look up the Autocomplete props.</classification>
 [AutocompleteInput API]({{PAGE_BASE}}/component-api/components/autocomplete-input/): <classification>Look up the AutocompleteInput props.</classification>
 [Badge API]({{PAGE_BASE}}/component-api/components/badge/): <classification>Look up the Badge props.</classification>
@@ -447,6 +451,10 @@
 [TextLabel API]({{PAGE_BASE}}/component-api/components/text-label/): <classification>Look up the TextLabel props.</classification>
 [Toast API]({{PAGE_BASE}}/component-api/components/toast/): <classification>Look up the Toast props.</classification>
 [ToastCloseButton API]({{PAGE_BASE}}/component-api/components/toast-close-button/): <classification>Look up the ToastCloseButton props.</classification>
+[ToastTitle API]({{PAGE_BASE}}/component-api/components/toast-title/): <classification>Look up the ToastTitle props.</classification>
+[ToastIcon API]({{PAGE_BASE}}/component-api/components/toast-icon/): <classification>Look up the ToastIcon props.</classification>
+[ToastDescription API]({{PAGE_BASE}}/component-api/components/toast-description/): <classification>Look up the ToastDescription props.</classification>
+[ToastContent API]({{PAGE_BASE}}/component-api/components/toast-content/): <classification>Look up the ToastContent props.</classification>
 [ToastController API]({{PAGE_BASE}}/component-api/components/toast-controller/): <classification>Look up the ToastController props.</classification>
 [ToastManager API]({{PAGE_BASE}}/component-api/components/toast-manager/): <classification>Look up the ToastManager props.</classification>
 [ToastTransition API]({{PAGE_BASE}}/component-api/components/toast-transition/): <classification>Look up the ToastTransition props.</classification>

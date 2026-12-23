@@ -2,7 +2,7 @@ import {
   Collapse,
   Text,
   Toast,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastContent } from '@tonic-ui/react';
 import {
   useToggle,
 } from '@tonic-ui/react-hooks';
@@ -12,8 +12,12 @@ const App = () => {
 
   return (
     <Collapse in={isOpen} unmountOnExit>
-      <Toast appearance="success" isClosable onClose={onClose} width={320}>
-        <Text>This is a success toast.</Text>
+      <Toast status="success" onClose={onClose} width={320}>
+        <ToastIcon />
+        <ToastContent>
+          <Text>This is a success toast.</Text>
+        </ToastContent>
+        <ToastCloseButton />
       </Toast>
     </Collapse>
   );

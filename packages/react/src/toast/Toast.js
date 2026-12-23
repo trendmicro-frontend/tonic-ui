@@ -1,77 +1,39 @@
 import { runIfFn } from '@tonic-ui/utils';
+import { composeSx } from '@tonic-ui/utils/internal';
 import React, { forwardRef } from 'react';
 import { Box } from '../box';
-import { useDefaultProps } from '../default-props';
-import { useSlot } from '../slot';
-import useShallowMemo from '../utils/useShallowMemo';
-import ToastCloseButton from './ToastCloseButton';
-import ToastIcon from './ToastIcon';
-import ToastMessage from './ToastMessage';
-import { ToastContext } from './context';
 import { LightMode } from '../color-mode';
-import {
-  defaultAppearance,
-} from './defaults';
-import {
-  useToastStyle,
-} from './styles';
+import { useDefaultProps } from '../default-props';
+import useShallowMemo from '../utils/useShallowMemo';
+import { ToastContext } from './context';
+import { defaultStatus } from './defaults';
+import { useToastStyle } from './styles';
 
 /**
  * @typedef {Object} ToastProps
- * @property {React.ReactNode} [children] -
- * @property {boolean} [isClosable] - A close button will appear on the right side.
- * @property {() => void} [onClose] - A callback called when the close button is clicked.
- * @property {'none' | 'success' | 'info' | 'warning' | 'error'} [appearance='none'] -
- * @property {React.ReactNode | boolean | string} [icon] - Override the icon displayed before the children. Unless provided, the icon is mapped to the value of the `appearance` prop.
+ * @property {React.ReactNode | ((context: import('./context').ToastContextValue) => React.ReactNode)} [children] - The content.
+ * @property {import('./context').ToastStatus} [status='none'] - The message status.
+ * @property {() => void} [onClose] - Called when a ToastCloseButton is activated.
  */
 
-/**
- * @type {ForwardRefComponent<'div', ToastProps>}
- */
+/** @type {ForwardRefComponent<'div', ToastProps, HTMLDivElement>} */
 const Toast = forwardRef((inProps, ref) => {
   const {
-    appearance = defaultAppearance,
-    icon,
-    isClosable = false,
+    __sx: __sxProp,
+    status = defaultStatus,
     onClose,
-    slots = {},
-    slotProps = {},
     children,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'Toast' });
   const shallowMemo = useShallowMemo();
-
-  const context = shallowMemo({
-    appearance,
-    icon,
-    isClosable,
-    onClose,
-  });
-  const styleProps = useToastStyle({ appearance });
-
-  const [CloseButtonSlot, closeButtonSlotProps] = useSlot({
-    name: 'closeButton',
-    ownerName: Toast.displayName,
-    props: {},
-    slot: slots.closeButton ?? ToastCloseButton,
-    slotProps: slotProps.closeButton,
-  });
+  const context = shallowMemo({ status, onClose });
+  const styleProps = useToastStyle({ status });
 
   return (
     <ToastContext.Provider value={context}>
-      <LightMode>
-        <Box
-          ref={ref}
-          {...styleProps}
-          {...rest}
-        >
-          <ToastIcon />
-          <ToastMessage>
-            {runIfFn(children, context)}
-          </ToastMessage>
-          {!!isClosable && (
-            <CloseButtonSlot {...closeButtonSlotProps} />
-          )}
+      <LightMode __sx={{ minWidth: 0, maxWidth: '100%' }}>
+        <Box ref={ref} {...rest} __sx={composeSx(styleProps, __sxProp)}>
+          {runIfFn(children, context)}
         </Box>
       </LightMode>
     </ToastContext.Provider>

@@ -1,220 +1,37 @@
 # Toast
 
-A toast notification is a small popup that appears at either side of the screen, and disappears after a short time. The toast notification is used to notify the user of something that has happened, but it is not intended to be used as a permanent message.
+Use a toast for temporary feedback about an action or task.
 
-## Import
+## Composition
 
-```js
-import {
-  Toast,
-  ToastCloseButton,
-  ToastController,
-  ToastTransition,
-  ToastTransitionGroup,
-} from '@tonic-ui/react';
-```
+Toast renders only the children that you supply. Add ToastIcon for a status icon and ToastDescription for the message. Use ToastContent to group multiline content. Add ToastCloseButton for dismissal and pass onClose to Toast.
 
-## Usage
+{render('./composition')}
 
-### Layout
+## Statuses
 
-* Increase the vertical padding space to `4x` (or `1rem`) for a multiline paragraph.
-* Set the minimum horizontal margin space to `4x` (or `1rem`) before the close button.
-* Set the minimum horizontal margin space to `4x` (or `1rem`) between the icon and the content.
-* Apply vertical margin space with `2x` (or `.5rem`) between the title and its content.
-* Apply vertical margin space with `6x` (or `1.5rem`) between the end of the content and the action button (or action link).
-
-{render('./layout')}
-
-### Appearances
-
-You can control the appearance of a toast notification. If specified, the value can be one of `success`, `info`, `warning`, or `error`.
+Use status to select a default icon and color. Omit ToastIcon if an icon is not needed.
 
 {render('./appearances')}
 
-### Icons
-
-The `icon` prop allows you to override the default icon for the specified appearance.
-
-Setting the `icon` prop to `false` will remove the icon altogether.
+## Icon customization
 
 {render('./icons')}
 
-### How to close a toast
+## Layout
 
-#### Using the `isClosable` prop
+{render('./layout')}
 
-The `isClosable` prop is used to make a toast closable by adding a close button to it. By default, the value of `isClosable` is false. To make a toast closable, set `isClosable` to true.
-
-```jsx
-<Toast appearance="success" isClosable onClose={onClose} width={320}>
-  <Text>This is a success toast.</Text>
-</Toast>
-```
-
-{render('./close-prop')}
-
-#### Using the `ToastCloseButton` component
-
-The `ToastCloseButton` component provides an easy way to add a close button to a toast. This button is specifically designed to handle closing the toast, so you don't need to write any additional code to handle it. If you use `ToastCloseButton`, you can omit the `isClosable` prop in the `Toast` component.
-
-Besides the default functionality of the `ToastCloseButton`, you can also pass additional props, such as `data-test` or `data-tracking` attributes, to the `ToastCloseButton` component as needed.
-
-```jsx
-<Toast appearance="success" onClose={onClose} width={320}>
-  <Text pr="10x">This is a success toast.</Text>
-  <ToastCloseButton top={10} right={8} position="absolute" data-test="toast-close-button" />
-</Toast>
-```
-
-When using the `ToastCloseButton` component, be sure to manually adjust its position. In the example above, the close button is positioned absolutely, with 10 pixels from the top and 8 pixels from the right of its parent element.
+## Closing a toast
 
 {render('./close-button')}
 
-### Toast on modal and drawer
-
-Toast is a useful way to provide feedback to the user about an action that has been completed or failed within a modal or drawer. They can be displayed on top of a modal or drawer without interrupting the user's workflow.
-
-The placement and size of toasts are typically determined by the design of the application in which they are being used. In general, they should be carefully considered to ensure that they are easy for the user to read and understand, without interfering with the rest of the user interface.
-
-In this example, the toast will be positioned 48 pixels from the top of the modal or drawer, and has a minimum width of 280 pixels. If the content of the toast message is wider than 280 pixels, the toast will expand to fit the content without exceeding 80% of the width of the modal or drawer in which it is being displayed.
-
-```jsx
-const InlineToastContainer = (props) => (
-  <Flex
-    flexDirection="column"
-    alignItems="center"
-    position="absolute"
-    top="12x"
-    left="50%"
-    transform="translateX(-50%)"
-    width="max-content"
-    maxWidth="80%" // up to 80% of the drawer width
-    zIndex="toast"
-    {...props}
-  />
-);
-```
-
-```jsx
-<Toast
-  appearance="success"
-  isClosable
-  onClose={onClose}
-  sx={{
-    mb: '2x',
-    minWidth: 280, // minimum width of 280 pixels
-    width: 'fit-content',
-    boxShadow: colorStyle.shadow.thin,
-  }}
->
-  <Text>This is a success message.</Text>
-</Toast>
-```
-
-To animate the toast when it is displayed or dismissed, you can utilize `ToastTransitionController` to manage the duration the toast is shown before it is automatically dismissed. This enables you to specify a set amount of time for the toast to remain visible. To implement this, define an array of toasts with `const [toasts, setToasts] = useState([])`, where each toast object can include the following properties:
-
-| Name | Type | Description |
-| :--- | :--- | :---------- |
-| id | string \| number | A unique identifier for the toast. |
-| appearance | string | The appearance of the toast. |
-| content | ReactNode | The content displayed within the toast. |
-| duration | number | (Optional) Defines how long (in milliseconds) the toast should remain visible before automatically dismissing. Pass `null` to keep the toast visible indefinitely. |
-
-Example toast object:
-```jsx
-{
-  id: 1,
-  appearance: 'success',
-  content: (
-    <Text>This is a success message.</Text>
-  ),
-  duration: 5000, // auto dismiss after 5 seconds
-}
-```
-
-Here is a complete example:
-```js
-const idRef = useRef(0);
-const [toasts, setToasts] = useState([]);
-const notify = (options) => {
-  const {
-    appearance,
-    content,
-    duration,
-  } = { ...options };
-
-  setToasts(prevState => {
-    const id = ++(idRef.current);
-    // You can decide how many toasts you want to show at the same time depending on your use case
-    const nextState = [
-      ...prevState.slice(MAX_TOASTS > 1 ? -(MAX_TOASTS - 1) : prevState.length),
-      {
-        id,
-        appearance,
-        content,
-        duration,
-      },
-    ];
-    return nextState;
-  });
-};
-const closeToast = (id) => {
-  setToasts(toasts => toasts.filter(x => x.id !== id));
-};
-const createCloseToastHandler = (id) => () => {
-  closeToast(id);
-};
-```
-
-```jsx
-<InlineToastContainer>
-  <ToastTransitionGroup>
-    {toasts.map(toast => {
-      const onClose = createCloseToastHandler(toast.id);
-      return (
-        <ToastTransition
-          key={toast.id}
-          in
-          unmountOnExit
-        >
-          <ToastController
-            duration={toast.duration}
-            onClose={onClose}
-          >
-            <Toast
-              appearance={toast.appearance}
-              isClosable
-              onClose={onClose}
-              sx={{
-                mb: '2x',
-                minWidth: 280, // The toast has a minimum width of 280 pixels
-                width: 'fit-content',
-                boxShadow: colorStyle.shadow.thin,
-              }}
-            >
-              {toast.content}
-            </Toast>
-          </ToastController>
-        </ToastTransition>
-      );
-    })}
-  </ToastTransitionGroup>
-</InlineToastContainer>
-```
-
-#### Modal with toast notification
+## Toast in a modal or drawer
 
 {render('./modal-with-toast-notification')}
-
-#### Drawer with multiple toasts
 
 {render('./drawer-with-toast-notification')}
 
 ## API
 
-- [`<Toast />`](../../component-api/components/toast/)
-- [`<ToastCloseButton />`](../../component-api/components/toast-close-button/)
-- [`<ToastController />`](../../component-api/components/toast-controller/)
-- [`<ToastTransition />`](../../component-api/components/toast-transition/)
-- [`<ToastTransitionGroup />`](../../component-api/components/toast-transition-group/)
+See [Toast API](../../component-api/components/toast/).

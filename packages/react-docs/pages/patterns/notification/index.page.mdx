@@ -1,4 +1,4 @@
-import { Alert, Box, Flex, Grid, Icon, Text, TextLabel } from '@tonic-ui/react';
+import { Alert, AlertDescription, AlertIcon, Box, Flex, Grid, Icon, Text, TextLabel } from '@tonic-ui/react';
 import { ArrowRightIcon, Light2OIcon } from '@tonic-ui/react-icons';
 
 # Notification
@@ -55,36 +55,39 @@ When multiple alerts are present, they are prioritized in the following order:
     templateColumns="repeat(4, 1fr auto)"
   >
     <Alert
-      severity="none"
-      variant="solid" 
-      icon={<Light2OIcon />}
+      status="promotion"
+      variant="banner"
       sx={{
         background: 'linear-gradient(90deg, var(--tonic-color-purple-600) 0%, var(--tonic-color-blue-500) 100%)',
         color: 'text.fixed.dark.primary',
       }}
     >
-      <Text>Promotion</Text>
+      <AlertIcon><Light2OIcon /></AlertIcon>
+      <AlertDescription>Promotion</AlertDescription>
     </Alert>
     <ArrowRightIcon />
     <Alert
-      severity="error"
-      variant="solid"
+      status="error"
+      variant="banner"
     >
-      <Text>Error</Text>
+      <AlertIcon />
+      <AlertDescription>Error</AlertDescription>
     </Alert>
     <ArrowRightIcon />
     <Alert
-      severity="warning"
-      variant="solid"
+      status="warning"
+      variant="banner"
     >
-      <Text>Warning</Text>
+      <AlertIcon />
+      <AlertDescription>Warning</AlertDescription>
     </Alert>
     <ArrowRightIcon />
     <Alert
-      severity="info"
-      variant="solid"
+      status="info"
+      variant="banner"
     >
-      <Text>Info</Text>
+      <AlertIcon />
+      <AlertDescription>Info</AlertDescription>
     </Alert>
   </Grid>
 </Flex>

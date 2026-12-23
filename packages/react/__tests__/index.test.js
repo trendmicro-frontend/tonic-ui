@@ -23,7 +23,9 @@ test('should match expected exports', () => {
     'Alert',
     'AlertCloseButton',
     'AlertIcon',
-    'AlertMessage',
+    'AlertContent',
+    'AlertDescription',
+    'AlertTitle',
 
     // autocomplete
     'Autocomplete',
@@ -290,7 +292,9 @@ test('should match expected exports', () => {
     'ToastController',
     'ToastIcon',
     'ToastManager',
-    'ToastMessage',
+    'ToastContent',
+    'ToastDescription',
+    'ToastTitle',
     'ToastTransition',
     'ToastTransitionGroup',
     'useToastManager',

@@ -14,7 +14,7 @@ import {
   Stack,
   Text,
   usePortalManager,
-} from '@tonic-ui/react';
+  AlertIcon, AlertCloseButton, AlertContent } from '@tonic-ui/react';
 import { useToggle } from '@tonic-ui/react-hooks';
 import { forwardRef } from 'react';
 
@@ -63,16 +63,18 @@ const DrawerExample = forwardRef((
         </DrawerHeader>
         <DrawerBody>
           <Collapse in={isAlertOpen}>
-            <Alert
-              isClosable
-              onClose={() => toggleIsAlertOpen(false)}
-              severity="info"
-              variant="outline"
-              mb="4x"
-            >
-              <Text display="inline-block" fontWeight="semibold" mr="2x">Important:</Text>
-              <Text display="inline-block" mr="2x">This is an important message.</Text>
-              <Link>Learn more</Link>
+            <Alert onClose={() => toggleIsAlertOpen(false)} status="info" variant="surface" mb="4x">
+              <AlertIcon />
+              <AlertContent>
+                <Text display="inline-block" fontWeight="semibold" mr="2x">
+                  Important:
+                </Text>
+                <Text display="inline-block" mr="2x">
+                  This is an important message.
+                </Text>
+                <Link>Learn more</Link>
+              </AlertContent>
+              <AlertCloseButton />
             </Alert>
           </Collapse>
           <Stack direction="column" spacing="4x">

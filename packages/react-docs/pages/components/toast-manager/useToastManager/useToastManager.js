@@ -4,7 +4,7 @@ import {
   Text,
   Toast,
   useToastManager,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastContent } from '@tonic-ui/react';
 import { useCallback } from 'react';
 
 const App = () => {
@@ -20,8 +20,12 @@ const App = () => {
 
       return (
         <Box sx={styleProps}>
-          <Toast data-toast-id={id} isClosable onClose={onClose}>
-            <Text>This is a toast notification</Text>
+          <Toast data-toast-id={id} onClose={onClose}>
+            <ToastIcon />
+            <ToastContent>
+              <Text>This is a toast notification</Text>
+            </ToastContent>
+            <ToastCloseButton />
           </Toast>
         </Box>
       );

@@ -1,25 +1,11 @@
 import React from 'react';
-import {
-  Alert,
-  AlertCloseButton,
-  AlertIcon,
-  AlertMessage,
-  Icon,
-} from '@tonic-ui/react';
+import { Alert, AlertTitle, AlertDescription, AlertContent, AlertIcon, AlertCloseButton } from '@tonic-ui/react';
 
-// Complete usage pattern
-<Alert
-  severity="success"
-  variant="solid"
-  isClosable
-  onClose={() => console.log('alert closed')}
->
+<Alert status="info" onClose={() => console.log('closed')}>
   <AlertIcon />
-  <AlertMessage>Operation completed successfully!</AlertMessage>
+  <AlertContent>
+    <AlertTitle>Title</AlertTitle>
+    <AlertDescription>Message</AlertDescription>
+  </AlertContent>
   <AlertCloseButton />
-</Alert>;
-
-<Alert severity="error" variant="outline">
-  <AlertIcon />
-  <AlertMessage>An error occurred</AlertMessage>
 </Alert>;

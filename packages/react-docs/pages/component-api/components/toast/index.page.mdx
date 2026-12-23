@@ -7,19 +7,15 @@
 ## Import
 
 ```js
-import { Toast } from '@tonic-ui/react';
+import { Toast, ToastContent, ToastTitle, ToastDescription, ToastIcon, ToastCloseButton } from '@tonic-ui/react';
 ```
 
 ## Props
 
-### Toast
-
 | Name | Type | Default | Description |
-| :--- | :--- | :------ | :---------- |
-| children | ReactNode | | |
-| slots | object | `{}` | The slot components. Available slots: `closeButton`. |
-| slotProps | object | `{}` | The props for each slot. Available slots: `closeButton`. |
-| isClosable | boolean | | If `true`, a close button will appear on the right side. |
-| onClose | function | | A callback called when the close button is clicked. |
-| appearance | string | 'none' | One of: 'none', 'success', 'info', 'warning', 'error' |
-| icon | ReactNode \| boolean \| string | | Override the icon displayed before the children. Unless provided, the icon is mapped to the value of the `appearance` prop. |
+| :--- | :--- | :--- | :--- |
+| children | ReactNode \| function | | Render only the supplied children. Function children receive status and onClose. |
+| status | string | 'none' | One of: none, success, info, warning, error. |
+| onClose | function | | Called when a ToastCloseButton is activated. |
+
+The Content, Title and Description components accept children, style props, and a forwarded ref. The Icon component accepts custom children. The CloseButton component accepts custom children and forwards native button props.

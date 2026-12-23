@@ -1,14 +1,11 @@
 import React from 'react';
-import {
-  Toast,
-  ToastCloseButton,
-  ToastIcon,
-  ToastMessage,
-} from '@tonic-ui/react';
+import { Toast, ToastTitle, ToastDescription, ToastContent, ToastIcon, ToastCloseButton } from '@tonic-ui/react';
 
-// Complete usage pattern
-<Toast severity="success" isClosable onClose={() => console.log('close')}>
+<Toast status="info" onClose={() => console.log('closed')}>
   <ToastIcon />
-  <ToastMessage>Operation completed successfully!</ToastMessage>
+  <ToastContent>
+    <ToastTitle>Title</ToastTitle>
+    <ToastDescription>Message</ToastDescription>
+  </ToastContent>
   <ToastCloseButton />
 </Toast>;
