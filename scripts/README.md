@@ -1,5 +1,13 @@
 # Skills and plugin maintenance scripts
 
+## Check plugins before pushing
+
+`yarn lint` includes `yarn lint:plugins`. Run `yarn lint:plugins --base origin/main` to include working-tree version checks. Fetch the base first.
+
+Run `yarn prepare` after installing dependencies in the primary checkout. Confirm that `git config --get core.hooksPath` returns `.husky`. Linked worktrees share this setting. Before the workspace checks, the hook checks outgoing branch tips against `origin/main`. For another PR base, use `PLUGIN_BASE_REF=origin/<branch> git push`. Tags and deletions skip the version check.
+
+The guard reads committed files only. It never edits files or calls an AI service. Ask your coding agent to review the plugin diff before committing and recommend one release level per affected plugin with compatibility evidence. The author chooses the version. CI checks the actual PR base.
+
 Run these commands from the repository root with the existing dependencies installed. The maintenance scripts use Node.js and require no additional installation. The script tests also require Node.js 24, Bash, Git, and `jq`. Skill content rules live in `scripts/skills/`; plugin and catalog rules live in `scripts/plugins/`. Token and documentation checkers stay with their owning plugin or skill. Token plugin `scripts/` are checkout-only maintenance tools; the installed lookup and all its runtime dependencies remain inside the declared skill directory.
 
 The three independent consumer plugins are `tonic-ui-dev`, `tonic-ui-tokens`, and `tonic-ui-upgrade`. Contributor skills live under `internal/skills/` and are linked by the native adapters. `packages/mcp` and `tonic-ui-mcp.config.js` remain available for explicit MCP setup; installing a plugin does not start MCP or modify client settings.

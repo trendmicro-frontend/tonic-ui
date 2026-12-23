@@ -3,17 +3,20 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-export function reviewPluginVersions(repoRoot, baseRef) {
+export function reviewPluginVersions(repoRoot, baseRef, commit) {
   if (typeof repoRoot !== 'string' || typeof baseRef !== 'string' || !baseRef.trim()) {
     throw new Error('repoRoot and a nonempty baseRef must be strings.');
   }
   const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   const base = git('rev-parse', '--verify', '--end-of-options', `${baseRef}^{commit}`).trim();
-  const mergeBase = git('merge-base', 'HEAD', base).trim();
-  const paths = new Set([
-    ...git('diff', '--name-only', '-z', '--no-renames', mergeBase, '--', 'plugins/').split('\0'),
-    ...git('ls-files', '--others', '--exclude-standard', '-z', '--', 'plugins/').split('\0'),
-  ].filter(Boolean));
+  const mergeBase = git('merge-base', commit ?? 'HEAD', base).trim();
+  const paths = new Set(git('diff', '--no-ext-diff', '--name-only', '-z', '--no-renames',
+    mergeBase, ...(commit ? [commit] : []), '--', 'plugins/').split('\0').filter(Boolean));
+  if (!commit) {
+    for (const file of git('ls-files', '--others', '--exclude-standard', '-z', '--', 'plugins/').split('\0')) {
+      if (file) paths.add(file);
+    }
+  }
   const version = (value, name) => {
     if (typeof value !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)) {
       throw new Error(`Invalid plugin version: ${name}: ${value}`);
@@ -26,15 +29,19 @@ export function reviewPluginVersions(repoRoot, baseRef) {
   const violations = [];
   const errors = [];
   const guidance = 'Choose patch for compatible fixes, minor for backward-compatible capabilities, or major for incompatible instructions, outputs or CLI contracts. A file diff cannot determine compatibility; author review is required.';
-  for (const entry of readdirSync(join(repoRoot, 'plugins'), { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || !entry.isDirectory()) {
-      continue;
-    }
-    const name = entry.name;
+  if (commit && !paths.size) {
+    return { base, changedPlugins, newPlugins, versionReviews, violations, errors };
+  }
+  const names = commit
+    ? git('ls-tree', '-d', '--name-only', '-z', `${commit}:plugins`).split('\0')
+    : readdirSync(join(repoRoot, 'plugins'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+  for (const name of names) {
+    if (!name || name.startsWith('.')) continue;
     const prefix = `plugins/${name}/`;
     const manifestPath = `${prefix}.claude-plugin/plugin.json`;
     try {
-      const current = JSON.parse(readFileSync(join(repoRoot, manifestPath), 'utf8'));
+      const text = commit ? git('show', `${commit}:${manifestPath}`) : readFileSync(join(repoRoot, manifestPath), 'utf8');
+      const current = JSON.parse(text);
       const currentVersion = version(current.version, name);
       const listing = git('ls-tree', '-z', base, '--', manifestPath);
       if (!listing) {

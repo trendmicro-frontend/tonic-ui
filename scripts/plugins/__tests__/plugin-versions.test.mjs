@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test, { describe } from 'node:test';
@@ -38,6 +38,53 @@ describe('scripts/plugins / Version policy', () => {
     git(root, 'commit', '-m', 'fixture baseline');
     return git(root, 'rev-parse', 'HEAD');
   };
+
+  test('linked worktree push rejects a missing bump despite an uncommitted fix', () => fixture((root) => {
+    const base = initialize(root);
+    for (const path of ['.husky/pre-push', 'scripts/plugins/check-push.mjs', 'scripts/plugins/lib']) {
+      cpSync(join(import.meta.dirname, '../../..', path), join(root, path), { recursive: true });
+    }
+    put(root, 'plugins/demo/skills/demo/SKILL.md', 'changed');
+    git(root, 'add', '.');
+    git(root, 'commit', '-m', 'change skill');
+    const linked = join(root, 'linked');
+    git(root, 'worktree', 'add', '--detach', linked, 'HEAD');
+    git(root, 'config', 'core.hooksPath', '.husky');
+    git(root, 'update-ref', 'refs/remotes/origin/main', base);
+    const remote = join(root, 'remote.git');
+    git(root, 'init', '--bare', remote);
+    put(linked, 'plugins/demo/.claude-plugin/plugin.json', { ...manifest, version: '1.0.1' });
+    const before = git(linked, 'diff');
+    const result = spawnSync('git', ['push', remote, 'HEAD:refs/heads/topic'], {
+      cwd: linked, encoding: 'utf8', env: { ...process.env, PLUGIN_BASE_REF: '' },
+    });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /demo.*1\.0\.1.*1\.1\.0.*2\.0\.0/);
+    assert.match(result.stderr, /coding agent/);
+    assert.equal(git(linked, 'diff'), before);
+    assert.equal(git(remote, 'branch', '--list'), '');
+  }));
+
+  test('checks each outgoing tip independently of HEAD and skips tags and deletions', () => fixture((root) => {
+    const base = initialize(root);
+    put(root, 'plugins/demo/skills/demo/SKILL.md', 'changed');
+    git(root, 'add', '.');
+    git(root, 'commit', '-m', 'change skill');
+    const bad = git(root, 'rev-parse', 'HEAD');
+    put(root, 'plugins/demo/.claude-plugin/plugin.json', { ...manifest, version: '1.0.1' });
+    git(root, 'commit', '-am', 'bump');
+    const good = git(root, 'rev-parse', 'HEAD');
+    const run = (input, ref = base) => spawnSync(process.execPath, [join(import.meta.dirname, '../check-push.mjs')], {
+      input, cwd: root, encoding: 'utf8', env: { ...process.env, PLUGIN_BASE_REF: ref },
+    });
+    const push = (oid, target) => `HEAD ${oid} refs/heads/${target} ${base}\n`;
+    const result = run(push(good, 'good') + push(bad, 'bad'));
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /refs\/heads\/bad/);
+    assert.equal(run(push(good, 'good') + push(base, 'unchanged')).status, 0);
+    assert.equal(run(push(good, 'good'), 'missing-base').status, 1);
+    assert.equal(run(`refs/tags/v1 ${bad} refs/tags/v1 ${base}\n(deletion) ${'0'.repeat(40)} refs/heads/old ${bad}\n`, 'missing-base').status, 0);
+  }));
 
   for (const path of ['SKILL.md', 'reference.md', 'assets/tokens.json', 'scripts/tool.mjs']) {
     test(`delivery changes require a bump: ${path}`, () => fixture((root) => {
