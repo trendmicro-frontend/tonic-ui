@@ -65,12 +65,37 @@ test('rejects unsupported paint fallbacks and missing references', () => {
   assert.throws(() => convert('<circle r="4" filter="url( #missing )"/>'), /missing SVG id/);
 });
 
-test('rejects empty artwork, fixed colors and broken local references', () => {
+test('inherits fixed fills and maps strokes without changing unpainted geometry', () => {
+  const { code } = convert('<g><circle r="4" fill="white" stroke="red"/><path d="M1 2H4" fill="none" stroke="none"/><g fill="none"><rect width="2" height="3" fill="#222"/></g></g>');
+  const [circle, path, group] = children(parseExpression(code, { plugins: ['jsx'] }));
+  assert.equal(attribute(circle, 'fill'), undefined);
+  assert.equal(attribute(circle, 'stroke').value, 'currentColor');
+  assert.equal(attribute(path, 'fill').value, 'none');
+  assert.equal(attribute(path, 'stroke').value, 'none');
+  assert.equal(attribute(children(group)[0], 'fill').value, 'currentColor');
+});
+
+test('keeps local paint servers and explicit currentColor', () => {
+  const { code } = convert('<defs><linearGradient id="ink"/></defs><circle r="4" fill="url(#ink)" stroke="currentColor"/>');
+  const [defs, circle] = children(parseExpression(code, { plugins: ['jsx'] }));
+  assert.equal(scopedValue(circle, 'fill'), 'url(#' + scopedValue(children(defs)[0], 'id') + ')');
+  assert.equal(attribute(circle, 'stroke').value, 'currentColor');
+});
+
+test('keeps legacy column artwork opaque without changing new exports', () => {
+  const svg = '<svg fill="none"><path d="M0 0H4V4Z" fill="black" fill-opacity="0.8"/></svg>';
+  const legacy = parseExpression(convertSvg(svg, 'column-add.svg').code, { plugins: ['jsx'] });
+  assert.equal(tag(legacy), 'path');
+  assert.equal(attribute(legacy, 'fill'), undefined);
+  assert.equal(attribute(legacy, 'fillOpacity'), undefined);
+  const fresh = parseExpression(convertSvg(svg, 'new.svg').code, { plugins: ['jsx'] });
+  assert.equal(attribute(fresh, 'fillOpacity').value, '0.8');
+});
+
+test('rejects empty artwork and broken local references', () => {
   for (const content of ['', '<g/>', '<defs><circle r="8"/></defs>']) {
     assert.throws(() => convert(content), /SVG geometry outside definitions/);
   }
-  assert.throws(() => convert('<circle r="4" fill="red"/>'), /fixed fill/);
-  assert.throws(() => convert('<circle r="4" fill="none" stroke="red"/>'), /fixed stroke/);
   assert.throws(() => convert('<circle r="4" filter="url(#missing)"/>'), /missing SVG id/);
   assert.throws(() => convert('<circle id="a" r="1"/><circle id="a" r="2"/>'), /Duplicate SVG id/);
 });
