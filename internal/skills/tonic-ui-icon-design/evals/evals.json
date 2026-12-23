@@ -66,9 +66,9 @@
     },
     {
       "id": 9,
-      "name": "scoped-svg-definitions",
-      "prompt": "Review only. A new icon uses a circle in a transformed group clipped with url(#edge). The matching clipPath contains a rect. What must survive generation if the icon appears twice? Would an SVG containing just those definitions be valid artwork?",
-      "expected_output": "Preserve the circle, group transform and clipPath with its nested rect. Each instance needs distinct IDs and matching local references. Definitions alone fail generation. Do not edit files.",
+      "name": "static-icon-effects",
+      "prompt": "Review only. An exported UI icon has a transformed circle, a drop shadow filter and an untransformed outer group with a rectangular clip that matches the entire viewBox. What should the generated React icon keep? What if the clip crops the circle?",
+      "expected_output": "Keep the circle and transform. Omit the shadow and redundant canvas clip. Use static JSX without per-instance IDs. For a smaller clip, flatten the crop into the geometry rather than silently dropping it. Do not edit files.",
       "files": []
     },
     {
