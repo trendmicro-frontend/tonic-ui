@@ -3,6 +3,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as url from 'node:url';
+import { convertSvg } from './convert-svg.mjs';
 
 const deprecatedIconNames = [
   'api',
@@ -87,8 +88,8 @@ const renderIconComponentFile = (displayName, svgCode) => `
 // AUTO-GENERATED FILE. DO NOT EDIT.
 import createSVGIcon from '../utils/createSVGIcon';
 
-export default createSVGIcon(
-  ${svgCode},
+${renderArtwork(svgCode)}export default createSVGIcon(
+  ${svgCode.scoped ? '<Artwork />' : svgCode.code},
   '${displayName}',
 );
 `.trimStart();
@@ -123,18 +124,21 @@ ${defaultImports.map(defaultImport => (`export { default as ${defaultImport} } f
 ${deprecatedDefaultImports.map(defaultImport => (`export { default as ${defaultImport} } from './deprecated/${defaultImport}';`)).join('\n')}
 `.trimStart();
 
-const extractPaths = (svgContent) => Array.from(svgContent.matchAll(/<path\s+([^>]+)>/g), ([, attributes]) => {
-  const props = [];
-  for (const [, name, value] of attributes.matchAll(/([a-zA-Z0-9-]+)="([^"]+)"/g)) {
-    // Inherit the icon color without painting paths that explicitly have no fill.
-    if (name === 'fill' && value !== 'none') {
-      continue;
-    }
-    const prop = name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-    props.push(`${prop}="${value}"`);
+const renderArtwork = ({ code, scoped }) => {
+  if (!scoped) {
+    return '';
   }
-  return `<path ${props.join(' ')} />`;
-});
+  return `import { useId } from 'react';
+
+const Artwork = () => {
+  const id = useId();
+  return (
+    ${code.replaceAll('\n', '\n  ')}
+  );
+};
+
+`;
+};
 
 const generateIcons = (svgFiles) => {
   const deprecatedIcons = [];
@@ -143,7 +147,7 @@ const generateIcons = (svgFiles) => {
   for (const filePath of svgFiles) {
     const fileName = path.basename(filePath, '.svg');
     const raw = fs.readFileSync(filePath, 'utf8');
-    const paths = extractPaths(raw);
+    const artwork = convertSvg(raw, filePath);
     const transformedName = transformIconName(fileName);
     const name = mapKebabCaseToCapitalizedCamelCase(transformedName);
 
@@ -154,17 +158,18 @@ const generateIcons = (svgFiles) => {
       });
     }
 
-    icons.push({ name, paths });
+    icons.push({ name, artwork });
   }
+
+  cleanOutputDirectory(outputDirectory);
 
   // generate icon files
   for (const icon of icons) {
     const displayName = `${icon.name}Icon`;
     const file = path.resolve(outputDirectory, `${displayName}.js`);
-    const svgCode = icon.paths.join('');
     const data = renderIconComponentFile(
       displayName,
-      (icon.paths.length > 1) ? `<>${svgCode}</>` : svgCode,
+      icon.artwork,
     );
     fs.writeFileSync(file, data, { encoding: 'utf8' });
   }
@@ -202,7 +207,5 @@ try {
 } catch (_err) {
   fs.mkdirSync(outputDirectory);
 }
-
-cleanOutputDirectory(outputDirectory);
 
 generateIcons(args);

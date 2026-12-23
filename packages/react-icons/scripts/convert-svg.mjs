@@ -1,0 +1,106 @@
+import { transform } from '@svgr/core';
+import jsxPlugin from '@svgr/plugin-jsx';
+
+const rootMetadata = new Set(['xmlns', 'xmlnsXlink', 'version', 'width', 'height', 'viewBox']);
+const geometry = new Set(['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line', 'use']);
+
+const hasArtwork = (node) => {
+  const tag = node.openingElement?.name.name;
+  if (geometry.has(tag)) {
+    return tag !== 'path' || node.openingElement.attributes.some(attr => attr.name.name === 'd' && attr.value?.value?.trim());
+  }
+  return ['svg', 'g', 'a', 'switch'].includes(tag) && node.children.some(hasArtwork);
+};
+
+// Keep the package's SVG root, accessibility attributes and metadata.
+const template = ({ jsx }, { tpl }) => {
+  const children = jsx.children.filter(child => !['title', 'desc'].includes(child.openingElement?.name.name));
+  if (!children.some(hasArtwork)) {
+    throw new Error('Expected visible SVG geometry outside definitions');
+  }
+  const props = jsx.openingElement.attributes.filter(attr => !rootMetadata.has(attr.name.name));
+  if (props.length) {
+    const group = tpl`<g></g>;`;
+    group.expression.openingElement.attributes = props;
+    group.expression.children = children;
+    return group;
+  }
+  if (children.length === 1) {
+    return tpl`${children[0]};`;
+  }
+  const fragment = tpl`<></>;`;
+  fragment.expression.children = children;
+  return fragment;
+};
+
+export const convertSvg = (source, filePath) => {
+  const ids = new Set();
+  const references = new Set();
+  const attributes = ({ types: t }) => ({
+    visitor: {
+      JSXOpeningElement({ node }) {
+        if (['script', 'foreignObject', 'style'].includes(node.name.name)) {
+          throw new Error(`Unsupported SVG element: ${node.name.name}`);
+        }
+      },
+      JSXAttribute({ node }) {
+        const key = node.name.name;
+        if (/^on/i.test(key) || key === 'style') {
+          throw new Error(`Use SVG presentation attributes instead of ${key}`);
+        }
+        if (t.isNumericLiteral(node.value?.expression)) {
+          node.value = t.stringLiteral(String(node.value.expression.value));
+        }
+        const value = node.value?.value;
+        if (typeof value !== 'string') {
+          return;
+        }
+        if (['fill', 'stroke'].includes(key) && !['none', 'currentColor'].includes(value) && !value.startsWith('url(#')) {
+          throw new Error(`Remove fixed ${key}="${value}" from the source SVG`);
+        }
+        // Scope local references to the rendered icon instance.
+        const url = value.match(/^url\(#([^)]+)\)$/);
+        const link = ['href', 'xlinkHref'].includes(key) && value.startsWith('#');
+        if (key === 'id') {
+          if (ids.has(value)) {
+            throw new Error(`Duplicate SVG id: ${value}`);
+          }
+          ids.add(value);
+        } else if (url || link) {
+          references.add(url ? url[1] : value.slice(1));
+        } else {
+          return;
+        }
+        const prefix = url ? 'url(#' : (link ? '#' : '');
+        const suffix = '-' + value.slice(prefix.length);
+        if (!/^[\w.:-]+$/.test(url ? url[1] : value.slice(prefix.length))) {
+          throw new Error(`Invalid SVG identifier: ${value}`);
+        }
+        node.value = t.jsxExpressionContainer(t.templateLiteral(
+          [t.templateElement({ raw: prefix }), t.templateElement({ raw: suffix }, true)],
+          [t.identifier('id')],
+        ));
+      },
+    },
+  });
+  const metadata = {};
+  const code = transform.sync(source, {
+    plugins: [jsxPlugin],
+    runtimeConfig: false,
+    expandProps: false,
+    template(variables, context) {
+      const { jsx } = variables;
+      metadata.viewBox = jsx.openingElement.attributes.find(attr => attr.name.name === 'viewBox')?.value.value ?? '0 0 16 16';
+      const desc = jsx.children.find(child => child.openingElement?.name.name === 'desc');
+      metadata.description = desc?.children[0]?.expression?.value?.trim() ?? '';
+      return template(variables, context);
+    },
+    jsx: { babelConfig: { plugins: [attributes] } },
+  }, { filePath }).replace(/;$/, '');
+  for (const ref of references) {
+    if (!ids.has(ref)) {
+      throw new Error(`${filePath}: missing SVG id: ${ref}`);
+    }
+  }
+  return { ...metadata, code, scoped: ids.size > 0 };
+};

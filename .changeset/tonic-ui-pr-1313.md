@@ -2,4 +2,4 @@
 "@tonic-ui/react-icons": patch
 ---
 
-fix(react-icons): preserve SVG path attributes without changing icon opacity
+fix(react-icons): preserve SVG shapes, groups and path attributes while inheriting icon color
