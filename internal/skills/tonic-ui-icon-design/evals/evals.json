@@ -49,6 +49,13 @@
       "prompt": "Redraw only the filled version of this existing status tile with a centered exclamation cutout. Keep the original tile outline. Return the asset only. <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M3 3H13V13H3Z\"/></svg> Filename: status-tile.svg.",
       "expected_output": "Returns only status-tile.svg with one 16 by 16 SVG, viewBox 0 0 16 16, the original square silhouette and a transparent exclamation mark. No opacity attributes or styles, even explicit opacity 1. No outline variant.",
       "files": []
+    },
+    {
+      "id": 7,
+      "name": "path-attribute-review",
+      "prompt": "Review only. One path has fill=\"none\". Another has fill=\"red\", fill-rule=\"evenodd\" and fill-opacity=\"0.5\". Both have valid double-quoted d attributes. Which attributes survive generation, and how will the generated paths be filled?",
+      "expected_output": "Only d survives on each path. Both inherit currentColor, including the previously unfilled path. The red color, evenodd rule and half opacity are lost. The default fill rule is nonzero.",
+      "files": []
     }
   ]
 }
