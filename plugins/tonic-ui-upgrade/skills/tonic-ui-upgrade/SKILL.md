@@ -61,6 +61,7 @@ Read only the relevant rows. Combine them for changes that affect several areas.
 | When | Read before proceeding |
 | --- | --- |
 | Classifying package, provider, component, or deprecation changes | Relevant groups in [UPGRADE_RULES.md](UPGRADE_RULES.md) |
+| Migrating `ButtonGroup` separators, spacing, or widths | [Group B](UPGRADE_RULES.md#b-buttongroup-layouts) before changing dividers or layout styles |
 | Comparing themes, including v3 prereleases | [Group T](UPGRADE_RULES.md#t-color-style-and-tokens), especially T1a before deciding whether code or CSS must change |
 | Identifying an exact token or CSS variable | The `tonic-ui-tokens` skill's own inventory and lookup helper; check the snapshot revision against the target |
 | Preparing a plan or reporting a result | [PLAN_TEMPLATE.md](PLAN_TEMPLATE.md) for evidence and rollback; [LANGUAGE_RULES.md](LANGUAGE_RULES.md) for language, evidence labels, and portability |
