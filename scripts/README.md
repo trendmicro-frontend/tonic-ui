@@ -1,13 +1,5 @@
 # Skills and plugin maintenance scripts
 
-## Check plugins before pushing
-
-`yarn lint` includes `yarn lint:plugins`. Run `yarn lint:plugins --base origin/main` to include working-tree version checks. Fetch the base first.
-
-Run `yarn prepare` after installing dependencies in the primary checkout. Confirm that `git config --get core.hooksPath` returns `.husky`. Linked worktrees share this setting. Before the workspace checks, the hook checks outgoing branch tips against `origin/main`. For another PR base, use `PLUGIN_BASE_REF=origin/<branch> git push`. Tags and deletions skip the version check.
-
-The guard reads committed files only. It never edits files or calls an AI service. Ask your coding agent to review the plugin diff before committing and recommend one release level per affected plugin with compatibility evidence. The author chooses the version. CI checks the actual PR base.
-
 Run these commands from the repository root with the existing dependencies installed. The maintenance scripts use Node.js and require no additional installation. The script tests also require Node.js 24, Bash, Git, and `jq`. Skill content rules live in `scripts/skills/`; plugin and catalog rules live in `scripts/plugins/`. Token and documentation checkers stay with their owning plugin or skill. Token plugin `scripts/` are checkout-only maintenance tools; the installed lookup and all its runtime dependencies remain inside the declared skill directory.
 
 The three independent consumer plugins are `tonic-ui-dev`, `tonic-ui-tokens`, and `tonic-ui-upgrade`. Contributor skills live under `internal/skills/` and are linked by the native adapters. `packages/mcp` and `tonic-ui-mcp.config.js` remain available for explicit MCP setup; installing a plugin does not start MCP or modify client settings.
@@ -249,3 +241,11 @@ Root `yarn test` runs workspace test scripts only. Run `yarn test:scripts` separ
 The runner uses the standard Node test reporter and forwards Node test options, for example `yarn test:scripts --test-name-pattern='selected case'`. After the Node tests pass, it runs `scripts/**/__tests__/*.test.sh` in order with Bash. Shell tests are not filtered by Node options. Either a Node or shell failure stops the run and returns a nonzero status. At least one Node test and one shell test are required.
 
 The suites cover shared validators and composition, Figma conversion and export, contributor/version scripts, plugin packaging and metadata, token inventory and provenance, isolation, release snapshot phases, public-link enforcement, script discovery, and PR preview scripts. Temporary fixtures remove their own files; fixture Git commits are confined to isolated temporary repositories. These tests verify tooling and data contracts, not AI response quality. Run `yarn validate-ai-tooling` separately for repository validation.
+
+## Review plugin versions during lint
+
+`yarn lint` includes `yarn lint:plugins`. Run it from the repository root. The version review compares the working tree with the merge base and checks versions against `origin/main`. Fetch the base first. For another target, use `PLUGIN_BASE_REF=origin/<branch> yarn lint:plugins`.
+
+A missing bump or unavailable base produces a warning, not a failed lint or push. Invalid plugin structure and malformed manifests still fail lint. PR CI enforces the version policy. A plugin updated only on the base needs no additional bump on your branch.
+
+Warnings list candidate versions. Ask your coding agent to recommend one release level per affected plugin and explain the compatibility impact. Lint never calls a model or edits files. The author chooses the version.

@@ -3,20 +3,17 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-export function reviewPluginVersions(repoRoot, baseRef, commit) {
+export function reviewPluginVersions(repoRoot, baseRef) {
   if (typeof repoRoot !== 'string' || typeof baseRef !== 'string' || !baseRef.trim()) {
     throw new Error('repoRoot and a nonempty baseRef must be strings.');
   }
   const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   const base = git('rev-parse', '--verify', '--end-of-options', `${baseRef}^{commit}`).trim();
-  const mergeBase = git('merge-base', commit ?? 'HEAD', base).trim();
-  const paths = new Set(git('diff', '--no-ext-diff', '--name-only', '-z', '--no-renames',
-    mergeBase, ...(commit ? [commit] : []), '--', 'plugins/').split('\0').filter(Boolean));
-  if (!commit) {
-    for (const file of git('ls-files', '--others', '--exclude-standard', '-z', '--', 'plugins/').split('\0')) {
-      if (file) paths.add(file);
-    }
-  }
+  const mergeBase = git('merge-base', 'HEAD', base).trim();
+  const paths = new Set([
+    ...git('diff', '--name-only', '-z', '--no-renames', mergeBase, '--', 'plugins/').split('\0'),
+    ...git('ls-files', '--others', '--exclude-standard', '-z', '--', 'plugins/').split('\0'),
+  ].filter(Boolean));
   const version = (value, name) => {
     if (typeof value !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)) {
       throw new Error(`Invalid plugin version: ${name}: ${value}`);
@@ -29,19 +26,15 @@ export function reviewPluginVersions(repoRoot, baseRef, commit) {
   const violations = [];
   const errors = [];
   const guidance = 'Choose patch for compatible fixes, minor for backward-compatible capabilities, or major for incompatible instructions, outputs or CLI contracts. A file diff cannot determine compatibility; author review is required.';
-  if (commit && !paths.size) {
-    return { base, changedPlugins, newPlugins, versionReviews, violations, errors };
-  }
-  const names = commit
-    ? git('ls-tree', '-d', '--name-only', '-z', `${commit}:plugins`).split('\0')
-    : readdirSync(join(repoRoot, 'plugins'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
-  for (const name of names) {
-    if (!name || name.startsWith('.')) continue;
+  for (const entry of readdirSync(join(repoRoot, 'plugins'), { withFileTypes: true })) {
+    if (entry.name.startsWith('.') || !entry.isDirectory()) {
+      continue;
+    }
+    const name = entry.name;
     const prefix = `plugins/${name}/`;
     const manifestPath = `${prefix}.claude-plugin/plugin.json`;
     try {
-      const text = commit ? git('show', `${commit}:${manifestPath}`) : readFileSync(join(repoRoot, manifestPath), 'utf8');
-      const current = JSON.parse(text);
+      const current = JSON.parse(readFileSync(join(repoRoot, manifestPath), 'utf8'));
       const currentVersion = version(current.version, name);
       const listing = git('ls-tree', '-z', base, '--', manifestPath);
       if (!listing) {
@@ -57,6 +50,7 @@ export function reviewPluginVersions(repoRoot, baseRef, commit) {
           break;
         }
       }
+      let versionChanged = false;
       const triggers = [...paths].filter((path) => {
         if (!path.startsWith(prefix)) {
           return false;
@@ -80,15 +74,18 @@ export function reviewPluginVersions(repoRoot, baseRef, commit) {
           const old = JSON.parse(git('show', `${mergeBase}:${manifestPath}`));
           const { version: oldVersion, ...oldContent } = old;
           const { version: newVersion, ...newContent } = current;
+          versionChanged = oldVersion !== newVersion;
           return !isDeepStrictEqual(oldContent, newContent);
         }
         return true;
       }).sort();
-      const bumpRequired = comparison < 0 || (triggers.length > 0 && comparison <= 0);
+      // A newer version on the base alone is not a downgrade by this branch.
+      const downgrade = versionChanged && comparison < 0;
+      const bumpRequired = downgrade || (triggers.length > 0 && comparison <= 0);
       if (triggers.length > 0) {
         changedPlugins.push(name);
       }
-      if (triggers.length > 0 || comparison < 0) {
+      if (triggers.length > 0 || downgrade) {
         const [major, minor, patch] = previousVersion;
         versionReviews.push({
           plugin: name,
@@ -102,7 +99,7 @@ export function reviewPluginVersions(repoRoot, baseRef, commit) {
       }
       if (triggers.length > 0 && comparison <= 0) {
         violations.push(`Plugin ${name}: base ${previous.version}, current ${current.version}; files: ${triggers.join(', ')}. Increase manifest.version, then run node scripts/plugins/sync-plugin-marketplace-metadata.mjs --write. ${guidance}`);
-      } else if (comparison < 0) {
+      } else if (downgrade) {
         violations.push(`Plugin ${name}: base ${previous.version}, current ${current.version}. Plugin versions must not decrease; increase manifest.version above the PR base. ${guidance}`);
       }
     } catch (error) {

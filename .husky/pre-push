@@ -1,9 +1,4 @@
 #!/bin/sh
-# Linked worktrees may not have the generated Husky bootstrap.
-if [ -f "$(dirname "$0")/_/husky.sh" ]; then
-  . "$(dirname "$0")/_/husky.sh"
-fi
-
-node scripts/plugins/check-push.mjs || exit 1
+. "$(dirname "$0")/_/husky.sh"
 
 yarn pre-push
