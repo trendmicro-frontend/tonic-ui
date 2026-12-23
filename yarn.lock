@@ -6986,6 +6986,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tonic-ui/react-icons@workspace:packages/react-icons"
   dependencies:
+    "@babel/parser": "npm:^7.24.0"
     "@babel/plugin-transform-runtime": "npm:^7.24.0"
     "@babel/preset-env": "npm:^7.24.0"
     "@babel/preset-react": "npm:^7.23.3"
@@ -6993,6 +6994,8 @@ __metadata:
     "@codecov/rollup-plugin": "npm:^1.5.1"
     "@emotion/babel-plugin": "npm:^11.13.0"
     "@emotion/react": "npm:^11.14.0"
+    "@svgr/core": "npm:8.1.0"
+    "@svgr/plugin-jsx": "npm:8.1.0"
     "@tonic-ui/react-base": "workspace:^"
     "@trendmicro/babel-config": "npm:^1.0.2"
     cross-env: "npm:^7.0.0"

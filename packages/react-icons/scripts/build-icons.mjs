@@ -3,6 +3,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as url from 'node:url';
+import { convertSvg } from './convert-svg.mjs';
 
 const deprecatedIconNames = [
   'api',
@@ -123,13 +124,6 @@ ${defaultImports.map(defaultImport => (`export { default as ${defaultImport} } f
 ${deprecatedDefaultImports.map(defaultImport => (`export { default as ${defaultImport} } from './deprecated/${defaultImport}';`)).join('\n')}
 `.trimStart();
 
-const extractSVGData = (svgContent) => {
-  const matchViewBox = svgContent.match(/viewBox="([^"]+)"/);
-  const viewBox = matchViewBox ? matchViewBox[1] : '0 0 16 16';
-  const paths = Array.from(svgContent.matchAll(/<path\s+[^>]*d="([^"]+)"[^>]*>/g)).map((m) => m[1]);
-  return { viewBox, paths };
-};
-
 const generateIcons = (svgFiles) => {
   const deprecatedIcons = [];
   const icons = [];
@@ -137,7 +131,7 @@ const generateIcons = (svgFiles) => {
   for (const filePath of svgFiles) {
     const fileName = path.basename(filePath, '.svg');
     const raw = fs.readFileSync(filePath, 'utf8');
-    const { paths } = extractSVGData(raw);
+    const { code } = convertSvg(raw, filePath);
     const transformedName = transformIconName(fileName);
     const name = mapKebabCaseToCapitalizedCamelCase(transformedName);
 
@@ -148,17 +142,18 @@ const generateIcons = (svgFiles) => {
       });
     }
 
-    icons.push({ name, paths });
+    icons.push({ name, code });
   }
+
+  cleanOutputDirectory(outputDirectory);
 
   // generate icon files
   for (const icon of icons) {
     const displayName = `${icon.name}Icon`;
     const file = path.resolve(outputDirectory, `${displayName}.js`);
-    const svgCode = icon.paths.map((p) => `<path d="${p}" />`).join('');
     const data = renderIconComponentFile(
       displayName,
-      (icon.paths.length > 1) ? `<>${svgCode}</>` : svgCode,
+      icon.code,
     );
     fs.writeFileSync(file, data, { encoding: 'utf8' });
   }
@@ -196,7 +191,5 @@ try {
 } catch (_err) {
   fs.mkdirSync(outputDirectory);
 }
-
-cleanOutputDirectory(outputDirectory);
 
 generateIcons(args);
