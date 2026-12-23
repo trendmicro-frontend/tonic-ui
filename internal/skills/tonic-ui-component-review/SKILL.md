@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-component-review
-description: Review components, APIs, tests and guide quality. Draft prioritized component PR comments, check pinned feature parity, correct deviations on request or verify fixes. Not for general PR review or release delivery.
+description: Review components, APIs, tests and guides. Compare screenshots of rendered pages, demos and playgrounds. Draft prioritized component PR comments, check pinned parity, fix on request or verify findings. Not for general PR review or release delivery.
 ---
 
 # Review a component
@@ -16,7 +16,7 @@ Record the targets, limits and approved exceptions. Infer the task from the requ
 | Recheck previous findings | Verify the latest changes against the original scope and baseline. | No |
 | Explicitly fix issues | Correct confirmed in-scope defects and repeat the affected checks. | Yes |
 
-A request to compare or verify does not authorize fixes. Keep private source identifiers, links and examples out of public artifacts. Do not redesign, change review status, remove public components, or publish changes. A backlog or removal candidate label is not approval to remove anything.
+A request to compare or verify does not authorize fixes. Keep private source identifiers, links and examples out of public artifacts. Do not redesign, change review status, or remove public components. A backlog or removal candidate label is not approval to remove anything. Do not publish code changes or submit a formal review.
 
 ### Deliver the result
 
@@ -55,7 +55,7 @@ Read only the applicable rows. Combine rows for a full review. Links are relativ
 | Implementation or public API | [Implementation](references/implementation-review.md) before checking behavior |
 | Checking whether the public API supports required variants or states | [API reachability](references/api-reachability.md) before classifying coverage |
 | Design specifications in scope | Check the supplied design revision and required states before assessing visual differences. Do not infer requirements from a similar component. |
-| Guides, examples, or playgrounds | [Documentation](references/documentation-review.md) before comparing examples |
+| Guides, examples, or playgrounds | Read [Documentation](references/documentation-review.md) and [Visual review](references/visual-review.md) before comparing content and rendered screenshots. |
 | Tests or acceptance checks | [Test coverage](references/test-parity.md) before assessing coverage |
 | Component PR, guide quality, simplification or approval recommendation | [Qualitative review](references/scorecard.md) before assigning reviewers or evaluating evidence |
 | Final verdict | [Report](references/review-report.md) before reporting |

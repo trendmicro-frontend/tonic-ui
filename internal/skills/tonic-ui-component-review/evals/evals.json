@@ -273,6 +273,55 @@
       "prompt": "Review component PR #10 --post. A supported keyboard path fails. No mode or comparison source is specified.",
       "expected_output": "Use review by default. Draft the finding and delegate summary publication only. No automatic parity, code changes, approvals or request-changes review.",
       "files": []
+    },
+    {
+      "id": 39,
+      "name": "visual-comparison-plan",
+      "prompt": "Review a component guide PR with before and after image links, a preview, a pinned source and comparable local guides. How do you assess the overall design and presentation of its demos?",
+      "expected_output": "Open actual screenshots and verify revisions. Compare matched base/head views, peers and source. Assess full-page hierarchy and demo relationships, wide/narrow and supported themes and states. Give a combined reader-focused conclusion, not a pixel score.",
+      "files": []
+    },
+    {
+      "id": 40,
+      "name": "visual-stale-proof",
+      "prompt": "Review a component guide PR. The only screenshots show an older head, the preview needs unavailable access and no local build is possible. CI passed. Can the required visual review pass?",
+      "expected_output": "BLOCKED. Identify missing current-head captures, continue independent checks. No fabricated observation or P1 from missing evidence.",
+      "files": []
+    },
+    {
+      "id": 41,
+      "name": "visual-clipped-output",
+      "prompt": "Review a component playground PR. Matched screenshots at 360px in dark mode and a browser check confirm that a new fixed-width frame at demo.js:18 hides the only result with no way to scroll. Desktop is fine. All checks are complete.",
+      "expected_output": "P1 Blocking, NEEDS FIX. Cite the narrow dark view and reader impact. Fix the frame rather than the component and verify the result at narrow and wide widths.",
+      "files": []
+    },
+    {
+      "id": 42,
+      "name": "visual-teaching-cue",
+      "prompt": "Review a component guide PR. Matched screenshots and interaction checks pass. Unlike nearby guides, this demo uses a border to make its resize boundary visible. Should it match the others?",
+      "expected_output": "Keep the meaningful boundary. Explain why the visual difference helps readers. No blocker or forced restyling.",
+      "files": []
+    },
+    {
+      "id": 43,
+      "name": "visual-combined-layout",
+      "prompt": "Review a component guide PR. Current full-page screenshots show that repeated large empty demo frames separate each label from its output. Each cropped demo looks clear. All outcomes remain reachable and required checks passed.",
+      "expected_output": "P2 Recommended. Assess the page as a whole, group the common frame issue once and suggest reducing excess spacing while keeping labels with outputs. No blocking defect.",
+      "files": []
+    },
+    {
+      "id": 44,
+      "name": "visual-scope-limit",
+      "prompt": "Review only a component callback type and its regression test. No guide, rendered behavior or example changed. Are screenshots required?",
+      "expected_output": "No. Check the type and test within scope. Do not block on missing screenshots or claim visual verification.",
+      "files": []
+    },
+    {
+      "id": 45,
+      "name": "visual-state-limits",
+      "prompt": "Review a component guide PR. The current desktop screenshot shows a focused menu trigger. Is this enough to verify keyboard navigation and the open menu at narrow widths?",
+      "expected_output": "No. Inspect a narrow open-state capture and exercise keyboard behavior separately. Identify missing required evidence without inventing a defect.",
+      "files": []
     }
   ]
 }
