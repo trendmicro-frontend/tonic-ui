@@ -47,13 +47,14 @@ for (const url of ['url(#edge)', 'url( #edge )']) {
   });
 }
 
-test('rejects incomplete geometry but accepts usable non-path artwork', () => {
-  for (const svg of ['<circle/>', '<circle r="0"/>', '<rect width="0" height="0"/>', '<rect width="2"/>', '<ellipse/>', '<ellipse rx="auto" ry="auto"/>', '<ellipse rx="0" ry="3"/>', '<ellipse rx="3" ry="0"/>', '<line/>', '<polygon points="1,2"/>', '<polyline/>', '<use/>']) {
-    assert.throws(() => convert(svg), /visible SVG geometry/, svg);
-  }
-  for (const svg of ['<ellipse rx="3"/>', '<ellipse ry="3"/>', '<ellipse rx="auto" ry="3"/>', '<ellipse rx="3" ry="auto"/>', '<ellipse rx="2" ry="3"/>', '<line x2="3" stroke="currentColor"/>', '<polygon points="0,0 2,3 4,0"/>', '<polyline points="0,0 2,3"/>']) {
-    assert.equal(tag(parseExpression(convert(svg).code, { plugins: ['jsx'] })), svg.slice(1, svg.indexOf(' ')));
-  }
+test('preserves nested geometry without interpreting dimensions', () => {
+  const { code } = convert('<g><ellipse rx="calc(50% - 1px)"/></g>');
+  const [ellipse] = children(parseExpression(code, { plugins: ['jsx'] }));
+  assert.equal(tag(ellipse), 'ellipse');
+  assert.equal(attribute(ellipse, 'rx').value, 'calc(50% - 1px)');
+});
+
+test('scopes use references to local definitions', () => {
   const { code } = convert('<defs><circle id="dot" r="4"/></defs><use href="#dot"/>');
   const [defs, use] = children(parseExpression(code, { plugins: ['jsx'] }));
   assert.equal(scopedValue(use, 'href'), '#' + scopedValue(children(defs)[0], 'id'));
@@ -65,8 +66,9 @@ test('rejects unsupported paint fallbacks and missing references', () => {
 });
 
 test('rejects empty artwork, fixed colors and broken local references', () => {
-  assert.throws(() => convert('<defs><circle r="8"/></defs>'), /visible SVG geometry/);
-  assert.throws(() => convert('<g><path d=""/></g>'), /visible SVG geometry/);
+  for (const content of ['', '<g/>', '<defs><circle r="8"/></defs>']) {
+    assert.throws(() => convert(content), /SVG geometry outside definitions/);
+  }
   assert.throws(() => convert('<circle r="4" fill="red"/>'), /fixed fill/);
   assert.throws(() => convert('<circle r="4" fill="none" stroke="red"/>'), /fixed stroke/);
   assert.throws(() => convert('<circle r="4" filter="url(#missing)"/>'), /missing SVG id/);
