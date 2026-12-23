@@ -15,7 +15,12 @@ const hasArtwork = (node) => {
   switch (tag) {
     case 'path': return Boolean(value('d'));
     case 'circle': return positive('r');
-    case 'ellipse': return positive('rx') && positive('ry');
+    case 'ellipse': {
+      // SVG 2 resolves an omitted or auto radius to the other radius.
+      const rx = value('rx') || 'auto';
+      const ry = value('ry') || 'auto';
+      return parseFloat(rx === 'auto' ? ry : rx) > 0 && parseFloat(ry === 'auto' ? rx : ry) > 0;
+    }
     case 'rect': return positive('width') && positive('height');
     case 'line': return (value('x1') || '0') !== (value('x2') || '0') || (value('y1') || '0') !== (value('y2') || '0');
     case 'polygon':

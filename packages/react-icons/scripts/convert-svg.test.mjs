@@ -48,10 +48,10 @@ for (const url of ['url(#edge)', 'url( #edge )']) {
 }
 
 test('rejects incomplete geometry but accepts usable non-path artwork', () => {
-  for (const svg of ['<circle/>', '<circle r="0"/>', '<rect width="0" height="0"/>', '<rect width="2"/>', '<ellipse rx="3"/>', '<line/>', '<polygon points="1,2"/>', '<polyline/>', '<use/>']) {
+  for (const svg of ['<circle/>', '<circle r="0"/>', '<rect width="0" height="0"/>', '<rect width="2"/>', '<ellipse/>', '<ellipse rx="auto" ry="auto"/>', '<ellipse rx="0" ry="3"/>', '<ellipse rx="3" ry="0"/>', '<line/>', '<polygon points="1,2"/>', '<polyline/>', '<use/>']) {
     assert.throws(() => convert(svg), /visible SVG geometry/, svg);
   }
-  for (const svg of ['<ellipse rx="2" ry="3"/>', '<line x2="3" stroke="currentColor"/>', '<polygon points="0,0 2,3 4,0"/>', '<polyline points="0,0 2,3"/>']) {
+  for (const svg of ['<ellipse rx="3"/>', '<ellipse ry="3"/>', '<ellipse rx="auto" ry="3"/>', '<ellipse rx="3" ry="auto"/>', '<ellipse rx="2" ry="3"/>', '<line x2="3" stroke="currentColor"/>', '<polygon points="0,0 2,3 4,0"/>', '<polyline points="0,0 2,3"/>']) {
     assert.equal(tag(parseExpression(convert(svg).code, { plugins: ['jsx'] })), svg.slice(1, svg.indexOf(' ')));
   }
   const { code } = convert('<defs><circle id="dot" r="4"/></defs><use href="#dot"/>');
