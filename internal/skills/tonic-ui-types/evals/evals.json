@@ -4,7 +4,7 @@
     {
       "id": 0,
       "name": "precise-svg-ref",
-      "prompt": "Icon.js forwards its ref to Box as svg and accepts IconProps. Give the component annotation and two ref type tests.",
+      "prompt": "Icon.js forwards its ref to Box as svg and accepts IconProps. Give the component annotation and two ref type tests. Explain why the SVG ref needs the third type argument.",
       "expected_output": "Uses ForwardRefComponent<'svg', IconProps, SVGSVGElement>; the third argument is required because SVGSVGElement is not an HTMLElement. Accepts an svg ref and rejects an incompatible ref with @ts-expect-error.",
       "files": []
     },

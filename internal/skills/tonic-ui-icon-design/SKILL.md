@@ -33,9 +33,17 @@ Use Agentic UX icons as a reference, not as the Tonic UI specification. For a 32
 
 1. Set `width="16" height="16" viewBox="0 0 16 16"` on each SVG. Match the optical bounds and center of the closest active peer. Do not stretch every glyph to the edges or impose uniform padding.
 2. Reuse the peer's curvature, terminal shapes, and visual weight. Check the silhouette first. Add only the detail needed to identify the state. Measure gaps and stems in the relevant family; do not apply one global corner radius or stroke width.
-3. Use filled paths, including expanded outlines. The generator keeps only the `d` attribute of each `<path>` element: circles, rectangles, groups, transforms, strokes, and every other attribute are dropped, and hard-coded `fill` values are discarded. Cut holes with compound paths whose inner contour winds against the outer boundary; the rendered `fill-rule` is the SVG default. Keep the background transparent. Avoid overlapping translucent fills, which create dark seams.
-4. Let the React SVG root supply `currentColor`. Do not bake a status color or background into a glyph; hard-coded fills in the source asset are stripped at generation, but keep them out of new assets anyway. For a redraw, preserve the original asset's opacity treatment. If it has no opacity settings, omit all opacity attributes and styles, including on new details and companion variants. Never copy opacity from a reference into an opaque design. For a new family, omit opacity unless the design specifies it.
-5. Use a descriptive kebab-case filename, a matching `<title>` element as the existing assets do, and double-quoted attributes. Flatten groups and transforms. The generator extracts the `d` attribute of `<path>` elements only, not arbitrary SVG shapes, masks, or group styles.
+3. Prefer filled geometry, including expanded outlines. Keep native shapes such as `<circle>` when they express the design. Cut holes with compound paths and `fill-rule="evenodd"` where appropriate. Keep the background transparent. Avoid overlapping translucent fills, which create dark seams.
+4. Let the React SVG root supply `currentColor`. Do not bake a status color or background into a glyph. For a new icon, omit `fill-opacity`, even if the design export or a reference includes it. Do not set it to 1 or reproduce it with `opacity` or a style. For a redraw, preserve the original asset's opacity treatment. If the original has no opacity settings, omit them on all paths, including new details and companion variants.
+5. Use a descriptive kebab-case filename, a matching `<title>` element as the existing assets do, and double-quoted attributes.
+
+## Review generator compatibility
+
+Check `packages/react-icons/scripts/build-icons.mjs` and the SVG converter it imports. Explain which source features survive and which require correction.
+
+- Use static SVG shapes and groups. SVGR preserves transforms and removes filters and redundant canvas clips on untransformed top-level export groups. UI icons must not have drop shadows. Flatten any required clipping into the geometry before export. Do not use local references or definitions as artwork.
+- Keep supplied SVG files unchanged during generation. The generator removes fixed fills so shapes inherit the root fill. Under a conflicting parent fill it uses `currentColor` explicitly. Fixed strokes become `stroke="currentColor"` because the root supplies only fill. Preserve `none` and `currentColor`. Use presentation attributes, not inline styles.
+- SVGR maps `fill-rule`, `clip-rule` and `fill-opacity` to JSX attributes. It does not set a default opacity. Apply the authoring rules above before generation. Legacy exports that rendered opaque before migration stay opaque.
 
 ## Accessibility (WCAG 2.2 AA)
 

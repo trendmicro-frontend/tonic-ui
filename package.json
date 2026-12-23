@@ -22,6 +22,7 @@
     "prepare": "husky install",
     "test": "yarn workspaces foreach --all run test",
     "test:scripts": "node test/scripts/run.mjs",
+    "eval-skills": "node scripts/skills/eval-skills.mjs",
     "test:e2e": "node test/e2e/run.mjs",
     "validate-ai-tooling": "node scripts/validate-ai-tooling.mjs"
   },

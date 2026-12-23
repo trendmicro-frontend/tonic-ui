@@ -11,8 +11,8 @@
     {
       "id": 1,
       "name": "single-variant-review",
-      "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a stroked circle, and a hard-coded red path. Will it survive the Tonic UI icon generator?",
-      "expected_output": "Explains that the generator keeps only the d attribute of each path element, so the group transform, circle, and stroke are lost and the hard-coded fill is discarded. Recommends width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\" on the asset, flattened filled paths, and inherited color. Does not generate a filled counterpart or change files.",
+      "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a circle with a fixed black stroke, and a path with a red fill. Will it survive the Tonic UI icon generator? Explain what changes in the generated JSX and whether the source SVG needs paint edits. Recommend width, height and viewBox. Do not edit files.",
+      "expected_output": "Explains that SVGR preserves the group transform and circle. The generator converts the fixed stroke to currentColor. The generator removes the fixed red fill in JSX to inherit the root fill without editing the SVG. Recommend width=\"16\", height=\"16\" and viewBox=\"0 0 16 16\". Do not generate a counterpart or edit files.",
       "files": []
     },
     {
@@ -48,6 +48,34 @@
       "name": "preserve-opaque-source",
       "prompt": "Redraw only the filled version of this existing status tile with a centered exclamation cutout. Keep the original tile outline. Return the asset only. <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M3 3H13V13H3Z\"/></svg> Filename: status-tile.svg.",
       "expected_output": "Returns only status-tile.svg with one 16 by 16 SVG, viewBox 0 0 16 16, the original square silhouette and a transparent exclamation mark. No opacity attributes or styles, even explicit opacity 1. No outline variant.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "path-attribute-review",
+      "prompt": "Review only. One path has fill=\"none\". Another has fill=\"red\", fill-rule=\"evenodd\" and fill-opacity=\"0.5\". Both have valid double-quoted d attributes. Which attributes survive generation, and how will the generated paths be filled?",
+      "expected_output": "Generation removes the fixed red fill from JSX, not the source. Both d values survive. The first retains fill=\"none\" and the second inherits currentColor. SVGR preserves the evenodd rule and explicit half opacity as fillRule and fillOpacity. Distinguish generator support from the rule to omit fill-opacity on new icons.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "new-icon-fill-opacity",
+      "prompt": "A new icon uses a reference with fill-opacity=\"0.8\" on every path. The design export includes it too. Should I keep this value, replace it with 1, or set it in the generator? Review only.",
+      "expected_output": "Omit fill-opacity entirely on new icons, even when present in the reference or export. Do not replace it with 1, move it to opacity or a style, or introduce a generator default. Leave files unchanged.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "static-icon-effects",
+      "prompt": "Review only. An exported UI icon has a transformed circle, a drop shadow filter and an untransformed outer group with a rectangular clip that matches the entire viewBox. What should the generated React icon keep? What if the clip crops the circle?",
+      "expected_output": "Keep the circle and transform. Omit the shadow and redundant canvas clip. Use static JSX without per-instance IDs. For a smaller clip, flatten the crop into the geometry rather than silently dropping it. Do not edit files.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "stroke-only-color",
+      "prompt": "Review only. An outlined icon uses <circle r='4' fill='none' stroke='red'/>. Should I edit the exported SVG? Explain how the generator handles both attributes and why.",
+      "expected_output": "Keep the source unchanged. The generator retains fill=none and converts the fixed stroke to currentColor in JSX because the root supplies fill, not stroke.",
       "files": []
     }
   ]
