@@ -55,27 +55,32 @@ export const convertSvg = (source, filePath) => {
         if (typeof value !== 'string') {
           return;
         }
-        if (['fill', 'stroke'].includes(key) && !['none', 'currentColor'].includes(value) && !value.startsWith('url(#')) {
+        const url = value.match(/^\s*url\(\s*#([\w.:-]+)\s*\)\s*$/i);
+        if (!url && /url\s*\(/i.test(value)) {
+          throw new Error(`Unsupported SVG URL: ${value}`);
+        }
+        if (['fill', 'stroke'].includes(key) && !['none', 'currentColor'].includes(value) && !url) {
           throw new Error(`Remove fixed ${key}="${value}" from the source SVG`);
         }
-        // Scope local references to the rendered icon instance.
-        const url = value.match(/^url\(#([^)]+)\)$/);
-        const link = ['href', 'xlinkHref'].includes(key) && value.startsWith('#');
-        if (key === 'id') {
-          if (ids.has(value)) {
-            throw new Error(`Duplicate SVG id: ${value}`);
-          }
-          ids.add(value);
-        } else if (url || link) {
-          references.add(url ? url[1] : value.slice(1));
-        } else {
+        // Use the same local identifier for validation and per-instance rewriting.
+        const link = ['href', 'xlinkHref'].includes(key);
+        if (key !== 'id' && !url && !link) {
           return;
         }
-        const prefix = url ? 'url(#' : (link ? '#' : '');
-        const suffix = '-' + value.slice(prefix.length);
-        if (!/^[\w.:-]+$/.test(url ? url[1] : value.slice(prefix.length))) {
+        const identifier = url ? url[1] : value.replace(/^#/, '');
+        if (!/^[\w.:-]+$/.test(identifier) || (link && !value.startsWith('#')) || (key === 'id' && identifier !== value)) {
           throw new Error(`Invalid SVG identifier: ${value}`);
         }
+        if (key === 'id') {
+          if (ids.has(identifier)) {
+            throw new Error(`Duplicate SVG id: ${identifier}`);
+          }
+          ids.add(identifier);
+        } else {
+          references.add(identifier);
+        }
+        const prefix = url ? 'url(#' : (link ? '#' : '');
+        const suffix = '-' + identifier + (url ? ')' : '');
         node.value = t.jsxExpressionContainer(t.templateLiteral(
           [t.templateElement({ raw: prefix }), t.templateElement({ raw: suffix }, true)],
           [t.identifier('id')],

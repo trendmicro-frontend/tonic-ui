@@ -17,6 +17,13 @@ test('keeps clip geometry in the definition and scopes both ends of the referenc
   assert.ok(code.includes('clipPath={`url(#${id}-edge)`}'));
 });
 
+test('scopes spaced local URLs and rejects unsupported paint fallbacks', () => {
+  const { code } = convert('<defs><clipPath id="edge"><circle r="4"/></clipPath></defs><rect width="8" height="8" clip-path="url( #edge )"/>');
+  assert.ok(code.includes('clipPath={`url(#${id}-edge)`}'));
+  assert.throws(() => convert('<circle r="4" fill="url(#missing) red"/>'), /Unsupported SVG URL/);
+  assert.throws(() => convert('<circle r="4" filter="url( #missing )"/>'), /missing SVG id/);
+});
+
 test('rejects empty artwork, fixed colors and broken local references', () => {
   assert.throws(() => convert('<defs><circle r="8"/></defs>'), /visible SVG geometry/);
   assert.throws(() => convert('<g><path d=""/></g>'), /visible SVG geometry/);
