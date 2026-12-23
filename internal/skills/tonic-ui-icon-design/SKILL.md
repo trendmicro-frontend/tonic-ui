@@ -42,7 +42,7 @@ Use Agentic UX icons as a reference, not as the Tonic UI specification. For a 32
 Check `packages/react-icons/scripts/build-icons.mjs` and the SVG converter it imports. Explain which source features survive and which require correction.
 
 - SVGR preserves circles, strokes, nested groups, transforms, clipping and filters. Do not flatten a shape just for generation. Check that each local reference resolves within its icon and that two instances have distinct IDs. Definitions alone are not visible artwork. Empty artwork fails generation.
-- Remove fixed fill and stroke colors in the SVG. Validation rejects them instead of silently stripping them. Keep intentional `fill="none"`. Otherwise inherit the React root's `currentColor`. Use presentation attributes, not inline styles.
+- Remove fixed fill colors to inherit the root fill. Keep intentional `fill="none"`. For a visible stroke, replace a fixed stroke color with `stroke="currentColor"`. Removing the stroke can hide the outline because the root sets only the fill. Keep `stroke="none"` when intentional. Validation rejects fixed fill and stroke colors. Use presentation attributes, not inline styles.
 - SVGR maps `fill-rule`, `clip-rule` and `fill-opacity` to JSX attributes. It does not set a default opacity. Apply the authoring rules above before generation.
 
 ## Accessibility (WCAG 2.2 AA)

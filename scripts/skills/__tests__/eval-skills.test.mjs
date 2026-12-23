@@ -23,6 +23,21 @@ test('candidate prompts include only the linked sibling reference from their own
   }
 });
 
+test('direct sibling entries stay in the snapshot without following nested links', () => {
+  const link = '[Rules](../rules/SKILL.md#policy)';
+  for (const revision of ['before', 'current']) {
+    const entry = revision + ' [More](../other/SKILL.md)';
+    const skills = new Map([
+      ['writing', { 'SKILL.md': link }],
+      ['rules', { 'SKILL.md': entry, 'evals/evals.json': 'private' }],
+      ['other', { 'SKILL.md': 'unrelated' }],
+    ]);
+    assert.deepEqual(instructions(skills, 'writing'), { 'SKILL.md': link, '../rules/SKILL.md': entry });
+    skills.delete('rules');
+    assert.throws(() => instructions(skills, 'writing'), /Missing reference/);
+  }
+});
+
 test('only the judge sees the rubric; the judge cannot replace the answer', () => {
   const inputs = [];
   const result = evaluate(item, { 'SKILL.md': 'Use direct verbs.' }, { model: 'candidate', judge: 'grader' },

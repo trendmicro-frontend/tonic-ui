@@ -54,7 +54,7 @@ function snapshot(base) {
 // Resolve direct sibling references within this snapshot, never from the other revision.
 export function instructions(skills, name) {
   const docs = { ...skills.get(name) };
-  for (const [, sibling, file] of docs['SKILL.md'].matchAll(/\]\(\.\.\/([\w-]+)\/(references\/[\w./-]+\.md)(?:#[^)]*)?\)/g)) {
+  for (const [, sibling, file] of docs['SKILL.md'].matchAll(/\]\(\.\.\/([\w-]+)\/(SKILL\.md|references\/[\w./-]+\.md)(?:#[^)]*)?\)/g)) {
     const text = skills.get(sibling)?.[file];
     if (!text) throw new Error('Missing reference: ' + sibling + '/' + file);
     docs['../' + sibling + '/' + file] = text;

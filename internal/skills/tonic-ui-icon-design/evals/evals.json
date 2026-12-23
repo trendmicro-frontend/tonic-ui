@@ -70,6 +70,13 @@
       "prompt": "Review only. A new icon uses a circle in a transformed group clipped with url(#edge). The matching clipPath contains a rect. What must survive generation if the icon appears twice? Would an SVG containing just those definitions be valid artwork?",
       "expected_output": "Preserve the circle, group transform and clipPath with its nested rect. Each instance needs distinct IDs and matching local references. Definitions alone fail generation. Do not edit files.",
       "files": []
+    },
+    {
+      "id": 10,
+      "name": "stroke-only-color",
+      "prompt": "Review only. An outlined icon uses <circle r='4' fill='none' stroke='red'/>. Can I remove both paint attributes to inherit the icon color? Give the corrected attributes and explain why.",
+      "expected_output": "Keep fill=none and replace red with stroke=currentColor. The root supplies fill, not stroke. Removing both would fill the circle and lose its outline. Do not edit files.",
+      "files": []
     }
   ]
 }

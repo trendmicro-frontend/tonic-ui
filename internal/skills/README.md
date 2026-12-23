@@ -58,7 +58,10 @@ Use `--model ID` to select a model and `--judge ID` to override the grading mode
 in the same client. Otherwise the judge uses the candidate model.
 
 - **Behavior** (default): The candidate receives the prompt, `SKILL.md` and its
-  Markdown references. A separate judge receives the prompt, expected outcome and
+  Markdown references. The runner also includes sibling `SKILL.md` files and
+  Markdown references linked directly from the entry in the same revision.
+  It does not follow links in sibling files.
+  A separate judge receives the prompt, expected outcome and
   answer and any supplied evidence. Budget two calls per case.
 - **Routing** (`--mode routing`): The model selects one skill from the names and
   descriptions. The runner checks the exact name against the case owner. This tests
