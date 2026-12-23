@@ -6,6 +6,8 @@ const base = process.env.PLUGIN_BASE_REF || 'origin/main';
 
 function lintPlugins() {
   validatePlugins(root);
+  if (process.env.PLUGIN_LINT_STATIC_ONLY === '1') return;
+
   let reviewResult;
   try {
     reviewResult = reviewPluginVersions(root, base);

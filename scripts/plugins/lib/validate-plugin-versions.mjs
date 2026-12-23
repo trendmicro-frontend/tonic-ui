@@ -50,8 +50,22 @@ export function reviewPluginVersions(repoRoot, baseRef) {
           break;
         }
       }
+      // Compare manifest edits with the common ancestor, not a newer base release.
       let versionChanged = false;
+      let metadataChanged = false;
+      if (paths.has(manifestPath)) {
+        if (git('ls-tree', '-z', mergeBase, '--', manifestPath)) {
+          const old = JSON.parse(git('show', `${mergeBase}:${manifestPath}`));
+          const { version: oldVersion, ...oldContent } = old;
+          const { version: newVersion, ...newContent } = current;
+          versionChanged = oldVersion !== newVersion;
+          metadataChanged = !isDeepStrictEqual(oldContent, newContent);
+        } else {
+          metadataChanged = true;
+        }
+      }
       const triggers = [...paths].filter((path) => {
+        if (path === manifestPath) return metadataChanged;
         if (!path.startsWith(prefix)) {
           return false;
         }
@@ -65,17 +79,6 @@ export function reviewPluginVersions(repoRoot, baseRef) {
             || /\.(test|spec)\./.test(parts.at(-1))
             || ['README.md', 'CHANGELOG.md', 'LICENSE'].includes(local)) {
           return false;
-        }
-        if (path === manifestPath) {
-          // Content changes follow the merge-base diff, not a newer base branch.
-          if (!git('ls-tree', '-z', mergeBase, '--', manifestPath)) {
-            return true;
-          }
-          const old = JSON.parse(git('show', `${mergeBase}:${manifestPath}`));
-          const { version: oldVersion, ...oldContent } = old;
-          const { version: newVersion, ...newContent } = current;
-          versionChanged = oldVersion !== newVersion;
-          return !isDeepStrictEqual(oldContent, newContent);
         }
         return true;
       }).sort();

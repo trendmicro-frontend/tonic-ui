@@ -201,8 +201,8 @@ test('lint warns only for affected plugins while strict validation rejects missi
   repository(dir);
   const [first, second] = PLUGIN_NAMES;
   const git = (...args) => execFileSync('git', args, { cwd: dir, stdio: 'pipe' });
-  const lint = (base = 'main') => spawnSync(process.execPath, [join(import.meta.dirname, '../lint-plugins.mjs')], {
-    cwd: dir, encoding: 'utf8', env: { ...process.env, PLUGIN_BASE_REF: base },
+  const lint = (base = 'main', staticOnly = false) => spawnSync(process.execPath, [join(import.meta.dirname, '../lint-plugins.mjs')], {
+    cwd: dir, encoding: 'utf8', env: { ...process.env, PLUGIN_BASE_REF: base, PLUGIN_LINT_STATIC_ONLY: staticOnly ? '1' : '0' },
   });
   const save = (message) => {
     git('add', '.');
@@ -227,9 +227,13 @@ test('lint warns only for affected plugins while strict validation rejects missi
   const fixed = lint();
   assert.equal(fixed.status, 0, fixed.stderr);
   assert.equal(fixed.stderr, '');
+  const ci = lint('missing-base', true);
+  assert.equal(ci.status, 0, ci.stderr);
+  assert.equal(ci.stderr, '');
   const missing = lint('missing-base');
   assert.equal(missing.status, 0);
   assert.match(missing.stderr, /missing-base/);
   put(dir, `plugins/${second}/.claude-plugin/plugin.json`, '{');
   assert.notEqual(lint().status, 0);
+  assert.notEqual(lint('missing-base', true).status, 0);
 }));

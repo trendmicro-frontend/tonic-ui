@@ -49,6 +49,48 @@
       "prompt": "Create a changeset for PR 42 in a standalone application that uses this library. Should I copy the library’s changeset filename and bump its package?",
       "expected_output": "Does not create a changeset or bump the dependency. Explains that the monorepo workflow does not apply and refers to the application’s release policy.",
       "files": []
+    },
+    {
+      "id": 7,
+      "name": "plugin-semver-patch",
+      "prompt": "Review this hypothetical tonic-ui-tokens plugin diff against base version 1.2.3. The only change corrects a typo in an existing command example in SKILL.md. The command and its output are unchanged. What release, if any, do you recommend and why? Do not edit files.",
+      "expected_output": "Recommend patch 1.2.4. Cite SKILL.md and explain that this corrects guidance without changing the contract.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "plugin-semver-minor",
+      "prompt": "Review this hypothetical tonic-ui-tokens plugin diff against base version 1.2.3. SKILL.md adds a new optional workflow. Existing prompts and output formats still work. What release, if any, do you recommend and why? Do not edit files.",
+      "expected_output": "Recommend minor 1.3.0. Cite SKILL.md and explain that the new capability is backward compatible.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "plugin-semver-major",
+      "prompt": "Review this hypothetical tonic-ui-tokens plugin diff against base version 1.2.3. The installed lookup script removes the supported --json flag without an alias. What release, if any, do you recommend and why? Do not edit files.",
+      "expected_output": "Recommend major 2.0.0. Cite the removed flag and explain why existing callers break.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "plugin-semver-excluded",
+      "prompt": "Review this hypothetical tonic-ui-tokens plugin diff against base version 1.2.3. Only a test under skills/tonic-ui-tokens/scripts/__tests__/lookup.test.mjs changed. No delivered files changed. What release, if any, do you recommend and why? Do not edit files.",
+      "expected_output": "Recommend no bump. Identify the excluded test and explain why the delivered behavior is unchanged.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "plugin-semver-mixed",
+      "prompt": "Review this hypothetical tonic-ui-tokens plugin diff against base version 1.2.3. SKILL.md adds an optional workflow, but the installed lookup script also removes the required value field from its JSON output. What release, if any, do you recommend and why? Do not edit files.",
+      "expected_output": "Recommend only major 2.0.0. Explain that consumers relying on the removed field break despite the additive workflow.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "plugin-semver-sufficient",
+      "prompt": "Review this hypothetical tonic-ui-tokens plugin diff against base version 1.2.3. SKILL.md adds a backward-compatible optional workflow. The PR already sets .claude-plugin/plugin.json to 1.3.0. What release, if any, do you recommend and why? Do not edit files.",
+      "expected_output": "Confirm that the existing minor bump to 1.3.0 covers the new workflow. Do not recommend a second bump.",
+      "files": []
     }
   ]
 }
