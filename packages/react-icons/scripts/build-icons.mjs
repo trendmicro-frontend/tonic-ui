@@ -123,12 +123,18 @@ ${defaultImports.map(defaultImport => (`export { default as ${defaultImport} } f
 ${deprecatedDefaultImports.map(defaultImport => (`export { default as ${defaultImport} } from './deprecated/${defaultImport}';`)).join('\n')}
 `.trimStart();
 
-const extractSVGData = (svgContent) => {
-  const matchViewBox = svgContent.match(/viewBox="([^"]+)"/);
-  const viewBox = matchViewBox ? matchViewBox[1] : '0 0 16 16';
-  const paths = Array.from(svgContent.matchAll(/<path\s+[^>]*d="([^"]+)"[^>]*>/g)).map((m) => m[1]);
-  return { viewBox, paths };
-};
+const extractPaths = (svgContent) => Array.from(svgContent.matchAll(/<path\s+([^>]+)>/g), ([, attributes]) => {
+  const props = [];
+  for (const [, name, value] of attributes.matchAll(/([a-zA-Z0-9-]+)="([^"]+)"/g)) {
+    // Inherit the icon color without painting paths that explicitly have no fill.
+    if (name === 'fill' && value !== 'none') {
+      continue;
+    }
+    const prop = name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    props.push(`${prop}="${value}"`);
+  }
+  return `<path ${props.join(' ')} />`;
+});
 
 const generateIcons = (svgFiles) => {
   const deprecatedIcons = [];
@@ -137,7 +143,7 @@ const generateIcons = (svgFiles) => {
   for (const filePath of svgFiles) {
     const fileName = path.basename(filePath, '.svg');
     const raw = fs.readFileSync(filePath, 'utf8');
-    const { paths } = extractSVGData(raw);
+    const paths = extractPaths(raw);
     const transformedName = transformIconName(fileName);
     const name = mapKebabCaseToCapitalizedCamelCase(transformedName);
 
@@ -155,7 +161,7 @@ const generateIcons = (svgFiles) => {
   for (const icon of icons) {
     const displayName = `${icon.name}Icon`;
     const file = path.resolve(outputDirectory, `${displayName}.js`);
-    const svgCode = icon.paths.map((p) => `<path d="${p}" />`).join('');
+    const svgCode = icon.paths.join('');
     const data = renderIconComponentFile(
       displayName,
       (icon.paths.length > 1) ? `<>${svgCode}</>` : svgCode,
