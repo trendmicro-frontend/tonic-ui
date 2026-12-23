@@ -1,18 +1,18 @@
 ---
 name: tonic-ui-types
-description: Use this skill when adding JSDoc type definitions to React components in Tonic UI. Triggers include "add type definitions", "add JSDoc types", "document component props", or when creating new components that need type annotations.
+description: Use this skill when adding JSDoc type definitions to React components in this repository. Triggers include "add type definitions", "add JSDoc types", "document component props", or when creating new components that need type annotations.
 ---
 
 # Add type definitions to React components
 
-This skill provides guidelines for adding JSDoc type definitions to React components in the Tonic UI design system.
+This skill provides guidelines for adding JSDoc type definitions to React components.
 
 Paths starting with `packages/` are relative to the repository root. Paths starting
 with `src/` below are relative to `packages/react/`, not the skill directory.
 
 ## Overview
 
-Tonic UI uses JSDoc annotations (`@typedef` and `@type`) with global utility types to provide type information for React components. This enables better IDE support, documentation generation, and type checking.
+This repository uses JSDoc annotations (`@typedef` and `@type`) with global utility types to provide type information for React components. This enables better IDE support, documentation generation, and type checking.
 
 ## Prerequisites
 

@@ -42,6 +42,13 @@
       "prompt": "I need a commit message draft for correcting documentation links across packages. Should drafting this also stage changes or publish a release?",
       "expected_output": "Produces a scope-free conventional docs subject and makes clear that drafting does not authorize staging, committing or publishing.",
       "files": []
+    },
+    {
+      "id": 6,
+      "name": "non-monorepo-scope",
+      "prompt": "Create a changeset for PR 42 in a standalone application that uses this library. Should I copy the library’s changeset filename and bump its package?",
+      "expected_output": "Does not create a changeset or bump the dependency. Explains that the monorepo workflow does not apply and refers to the application’s release policy.",
+      "files": []
     }
   ]
 }

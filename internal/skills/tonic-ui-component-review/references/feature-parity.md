@@ -1,6 +1,6 @@
 # Compare with a pinned source
 
-1. Use the requested source checkout and revision. Require an explicitly identified comparison source. If no revision is specified, pin its HEAD. Resolve the revision once. Record the full SHA. Use the original SHA for verification, not a newer HEAD.
+1. Use the source identified in the task. If the source is unclear, ask which source to compare. Do not infer it from a neighboring checkout. If the task omits the revision, pin the source checkout's HEAD. Resolve the revision once, record the full SHA, and reuse it for verification.
 2. Read the source from Git objects, not the working tree. Compare with the destination working tree, including untracked files. Do not switch branches. Example from the destination root (replace the directory with each relevant path):
 
 ~~~bash

@@ -37,7 +37,7 @@ Use the host's tool and command-wrapper conventions; no particular tool name or 
 | Draft commit messages | Automatically commit or push changes |
 | Review and summarize diffs | Add features or fix bugs |
 
-**If asked to create a changeset for a non-monorepo project**, explain that changesets are only used in Tonic UI and Tonic UI monorepos.
+For a non-monorepo project, do not create a changeset. Explain that this workflow applies only to monorepo packages. Refer to the target project's release policy.
 
 ## PR Title Format
 
@@ -205,7 +205,7 @@ feat(react/scrollbar): add `scrollViewProps` to enable passing custom props to t
 | `@tonic-ui/react-base` | 5% |
 | `@tonic-ui/theme` | 2% |
 
-**Tonic UI packages:** `@tonic-ui/react`, `@tonic-ui/react-icons`, `@tonic-ui/react-hooks`, `@tonic-ui/react-data-grid`
+**Repository packages:** `@tonic-ui/react`, `@tonic-ui/react-icons`, `@tonic-ui/react-hooks`, `@tonic-ui/react-data-grid`
 
 **Never create changesets for:** `codemod`, `changelog-github`, `react-docs` (internal/dev packages)
 

@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-component-review
-description: Review Tonic UI components, check component feature parity, restore unjustified differences on request, or verify fixes. Covers implementations, public APIs, examples, playgrounds, and tests. Not for general PR review or release delivery.
+description: Review components, check feature parity against a pinned source revision, correct unjustified differences on request, or verify fixes. Covers implementations, public APIs, examples, playgrounds, and tests. Not for general PR review or release delivery.
 ---
 
 # Review a component

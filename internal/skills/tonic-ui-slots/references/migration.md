@@ -1,4 +1,4 @@
-# Tonic UI Slot Migration Examples
+# Slot Migration Examples
 
 Paths starting with `packages/` are relative to the repository root. Component
 paths such as `modal/ModalContent.js` are relative to `packages/react/src/`.

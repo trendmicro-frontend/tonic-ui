@@ -1,13 +1,13 @@
 ---
 name: tonic-ui-conventions
-description: Apply Tonic UI repository conventions for components, hooks, exports, browser E2E tests, commits, and changesets.
+description: Apply repository conventions for components, hooks, exports, browser E2E tests, commits, and changesets.
 metadata:
   version: "1.0.0"
   source: "local-git-analysis"
   analyzed_commits: "200"
 ---
 
-# Tonic UI conventions
+# Repository conventions
 
 All `packages/` and `.changeset/` paths below are relative to the repository root.
 Read the root `AGENTS.md` policy before PR or changeset work. Use the styling skill
@@ -272,7 +272,7 @@ These files typically change together:
 - Read `test/README.md`, `test/e2e/README.md`, and the selected suite's README before adding browser coverage. Browser suites live in `packages/react/test/e2e/`, `packages/react-docs/test/e2e/demos/`, `packages/react-docs/test/e2e/pages/`, and `examples/cdn-with-local-fallback/test/e2e/`; existing package unit and type tests stay in place.
 - Documentation-page specs mirror the route: a spec at `packages/react-docs/test/e2e/pages/<route>.spec.mjs` tests `packages/react-docs/pages/<route>/index.page.mdx`, as project `<route>` at `/<route>/`. The folder layout is the contract — adding a page needs only the spec, because `pages/index.mjs` derives the project name, `testMatch`, and base URL from it. Demo specs are listed explicitly in `demos/index.mjs` because each pairs a build script with a `/demos/…` path.
 - Keep small real-component fixtures in `packages/react/test/e2e/fixtures/components/`. Under that suite, put shared contracts in `scenarios/` and unique behavior in `components/`, without an extra `tests/` directory. Keep helpers in their owning suite until another suite needs them.
-- Every browser test drives a real library component. The UI under test — dialog, trigger, control, content — is rendered with Tonic UI (`Button`, `Checkbox`, `Box`, `Text`, `Flex`, `Input`), not raw `<button>`, `<div>`, `<label><input>`, or markup built inside `page.evaluate`. Raw HTML is allowed only for the suite shell and environment hosts: `fixtures/index.jsx` page chrome, `public/index.html`, and the shadow-root/iframe elements.
+- Every browser test drives a real library component. The UI under test — dialog, trigger, control, content — is rendered with library components (`Button`, `Checkbox`, `Box`, `Text`, `Flex`, `Input`), not raw `<button>`, `<div>`, `<label><input>`, or markup built inside `page.evaluate`. Raw HTML is allowed only for the suite shell and environment hosts: `fixtures/index.jsx` page chrome, `public/index.html`, and the shadow-root/iframe elements.
 - Interact with a component through its own visible semantics. `Checkbox` keeps its state on a visually hidden input: click the rendered label/control and assert `getByRole('checkbox', { name }).toBeChecked()`, because `locator.check()`/`uncheck()` cannot act on the hidden input.
 - Enforcement is lint: `@tonic-ui/eslint-plugin` runs on `packages/react/test/**` (`no-raw-html-elements` — including `<a>`, `<p>`, and `<hr>`; `no-flat-style-props`; `no-inline-style`), so a fixture using raw elements, flat style props, or an inline `style` object fails `yarn lint` in `packages/react`.
 - Use native component/scenario tags with `--grep`; do not create a project or npm script per component. Projects identify actual application/server targets.

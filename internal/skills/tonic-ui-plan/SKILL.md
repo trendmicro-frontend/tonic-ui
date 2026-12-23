@@ -1,9 +1,9 @@
 ---
 name: tonic-ui-plan
-description: Plan Tonic UI repository changes from scope and acceptance criteria through tests, PR preparation, and delivery. Use for a new or revised contributor plan, not standalone PR copy or consuming-app setup.
+description: Plan repository changes from scope and acceptance criteria through tests, PR preparation, and delivery. Use for a new or revised contributor plan, not standalone PR copy or consuming-app setup.
 ---
 
-# Plan a Tonic UI change
+# Plan a repository change
 
 Follow the repository root `AGENTS.md` and the host's approval rules. Saving a plan does not authorize implementation. Planning or implementation does not authorize commits, pushes, PR creation or updates, publishing, or deployment. Each action needs explicit authorization.
 

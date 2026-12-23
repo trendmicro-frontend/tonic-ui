@@ -1,4 +1,4 @@
-# Tonic UI Style Composition and Verification
+# Style Composition and Verification
 
 All `docs/` and `packages/` paths are relative to the repository root. Component
 paths such as `button/Button.js` are relative to `packages/react/src/`.
