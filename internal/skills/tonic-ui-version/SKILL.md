@@ -1,9 +1,9 @@
 ---
 name: tonic-ui-version
-description: Which files to update when cutting a new Tonic UI version — a new major (e.g. v2 → v3), a prerelease (entering/exiting alpha), or a new maintenance branch — and how to confirm scope, branch, and fold in deprecations along the way. Use this whenever the user mentions bumping a Tonic UI version, "transition from v2 to v3", cutting a release branch, entering or exiting alpha/prerelease mode, updating the docs version selector, the MCP config's `version` field, `tonic-ui-version.config.js`, `llms.txt`'s version heading, deprecating a component or API as part of a version bump, or asks "what needs updating for the new version" / "did I miss a file". Also use it proactively before committing any version bump, since the version label is duplicated across four files that silently drift apart when only one is edited.
+description: Which files to update when cutting a new library version — a new major (e.g. v2 → v3), a prerelease (entering/exiting alpha), or a new maintenance branch — and how to confirm scope, branch, and fold in deprecations along the way. Use this whenever the user mentions bumping a library version, "transition from v2 to v3", cutting a release branch, entering or exiting alpha/prerelease mode, updating the docs version selector, the MCP config's `version` field, `tonic-ui-version.config.js`, `llms.txt`'s version heading, deprecating a component or API as part of a version bump, or asks "what needs updating for the new version" / "did I miss a file". Also use it proactively before committing any version bump, since the version label is duplicated across four files that silently drift apart when only one is edited.
 ---
 
-# Tonic UI version transitions
+# Version transitions
 
 This repo is mostly **config-driven**: one registry file fans out to the docs version selector, CI deploy paths, and env vars. The failure mode isn't forgetting the registry — it's the handful of places where a version label is *duplicated as a literal string* and drifts.
 

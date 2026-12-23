@@ -3,7 +3,7 @@ name: tonic-ui-slots
 description: Author and migrate the slots / slotProps API (the useSlot hook) in this design system's React components — the architecture where slots.x replaces an internal part and slotProps.x merges props into it. Use this whenever you are wiring an internal component part so consumers can swap it via slots.x or configure it via slotProps.x, authoring a slot's props / handler chaining / element resolution, or migrating a component from the deprecated *Component / *Props pairs (TransitionComponent/TransitionProps, PopperComponent/PopperProps, inputComponent/inputProps, arrow, scrollView, etc.) to slots / slotProps. Trigger it even when the user only mentions "slots", "slotProps", "useSlot", "swappable part", "replace the transition/popper/arrow", or "migrate the *Component prop" while working on a React component library — even if they don't name useSlot explicitly.
 ---
 
-# Tonic UI slots
+# Component slots
 
 The `slots` / `slotProps` API gives consumers granular control over a component's internal parts — **`slots`** replaces the element rendered for a part, **`slotProps`** merges extra props into it — without forking the component. Internally, each slot is wired with the `useSlot` hook.
 
@@ -31,7 +31,7 @@ The reference links below are relative to this skill directory, not the CWD.
 
 ## Current Integration Status
 
-Full `__sx` integration is not complete in this Tonic UI checkout, but the
+Full `__sx` integration is not complete in this checkout, but the
 `useSlot` contract below is implemented here: `packages/react/src/slot/useSlot.js`
 composes both `ref` (via `useMergeRefs`) and `__sx` (via `composeSx`), and the
 composition is covered by `packages/react/src/slot/__tests__/useSlot.test.js`.

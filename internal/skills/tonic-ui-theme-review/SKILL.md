@@ -1,9 +1,9 @@
 ---
 name: tonic-ui-theme-review
-description: Review Tonic UI theme token changes end to end, including resolver behavior, declarations, rendered styles, inventory, migration risk and committed test coverage. Not for token lookup or routine component review.
+description: Review theme token changes end to end, including resolver behavior, declarations, rendered styles, inventory, migration risk and committed test coverage. Not for token lookup or routine component review.
 ---
 
-# Tonic UI theme change review
+# Theme change review
 
 Review only. Do not edit, regenerate, install, publish, or post a review. Use existing evidence first. Run scoped checks only when authorized. Report missing build inputs instead of treating old output as current.
 

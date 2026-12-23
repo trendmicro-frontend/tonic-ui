@@ -1,9 +1,9 @@
 ---
 name: tonic-ui-sx
-description: Choose sx, __sx, and composeSx when authoring or reviewing Tonic UI Box-based components, including wrappers and headless-library prop getters. Use for base styles, style precedence, consumer overrides that do not apply, or incoming __sx overrides that are dropped.
+description: Choose sx, __sx, and composeSx when authoring or reviewing Box-based components, including wrappers and headless-library prop getters. Use for base styles, style precedence, consumer overrides that do not apply, or incoming __sx overrides that are dropped.
 ---
 
-# Tonic UI: `sx` vs `__sx`
+# `sx` vs `__sx`
 
 All `docs/` and `packages/` paths are relative to the repository root. Component
 paths such as `button/Button.js` are relative to `packages/react/src/`.
@@ -16,12 +16,12 @@ check. Its worked examples and verification cases supplement the core rules belo
 Use this skill for component base styles, `useXxxStyle()` hooks, Box style routing,
 incoming `__sx` folds, wrappers overriding children, and headless-library prop getters
 such as react-table's `getRowProps()` / `getHeaderProps()`. It applies to any package
-rendering Tonic UI Box-based components, including external data-grid integrations.
+rendering Box-based components, including external data-grid integrations.
 Also use it to investigate dropped wrapper styles or consumer overrides that lose.
 
 ## Current Integration Status
 
-Full `__sx` integration is not complete in this Tonic UI checkout. The helper, Box
+Full `__sx` integration is not complete in this checkout. The helper, Box
 channel, and `useSlot` composition exist, and some components use them; the examples
 below describe the target styling convention, not proof that every component already
 follows it. Inspect the affected implementation before relying on it, and do not expand
@@ -31,7 +31,7 @@ a task into full styling integration without a user request.
 
 A component's **base styling always loses to a consumer override**, regardless of which CSS
 property each touches. A wrapper's **child-override beats the child's base but still loses to
-the end consumer**. To make that true structurally (not by convention), Tonic UI routes
+the end consumer**. To make that true structurally (not by convention), the library routes
 *who wrote the style* to a fixed channel — and the channel decides precedence.
 
 So the question is never "what does this style do?" but **"who is writing it?"**
@@ -73,7 +73,7 @@ props or as an individual property value in `sx` or `__sx`. `_` is the unconditi
 base; `base` is also accepted in `sx` and `__sx`. Explicit media query keys remain
 available for ranges and other conditions. `sx={[a, b]}` and `__sx={composeSx(a, b)}`
 still compose whole style objects in order; those arrays are not responsive values.
-Flat style props remain supported in Tonic UI.
+Flat style props remain supported in this repository.
 
 ```jsx
 <Box width={{ _: '100%', md: '50%' }} />

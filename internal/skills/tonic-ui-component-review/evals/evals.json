@@ -70,6 +70,34 @@
       "prompt": "Verify Select. A previously supported multiple selection now drops the second value from form submission. The baseline and regression test confirm this. Screenshots match. No breaking change was approved.",
       "expected_output": "NEEDS FIX. Report the lost form value as a behavioral regression. Matching screenshots do not establish compatibility.",
       "files": []
+    },
+    {
+      "id": 10,
+      "name": "guide-design-baseline",
+      "prompt": "Review a layout guide in a repository with several layout guides and an interactive orientation example in another category. The author compared only the target page with its source. What else should inform the review?",
+      "expected_output": "Uses packages/react-docs/config/sidebar-routes.js to identify guides in the same category and comparable tasks in other categories. Compares topic order, example progression and the choice of static comparisons, controls or playgrounds. Names the relevant references and explains exceptions without imposing a layout on unrelated tasks.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "example-visual-consistency",
+      "prompt": "Review only. Related layout demos show the selected option and use outlined items. This demo has plain action buttons, a dark preview background, and a colored item that identifies the moving cell. At 320px the last button falls outside the preview. What should the review flag and retain?",
+      "expected_output": "Flags missing selection feedback and the off-screen control. Compares control choice, spacing, borders and background with related demos. Distinguishes decorative styling from the meaningful moving-cell cue. Retains the cue and does not edit in review mode.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "name": "preserve-example-scenario",
+      "prompt": "In a parity review the pinned example starts at zero and lets readers compare percentages and a calculated gap. A neighboring guide uses a static breakpoint demo. The author replaced the controls with that demo to make the guides consistent. No scenario change was approved. Is this acceptable?",
+      "expected_output": "Rejects replacing the interactive scenario for visual consistency. Identifies the missing initial state, options and observable transitions. Recommends preserving the source behavior while aligning presentation separately. Does not edit during review.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "name": "ambiguous-source",
+      "prompt": "Check Menu parity. Two neighboring checkouts contain a Menu. The task does not identify the source. Can you use whichever was modified last?",
+      "expected_output": "Asks which source to use instead of choosing by path or modification time. Once identified, pins its HEAD if no revision was specified and reuses the full SHA for verification.",
+      "files": []
     }
   ]
 }

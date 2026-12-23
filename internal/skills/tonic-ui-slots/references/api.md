@@ -1,4 +1,4 @@
-# Tonic UI Slot API and Handler Authoring
+# Slot API and Handler Authoring
 
 Paths starting with `packages/` are relative to the repository root. Component
 paths such as `modal/ModalContent.js` are relative to `packages/react/src/`.

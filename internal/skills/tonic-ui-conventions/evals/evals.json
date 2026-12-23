@@ -42,6 +42,13 @@
       "prompt": "I added a new public component export to packages/react. Besides the component files, which files must change together?",
       "expected_output": "Updates the packages/react/src/index.js barrel with the named export and the packages/react/__tests__/index.test.js export test together.",
       "files": []
+    },
+    {
+      "id": 6,
+      "name": "skill-maintenance-coverage",
+      "prompt": "One skill reference adds an uncovered rule that applies only to public APIs. Another edit fixes a typo without changing meaning. The skill validator passes. What else must I do for each edit?",
+      "expected_output": "Adds or updates evals for the new decision, including a private API counterexample. Explains why the typo needs no new case. Runs validate-ai-tooling and distinguishes structural checks from observed model behavior.",
+      "files": []
     }
   ]
 }

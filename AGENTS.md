@@ -32,6 +32,15 @@ Application skills are exposed through their individual plugins, not native adap
 See the [plugin marketplace](plugins/README.md) for application skills and
 [contributor skills](internal/skills/README.md) for repository workflows.
 
+When you change a contributor skill or its references, check the skill's
+`evals/evals.json` for cases that cover each changed decision. Add or update a
+prompt and its expected outcome for uncovered behavior. Include a case where
+the rule should not apply if the distinction matters. If existing cases suffice,
+name them in the review. For wording-only changes, explain why the expected
+behavior is unchanged. Run `yarn validate-ai-tooling` and report any behavioral
+evaluation separately. A valid file does not prove that the skill produces the
+expected response.
+
 Before starting a matching task, load the relevant skill's `SKILL.md`. Use more
 than one skill when the task spans multiple areas, and read its linked references
 when instructed. The paths below are relative to the repository root, not the CWD.

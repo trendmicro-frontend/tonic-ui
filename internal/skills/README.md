@@ -1,10 +1,10 @@
-# Tonic UI contributor skills
+# Contributor skills
 
-These skills support work on the Tonic UI library.
+These skills support work on this library.
 
 | Skill | Use it for |
 | --- | --- |
-| [tonic-ui-component-review](tonic-ui-component-review/SKILL.md) | Review component APIs, behavior, compatibility, examples and tests against a pinned baseline |
+| [tonic-ui-component-review](tonic-ui-component-review/SKILL.md) | Review components, check feature parity, and verify fixes |
 | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
 | [tonic-ui-icon-design](tonic-ui-icon-design/SKILL.md) | Design and review SVG icons against active Tonic UI icon families |
 | [tonic-ui-plan](tonic-ui-plan/SKILL.md) | Planning library changes, acceptance tests, PR preparation, and delivery |
@@ -19,7 +19,7 @@ These skills support work on the Tonic UI library.
 
 ## Use in a checkout
 
-Start the client from the Tonic UI checkout or a subdirectory. The
+Start the client from the repository checkout or a subdirectory. The
 `.claude/skills/` and `.agents/skills/` directories contain relative symlink
 adapters to these contributor skills:
 

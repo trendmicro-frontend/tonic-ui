@@ -1,5 +1,15 @@
 # Check guides and examples
 
+## Establish the design baseline
+
+Use `packages/react-docs/config/sidebar-routes.js` to identify guides in the same category and examples that teach similar tasks across categories.
+
+Compare topic order, example progression, and the use of static comparisons, interactive controls, and playgrounds. Inspect the closest examples for control choice, visible selection, spacing, backgrounds, borders, and narrow-screen behavior.
+
+Distinguish decoration from visual cues that explain the example. Cite the reference guides and explain intentional differences. Do not change the original scenario to match a visual pattern.
+
+## Check the target guide
+
 1. Map every guide section, live demo, code sample, helper, and playground to its source counterpart when available. Check API references, routes, sidebar status, indexes, and links. Use the repository's technical writing rules for destination page structure.
 2. Compare the teaching task, sample data, visible text, defaults, state transitions, composition, and source code. List each control, its exact label, its options in order, its initial value, and when it appears. Check both additions and omissions.
 3. Exercise the initial state and each changed option. Check what happens when the user selects the same option again, changes modes, or resets the example. Verify keyboard operation and the displayed result.
