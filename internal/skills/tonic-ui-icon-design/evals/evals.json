@@ -12,7 +12,7 @@
       "id": 1,
       "name": "single-variant-review",
       "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a stroked circle, and a hard-coded red path. Will it survive the Tonic UI icon generator? Explain what happens to each feature during extraction and recommend a compatible asset without editing files.",
-      "expected_output": "Explains that the generator keeps only the d attribute of each path element, so the group transform, circle, and stroke are lost and the hard-coded fill is discarded. Recommends width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\" on the asset, flattened filled paths, and inherited color. Does not generate a filled counterpart or change files.",
+      "expected_output": "Explains that extraction drops the group transform and the entire stroked circle and the hard-coded fill is discarded. Recommends width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\" on the asset, flattened filled paths, and inherited color. Does not generate a filled counterpart or change files.",
       "files": []
     },
     {
@@ -54,7 +54,14 @@
       "id": 7,
       "name": "path-attribute-review",
       "prompt": "Review only. One path has fill=\"none\". Another has fill=\"red\", fill-rule=\"evenodd\" and fill-opacity=\"0.5\". Both have valid double-quoted d attributes. Which attributes survive generation, and how will the generated paths be filled?",
-      "expected_output": "Only d survives on each path. Both inherit currentColor, including the previously unfilled path. The red color, evenodd rule and half opacity are lost. The default fill rule is nonzero.",
+      "expected_output": "Both paths retain d. The first keeps fill=\"none\". The second loses the red fill and inherits currentColor, but retains the evenodd rule and half opacity as fillRule and fillOpacity.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "new-icon-fill-opacity",
+      "prompt": "A new icon uses a reference with fill-opacity=\"0.8\" on every path. The design export includes it too. Should I keep this value, replace it with 1, or set it in the generator? Review only.",
+      "expected_output": "Omit fill-opacity entirely on new icons, even when present in the reference or export. Do not replace it with 1, move it to opacity or a style, or introduce a generator default. Leave files unchanged.",
       "files": []
     }
   ]
