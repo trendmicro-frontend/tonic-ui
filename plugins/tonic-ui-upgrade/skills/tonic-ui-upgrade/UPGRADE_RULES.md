@@ -216,6 +216,9 @@ For groups with custom spacing, compare the existing design with `compact` (smal
 **B3 · Equalize horizontal buttons — OPT.**
 Keep existing `equalWidth` settings. Do not add `equalWidth` as a routine upgrade step. Horizontal groups no longer reserve narrow columns for dividers. Each direct child gets an equal column. Set `sx={{ width: '100%' }}` only if the group must fill its parent. Vertical groups ignore `equalWidth`.
 
+**B4 · Simplify footer actions — OPT.**
+In `DrawerFooter` and `ModalFooter`, suggest `<ButtonGroup layout="separate" equalWidth>` instead of a `Grid` used only for equal-width buttons with a `2x` gap. Omit `equalWidth` for content-sized buttons. Preserve button order, variants, handlers and footer alignment. Keep custom layouts that also position other content.
+
 **Verify:** Check both orientations for unintended gaps and duplicate separators. For horizontal `equalWidth`, check that each button has the same width and no extra column appears.
 
 ---
