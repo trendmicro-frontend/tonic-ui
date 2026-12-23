@@ -241,3 +241,11 @@ Root `yarn test` runs workspace test scripts only. Run `yarn test:scripts` separ
 The runner uses the standard Node test reporter and forwards Node test options, for example `yarn test:scripts --test-name-pattern='selected case'`. After the Node tests pass, it runs `scripts/**/__tests__/*.test.sh` in order with Bash. Shell tests are not filtered by Node options. Either a Node or shell failure stops the run and returns a nonzero status. At least one Node test and one shell test are required.
 
 The suites cover shared validators and composition, Figma conversion and export, contributor/version scripts, plugin packaging and metadata, token inventory and provenance, isolation, release snapshot phases, public-link enforcement, script discovery, and PR preview scripts. Temporary fixtures remove their own files; fixture Git commits are confined to isolated temporary repositories. These tests verify tooling and data contracts, not AI response quality. Run `yarn validate-ai-tooling` separately for repository validation.
+
+## Review plugin versions during lint
+
+`yarn lint` includes `yarn lint:plugins`. Run it from the repository root. The version review compares the working tree with the merge base and checks versions against `origin/main`. Fetch the base first. For another target, use `PLUGIN_BASE_REF=origin/<branch> yarn lint:plugins`.
+
+A missing bump or unavailable base produces a warning, not a failed lint or push. Invalid plugin structure and malformed manifests still fail lint. PR CI enforces the version policy. A plugin updated only on the base needs no additional bump on your branch.
+
+Warnings list candidate versions. Ask your coding agent to recommend one release level per affected plugin and explain the compatibility impact. Lint never calls a model or edits files. The author chooses the version.

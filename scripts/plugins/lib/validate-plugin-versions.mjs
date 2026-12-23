@@ -50,7 +50,22 @@ export function reviewPluginVersions(repoRoot, baseRef) {
           break;
         }
       }
+      // Compare manifest edits with the common ancestor, not a newer base release.
+      let versionChanged = false;
+      let metadataChanged = false;
+      if (paths.has(manifestPath)) {
+        if (git('ls-tree', '-z', mergeBase, '--', manifestPath)) {
+          const old = JSON.parse(git('show', `${mergeBase}:${manifestPath}`));
+          const { version: oldVersion, ...oldContent } = old;
+          const { version: newVersion, ...newContent } = current;
+          versionChanged = oldVersion !== newVersion;
+          metadataChanged = !isDeepStrictEqual(oldContent, newContent);
+        } else {
+          metadataChanged = true;
+        }
+      }
       const triggers = [...paths].filter((path) => {
+        if (path === manifestPath) return metadataChanged;
         if (!path.startsWith(prefix)) {
           return false;
         }
@@ -65,23 +80,15 @@ export function reviewPluginVersions(repoRoot, baseRef) {
             || ['README.md', 'CHANGELOG.md', 'LICENSE'].includes(local)) {
           return false;
         }
-        if (path === manifestPath) {
-          // Content changes follow the merge-base diff, not a newer base branch.
-          if (!git('ls-tree', '-z', mergeBase, '--', manifestPath)) {
-            return true;
-          }
-          const old = JSON.parse(git('show', `${mergeBase}:${manifestPath}`));
-          const { version: oldVersion, ...oldContent } = old;
-          const { version: newVersion, ...newContent } = current;
-          return !isDeepStrictEqual(oldContent, newContent);
-        }
         return true;
       }).sort();
-      const bumpRequired = comparison < 0 || (triggers.length > 0 && comparison <= 0);
+      // A newer version on the base alone is not a downgrade by this branch.
+      const downgrade = versionChanged && comparison < 0;
+      const bumpRequired = downgrade || (triggers.length > 0 && comparison <= 0);
       if (triggers.length > 0) {
         changedPlugins.push(name);
       }
-      if (triggers.length > 0 || comparison < 0) {
+      if (triggers.length > 0 || downgrade) {
         const [major, minor, patch] = previousVersion;
         versionReviews.push({
           plugin: name,
@@ -95,7 +102,7 @@ export function reviewPluginVersions(repoRoot, baseRef) {
       }
       if (triggers.length > 0 && comparison <= 0) {
         violations.push(`Plugin ${name}: base ${previous.version}, current ${current.version}; files: ${triggers.join(', ')}. Increase manifest.version, then run node scripts/plugins/sync-plugin-marketplace-metadata.mjs --write. ${guidance}`);
-      } else if (comparison < 0) {
+      } else if (downgrade) {
         violations.push(`Plugin ${name}: base ${previous.version}, current ${current.version}. Plugin versions must not decrease; increase manifest.version above the PR base. ${guidance}`);
       }
     } catch (error) {

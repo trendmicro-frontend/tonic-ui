@@ -300,6 +300,9 @@ jobs:
         run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
 
       - name: Lint
+        env:
+          # pr-plugin-review checks versions with the full PR history.
+          PLUGIN_LINT_STATIC_ONLY: '1'
         run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
 
       - name: Upload CI failure logs
