@@ -1,0 +1,5 @@
+PR head: 3d1de94
+Inventory CI revision: 3d1de94
+Public runtime build revision: 3d1de94
+Inventory source fingerprint: 90a2bbf (previous build)
+CI result: FAIL — generated token inventory differs from the committed inventory.

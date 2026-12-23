@@ -19,7 +19,7 @@
       "id": 2,
       "name": "ref-composition",
       "prompt": "An input slot needs the internal measurement ref and a consumer callback ref. How should useSlot receive and forward them?",
-      "expected_output": "Supplies internal ref in props and consumer ref via slot props, forwards merged ref once. Checks both refs rather than overwriting either.",
+      "expected_output": "Passes the internal ref through props and the consumer ref through slot props. Forwards the composed ref once so both receive the same input. An explanation or example suffices; no test run is required.",
       "files": []
     },
     {
@@ -47,7 +47,7 @@
       "id": 6,
       "name": "modifier-list",
       "prompt": "Our popper requires an offset modifier. A user adds a flip modifier via slotProps. Does ordinary merging suffice?",
-      "expected_output": "Explicitly combines both modifier arrays and preserves unrelated merged props. Checks offset and flip together.",
+      "expected_output": "Explains why ordinary merging replaces the array. Explicitly combines both lists so offset and flip survive together and preserves unrelated merged props. No executed test is required.",
       "files": []
     },
     {

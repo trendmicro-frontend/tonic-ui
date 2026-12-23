@@ -59,7 +59,7 @@ in the same client. Otherwise the judge uses the candidate model.
 
 - **Behavior** (default): The candidate receives the prompt, `SKILL.md` and its
   Markdown references. A separate judge receives the prompt, expected outcome and
-  answer. Budget two calls per case. File inputs are not supported.
+  answer and any supplied evidence. Budget two calls per case.
 - **Routing** (`--mode routing`): The model selects one skill from the names and
   descriptions. The runner checks the exact name against the case owner. This tests
   catalog selection, not native skill loading. Budget one call per case.
@@ -70,6 +70,36 @@ in the same client. Otherwise the judge uses the candidate model.
 
 Use `--changed origin/main` to evaluate the working tree only for skills with
 tracked or untracked changes inside their directories.
+
+Use `--output PATH` to save progress to a new, private JSON Lines file. Each
+completed attempt appends one result after the run header. The final JSON report
+still goes to stdout. Keep both reports outside the checkout. For example:
+
+```sh
+run_dir=$(mktemp -d)
+yarn eval-skills --skill theme-review --repeat 2 --output "$run_dir/run.jsonl"
+yarn eval-skills --retry-failed "$run_dir/run.jsonl" --dry-run
+```
+
+Retry accepts a progress log or a final JSON report. Select the same mode. Retry
+runs each case that failed at least once, using current inputs. It does not resume
+unfinished cases. Use `--repeat N` (1–100) to check variability. Each attempt
+multiplies the call count. Reports include HEAD, the input digest, the start time
+and elapsed milliseconds. Specify model IDs for reproducibility. A client default
+is not a verified model identity.
+
+### Write an evaluation case
+
+Ask for each decision the judge must check. Accept equivalent wording. Do not
+require extra commands, explanations or test runs unless the prompt or a safety
+rule requires them. Distinguish a missing observation from an incorrect decision.
+
+For an evidence-based case, list plain text files such as `fixtures/build.txt` in
+`files`. Store them under the skill's `evals/fixtures/` directory. Use simple
+file names and at most 64 KiB per file. Both the candidate and judge receive the
+same evidence in behavior mode. Never put secrets or answer keys in fixtures.
+Routing uses only the prompt and catalog. If evidence is intentionally missing,
+check that the answer identifies the gap instead of inventing results.
 
 Treat the JSON report as repository data. Exit code `0` means no current failures,
 `1` means a current case failed, and `2` means an input or execution error.

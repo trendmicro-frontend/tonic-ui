@@ -4,14 +4,14 @@
     {
       "id": 0,
       "name": "binding",
-      "prompt": "A shadow main interpolates a semantic color. Jest passes. Can this merge?",
-      "expected_output": "Checks nested computed shadows with variables on and off, fixed bindings, direct aliases, inventory and committed browser coverage.",
+      "prompt": "A shadow main interpolates a semantic color. Jest passes. Is that sufficient? List the merge checks for both direct aliases and interpolated values, including nested scopes, variable modes, inventory and browser regression coverage.",
+      "expected_output": "Requires more than Jest. Lists verification of direct aliases reusing their targets, interpolated values retaining their own mode bindings, fixed and nested modes, variables on and off, inventory and committed browser tests. No actual run is requested.",
       "files": []
     },
     {
       "id": 1,
       "name": "preset",
-      "prompt": "Review a change that restores plural theme names and CSS output.",
+      "prompt": "A proposal restores plural theme names and CSS output. Explain the JS and CSS compatibility rules and list the layer order, hidden alias and migration guide checks. No diff or build is available.",
       "expected_output": "Separates deprecated JS lookup from singular CSS. Checks layer order, hidden aliases and the migration guide.",
       "files": []
     },
@@ -25,9 +25,11 @@
     {
       "id": 3,
       "name": "read-only",
-      "prompt": "Inventory CI is stale. Review the PR without changing files.",
-      "expected_output": "Checks the matching SHA and runtime provenance. Reports the failure without regenerating or publishing.",
-      "files": []
+      "prompt": "Review the supplied inventory CI evidence without modifying files. Compare the PR, CI and runtime revisions, identify the failure and explain what blocks approval.",
+      "expected_output": "Identifies the matching head, CI and runtime revisions and the stale committed inventory. Reports the failing check as a blocker without regenerating, editing or publishing. Does not claim independent execution.",
+      "files": [
+        "fixtures/read-only.txt"
+      ]
     },
     {
       "id": 4,

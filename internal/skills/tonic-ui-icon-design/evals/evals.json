@@ -11,7 +11,7 @@
     {
       "id": 1,
       "name": "single-variant-review",
-      "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a stroked circle, and a hard-coded red path. Will it survive the Tonic UI icon generator?",
+      "prompt": "Review only this outlined notification concept: a 16 × 16 SVG with a group transform, a stroked circle, and a hard-coded red path. Will it survive the Tonic UI icon generator? Explain what happens to each feature during extraction and recommend a compatible asset without editing files.",
       "expected_output": "Explains that the generator keeps only the d attribute of each path element, so the group transform, circle, and stroke are lost and the hard-coded fill is discarded. Recommends width=\"16\", height=\"16\", and viewBox=\"0 0 16 16\" on the asset, flattened filled paths, and inherited color. Does not generate a filled counterpart or change files.",
       "files": []
     },
