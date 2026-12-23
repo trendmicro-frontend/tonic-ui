@@ -3,7 +3,7 @@ import { transform } from '@svgr/core';
 import jsxPlugin from '@svgr/plugin-jsx';
 
 const rootMetadata = new Set(['xmlns', 'xmlnsXlink', 'version', 'width', 'height', 'viewBox']);
-const geometry = new Set(['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line', 'use']);
+const geometry = new Set(['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line']);
 
 const hasArtwork = (node) => {
   const tag = node.openingElement?.name.name;
@@ -16,9 +16,50 @@ const legacyOpaque = new Set([
   'lateral-movement.svg', 'spark.svg',
 ]);
 
+// UI icons have no shadows. Discard only clips that duplicate the canvas.
+const cleanChildren = (svg) => {
+  const attr = (node, key) => {
+    const value = node.openingElement.attributes.find(item => item.name.name === key)?.value;
+    return value?.value ?? value?.expression?.value;
+  };
+  const clips = new Set();
+  for (const child of svg.children) {
+    if (child.openingElement?.name.name !== 'defs') {
+      continue;
+    }
+    for (const clip of child.children) {
+      if (clip.openingElement?.name.name !== 'clipPath' || clip.children.length !== 1) {
+        continue;
+      }
+      const [rect] = clip.children;
+      if (rect.openingElement?.name.name === 'rect' && clip.openingElement.attributes.length === 1 &&
+        rect.openingElement.attributes.every(item => ['width', 'height', 'fill'].includes(item.name.name)) &&
+        attr(svg, 'viewBox') === `0 0 ${attr(rect, 'width')} ${attr(rect, 'height')}`) {
+        clips.add(`url(#${attr(clip, 'id')})`);
+      }
+    }
+  }
+  const clean = (node, topLevel) => {
+    const tag = node.openingElement?.name.name;
+    if (['title', 'desc', 'defs'].includes(tag)) {
+      return [];
+    }
+    if (!tag) {
+      return [node];
+    }
+    const count = node.openingElement.attributes.length;
+    const canvasWrapper = topLevel && tag === 'g' && count === 1 && !attr(svg, 'transform') && clips.has(attr(node, 'clipPath'));
+    node.openingElement.attributes = node.openingElement.attributes.filter(item =>
+      item.name.name !== 'filter' && !canvasWrapper);
+    node.children = node.children.flatMap(child => clean(child, false));
+    return tag === 'g' && count > 0 && !node.openingElement.attributes.length ? node.children : [node];
+  };
+  return svg.children.flatMap(child => clean(child, true));
+};
+
 // Keep the package's SVG root, accessibility attributes and metadata.
 const template = ({ jsx }, { tpl }) => {
-  const children = jsx.children.filter(child => !['title', 'desc'].includes(child.openingElement?.name.name));
+  const children = cleanChildren(jsx);
   if (!children.some(hasArtwork)) {
     throw new Error('Expected SVG geometry outside definitions');
   }
@@ -45,8 +86,6 @@ const template = ({ jsx }, { tpl }) => {
 
 export const convertSvg = (source, filePath) => {
   const legacy = legacyOpaque.has(basename(filePath));
-  const ids = new Set();
-  const references = new Set();
   const attributes = ({ types: t }) => ({
     visitor: {
       JSXOpeningElement({ node }) {
@@ -67,15 +106,14 @@ export const convertSvg = (source, filePath) => {
         if (typeof value !== 'string') {
           return;
         }
-        const url = value.match(/^\s*url\(\s*#([\w.:-]+)\s*\)\s*$/i);
-        if (!url && /url\s*\(/i.test(value)) {
-          throw new Error(`Unsupported SVG URL: ${value}`);
-        }
-        if (legacy && (key === 'fillOpacity' || key === 'opacity') && path.parent.name.name === 'path') {
+        if (key === 'id' || (legacy && (key === 'fillOpacity' || key === 'opacity') && path.parent.name.name === 'path')) {
           path.remove();
           return;
         }
-        if ((key === 'fill' || key === 'stroke') && !url && !/^(none|currentColor|inherit|transparent)$/i.test(value.trim())) {
+        if (['href', 'xlinkHref'].includes(key) || /url\s*\(/i.test(value)) {
+          throw new Error(`Unsupported SVG reference: ${value}`);
+        }
+        if ((key === 'fill' || key === 'stroke') && !/^(none|currentColor|inherit|transparent)$/i.test(value.trim())) {
           // Keep an explicit paint under a group such as <g fill="none">.
           const inheritedFill = key === 'fill' && path.findParent(parent => parent.isJSXElement() &&
             parent.node.openingElement !== path.parent &&
@@ -85,31 +123,7 @@ export const convertSvg = (source, filePath) => {
           } else {
             path.remove();
           }
-          return;
         }
-        // Use the same local identifier for validation and per-instance rewriting.
-        const link = ['href', 'xlinkHref'].includes(key);
-        if (key !== 'id' && !url && !link) {
-          return;
-        }
-        const identifier = url ? url[1] : value.replace(/^#/, '');
-        if (!/^[\w.:-]+$/.test(identifier) || (link && !value.startsWith('#')) || (key === 'id' && identifier !== value)) {
-          throw new Error(`Invalid SVG identifier: ${value}`);
-        }
-        if (key === 'id') {
-          if (ids.has(identifier)) {
-            throw new Error(`Duplicate SVG id: ${identifier}`);
-          }
-          ids.add(identifier);
-        } else {
-          references.add(identifier);
-        }
-        const prefix = url ? 'url(#' : (link ? '#' : '');
-        const suffix = '-' + identifier + (url ? ')' : '');
-        node.value = t.jsxExpressionContainer(t.templateLiteral(
-          [t.templateElement({ raw: prefix }), t.templateElement({ raw: suffix }, true)],
-          [t.identifier('id')],
-        ));
       },
     },
   });
@@ -127,10 +141,5 @@ export const convertSvg = (source, filePath) => {
     },
     jsx: { babelConfig: { plugins: [attributes] } },
   }, { filePath }).replace(/;$/, '');
-  for (const ref of references) {
-    if (!ids.has(ref)) {
-      throw new Error(`${filePath}: missing SVG id: ${ref}`);
-    }
-  }
-  return { ...metadata, code, scoped: ids.size > 0 };
+  return { ...metadata, code };
 };

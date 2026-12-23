@@ -88,8 +88,8 @@ const renderIconComponentFile = (displayName, svgCode) => `
 // AUTO-GENERATED FILE. DO NOT EDIT.
 import createSVGIcon from '../utils/createSVGIcon';
 
-${renderArtwork(svgCode)}export default createSVGIcon(
-  ${svgCode.scoped ? '<Artwork />' : svgCode.code},
+export default createSVGIcon(
+  ${svgCode},
   '${displayName}',
 );
 `.trimStart();
@@ -124,22 +124,6 @@ ${defaultImports.map(defaultImport => (`export { default as ${defaultImport} } f
 ${deprecatedDefaultImports.map(defaultImport => (`export { default as ${defaultImport} } from './deprecated/${defaultImport}';`)).join('\n')}
 `.trimStart();
 
-const renderArtwork = ({ code, scoped }) => {
-  if (!scoped) {
-    return '';
-  }
-  return `import { useId } from 'react';
-
-const Artwork = () => {
-  const id = useId();
-  return (
-    ${code.replaceAll('\n', '\n  ')}
-  );
-};
-
-`;
-};
-
 const generateIcons = (svgFiles) => {
   const deprecatedIcons = [];
   const icons = [];
@@ -147,7 +131,7 @@ const generateIcons = (svgFiles) => {
   for (const filePath of svgFiles) {
     const fileName = path.basename(filePath, '.svg');
     const raw = fs.readFileSync(filePath, 'utf8');
-    const artwork = convertSvg(raw, filePath);
+    const { code } = convertSvg(raw, filePath);
     const transformedName = transformIconName(fileName);
     const name = mapKebabCaseToCapitalizedCamelCase(transformedName);
 
@@ -158,7 +142,7 @@ const generateIcons = (svgFiles) => {
       });
     }
 
-    icons.push({ name, artwork });
+    icons.push({ name, code });
   }
 
   cleanOutputDirectory(outputDirectory);
@@ -169,7 +153,7 @@ const generateIcons = (svgFiles) => {
     const file = path.resolve(outputDirectory, `${displayName}.js`);
     const data = renderIconComponentFile(
       displayName,
-      icon.artwork,
+      icon.code,
     );
     fs.writeFileSync(file, data, { encoding: 'utf8' });
   }
