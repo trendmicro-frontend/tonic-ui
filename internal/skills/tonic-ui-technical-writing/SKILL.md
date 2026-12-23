@@ -28,10 +28,13 @@ For mutually exclusive options, show the current selection. Set the same `minWid
 
 | Minimum width | Default size | Recommended use |
 | --- | --- | --- |
-| `12x` | 48px | Numbers, abbreviations, and short labels such as `0`, `sm`, and `row` |
-| `15x` | 60px | Common words and CSS values such as `inside` and `160px` |
-| `20x` | 80px | Longer labels that benefit from a wider minimum |
+| `12x` | 48px | Compact: numbers, abbreviations, and short labels such as `0`, `sm`, and `row` |
+| `16x` | 64px | Default: common words and CSS values such as `auto`, `inside`, and `160px` |
+| `20x` | 80px | Medium: labels such as `default`, `vertical`, and `primary` |
+| `24x` | 96px | Wide: labels such as `contained`, `horizontal`, and `secondary` |
 
-Choose the smallest suitable minimum width for the group's labels, not the component or playground. Let longer labels expand to fit their content. Set `maxWidth: '100%'` and `flexWrap: 'wrap'` on the group. On narrow screens, check that the group fits inside the preview and that all labels remain visible.
+Start with `16x`. Choose the minimum width based on the typical labels in the group, not the component or playground. Use `12x` for short labels. Increase to `20x` or `24x` only when the group needs a wider minimum. Let a single long label expand its button instead of increasing the minimum for the entire group.
+
+Set `maxWidth: '100%'` and `flexWrap: 'wrap'` on the group. On narrow screens, check that the group fits inside the preview and that all labels remain visible.
 
 These recommendations apply to documentation examples only. Do not change component defaults to match them.
