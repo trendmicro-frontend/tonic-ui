@@ -16,6 +16,12 @@ Use ASD-STE100 as a style guide for English documentation. Do not claim formal c
 
 Before completion, check instructions against the code or product. Check commands, labels, and local links.
 
+## Document design specifications
+
+When a component guide includes design constraints, use one `## Design specifications` section after the usage examples and FAQs, before `## Accessibility` and the API or Props section. Do not nest it under an example or recipe.
+
+For size limits, start with `### Dimensions`. Show a table by part or layout. Name the viewport and units, distinguish fixed values from minimums and maximums, and omit unspecified dimensions. Explain which limits apply by default and which the example sets. Describe narrow-screen and overflow behavior, then show the live example. Use additional H3 headings only for other documented constraints.
+
 ## Size option buttons in interactive examples
 
 For mutually exclusive options, show the current selection. Set the same `minWidth` on each button in a group so that short labels do not produce narrow buttons.
