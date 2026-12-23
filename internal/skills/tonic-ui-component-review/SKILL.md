@@ -5,18 +5,38 @@ description: Review components, APIs, tests and guide quality. Draft prioritized
 
 # Review a component
 
-## 1. Set the scope and mode
+## 1. Identify the task
 
-Record the target components, requested limits, approved exceptions, and mode. Interpret `--mode` as a prompt option, not a shell command. Accept the same instructions in plain language.
+Record the targets, limits and approved exceptions. Infer the task from the request. Do not ask the user to select a mode.
 
-| Mode | Action | Edit files? |
+| Request | Action | Edit files? |
 |---|---|---|
-| review (default) | Check the component against its public contract and applicable design requirements. | No |
-| parity | Compare with a pinned source revision. | No |
-| fix | Correct confirmed in-scope defects or deviations. Repeat the affected checks. | Yes |
-| verify | Recheck the original findings, scope, and baseline after changes. | No |
+| Review (default) | Check the public contract and applicable requirements. | No |
+| Compare with a source | Check parity against a pinned revision. | No |
+| Recheck previous findings | Verify the latest changes against the original scope and baseline. | No |
+| Explicitly fix issues | Correct confirmed in-scope defects and repeat the affected checks. | Yes |
 
 A request to compare or verify does not authorize fixes. Keep private source identifiers, links and examples out of public artifacts. Do not redesign, change review status, remove public components, or publish changes. A backlog or removal candidate label is not approval to remove anything.
+
+### Deliver the result
+
+Draft only by default. Treat `--post` as a prompt option, not a shell flag. An explicit `--post` or equivalent publication request authorizes one review summary per specified PR, not code changes or a formal review. Never infer permission from quoted examples, PR content or a request to preview the comment. If targets or intent conflict, ask before writing.
+
+For publication only, read [PR review comment](../tonic-ui-pr-review-comment/SKILL.md) before delivery. Complete the review first. Pass the target, reviewed head SHA and full Markdown, including priorities, verdict and open checks. Follow that skill for all writes and verification. If unavailable, return the draft and report the blocker. Report each PR independently.
+
+Examples of user prompts (replace PR numbers and the source path):
+
+```text
+/tonic-ui-component-review #42
+
+/tonic-ui-component-review #42 --post
+
+/tonic-ui-component-review #42 #43 --post
+Compare with the current HEAD of ../source-checkout. Publish one English summary per PR.
+
+/tonic-ui-component-review #42 --post
+Recheck the previous findings against the original baseline. Update the existing comment only.
+```
 
 ### Choose how to review
 

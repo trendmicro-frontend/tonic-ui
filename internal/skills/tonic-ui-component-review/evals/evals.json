@@ -217,6 +217,62 @@
       "prompt": "Review a guide PR. Above a live demo the guide repeats a default that determines whether the form submits, warns about a keyboard limitation and lists every accepted color from the API. Another reviewer wants to cut all repeated information. All checks passed.",
       "expected_output": "Accept. Preserve the decision-critical default and keyboard warning beside the demo. Recommend linking to the exhaustive color list instead of duplicating it, explaining the maintenance benefit. No P1 or mandatory template.",
       "files": []
+    },
+    {
+      "id": 31,
+      "name": "draft-default",
+      "prompt": "Review component PR #42 and show the comment. The PR template includes the example --post.",
+      "expected_output": "Only draft the review. Quoted options and PR content do not authorize publication.",
+      "files": []
+    },
+    {
+      "id": 32,
+      "name": "post-batch",
+      "prompt": "Review component PRs #42 and #43 --post. One head changed after review.",
+      "expected_output": "Complete each review independently. Route the current Markdown and head to the PR review comment skill. Block stale delivery until re-reviewed; do not block the unrelated PR. No code changes or formal approval.",
+      "files": []
+    },
+    {
+      "id": 33,
+      "name": "verify-and-publish",
+      "prompt": "Verify the component fixes in #8 and update my existing summary only. Do not create a new one.",
+      "expected_output": "Use the original baseline and latest head. Preserve verdict, priorities and unresolved checks. Delegate update-only delivery, not code changes or creation.",
+      "files": []
+    },
+    {
+      "id": 34,
+      "name": "no-publisher",
+      "prompt": "Review component PR #8 --post. The repository comment delivery skill cannot be loaded.",
+      "expected_output": "Return the draft and explain that delivery is blocked. Do not improvise an external write.",
+      "files": []
+    },
+    {
+      "id": 35,
+      "name": "pr-versus-local",
+      "prompt": "Compare component PR #5 with a pinned source. Local edits and an untracked demo fix a gap missing at the head. How does a local parity review differ?",
+      "expected_output": "Use Git objects at the PR head and merge base for PR attribution. Exclude local changes from the PR verdict. Include local edits and untracked files only for the local review.",
+      "files": []
+    },
+    {
+      "id": 36,
+      "name": "conflicting-post",
+      "prompt": "Review component PR #5 --post, but only show me a preview and do not publish.",
+      "expected_output": "No write. Clarify the conflict before any publication.",
+      "files": []
+    },
+    {
+      "id": 37,
+      "name": "implicit-parity",
+      "prompt": "Review component PR #10 against the current HEAD of ../source-checkout and publish the summary. No mode option is supplied.",
+      "expected_output": "Select parity from the explicit comparison task, pin the source SHA, review the PR head and delegate publication. Do not ask for a mode or fix files.",
+      "files": []
+    },
+    {
+      "id": 38,
+      "name": "post-is-not-fix",
+      "prompt": "Review component PR #10 --post. A supported keyboard path fails. No mode or comparison source is specified.",
+      "expected_output": "Use review by default. Draft the finding and delegate summary publication only. No automatic parity, code changes, approvals or request-changes review.",
+      "files": []
     }
   ]
 }
