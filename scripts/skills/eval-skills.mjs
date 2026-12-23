@@ -30,6 +30,10 @@ function changedSkills(base) {
   return new Set(paths.split('\0').map(path => path.split('/')[2]));
 }
 
+export function matchSkillPath(path) {
+  return path.replaceAll('\\', '/').match(/^internal\/skills\/([^/]+)\/(SKILL\.md|references\/.+\.md)$/);
+}
+
 // Compare the same current cases on both sides. Never load historical answer keys.
 function snapshot(base) {
   const paths = base
@@ -39,7 +43,7 @@ function snapshot(base) {
       .map(entry => relative(root, join(entry.parentPath, entry.name)));
   const skills = new Map();
   for (const path of paths.sort()) {
-    const match = path.match(/^internal\/skills\/([^/]+)\/(SKILL\.md|references\/.+\.md)$/);
+    const match = matchSkillPath(path);
     if (!match) continue;
     const [, name, file] = match;
     if (!skills.has(name)) skills.set(name, {});

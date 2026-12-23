@@ -4,10 +4,20 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { evidence } from '../lib/eval-report.mjs';
-import { instructions, run } from '../eval-skills.mjs';
+import { instructions, matchSkillPath, run } from '../eval-skills.mjs';
 import { clientRequest, evaluate } from '../lib/evaluate.mjs';
 
 const item = { skill: 'writing', prompt: 'Rewrite the warning.', expected_output: 'Keep the condition first.' };
+
+test('matches Windows working tree paths and Git paths to the same skill documents', () => {
+  for (const file of ['SKILL.md', 'references/nested/guide.md']) {
+    const path = 'internal/skills/writing/' + file;
+    for (const input of [path, path.replaceAll('/', '\\')]) {
+      assert.deepEqual(matchSkillPath(input).slice(1), ['writing', file]);
+    }
+  }
+  assert.equal(matchSkillPath('internal/skills/writing/evals/evals.json'), null);
+});
 
 test('candidate prompts include only the linked sibling reference from their own revision', () => {
   const snapshot = text => new Map([
