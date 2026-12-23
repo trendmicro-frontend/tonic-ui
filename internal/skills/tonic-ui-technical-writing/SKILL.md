@@ -26,14 +26,14 @@ For size limits, start with `### Dimensions`. Show a table by part or layout. Na
 
 For mutually exclusive options, show the current selection. Set the same `minWidth` on each button in a group so that short labels do not produce narrow buttons.
 
-| Minimum width | Default size | Recommended use |
-| --- | --- | --- |
-| `12x` | 48px | Compact: numbers, abbreviations, and short labels such as `0`, `sm`, and `row` |
-| `16x` | 64px | Default: common words and CSS values such as `auto`, `inside`, and `160px` |
-| `20x` | 80px | Medium: labels such as `default`, `vertical`, and `primary` |
-| `24x` | 96px | Wide: labels such as `contained`, `horizontal`, and `secondary` |
+| Width | Token | Default size | Recommended use |
+| --- | --- | --- | --- |
+| Narrow | `12x` | 48px | Numbers, abbreviations, and short labels such as `0`, `sm`, and `row` |
+| Regular | `16x` | 64px | Common words and CSS values such as `auto`, `inside`, and `160px` |
+| Wide | `20x` | 80px | Medium-length labels such as `default`, `vertical`, and `primary` |
+| Extra wide | `24x` | 96px | Longer labels such as `contained`, `horizontal`, and `secondary` |
 
-Start with `16x`. Choose the minimum width based on the typical labels in the group, not the component or playground. Use `12x` for short labels. Increase to `20x` or `24x` only when the group needs a wider minimum. Let a single long label expand its button instead of increasing the minimum for the entire group.
+Use `16x` (Regular) by default. Choose the minimum width based on the typical label length in the group. Let a single long label expand its button instead of increasing the minimum for the entire group.
 
 Set `maxWidth: '100%'` and `flexWrap: 'wrap'` on the group. On narrow screens, check that the group fits inside the preview and that all labels remain visible.
 
