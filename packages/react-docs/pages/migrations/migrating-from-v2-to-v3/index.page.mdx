@@ -347,6 +347,17 @@ If you already use `equalWidth`, keep it. A horizontal group no longer reserves 
 
 `equalWidth` is optional. To fill the parent, also set `sx={{ width: '100%' }}`. Vertical groups ignore `equalWidth`.
 
+In `DrawerFooter` and `ModalFooter`, you can replace a `Grid` that only gives action buttons equal widths and a `2x` gap with `ButtonGroup`. The `separate` layout keeps the buttons apart and preserves their rounded corners. Omit `equalWidth` if each button should fit its label.
+
+```diff
+- <Grid templateColumns="1fr 1fr" columnGap="2x">
++ <ButtonGroup layout="separate" equalWidth>
+    <Button variant="primary" onClick={onSave}>Save</Button>
+    <Button onClick={onCancel}>Cancel</Button>
+- </Grid>
++ </ButtonGroup>
+```
+
 See [ButtonGroup](../../components/button-group/) for layout examples.
 
 ### `Menu`

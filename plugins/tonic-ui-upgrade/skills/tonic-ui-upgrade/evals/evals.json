@@ -63,6 +63,13 @@
       "prompt": "Our target v3 ButtonGroup defaults to joined. Our horizontal equalWidth group used to give each Divider a narrow column. We also use dividers in vertical groups, negative margins on outline buttons, and a Divider below the toolbar. Should we remove equalWidth or change layouts?",
       "expected_output": "Keeps equalWidth on the horizontal group. Removes only the manual separators between buttons and redundant outline overlap margins. Keeps the toolbar divider. Explains that joined supplies separators in both orientations. Treats compact and separate as spacing choices. Notes that a remaining divider takes a full equal-width column, equal widths do not force the group to fill its parent, and vertical groups ignore equalWidth.",
       "files": []
+    },
+    {
+      "id": 9,
+      "name": "footer-grid-actions",
+      "prompt": "During our v3 upgrade, can we simplify the two-column Grid with a 2x gap for Save and Cancel in DrawerFooter? Our ModalFooter Grid also positions a status message.",
+      "expected_output": "Suggests ButtonGroup with layout=\"separate\" and equalWidth as an optional replacement for the drawer action grid. Preserves button order, variants, handlers and alignment. Keeps the modal grid that positions other content.",
+      "files": []
     }
   ]
 }
