@@ -110,14 +110,7 @@ const App = () => {
             placement
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['left', 'right', 'top', 'bottom'].map(value => (
             <Button
               key={value}
@@ -136,14 +129,7 @@ const App = () => {
             size
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['auto', 'sm', 'md', 'lg', 'full'].map(value => (
             <Button
               key={value}

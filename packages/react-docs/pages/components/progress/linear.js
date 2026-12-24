@@ -33,14 +33,7 @@ const App = () => {
             variant
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['indeterminate', 'determinate'].map(value => (
             <Button
               key={value}
@@ -59,14 +52,7 @@ const App = () => {
             height
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {heightOptions.map(value => (
             <Button
               key={value}

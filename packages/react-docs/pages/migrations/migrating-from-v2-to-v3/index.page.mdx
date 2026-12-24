@@ -326,6 +326,40 @@ A dot ignores `content`. Use `sx` to hide the dot without hiding the icon.
   </Badge>
 ```
 
+### `ButtonGroup`
+
+Remove `Divider` elements between buttons in horizontal and vertical groups. The default `joined` layout adds separators automatically. If you used negative margins to overlap adjacent `outline` borders, remove those margins. The buttons now share one border.
+
+```diff
+  <ButtonGroup>
+    <Button>Previous</Button>
+-   <Divider orientation="vertical" />
+    <Button>Next</Button>
+  </ButtonGroup>
+```
+
+If you added custom spacing, choose the layout that matches your design. Remove only the spacing styles that the layout replaces.
+
+- Use `layout="compact"` for a small gap and slightly rounded inner corners.
+- Use `layout="separate"` for a standard gap and full button corners.
+
+If you already use `equalWidth`, keep it. A horizontal group no longer reserves a narrow column for each `Divider`. Each remaining divider takes the same width as a button.
+
+`equalWidth` is optional. To fill the parent, also set `sx={{ width: '100%' }}`. Vertical groups ignore `equalWidth`.
+
+In `DrawerFooter` and `ModalFooter`, you can replace a `Grid` that only gives action buttons equal widths and a `2x` gap with `ButtonGroup`. The `separate` layout keeps the buttons apart and preserves their rounded corners. Omit `equalWidth` if each button should fit its label.
+
+```diff
+- <Grid templateColumns="1fr 1fr" columnGap="2x">
++ <ButtonGroup layout="separate" equalWidth>
+    <Button variant="primary" onClick={onSave}>Save</Button>
+    <Button onClick={onCancel}>Cancel</Button>
+- </Grid>
++ </ButtonGroup>
+```
+
+See [ButtonGroup](../../components/button-group/) for layout examples.
+
 ### `Menu`
 
 Replace `closeOnBlur` with `closeOnInteractOutside` on `Menu`. The new prop defaults to `true`:
@@ -469,6 +503,7 @@ See [Theme](../../theme) for the full token list.
 
 ### Component upgrades
 - [ ] Replace `badgeContent` and `isInvisible` on [Badge](../../components/badge).
+- [ ] Remove manual dividers and border overlap styles from [ButtonGroup](../../components/button-group/). Check spacing and separators in both orientations.
 
 - [ ] Migrate `AutocompleteList` from `PopperComponent` / `PopperProps` / `TransitionComponent` / `TransitionProps` to `slots` / `slotProps`.
 

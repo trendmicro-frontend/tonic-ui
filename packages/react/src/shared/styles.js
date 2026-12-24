@@ -42,7 +42,14 @@ const getFocusRingShadow = (token, variant) => {
   return variant === 'secondary' ? `${shadow}, ${ring('3q', 'border.interactive.primary.enabled')}` : shadow;
 };
 
+const equalWidthColumns = {
+  display: 'inline-grid',
+  gridAutoFlow: 'column',
+  gridAutoColumns: 'minmax(0, 1fr)',
+};
+
 export {
+  equalWidthColumns,
   getFocusRingShadow,
   useIconButtonStyle,
 };

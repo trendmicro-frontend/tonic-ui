@@ -6,7 +6,6 @@ import {
   ButtonGroup,
   ButtonLink,
   Checkbox,
-  Divider,
   Flex,
   Image,
   Input,
@@ -241,11 +240,9 @@ const DefaultPage = ({ onColorModeChange, ...props }) => {
                       <Button>
                         <ChartAreaIcon />
                       </Button>
-                      <Divider orientation="vertical" color="border.secondary" />
                       <Button>
                         <ChartBarIcon />
                       </Button>
-                      <Divider orientation="vertical" color="border.secondary" />
                       <Button>
                         <ChartPieIcon />
                       </Button>

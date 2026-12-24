@@ -1,19 +1,11 @@
-import {
-  Button,
-  ButtonGroup,
-  Divider,
-} from '@tonic-ui/react';
+import { Button, ButtonGroup } from '@tonic-ui/react';
 
-const App = () => {
-  return (
-    <ButtonGroup>
-      <Button>One</Button>
-      <Divider orientation="vertical" />
-      <Button>Two</Button>
-      <Divider orientation="vertical" />
-      <Button>Three</Button>
-    </ButtonGroup>
-  );
-};
+const App = () => (
+  <ButtonGroup role="group" aria-label="Clipboard actions">
+    <Button>Cut</Button>
+    <Button>Copy</Button>
+    <Button>Paste</Button>
+  </ButtonGroup>
+);
 
 export default App;

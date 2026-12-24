@@ -46,14 +46,7 @@ const App = () => {
             variant
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['indeterminate', 'determinate'].map(value => (
             <Button
               key={value}
@@ -72,14 +65,7 @@ const App = () => {
             size
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {sizeOptions.map(value => (
             <Button
               key={value}
@@ -98,14 +84,7 @@ const App = () => {
             thickness
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {thicknessOptions.map(value => (
             <Button
               key={value}

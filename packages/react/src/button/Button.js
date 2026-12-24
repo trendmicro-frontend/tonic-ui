@@ -8,7 +8,6 @@ import useButtonGroup from './useButtonGroup';
 
 const defaultSize = 'md';
 const defaultVariant = 'default';
-const defaultOrientation = 'horizontal';
 
 /**
  * @typedef {'emphasis' | 'solid' | 'neutral' | 'outline' | 'ghost' | 'primary' | 'default' | 'secondary'} ButtonVariant
@@ -37,7 +36,6 @@ const Button = forwardRef((inProps, ref) => {
   } = useDefaultProps({ props: inProps, name: 'Button' });
 
   let disabled = disabledProp;
-  let orientation; // No default value assigned; orientation is determined by `ButtonGroup`
   let size = sizeProp;
   let variant = variantProp;
 
@@ -45,12 +43,10 @@ const Button = forwardRef((inProps, ref) => {
   if (buttonGroupContext) {
     const {
       disabled: buttonGroupDisabled,
-      orientation: buttonGroupOrientation,
       size: buttonGroupSize,
       variant: buttonGroupVariant,
     } = { ...buttonGroupContext };
     disabled = (disabled ?? buttonGroupDisabled);
-    orientation = buttonGroupOrientation ?? defaultOrientation;
     // Use the default value if the value is null or undefined
     size = (size ?? buttonGroupSize) ?? defaultSize;
     variant = (variant ?? buttonGroupVariant) ?? defaultVariant;
@@ -65,6 +61,7 @@ const Button = forwardRef((inProps, ref) => {
 
     // Only use `aria-selected` with these roles: `option`, `tab`, `menuitemradio`, `treeitem`, `gridcell`, `row`, `rowheader`, and `columnheader`.
     'data-selected': dataAttr(selected),
+    'data-variant': buttonGroupContext ? variant : undefined,
 
     type: 'button',
 
@@ -78,7 +75,6 @@ const Button = forwardRef((inProps, ref) => {
 
   const styleProps = useButtonStyle({
     isInButtonGroup: !!buttonGroupContext,
-    orientation, // No default value if not used within `ButtonGroup`
     size,
     variant,
   });

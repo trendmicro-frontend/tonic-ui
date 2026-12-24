@@ -11,6 +11,12 @@ import { Button, ButtonGroup } from '@tonic-ui/react';
   <Button>Equal width</Button>
 </ButtonGroup>;
 
+<ButtonGroup layout="joined" />;
+<ButtonGroup layout="compact" equalWidth />;
+<ButtonGroup layout="separate" orientation="vertical" />;
+// @ts-expect-error - Unsupported layout
+<ButtonGroup layout="attached" />;
+
 // With orientation
 <ButtonGroup orientation="horizontal">
   <Button>Button 1</Button>
