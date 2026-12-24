@@ -11,7 +11,7 @@ For a guide, demo or playground review, inspect actual screenshots unless the us
 ## Judge the experience as a whole
 
 - Follow the page from the opening through the first useful result, later examples and API links. Check heading hierarchy, line length, spacing, alignment, grouping and the balance of prose, code and previews. Can readers scan the page and distinguish successive tasks? Check for repeated large panels or gaps that separate an instruction from its result.
-- Compare demos together, not just in isolation. Check whether labels, selected values, controls and outputs are easy to associate. Compare scale, alignment, framing, contrast and whitespace. Keep backgrounds, boundaries and sample data that explain a state or interaction. Recommend a simpler presentation only if it preserves that teaching cue.
+- Compare related demos side by side. Can readers identify the selected option and connect each control to its output? Compare control choice, scale, alignment, spacing, borders, backgrounds and contrast. State observed gaps directly. For example, a missing selection indicator hides the current choice; a different border alone need not change. Keep visual cues and data that explain an interaction.
 - Inspect initial and changed states, including focus, hover, selection, open overlays and reset where applicable. Check wrapping, clipping, overflow, layout shifts and whether the result remains visible at narrow widths. Exercise interactions separately. A still image cannot prove keyboard operation, motion, semantics or measured contrast.
 
 ## Report the comparison

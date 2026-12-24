@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-pr-review-comment
-description: Deliver a completed review as one GitHub PR summary. Use for publishing, refreshing, replacing, adopting or verifying a summary, including delivery plans and conflicts. Not for reviewing a component, drafting feedback, inline replies or formal review decisions.
+description: Manage one GitHub PR summary when the review is already complete. Publish, refresh, replace, adopt or verify the comment, plan delivery or resolve delivery conflicts. Not for assessing PR changes, drafting findings, inline replies or formal review decisions.
 ---
 
 # Maintain one review summary per PR

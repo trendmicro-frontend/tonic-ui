@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-component-review
-description: Review component and guide PRs, including editorial suggestions, demo design, screenshots, public API reachability, tests and parity. Use for review verdicts, comment previews, fixes, rechecks and review with publication. Not for writing new guides or delivering an already completed review.
+description: Assess components, guide PRs and playgrounds. Select reference guides, compare screenshots, review layout, examples, public APIs, tests and parity. Use for verdicts, editorial suggestions, comment previews, fixes, rechecks and review with publication. Not for writing guides or delivering a completed review.
 ---
 
 # Review a component
