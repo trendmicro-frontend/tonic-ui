@@ -63,13 +63,11 @@ const normalizeCSS = theme => css`
   }
 
   /**
-   * 1. Correct the inheritance and scaling of font size in all browsers.
-   * 2. Correct the odd \`em\` font sizing in all browsers.
+   * Normalize font size without overriding the document's font family.
    */
 
   pre {
-    font-family: monospace, monospace; /* 1 */
-    font-size: 1em; /* 2 */
+    font-size: 1em;
   }
 
   /* Text-level semantics
@@ -104,15 +102,13 @@ const normalizeCSS = theme => css`
   }
 
   /**
-   * 1. Correct the inheritance and scaling of font size in all browsers.
-   * 2. Correct the odd \`em\` font sizing in all browsers.
+   * Normalize font size without overriding the document's font family.
    */
 
   code,
   kbd,
   samp {
-    font-family: monospace, monospace; /* 1 */
-    font-size: 1em; /* 2 */
+    font-size: 1em;
   }
 
   /**
