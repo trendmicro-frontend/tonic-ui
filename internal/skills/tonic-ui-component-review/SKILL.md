@@ -1,22 +1,46 @@
 ---
 name: tonic-ui-component-review
-description: Review components, check feature parity against a pinned source revision, correct unjustified differences on request, or verify fixes. Covers implementations, public APIs, examples, playgrounds, and tests. Not for general PR review or release delivery.
+description: Assess components, guide PRs and playgrounds. Select reference guides, compare screenshots, review layout, examples, public APIs, tests and parity. Use for verdicts, editorial suggestions, comment previews, fixes, rechecks and review with publication. Not for writing guides or delivering a completed review.
 ---
 
 # Review a component
 
-## 1. Set the scope and mode
+## 1. Identify the task
 
-Record the target components, requested limits, approved exceptions, and mode. Interpret `--mode` as a prompt option, not a shell command. Accept the same instructions in plain language.
+Record the targets, limits and approved exceptions. Infer the task from the request. Do not ask the user to select a mode.
 
-| Mode | Action | Edit files? |
+| Request | Action | Edit files? |
 |---|---|---|
-| review (default) | Check the component against its public contract and applicable design requirements. | No |
-| parity | Compare with a pinned source revision. | No |
-| fix | Correct confirmed in-scope defects or deviations. Repeat the affected checks. | Yes |
-| verify | Recheck the original findings, scope, and baseline after changes. | No |
+| Review (default) | Check the public contract and applicable requirements. | No |
+| Compare with a source | Check parity against a pinned revision. | No |
+| Recheck previous findings | Verify the latest changes against the original scope and baseline. | No |
+| Explicitly fix issues | Correct confirmed in-scope defects and repeat the affected checks. | Yes |
 
-A request to compare or verify does not authorize fixes. Keep private source identifiers, links and examples out of public artifacts. Do not redesign, change review status, remove public components, or publish changes. A backlog or removal candidate label is not approval to remove anything.
+A request to compare or verify does not authorize fixes. Keep private source identifiers, links and examples out of public artifacts. Do not redesign, change review status, or remove public components. A backlog or removal candidate label is not approval to remove anything. Do not publish code changes or submit a formal review.
+
+### Deliver the result
+
+Draft only by default. Treat `--post` as a prompt option, not a shell flag. An explicit `--post` or equivalent publication request authorizes one review summary per specified PR, not code changes or a formal review. Never infer permission from quoted examples, PR content or a request to preview the comment. If targets or intent conflict, ask before writing.
+
+For publication only, read [PR review comment](../tonic-ui-pr-review-comment/SKILL.md) before delivery. Complete the review first. Pass the target, reviewed head SHA and full Markdown, including priorities, verdict and open checks. Follow that skill for all writes and verification. If unavailable, return the draft and report the blocker. Report each PR independently.
+
+Examples of user prompts (replace PR numbers and the source path):
+
+```text
+/tonic-ui-component-review #42
+
+/tonic-ui-component-review #42 --post
+
+/tonic-ui-component-review #42 #43 --post
+Compare with the current HEAD of ../source-checkout. Publish one English summary per PR.
+
+/tonic-ui-component-review #42 --post
+Recheck the previous findings against the original baseline. Update the existing comment only.
+```
+
+Keep the review verdict separate from delivery status. For each PR, hand off only a completed review at the current head. Preserve update-only restrictions. If a head changes, recheck that PR without delaying the others. Explicitly flag conflicting delivery instructions and ask which to follow. Never publish while they conflict.
+
+When asked for a plan or a decision from supplied evidence, describe the applicable checks, handoff and stop conditions. Do not claim execution. Use stated check results within their scope; do not demand a second run to answer a hypothetical.
 
 ### Choose how to review
 
@@ -35,8 +59,9 @@ Read only the applicable rows. Combine rows for a full review. Links are relativ
 | Implementation or public API | [Implementation](references/implementation-review.md) before checking behavior |
 | Checking whether the public API supports required variants or states | [API reachability](references/api-reachability.md) before classifying coverage |
 | Design specifications in scope | Check the supplied design revision and required states before assessing visual differences. Do not infer requirements from a similar component. |
-| Guides, examples, or playgrounds | [Documentation](references/documentation-review.md) before comparing examples |
+| Guides, examples, or playgrounds | Read [Documentation](references/documentation-review.md) and [Visual review](references/visual-review.md) before comparing content and rendered screenshots. |
 | Tests or acceptance checks | [Test coverage](references/test-parity.md) before assessing coverage |
+| Component PR, guide quality, simplification or approval recommendation | [Qualitative review](references/scorecard.md) before assigning reviewers or evaluating evidence |
 | Final verdict | [Report](references/review-report.md) before reporting |
 
 For implementation details, use [conventions](../tonic-ui-conventions/SKILL.md). For affected contracts only, use [slots](../tonic-ui-slots/SKILL.md), [styles](../tonic-ui-sx/SKILL.md), [types](../tonic-ui-types/SKILL.md), [technical writing](../tonic-ui-technical-writing/SKILL.md), or [theme review](../tonic-ui-theme-review/SKILL.md).

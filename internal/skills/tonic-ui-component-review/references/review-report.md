@@ -9,7 +9,7 @@ Use the requester's language. Start with the verdict, component names, mode, sco
 5. PASS: all required checks passed without exceptions.
 
 When reporting variant coverage, distinguish visual differences from public API gaps. Include the supported usage or the constraint that prevents it. Reachability labels describe evidence; they do not replace the verdict or parity hunk classes.
-Report all findings even when one blocker determines the verdict. Use one row per distinct issue:
+Report all findings even when one blocker determines the verdict. For component PRs, use the priority groups in Qualitative review instead of this table. For other reviews, use one row per distinct issue:
 
 | Area and location | Expected | Actual | Classification and evidence | Action |
 |---|---|---|---|---|

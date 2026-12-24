@@ -15,6 +15,7 @@ const validator = join(repoRoot, 'scripts/skills/validate-skills.mjs');
     'tonic-ui-icon-design',
     'tonic-ui-plan',
   'tonic-ui-pr',
+  'tonic-ui-pr-review-comment',
   'tonic-ui-slots',
   'tonic-ui-sx',
   'tonic-ui-technical-writing',

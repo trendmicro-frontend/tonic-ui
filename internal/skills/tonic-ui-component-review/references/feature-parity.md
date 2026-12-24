@@ -1,7 +1,7 @@
 # Compare with a pinned source
 
 1. Use the source identified in the task. If the source is unclear, ask which source to compare. Do not infer it from a neighboring checkout. If the task omits the revision, pin the source checkout's HEAD. Resolve the revision once, record the full SHA, and reuse it for verification.
-2. Read the source from Git objects, not the working tree. Compare with the destination working tree, including untracked files. Do not switch branches. Example from the destination root (replace the directory with each relevant path):
+2. Read the pinned source from Git objects. For a PR, compare against the pinned PR head with `git ls-tree` and `git show`. Use the merge base to attribute changes. Exclude local edits and untracked files. Only for a local review, compare against the destination working tree including untracked files. Do not switch branches. Local review example (replace each path):
 
 ~~~bash
 (
