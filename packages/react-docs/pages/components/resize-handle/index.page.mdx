@@ -1,6 +1,6 @@
 # ResizeHandle
 
-The `ResizeHandle` component is a tool designed to enhance the functionality of other components such as `Table` and `TreeView` by enabling smooth resizing of adjacent elements.
+Use `ResizeHandle` to track dragging when resizing adjacent content. The `axis` prop specifies the drag direction, not the orientation of the divider. The resize callbacks report both `clientX` and `clientY`. The parent uses the relevant coordinate to set the size and enforce limits.
 
 ## Import
 
@@ -8,12 +8,17 @@ The `ResizeHandle` component is a tool designed to enhance the functionality of 
 import { ResizeHandle } from '@tonic-ui/react';
 ```
 
-## Usage
+## Resize adjacent panels
 
-* When hovering over the border of the resizable tree view, change the cursor to `col-resize` and highlight the border color to indicate that it is resizable. The hoverable area is `8px` in width, including the border.
-* When dragging the resizable area, display a translucent background with a `4px` width (excluding the border) to indicate the dragging action.
+With `axis="x"` (the default), drag the vertical divider left or right. Use `clientX` to adjust the width of the left panel.
 
 {render('./resizable')}
+
+## Resize stacked panels
+
+Set `axis="y"` to drag the horizontal divider up or down. Use `clientY` to adjust the height of the top panel. Use the buttons as a keyboard alternative.
+
+{render('./vertical')}
 
 ## API
 

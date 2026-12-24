@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react';
 import { render } from '@tonic-ui/react/test-utils/render';
 import { ResizeHandle } from '@tonic-ui/react/src';
 import React from 'react';
@@ -10,6 +11,25 @@ describe('ResizeHandle', () => {
     ), renderOptions);
 
     expect(container).toMatchSnapshot();
+  });
+
+  it('switches from width to height and reports both drag coordinates', () => {
+    const onResize = jest.fn();
+    const { container, rerender } = render(<ResizeHandle axis="x" />);
+    const handle = container.firstChild;
+    expect(handle).toHaveStyleRule('cursor', 'col-resize');
+    expect(handle).toHaveStyleRule('width', 'var(--tonic-size-2x)');
+
+    rerender(<ResizeHandle axis="y" onResize={onResize} />);
+    expect(handle).not.toHaveAttribute('axis');
+    expect(handle).toHaveStyleRule('cursor', 'row-resize');
+    expect(handle).toHaveStyleRule('height', 'var(--tonic-size-2x)');
+    fireEvent.mouseDown(handle, { clientX: 10, clientY: 50 });
+    expect(handle).toHaveStyleRule('height', 'var(--tonic-size-1x)');
+    fireEvent.mouseMove(document, { clientX: 10, clientY: 80 });
+    expect(onResize).toHaveBeenCalledWith({ clientX: 10, clientY: 80 });
+    fireEvent.mouseUp(document);
+    expect(handle).toHaveStyleRule('height', 'var(--tonic-size-2x)');
   });
 
   it('should ignore multi-touch events', () => {

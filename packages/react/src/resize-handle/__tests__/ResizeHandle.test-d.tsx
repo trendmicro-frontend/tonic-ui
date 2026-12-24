@@ -4,9 +4,9 @@ import { ResizeHandle } from '@tonic-ui/react';
 // Basic usage
 <ResizeHandle />;
 
-// With orientation
-<ResizeHandle orientation="horizontal" />;
-<ResizeHandle orientation="vertical" />;
+// With axis
+<ResizeHandle axis="x" />;
+<ResizeHandle axis="y" />;
 
 // With callback props - NO manual type annotations
 <ResizeHandle onResizeStart={({ clientX, clientY }) => console.log('start', { clientX, clientY })} />;
