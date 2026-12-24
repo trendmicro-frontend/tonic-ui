@@ -1,15 +1,16 @@
-const useResizeHandleStyle = ({ isResizing }) => {
+const useResizeHandleStyle = ({ axis, isResizing }) => {
+  const isVertical = axis === 'y';
   const translucentBackgroundColor = 'overlay.thin';
-  const hoverableWidth = '2x';
-  const translucentWidth = '1x';
+  const hoverableSize = '2x';
+  const translucentSize = '1x';
 
   return {
     backgroundColor: isResizing ? translucentBackgroundColor : 'transparent',
     boxSizing: isResizing ? 'content-box' : 'border-box',
-    cursor: 'col-resize',
+    cursor: isVertical ? 'row-resize' : 'col-resize',
     touchAction: 'none',
     userSelect: 'none',
-    width: isResizing ? translucentWidth : hoverableWidth,
+    [isVertical ? 'height' : 'width']: isResizing ? translucentSize : hoverableSize,
   };
 };
 

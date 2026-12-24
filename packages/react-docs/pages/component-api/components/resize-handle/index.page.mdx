@@ -16,6 +16,7 @@ import { ResizeHandle } from '@tonic-ui/react';
 
 | Name | Type | Default | Description |
 | :--- | :--- | :------ | :---------- |
+| axis | `'x' \| 'y'` | `'x'` | The drag axis, not the divider orientation. Use `x` to drag left or right and adjust width. Use `y` to drag up or down and adjust height. |
 | children | ReactNode | | The content of the `ResizeHandle`. |
 | onResize | function | | A callback function that is called when the resize handle is dragged. It receives an object with properties `clientX` and `clientY`. |
 | onResizeEnd | function | | A callback function that is called when the resize handle is released. It receives an object with properties `clientX` and `clientY`. |

@@ -8,6 +8,7 @@ import { getIsPassiveListenerSupported, getTouch } from './utils';
 
 /**
  * @typedef {Object} ResizeHandleProps
+ * @property {'x' | 'y'} [axis='x'] - The drag axis, not the divider orientation. Drag left or right on `x` to adjust width, or up or down on `y` to adjust height.
  * @property {React.ReactNode} [children] - The content of the `ResizeHandle`.
  * @property {(event: { clientX: number; clientY: number }) => void} [onResize] - A callback function that is called when the resize handle is dragged. It receives an object with properties `clientX` and `clientY`.
  * @property {(event: { clientX: number; clientY: number }) => void} [onResizeEnd] - A callback function that is called when the resize handle is released. It receives an object with properties `clientX` and `clientY`.
@@ -19,6 +20,7 @@ import { getIsPassiveListenerSupported, getTouch } from './utils';
  */
 const ResizeHandle = forwardRef((inProps, ref) => {
   const {
+    axis = 'x',
     onMouseDown: onMouseDownProp,
     onResize: onResizeProp,
     onResizeEnd: onResizeEndProp,
@@ -28,7 +30,7 @@ const ResizeHandle = forwardRef((inProps, ref) => {
   } = useDefaultProps({ props: inProps, name: 'ResizeHandle' });
   const { getDocument, getWindow } = useEnvironment();
   const [isResizing, setIsResizing] = useState(false);
-  const styleProps = useResizeHandleStyle({ isResizing });
+  const styleProps = useResizeHandleStyle({ axis, isResizing });
 
   const onMouseDown = useCallback((event) => {
     const clientX = event.clientX;
