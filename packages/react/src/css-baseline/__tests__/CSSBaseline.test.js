@@ -4,13 +4,13 @@ import React from 'react';
 import CSSBaseline from '../CSSBaseline';
 
 it.each([
-  ['neither stack is set', {}, 'Georgia', 'Courier'],
-  ['only the base stack is set', { fontFamily: { base: 'Arial' } }, 'Arial', 'Courier'],
+  ['neither stack is set', {}, 'Georgia', 'monospace, monospace'],
+  ['only the base stack is set', { fontFamily: { base: 'Arial' } }, 'Arial', 'monospace, monospace'],
   ['only the mono stack is set', { fontFamily: { mono: 'Consolas' } }, 'Georgia', 'Consolas'],
-])('uses the document fonts when %s', (_, theme, expectedBase, expectedMono) => {
+])('only overrides fonts supplied by the theme when %s', (_, theme, expectedBase, expectedMono) => {
   const { container } = render(
     <ThemeProvider theme={theme}>
-      <Global styles={{ html: { fontFamily: 'Georgia' }, 'pre, code, kbd, samp': { fontFamily: 'Courier' } }} />
+      <Global styles={{ html: { fontFamily: 'Georgia' } }} />
       <CSSBaseline />
       <pre>Preformatted</pre>
       <code>Code</code>
@@ -21,6 +21,6 @@ it.each([
 
   expect(getComputedStyle(document.documentElement).fontFamily).toBe(expectedBase);
   for (const element of container.children) {
-    expect(getComputedStyle(element).fontFamily).toBe(expectedMono);
+    expect(getComputedStyle(element).fontFamily.split(/,\s*/)).toEqual(expectedMono.split(', '));
   }
 });

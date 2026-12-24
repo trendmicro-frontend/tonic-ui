@@ -2,4 +2,4 @@
 "@tonic-ui/react": patch
 ---
 
-fix(react/css-baseline): preserve the document font family when the theme does not supply the corresponding base or monospace stack
+fix(react/css-baseline): skip font overrides for unset theme stacks without changing normalize.css
