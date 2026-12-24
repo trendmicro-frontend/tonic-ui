@@ -1,8 +1,8 @@
 import { css } from '@emotion/react';
 
 const baseCSS = theme => {
-  const baseFonts = theme?.fontFamily?.base ?? 'inherit';
-  const monoFonts = theme?.fontFamily?.mono ?? 'inherit';
+  const baseFonts = theme?.fontFamily?.base;
+  const monoFonts = theme?.fontFamily?.mono;
 
   return css`
     /**
@@ -15,16 +15,20 @@ const baseCSS = theme => {
       box-sizing: inherit;
     }
 
-    html {
-      font-family: ${baseFonts};
-    }
+    ${baseFonts && css`
+      html {
+        font-family: ${baseFonts};
+      }
+    `}
 
-    pre,
-    code,
-    kbd,
-    samp {
-      font-family: ${monoFonts};
-    }
+    ${monoFonts && css`
+      pre,
+      code,
+      kbd,
+      samp {
+        font-family: ${monoFonts};
+      }
+    `}
   `;
 };
 

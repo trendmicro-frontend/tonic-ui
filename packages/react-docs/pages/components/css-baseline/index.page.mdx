@@ -27,14 +27,7 @@ import { CSSBaseline } from '@tonic-ui/react';
 
 - `box-sizing` is set globally on the `html` element to `border-box`. Every element including `*::before` and `*::after` will inherit this property, which ensures that the width of the element is never exceeded due to padding or border.
 - No font size is declared on `<html>`, but 16px is assumed as the browser default.
-- Base font family is declared on `<html>`:
-  ```
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  ```
-- Monospaced font family is delcared on `<pre>`, `<code>`, `<kbd>`, and `<samp>`:
-  ```
-  font-family: "SFMono-Medium", "SF Mono", "Segoe UI Mono", Menlo, Consolas, Courier, monospace;
-  ```
+- `CSSBaseline` uses `theme.fontFamily.base` on `html` and `theme.fontFamily.mono` on `pre`, `code`, `kbd`, and `samp`. If either value is missing, `CSSBaseline` does not add a theme font override for those elements. The normalize.css font rules still apply.
 
 ## API
 
