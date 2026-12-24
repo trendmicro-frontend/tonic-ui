@@ -1,5 +1,3 @@
-import { useOnceWhen } from '@tonic-ui/react-hooks';
-import { warnDeprecatedProps } from '@tonic-ui/utils';
 import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
@@ -26,8 +24,6 @@ const defaultVariant = 'indeterminate';
  */
 const LinearProgress = forwardRef((inProps, ref) => {
   const {
-    size: sizeProp, // deprecated
-
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
     color = 'foreground.primary.active',
@@ -45,28 +41,6 @@ const LinearProgress = forwardRef((inProps, ref) => {
     role: 'progressbar',
   };
   const linearProgressBarProps = {};
-
-  { // deprecation warning
-    const prefix = `${LinearProgress.displayName}:`;
-
-    useOnceWhen(() => {
-      warnDeprecatedProps('size', {
-        prefix,
-        alternative: 'height',
-        willRemove: true,
-      });
-    }, (sizeProp !== undefined));
-
-    if (sizeProp !== undefined) {
-      const height = {
-        'xs': '1h',
-        'sm': '1x', // default
-        'md': '2x',
-        'lg': '3x',
-      }[sizeProp] ?? sizeProp;
-      linearProgressRootStyleProps.height = height ?? linearProgressRootStyleProps.height;
-    }
-  }
 
   if (variant === 'determinate') {
     linearProgressRootProps['aria-valuemin'] = min;
