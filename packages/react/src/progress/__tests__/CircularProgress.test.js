@@ -44,6 +44,19 @@ describe('CircularProgress', () => {
     expect(progress).toHaveAttribute('aria-label', 'in progress');
   });
 
+  it.each([
+    [-10, 0, 100, '0'],
+    [150, 0, 100, '100'],
+    [5, 10, 90, '10'],
+    [95, 10, 90, '90'],
+  ])('announces %i within the range %i–%i as %s', (value, min, max, expected) => {
+    const { getByRole } = render(
+      <CircularProgress aria-label="Loading" variant="determinate" value={value} min={min} max={max} />
+    );
+
+    expect(getByRole('progressbar', { name: 'Loading' })).toHaveAttribute('aria-valuenow', expected);
+  });
+
   it('should render with custom thickness and color', () => {
     const { getByRole } = render(
       <CircularProgress

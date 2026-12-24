@@ -92,7 +92,7 @@ const CircularProgress = forwardRef((inProps, ref) => {
   if (variant === 'determinate') {
     circularProgressRootProps['aria-valuemin'] = min;
     circularProgressRootProps['aria-valuemax'] = max;
-    circularProgressRootProps['aria-valuenow'] = value;
+    circularProgressRootProps['aria-valuenow'] = clampedValue;
   }
 
   return (

@@ -69,11 +69,11 @@ const LinearProgress = forwardRef((inProps, ref) => {
   }
 
   if (variant === 'determinate') {
+    const clampedValue = Math.max(min, Math.min(value, max));
     linearProgressRootProps['aria-valuemin'] = min;
     linearProgressRootProps['aria-valuemax'] = max;
-    linearProgressRootProps['aria-valuenow'] = value;
+    linearProgressRootProps['aria-valuenow'] = clampedValue;
 
-    const clampedValue = Math.max(min, Math.min(value, max));
     const scale = (clampedValue - min) / (max - min);
     linearProgressBarProps.style = {
       clipPath: `inset(0 ${(1 - scale) * 100}% 0 0)`,
