@@ -3,7 +3,7 @@ import { Box } from '../../box';
 import { useDefaultProps } from '../../default-props';
 import { GROUP_VARIANT_HEADER, LAYOUT_TABLE } from '../constants';
 import { useTableRowStyle } from '../styles';
-import useTable from '../useTable';
+import useTableContext from '../useTableContext';
 
 /**
  * @typedef {Object} TableHeaderRowProps
@@ -19,7 +19,7 @@ const TableHeaderRow = forwardRef((inProps, ref) => {
     role: roleProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TableHeaderRow' });
-  const { layout, variant } = useTable();
+  const { layout, variant } = useTableContext();
   const groupVariant = GROUP_VARIANT_HEADER;
   const as = layout === LAYOUT_TABLE ? 'tr' : undefined;
   const role = roleProp ?? 'row';

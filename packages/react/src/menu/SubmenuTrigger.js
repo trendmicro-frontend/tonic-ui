@@ -6,8 +6,8 @@ import { ButtonBase } from '../button';
 import { useDefaultProps } from '../default-props';
 import useButtonEventHandlers from '../utils/useButtonEventHandlers';
 import { useSubmenuTriggerStyle } from './styles';
-import useMenu from './useMenu';
-import useSubmenu from './useSubmenu';
+import useMenuContext from './useMenuContext';
+import useSubmenuContext from './useSubmenuContext';
 
 /**
  * @typedef {Object} SubmenuTriggerProps
@@ -32,13 +32,13 @@ const SubmenuTrigger = forwardRef((inProps, ref) => {
     ...rest
   } = useDefaultProps({ props: inProps, name: 'SubmenuTrigger' });
 
-  const menuContext = useMenu(); // context might be an undefined value
+  const menuContext = useMenuContext(); // context might be an undefined value
   const {
     closeOnSelect,
     onClose: closeMenu,
   } = { ...menuContext };
 
-  const submenuContext = useSubmenu(); // context might be an undefined value
+  const submenuContext = useSubmenuContext(); // context might be an undefined value
   const {
     focusOnFirstItem,
     isHoveringSubmenuContentRef,

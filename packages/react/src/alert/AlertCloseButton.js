@@ -6,7 +6,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useAlertCloseButtonStyle,
 } from './styles';
-import useAlert from './useAlert';
+import useAlertContext from './useAlertContext';
 
 /**
  * @typedef {Object} AlertCloseButtonProps
@@ -22,7 +22,7 @@ const AlertCloseButton = forwardRef((inProps, ref) => {
     onClick: onClickProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'AlertCloseButton' });
-  const alertContext = useAlert(); // context might be an undefined value
+  const alertContext = useAlertContext(); // context might be an undefined value
   const {
     // The `isClosable` prop determines whether the close button should be displayed and allows for control over its positioning
     isClosable,

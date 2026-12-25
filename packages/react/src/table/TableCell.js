@@ -4,8 +4,8 @@ import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { GROUP_VARIANT_HEADER, GROUP_VARIANT_BODY, GROUP_VARIANT_FOOTER, LAYOUT_TABLE, VARIANT_OUTLINE } from './constants';
 import { useTableCellStyle } from './styles';
-import useTable from './useTable';
-import useTableGroup from './useTableGroup';
+import useTableContext from './useTableContext';
+import useTableGroupContext from './useTableGroupContext';
 
 /**
  * @typedef {Object} TableCellProps
@@ -22,8 +22,8 @@ const TableCell = forwardRef((inProps, ref) => {
     sx: sxProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TableCell' });
-  const { layout, size, variant } = useTable();
-  const groupContext = useTableGroup();
+  const { layout, size, variant } = useTableContext();
+  const groupContext = useTableGroupContext();
   const groupVariant = groupContext?.groupVariant ?? GROUP_VARIANT_BODY;
   const as = (() => {
     if (groupVariant === GROUP_VARIANT_HEADER) {

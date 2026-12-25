@@ -9,7 +9,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useAccordionToggleIconStyle,
 } from './styles';
-import useAccordionItem from './useAccordionItem';
+import useAccordionItemContext from './useAccordionItemContext';
 
 const mapStateToVariantStyle = (state, props) => {
   const variantStyle = {
@@ -65,7 +65,7 @@ const AccordionToggleIcon = forwardRef((inProps, ref) => {
     timeout = defaultTimeout,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'AccordionToggleIcon' });
-  const context = useAccordionItem(); // context might be an undefined value
+  const context = useAccordionItemContext(); // context might be an undefined value
   const toggleIconStyleProps = useAccordionToggleIconStyle();
   const nodeRef = useRef(null);
   const combinedRef = useMergeRefs(nodeRef, ref);

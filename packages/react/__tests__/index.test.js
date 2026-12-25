@@ -16,8 +16,6 @@ test('should match expected exports', () => {
     'AccordionItem',
     'AccordionToggle',
     'AccordionToggleIcon',
-    'useAccordion',
-    'useAccordionItem',
 
     // alert
     'Alert',
@@ -28,6 +26,7 @@ test('should match expected exports', () => {
     // autocomplete
     'Autocomplete',
     'AutocompleteInput',
+    'useAutocomplete',
 
     // badge
     'Badge',
@@ -40,7 +39,6 @@ test('should match expected exports', () => {
     'ButtonBase',
     'ButtonGroup',
     'ButtonLink',
-    'useButtonGroup',
 
     // button-box
     'ButtonBox',
@@ -48,7 +46,6 @@ test('should match expected exports', () => {
     // checkbox
     'Checkbox',
     'CheckboxGroup',
-    'useCheckboxGroup',
 
     // code
     'Code',
@@ -91,7 +88,6 @@ test('should match expected exports', () => {
     'DrawerFooter',
     'DrawerHeader',
     'DrawerOverlay',
-    'useDrawer',
 
     // dropdown
     'Dropdown',
@@ -114,7 +110,6 @@ test('should match expected exports', () => {
     'FormInput',
     'FormLabel',
     'FormTextarea',
-    'useFormControl',
 
     // grid
     'Grid',
@@ -138,7 +133,6 @@ test('should match expected exports', () => {
     'InputGroupAddon',
     'InputGroupAppend',
     'InputGroupPrepend',
-    'useInputGroup',
 
     // link
     'Link',
@@ -168,8 +162,6 @@ test('should match expected exports', () => {
     'SubmenuList',
     'SubmenuToggle', // deprecated
     'SubmenuTrigger',
-    'useMenu',
-    'useSubmenu',
 
     // modal
     'Modal',
@@ -180,7 +172,6 @@ test('should match expected exports', () => {
     'ModalFooter',
     'ModalHeader',
     'ModalOverlay',
-    'useModal',
 
     // pagination
     'Pagination',
@@ -195,7 +186,6 @@ test('should match expected exports', () => {
     'PopoverFooter',
     'PopoverHeader',
     'PopoverTrigger',
-    'usePopover',
 
     // popper
     'Popper',
@@ -215,7 +205,6 @@ test('should match expected exports', () => {
     // radio
     'Radio',
     'RadioGroup',
-    'useRadioGroup',
 
     // resize-handle
     'ResizeHandle',
@@ -264,7 +253,6 @@ test('should match expected exports', () => {
     'TabList',
     'TabPanel',
     'TabPanels',
-    'useTabs',
 
     // tag
     'Tag',
@@ -316,8 +304,6 @@ test('should match expected exports', () => {
     'TreeItemContent',
     'TreeItemToggle',
     'TreeItemToggleIcon',
-    'useTree',
-    'useTreeItem',
 
     // truncate
     'Truncate',

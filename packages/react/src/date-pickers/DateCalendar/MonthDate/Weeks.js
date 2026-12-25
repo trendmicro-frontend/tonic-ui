@@ -1,7 +1,7 @@
 import { addDays, addWeeks, isSameMonth, startOfMonth, startOfWeek } from 'date-fns';
 import React, { forwardRef } from 'react';
 import { Grid } from '../../../grid';
-import useDateCalendar from '../useDateCalendar';
+import useDateCalendarContext from '../useDateCalendarContext';
 import Week from './Week';
 
 const isWeekInMonth = (startDateOfWeek, activeDate) => {
@@ -20,7 +20,7 @@ const Weeks = forwardRef((
   props,
   ref,
 ) => {
-  const dateCalendarContext = useDateCalendar();
+  const dateCalendarContext = useDateCalendarContext();
   const {
     activeDate,
     firstDayOfWeek,

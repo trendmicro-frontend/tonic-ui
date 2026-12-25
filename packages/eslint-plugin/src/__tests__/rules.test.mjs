@@ -144,7 +144,7 @@ ruleTester.run('no-flat-style-props/bindings', plugin.rules['no-flat-style-props
     { code: 'import { Box } from "@tonic-ui/react-extra"; <Box p="4x" />;' },
     { code: 'import * as UI from "@tonic-ui/react"; <UI.Missing p="4x" />;' },
     { code: 'import { useColorMode as Widget } from "@tonic-ui/react"; <Widget p="4x" />;' },
-    { code: 'import Box from "@tonic-ui/react/src/button/useButtonGroup"; <Box p="4x" />;' },
+    { code: 'import Box from "@tonic-ui/react/src/button/useButtonGroupContext"; <Box p="4x" />;' },
     {
       code: 'import { Box } from "../box"; <Box p="4x" />;',
       filename: path.resolve(process.cwd(), '../react-docs/pages/example.js'),

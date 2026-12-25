@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { useId } from '@tonic-ui/react-hooks';
 import { Text } from '../text';
-import useFormControl from './useFormControl';
+import useFormControlContext from './useFormControlContext';
 import { useFormHelperTextStyle } from './styles';
 
 /**
@@ -14,7 +14,7 @@ import { useFormHelperTextStyle } from './styles';
  */
 const FormHelperText = forwardRef(({ children, ...rest }, ref) => {
   const defaultId = useId();
-  const { formHelperTextId } = useFormControl() ?? {};
+  const { formHelperTextId } = useFormControlContext() ?? {};
   const id = formHelperTextId ?? defaultId;
   const styleProps = useFormHelperTextStyle();
 

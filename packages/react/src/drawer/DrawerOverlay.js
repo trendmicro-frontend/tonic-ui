@@ -8,7 +8,7 @@ import { Fade } from '../transitions';
 import {
   useDrawerOverlayStyle,
 } from './styles';
-import useDrawer from './useDrawer';
+import useDrawerContext from './useDrawerContext';
 
 /**
  * @typedef {Object} DrawerOverlayProps
@@ -48,7 +48,7 @@ const DrawerOverlay = forwardRef((inProps, ref) => {
     }, TransitionProps !== undefined);
   }
 
-  const drawerContext = useDrawer(); // context might be an undefined value
+  const drawerContext = useDrawerContext(); // context might be an undefined value
   const {
     isOpen,
   } = { ...drawerContext };

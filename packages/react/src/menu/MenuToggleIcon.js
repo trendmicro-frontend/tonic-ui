@@ -13,7 +13,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useMenuToggleIconStyle,
 } from './styles';
-import useMenu from './useMenu';
+import useMenuContext from './useMenuContext';
 
 const mapStateToVariantStyle = (state, props) => {
   const variantStyle = {
@@ -81,7 +81,7 @@ const MenuToggleIcon = forwardRef((inProps, ref) => {
     timeout = defaultTimeout,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'MenuToggleIcon' });
-  const menuContext = useMenu(); // context might be an undefined value
+  const menuContext = useMenuContext(); // context might be an undefined value
   const {
     isOpen,
     direction,

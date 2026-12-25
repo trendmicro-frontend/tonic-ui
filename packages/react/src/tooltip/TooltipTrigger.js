@@ -7,7 +7,7 @@ import { useDefaultProps } from '../default-props';
 import { useEnvironment } from '../environment';
 import { mergeRefs } from '../utils/refs';
 import { useTooltipTriggerStyle } from './styles';
-import useTooltip from './useTooltip';
+import useTooltipContext from './useTooltipContext';
 
 const REACT_MAJOR_VERSION = parseInt(ensureString(React.version).split('.')[0], 10);
 
@@ -46,7 +46,7 @@ const TooltipTrigger = forwardRef((inProps, ref) => {
     tooltipId,
     tooltipTriggerId,
     tooltipTriggerRef,
-  } = useTooltip();
+  } = useTooltipContext();
   const { getDocument } = useEnvironment();
   const combinedRef = useMergeRefs(tooltipTriggerRef, ref);
   const styleProps = useTooltipTriggerStyle();

@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { ariaAttr } from '@tonic-ui/utils';
 import { TextLabel } from '../text';
 import { Box } from '../box';
-import useFormControl from './useFormControl';
+import useFormControlContext from './useFormControlContext';
 import { useFormLabelStyle, useFormLabelRequiredStyle } from './styles';
 
 /**
@@ -15,7 +15,7 @@ import { useFormLabelStyle, useFormLabelRequiredStyle } from './styles';
  * @type {ForwardRefComponent<'label', FormLabelProps>}
  */
 const FormLabel = forwardRef(({ children, required = false, ...rest }, ref) => {
-  const { fieldId } = useFormControl() ?? {};
+  const { fieldId } = useFormControlContext() ?? {};
   const labelStyleProps = useFormLabelStyle();
   const requiredStyleProps = useFormLabelRequiredStyle();
   const ariaProps = {

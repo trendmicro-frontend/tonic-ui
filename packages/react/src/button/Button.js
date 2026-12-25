@@ -4,7 +4,7 @@ import React, { forwardRef } from 'react';
 import { useDefaultProps } from '../default-props';
 import ButtonBase from './ButtonBase';
 import { useButtonStyle } from './styles';
-import useButtonGroup from './useButtonGroup';
+import useButtonGroupContext from './useButtonGroupContext';
 
 const defaultSize = 'md';
 const defaultVariant = 'default';
@@ -41,7 +41,7 @@ const Button = forwardRef((inProps, ref) => {
   let size = sizeProp;
   let variant = variantProp;
 
-  const buttonGroupContext = useButtonGroup();
+  const buttonGroupContext = useButtonGroupContext();
   if (buttonGroupContext) {
     const {
       disabled: buttonGroupDisabled,

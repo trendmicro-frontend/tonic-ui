@@ -3,8 +3,6 @@ import TreeItem from './TreeItem';
 import TreeItemContent from './TreeItemContent';
 import TreeItemToggle from './TreeItemToggle';
 import TreeItemToggleIcon from './TreeItemToggleIcon';
-import useTree from './useTree';
-import useTreeItem from './useTreeItem';
 
 export {
   Tree,
@@ -12,6 +10,4 @@ export {
   TreeItemContent,
   TreeItemToggle,
   TreeItemToggleIcon,
-  useTree,
-  useTreeItem,
 };

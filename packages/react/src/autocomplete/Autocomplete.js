@@ -10,7 +10,7 @@ import AutocompleteItem from './AutocompleteItem';
 import AutocompleteList from './AutocompleteList';
 import { AutocompleteContext } from './context';
 import { useAutocompleteStyle } from './styles';
-import useAutocompleteState from './useAutocompleteState';
+import useAutocomplete from './useAutocomplete';
 
 const defaultRenderInput = (params) => <AutocompleteInput {...params} />;
 
@@ -105,7 +105,6 @@ const Autocomplete = forwardRef((inProps, ref) => {
   const {
     // Refs
     anchorRef,
-    contentRef,
 
     // Prop getters
     getInputProps,
@@ -119,7 +118,7 @@ const Autocomplete = forwardRef((inProps, ref) => {
 
     // Actions
     clearValue,
-  } = useAutocompleteState({
+  } = useAutocomplete({
     autoHighlight,
     closeBehavior,
     defaultValue,
@@ -174,7 +173,6 @@ const Autocomplete = forwardRef((inProps, ref) => {
 
   const context = shallowMemo({
     anchorRef,
-    contentRef,
     getListProps,
     isOpen,
     matchWidth,

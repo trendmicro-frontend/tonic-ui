@@ -17,7 +17,7 @@ import { Grow } from '../transitions';
 import { useSlot } from '../slot';
 import TooltipArrow from './TooltipArrow';
 import { useTooltipContentStyle } from './styles';
-import useTooltip from './useTooltip';
+import useTooltipContext from './useTooltipContext';
 
 const mapPlacementToTransformOrigin = placement => ({
   'top': 'bottom center',
@@ -130,7 +130,7 @@ const TooltipContent = forwardRef((inProps, ref) => {
     tooltipContentRef,
     tooltipTriggerId,
     tooltipTriggerRef,
-  } = useTooltip();
+  } = useTooltipContext();
   const styleProps = useTooltipContentStyle();
   const tooltipTriggerElement = tooltipTriggerRef.current;
   const [

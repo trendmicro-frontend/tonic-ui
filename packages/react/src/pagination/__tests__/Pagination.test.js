@@ -4,7 +4,21 @@ import { testA11y } from '@tonic-ui/react/test-utils/accessibility';
 import { Pagination, PaginationItem } from '@tonic-ui/react/src';
 import React from 'react';
 
+const renderSecondPageSelected = item => (
+  <PaginationItem {...item} selected={item.type === 'page' && item.page === 2} />
+);
+
 describe('Pagination', () => {
+  it('derives current page attributes and labels from the final selected prop', () => {
+    render(<Pagination count={2} page={1} renderItem={renderSecondPageSelected} />);
+    const first = screen.getByRole('button', { name: 'Go to page 1' });
+    const second = screen.getByRole('button', { name: 'Page 2' });
+    expect(first).not.toHaveAttribute('aria-current');
+    expect(first).not.toHaveAttribute('data-selected');
+    expect(second).toHaveAttribute('aria-current', 'page');
+    expect(second).toHaveAttribute('data-selected', '');
+  });
+
   it('should render correctly', async () => {
     const { container } = render(
       <Pagination />
@@ -29,7 +43,7 @@ describe('Pagination', () => {
 
     expect(pageItems.length).toBe(5);
     expect(pageItem0).not.toHaveAttribute('aria-current');
-    expect(pageItem1).toHaveAttribute('aria-current', 'true');
+    expect(pageItem1).toHaveAttribute('aria-current', 'page');
 
     // Only use `aria-selected` with these roles: `option`, `tab`, `menuitemradio`, `treeitem`, `gridcell`, `row`, `rowheader`, and `columnheader`.
     expect(pageItem1).toHaveAttribute('data-selected', '');

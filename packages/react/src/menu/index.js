@@ -11,8 +11,6 @@ import Submenu from './Submenu';
 import SubmenuContent from './SubmenuContent';
 import SubmenuList from './SubmenuList';
 import SubmenuTrigger from './SubmenuTrigger';
-import useMenu from './useMenu';
-import useSubmenu from './useSubmenu';
 
 import SubmenuToggle from './deprecated/SubmenuToggle'; // deprecated
 
@@ -45,6 +43,4 @@ export {
   SubmenuList,
   SubmenuToggle, // deprecated
   SubmenuTrigger,
-  useMenu,
-  useSubmenu,
 };

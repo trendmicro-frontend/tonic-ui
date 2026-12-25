@@ -3,7 +3,7 @@ import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { useTooltipArrowStyle } from './styles';
-import useTooltip from './useTooltip';
+import useTooltipContext from './useTooltipContext';
 
 /**
  * @typedef {Object} TooltipArrowProps
@@ -23,7 +23,7 @@ const TooltipArrow = forwardRef((inProps, ref) => {
   const {
     placement,
     tooltipContentRef,
-  } = useTooltip();
+  } = useTooltipContext();
   const tooltipContentEl = tooltipContentRef?.current;
   const styleProps = useTooltipArrowStyle({ arrowHeight, arrowWidth });
 

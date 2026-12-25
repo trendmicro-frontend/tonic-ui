@@ -11,7 +11,7 @@ import { Icon } from '../icon';
 import {
   useToastIconStyle,
 } from './styles';
-import useToast from './useToast';
+import useToastContext from './useToastContext';
 
 /**
  * @typedef {Object} ToastIconProps
@@ -23,7 +23,7 @@ import useToast from './useToast';
  */
 const ToastIcon = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'ToastIcon' });
-  const toastContext = useToast(); // context might be an undefined value
+  const toastContext = useToastContext(); // context might be an undefined value
   const {
     appearance,
     icon: iconProp,

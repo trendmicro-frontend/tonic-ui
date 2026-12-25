@@ -6,7 +6,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useDrawerCloseButtonStyle,
 } from './styles';
-import useDrawer from './useDrawer';
+import useDrawerContext from './useDrawerContext';
 
 /**
  * @typedef {Object} DrawerCloseButtonProps
@@ -22,7 +22,7 @@ const DrawerCloseButton = forwardRef((inProps, ref) => {
     onClick: onClickProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'DrawerCloseButton' });
-  const drawerContext = useDrawer(); // context might be an undefined value
+  const drawerContext = useDrawerContext(); // context might be an undefined value
   const {
     onClose,
   } = { ...drawerContext };

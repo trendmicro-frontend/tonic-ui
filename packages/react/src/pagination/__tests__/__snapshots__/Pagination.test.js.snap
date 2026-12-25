@@ -204,8 +204,10 @@ exports[`Pagination should render correctly 1`] = `
 }
 
 <div
+  aria-label="Pagination"
   class="emotion-0 emotion-1"
   data-tonic="Pagination"
+  role="navigation"
 >
   <button
     aria-disabled="true"
@@ -229,7 +231,7 @@ exports[`Pagination should render correctly 1`] = `
     </svg>
   </button>
   <button
-    aria-current="true"
+    aria-current="page"
     aria-label="Page 1"
     class="emotion-6 emotion-1"
     data-selected=""

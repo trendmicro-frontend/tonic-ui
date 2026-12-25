@@ -5,7 +5,7 @@ import useShallowMemo from '../utils/useShallowMemo';
 import { GROUP_VARIANT_BODY, LAYOUT_TABLE } from './constants';
 import { TableGroupContext } from './context';
 import { useTableBodyStyle } from './styles';
-import useTable from './useTable';
+import useTableContext from './useTableContext';
 
 /**
  * @typedef {Object} TableBodyProps
@@ -20,7 +20,7 @@ const TableBody = forwardRef((inProps, ref) => {
     role: roleProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TableBody' });
-  const { layout } = useTable();
+  const { layout } = useTableContext();
   const as = layout === LAYOUT_TABLE ? 'tbody' : undefined;
   const role = roleProp ?? 'rowgroup';
   const groupVariant = GROUP_VARIANT_BODY;

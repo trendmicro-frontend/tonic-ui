@@ -7,7 +7,7 @@ import { useDefaultProps } from '../default-props';
 import { mergeRefs } from '../utils/refs';
 import useButtonEventHandlers from '../utils/useButtonEventHandlers';
 import { usePopoverTriggerStyle } from './styles';
-import usePopover from './usePopover';
+import usePopoverContext from './usePopoverContext';
 
 const REACT_MAJOR_VERSION = parseInt(ensureString(React.version).split('.')[0], 10);
 
@@ -47,7 +47,7 @@ const PopoverTrigger = forwardRef((inProps, ref) => {
     setMousePageX,
     setMousePageY,
     trigger,
-  } = usePopover();
+  } = usePopoverContext();
   const combinedRef = useMergeRefs(popoverTriggerRef, ref);
   const styleProps = usePopoverTriggerStyle();
   const [enableMouseMove, setEnableMouseMove] = useState(true);

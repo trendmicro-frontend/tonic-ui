@@ -5,8 +5,8 @@ import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { useTheme } from '../theme';
 import { useTreeItemContentStyle } from './styles';
-import useTree from './useTree';
-import useTreeItem from './useTreeItem';
+import useTreeContext from './useTreeContext';
+import useTreeItemContext from './useTreeItemContext';
 
 /**
  * @typedef {Object} TreeItemContentProps
@@ -26,8 +26,8 @@ const TreeItemContent = forwardRef((inProps, ref) => {
   const theme = useTheme();
   const {
     multiSelect,
-  } = useTree();
-  const context = useTreeItem();
+  } = useTreeContext();
+  const context = useTreeItemContext();
   const {
     contentRef, // internal use only
     isDisabled,

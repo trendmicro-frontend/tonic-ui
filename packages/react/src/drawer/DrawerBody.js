@@ -4,7 +4,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useDrawerBodyStyle,
 } from './styles';
-import useDrawer from './useDrawer';
+import useDrawerContext from './useDrawerContext';
 
 /**
  * @typedef {Object} DrawerBodyProps
@@ -16,7 +16,7 @@ import useDrawer from './useDrawer';
  */
 const DrawerBody = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'DrawerBody' });
-  const drawerContext = useDrawer(); // context might be an undefined value
+  const drawerContext = useDrawerContext(); // context might be an undefined value
   const {
     scrollBehavior, // internal use only
   } = { ...drawerContext };

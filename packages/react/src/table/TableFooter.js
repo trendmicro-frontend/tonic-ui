@@ -5,7 +5,7 @@ import useShallowMemo from '../utils/useShallowMemo';
 import { GROUP_VARIANT_FOOTER, LAYOUT_TABLE } from './constants';
 import { TableGroupContext } from './context';
 import { useTableFooterStyle } from './styles';
-import useTable from './useTable';
+import useTableContext from './useTableContext';
 
 /**
  * @typedef {Object} TableFooterProps
@@ -20,7 +20,7 @@ const TableFooter = forwardRef((inProps, ref) => {
     role: roleProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TableFooter' });
-  const { layout } = useTable();
+  const { layout } = useTableContext();
   const as = layout === LAYOUT_TABLE ? 'tfoot' : undefined;
   const role = roleProp ?? 'rowgroup';
   const groupVariant = GROUP_VARIANT_FOOTER;

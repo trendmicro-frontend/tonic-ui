@@ -10,7 +10,6 @@ import {
   TreeItemToggle,
   TreeItemToggleIcon,
   Tree,
-  useTree,
 } from '@tonic-ui/react';
 import {
   useConst,
@@ -41,15 +40,13 @@ const buildLoadOnDemandTreeNodes = (count) => {
 const TreeItemRender = ({
   node,
   nodeDepth = 0,
+  expanded,
 }) => {
-  const {
-    getIsNodeExpanded,
-  } = useTree();
   const nodeId = node.id;
   const nodeLabel = node.label;
   const [childNodes, setChildNodes] = useState(ensureArray(node.children));
   const [isLoading, setIsLoading] = useState(false);
-  const isExpanded = getIsNodeExpanded(nodeId);
+  const isExpanded = expanded.includes(nodeId);
   const loadOnDemand = node.loadOnDemand && childNodes.length === 0;
 
   const render = useCallback(({ isExpandable, isExpanded, isSelected, select }) => {
@@ -148,12 +145,13 @@ const TreeItemRender = ({
     >
       {loadOnDemand
         ? <Box key="stub" />
-        : childNodes.map(node => <TreeItemRender key={node.id} node={node} nodeDepth={nodeDepth + 1} />)}
+        : childNodes.map(node => <TreeItemRender key={node.id} node={node} nodeDepth={nodeDepth + 1} expanded={expanded} />)}
     </TreeItem>
   );
 };
 
 const App = () => {
+  const [expanded, setExpanded] = useState([]);
   const treeNodes = useConst(() => buildLoadOnDemandTreeNodes(5));
 
   return (
@@ -170,6 +168,8 @@ const App = () => {
       >
         <Tree
           aria-label="load on demand"
+          expanded={expanded}
+          onNodeToggle={setExpanded}
           isSelectable
           isUnselectable
         >
@@ -177,6 +177,7 @@ const App = () => {
             <TreeItemRender
               key={node.id}
               node={node}
+              expanded={expanded}
             />
           ))}
         </Tree>

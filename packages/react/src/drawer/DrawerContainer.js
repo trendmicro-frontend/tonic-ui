@@ -5,7 +5,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useDrawerContainerStyle,
 } from './styles';
-import useDrawer from './useDrawer';
+import useDrawerContext from './useDrawerContext';
 
 /**
  * @typedef {Object} DrawerContainerProps
@@ -17,7 +17,7 @@ import useDrawer from './useDrawer';
  */
 const DrawerContainer = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'DrawerContainer' });
-  const drawerContext = useDrawer(); // context might be an undefined value
+  const drawerContext = useDrawerContext(); // context might be an undefined value
   const {
     backdrop,
     placement,

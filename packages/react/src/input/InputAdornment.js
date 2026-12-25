@@ -3,7 +3,7 @@ import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { defaultSize, defaultVariant } from './constants';
 import { useInputAdornmentStyle } from './styles';
-import useInputGroup from './useInputGroup';
+import useInputGroupContext from './useInputGroupContext';
 
 /**
  * @typedef {Object} InputAdornmentProps
@@ -19,7 +19,7 @@ const InputAdornment = forwardRef((inProps, ref) => {
     variant: variantProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'InputAdornment' });
-  const inputGroupContext = useInputGroup();
+  const inputGroupContext = useInputGroupContext();
   const {
     size: inputGroupSize,
     variant: inputGroupVariant,
