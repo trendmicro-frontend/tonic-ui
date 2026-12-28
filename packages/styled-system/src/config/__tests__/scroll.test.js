@@ -1,5 +1,14 @@
 import scroll from '../scroll';
 
+test.each([
+  'scrollPaddingBlock', 'scrollPaddingBlockStart', 'scrollPaddingBlockEnd',
+  'scrollPaddingInline', 'scrollPaddingInlineStart', 'scrollPaddingInlineEnd',
+])('resolves %s from space and preserves CSS lengths', (property) => {
+  const theme = { space: { '3x': '0.75rem' } };
+  expect(scroll({ theme, [property]: '3x' })).toEqual({ [property]: '0.75rem' });
+  expect(scroll({ theme, [property]: '10%' })).toEqual({ [property]: '10%' });
+});
+
 test('returns style objects', () => {
   const styles = scroll({
     scrollBehavior: 'smooth',

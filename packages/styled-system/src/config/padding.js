@@ -6,6 +6,30 @@ const config = {
     property: 'padding',
     scale: 'space',
   },
+  paddingBlock: {
+    property: 'paddingBlock',
+    scale: 'space',
+  },
+  paddingBlockStart: {
+    property: 'paddingBlockStart',
+    scale: 'space',
+  },
+  paddingBlockEnd: {
+    property: 'paddingBlockEnd',
+    scale: 'space',
+  },
+  paddingInline: {
+    property: 'paddingInline',
+    scale: 'space',
+  },
+  paddingInlineStart: {
+    property: 'paddingInlineStart',
+    scale: 'space',
+  },
+  paddingInlineEnd: {
+    property: 'paddingInlineEnd',
+    scale: 'space',
+  },
   paddingTop: {
     property: 'paddingTop',
     scale: 'space',
