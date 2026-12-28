@@ -369,7 +369,7 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
           pointerEvents: 'none',
           backgroundColor: 'border.subtle',
           inset: token.borderWidth(1).negate().css(),
-          [vertical ? 'blockSize' : 'inlineSize']: '1px',
+          [vertical ? 'blockSize' : 'inlineSize']: '1q',
         },
         [`&:is(${filled})::after`]: {
           backgroundColor: 'color-mix(in srgb, currentColor 40%, transparent)',

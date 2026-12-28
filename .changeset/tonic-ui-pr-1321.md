@@ -1,5 +1,6 @@
 ---
 "@tonic-ui/react": patch
+"@tonic-ui/styled-system": minor
 ---
 
-fix(react/button): draw straight 1px dividers in joined `ButtonGroup`
+feat(styled-system): resolve logical sizes from `size` tokens and draw straight `1q` dividers in joined `ButtonGroup`

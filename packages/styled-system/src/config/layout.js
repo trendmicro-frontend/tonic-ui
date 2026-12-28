@@ -26,6 +26,30 @@ const config = {
     property: 'maxHeight',
     scale: 'size',
   },
+  blockSize: {
+    property: 'blockSize',
+    scale: 'size',
+  },
+  inlineSize: {
+    property: 'inlineSize',
+    scale: 'size',
+  },
+  minBlockSize: {
+    property: 'minBlockSize',
+    scale: 'size',
+  },
+  minInlineSize: {
+    property: 'minInlineSize',
+    scale: 'size',
+  },
+  maxBlockSize: {
+    property: 'maxBlockSize',
+    scale: 'size',
+  },
+  maxInlineSize: {
+    property: 'maxInlineSize',
+    scale: 'size',
+  },
   overflow: true,
   overflowX: true,
   overflowY: true,
