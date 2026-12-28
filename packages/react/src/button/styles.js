@@ -318,13 +318,13 @@ const useButtonBaseStyle = ({ disabled }) => {
 
 const outlined = 'button:is([data-variant="outline"], [data-variant="secondary"])';
 const nonOutlined = `button:not(:where(${outlined}))`;
-const filled = 'button:is([data-variant="solid"], [data-variant="primary"], [data-variant="emphasis"])';
+const filled = '[data-variant="solid"], [data-variant="primary"], [data-variant="emphasis"]';
+const neutral = '[data-variant="neutral"], [data-variant="default"], [data-variant="ghost"]';
 
 const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
   const { token } = useTheme();
   const vertical = orientation === 'vertical';
   const equalColumns = equalWidth && !vertical;
-  const edgeColor = vertical ? 'borderBlockStartColor' : 'borderInlineStartColor';
   const style = {
     display: 'inline-flex',
     flexDirection: vertical ? 'column' : 'row',
@@ -360,11 +360,20 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
               [vertical ? 'marginBlockStart' : 'marginInlineStart']: token.borderWidth(1).negate().css(),
             },
           }),
-      [`& > ${nonOutlined} + button:is([data-variant="neutral"], [data-variant="default"], [data-variant="ghost"]):not(:focus-visible)`]: {
-        [edgeColor]: 'border.subtle',
-      },
-      [`& > ${nonOutlined} + ${filled}:not(:focus-visible)`]: {
-        [edgeColor]: 'color-mix(in srgb, currentColor 40%, transparent)',
+      [`& > ${nonOutlined} + button:is(${neutral}, ${filled}):not(:focus-visible)`]: {
+        position: 'relative',
+        // Paint across the border box without the diagonal join between border edges.
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          pointerEvents: 'none',
+          backgroundColor: 'border.subtle',
+          inset: token.borderWidth(1).negate().css(),
+          [vertical ? 'blockSize' : 'inlineSize']: '1px',
+        },
+        [`&:is(${filled})::after`]: {
+          backgroundColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+        },
       },
     }),
   };

@@ -64,9 +64,21 @@ for (const orientation of ['horizontal', 'vertical']) {
         const [a, b] = await buttons.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
         expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(variant === 'outline' ? -1 : 0);
         expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
-        await expect(last).toHaveCSS(`${edge}-width`, '1px');
-        await expect(last).toHaveCSS(`${edge}-style`, 'solid');
-        const color = await last.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), `${edge}-color`);
+        const color = variant === 'outline'
+          ? await last.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), `${edge}-color`)
+          : await last.evaluate(el => getComputedStyle(el, '::after').backgroundColor);
+        if (variant !== 'outline') {
+          await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
+          const [thickness, length, top, left] = await last.evaluate((el, vertical) => {
+            const seam = getComputedStyle(el, '::after');
+            return vertical
+              ? [seam.height, seam.width, seam.top, seam.left]
+              : [seam.width, seam.height, seam.top, seam.left];
+          }, vertical);
+          expect(thickness).toBe('1px');
+          expect(parseFloat(length)).toBeCloseTo(vertical ? b.width : b.height, 2);
+          expect([top, left]).toEqual(['-1px', '-1px']);
+        }
         expect(color).not.toBe('rgba(0, 0, 0, 0)');
         if (variant === 'solid') {
           expect(color).not.toBe(subtle);
@@ -87,6 +99,7 @@ for (const orientation of ['horizontal', 'vertical']) {
           expect(alpha).toBeLessThan(255);
           expect(separator).not.toEqual(fill);
         } else if (variant === 'outline') {
+          await expect(last).toHaveCSS(`${edge}-width`, '1px');
           await expect(first).toHaveCSS(`${opposite}-width`, '1px');
           await expect(first).toHaveCSS(`${opposite}-color`, color);
           await expect(last).toHaveCSS(`${opposite}-color`, color);
@@ -126,15 +139,13 @@ for (const orientation of ['horizontal', 'vertical']) {
       await expect(first).toHaveCSS('border-bottom-right-radius', inner);
       await expect(first).toHaveCSS(vertical ? 'border-bottom-left-radius' : 'border-top-right-radius', inner);
       await expect(last).toHaveCSS(vertical ? 'border-top-right-radius' : 'border-bottom-left-radius', inner);
-      const edge = vertical ? 'border-block-start' : 'border-inline-start';
+      const divider = await last.evaluate(el => getComputedStyle(el, '::after').content);
       if (layout === 'joined') {
         expect(gap).toBe(0);
         expect(inner).toBe('0px');
-        await expect(last).toHaveCSS(`${edge}-style`, 'solid');
-        await expect(last).toHaveCSS(`${edge}-width`, '1px');
-        await expect(last).not.toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
+        expect(divider).toBe('""');
       } else {
-        await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
+        expect(divider).toBe('none');
         if (layout === 'compact') {
           expect(gap).toBeGreaterThan(0);
           expect(gap).toBeLessThan(8);
