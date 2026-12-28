@@ -22,14 +22,7 @@ const App = () => {
             animation
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['none', 'pulse', 'wave'].map(value => (
             <Button
               key={value}

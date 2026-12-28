@@ -22,15 +22,16 @@ test('equalWidth is independent of group width and preserves vertical layout', {
     }
     if (id === 'fixed') {
       await expect(group).toHaveCSS('width', '240px');
+      expect([one.width, two.width]).toEqual([120, 120]);
+      const buttons = group.getByRole('button');
+      await expect(buttons.first()).not.toHaveCSS('border-right-color', 'rgba(0, 0, 0, 0)');
+      await expect(buttons.last()).toHaveCSS('border-left-color', 'rgba(0, 0, 0, 0)');
     }
     if (id === 'full') {
       await expect(group).toHaveCSS('width', '300px');
     }
   }
   const equal = scope.getByTestId('equal');
-  const divider = equal.locator('[data-tonic="Divider"]');
-  const dividerWidth = await divider.evaluate(element => element.getBoundingClientRect().width);
-  expect(dividerWidth).toBeLessThanOrEqual(2);
   const equalWidth = await equal.evaluate(element => element.getBoundingClientRect().width);
   expect(equalWidth).toBeLessThan(240);
   const [, longer] = await bounds(equal);
@@ -38,3 +39,112 @@ test('equalWidth is independent of group width and preserves vertical layout', {
   expect(longer.width).toBeGreaterThanOrEqual(natural[1].width - 1);
   await capture(page, 'button-group', 'equal-width', { colorMode: null, reason: 'Geometry is independent of color mode.' });
 });
+
+for (const orientation of ['horizontal', 'vertical']) {
+  for (const colorMode of ['light', 'dark']) {
+    test(`${orientation} joined edges and outline focus in ${colorMode} mode`, { tag: ['@button-group', '@focus'] }, async ({ page }) => {
+      const scope = await visit(page, 'button-group', { colorMode, orientation });
+      const subtle = await scope.getByTestId('joined').evaluate(el => getComputedStyle(el).borderLeftColor);
+      const vertical = orientation === 'vertical';
+      const edge = vertical ? 'border-top' : 'border-left';
+      const opposite = vertical ? 'border-bottom' : 'border-right';
+      const mixed = scope.getByTestId('mixed').getByRole('button');
+      // Hidden siblings must not flatten the outer corners in RTL.
+      await expect(mixed.first()).not.toHaveCSS('border-top-right-radius', '0px');
+      await expect(mixed.last()).not.toHaveCSS('border-bottom-left-radius', '0px');
+      const axis = vertical ? 'block' : 'inline';
+      for (const index of [0, 2, 4]) {
+        await expect(mixed.nth(index)).not.toHaveCSS(`border-${axis}-end-color`, 'rgba(0, 0, 0, 0)');
+        await expect(mixed.nth(index + 1)).toHaveCSS(`border-${axis}-start-color`, 'rgba(0, 0, 0, 0)');
+      }
+      for (const variant of ['neutral', 'ghost', 'solid', 'outline']) {
+        const buttons = scope.getByTestId(variant).getByRole('button');
+        const first = buttons.first();
+        const last = buttons.last();
+        const [a, b] = await buttons.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
+        expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(variant === 'outline' ? -1 : 0);
+        expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
+        await expect(last).toHaveCSS(`${edge}-width`, '1px');
+        await expect(last).toHaveCSS(`${edge}-style`, 'solid');
+        const color = await last.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), `${edge}-color`);
+        expect(color).not.toBe('rgba(0, 0, 0, 0)');
+        if (variant === 'solid') {
+          expect(color).not.toBe(subtle);
+          // Resolve color-mix() and rgba() alike, then check contrast against the actual fill.
+          const { alpha, fill, separator } = await last.evaluate((el, border) => {
+            const context = new OffscreenCanvas(1, 1).getContext('2d');
+            const paint = value => {
+              context.fillStyle = value;
+              context.fillRect(0, 0, 1, 1);
+              return [...context.getImageData(0, 0, 1, 1).data];
+            };
+            const alpha = paint(border)[3];
+            context.clearRect(0, 0, 1, 1);
+            const fill = paint(getComputedStyle(el).backgroundColor);
+            return { alpha, fill, separator: paint(border) };
+          }, color);
+          expect(alpha).toBeGreaterThan(0);
+          expect(alpha).toBeLessThan(255);
+          expect(separator).not.toEqual(fill);
+        } else if (variant === 'outline') {
+          await expect(first).toHaveCSS(`${opposite}-width`, '1px');
+          await expect(first).toHaveCSS(`${opposite}-color`, color);
+          await expect(last).toHaveCSS(`${opposite}-color`, color);
+          await last.focus();
+          await page.keyboard.press('Shift+Tab');
+          await expect(first).toBeFocused();
+          await expect(first).not.toHaveCSS('box-shadow', 'none');
+          const x = vertical ? a.left + a.width / 2 : a.right - 0.5;
+          const y = vertical ? a.bottom - 0.5 : a.top + a.height / 2;
+          expect(await first.evaluate((el, point) => el.contains(document.elementFromPoint(...point)), [x, y])).toBe(true);
+          await page.keyboard.press('Tab');
+          await expect(last).toBeFocused();
+          await expect(last).not.toHaveCSS(`${edge}-color`, color);
+          await expect(last).not.toHaveCSS('box-shadow', 'none');
+        } else {
+          expect(color).toBe(subtle);
+        }
+      }
+    });
+  }
+
+  test(`${orientation} button spacing, corners and separators`, { tag: '@button-group' }, async ({ page }) => {
+    const scope = await visit(page, 'button-group');
+    const vertical = orientation === 'vertical';
+    for (const layout of ['joined', 'compact', 'separate']) {
+      const id = layout === 'joined' ? (vertical ? 'vertical' : 'equal') : `${layout}-${orientation}`;
+      const buttons = scope.getByTestId(id).getByRole('button');
+      const [a, b] = await buttons.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().toJSON()));
+      expect(a.width).toBeCloseTo(b.width, 0);
+      const gap = vertical ? b.top - a.bottom : b.left - a.right;
+      const first = buttons.first();
+      const last = buttons.last();
+      const outer = await first.evaluate(element => getComputedStyle(element).borderTopLeftRadius);
+      expect(parseFloat(outer)).toBeGreaterThan(0);
+      await expect(last).toHaveCSS('border-bottom-right-radius', outer);
+      const inner = await last.evaluate(element => getComputedStyle(element).borderTopLeftRadius);
+      await expect(first).toHaveCSS('border-bottom-right-radius', inner);
+      await expect(first).toHaveCSS(vertical ? 'border-bottom-left-radius' : 'border-top-right-radius', inner);
+      await expect(last).toHaveCSS(vertical ? 'border-top-right-radius' : 'border-bottom-left-radius', inner);
+      const edge = vertical ? 'border-block-start' : 'border-inline-start';
+      if (layout === 'joined') {
+        expect(gap).toBe(0);
+        expect(inner).toBe('0px');
+        await expect(last).toHaveCSS(`${edge}-style`, 'solid');
+        await expect(last).toHaveCSS(`${edge}-width`, '1px');
+        await expect(last).not.toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
+      } else {
+        await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
+        if (layout === 'compact') {
+          expect(gap).toBeGreaterThan(0);
+          expect(gap).toBeLessThan(8);
+          expect(parseFloat(inner)).toBeGreaterThan(0);
+          expect(parseFloat(inner)).toBeLessThan(parseFloat(outer));
+        } else {
+          expect(gap).toBe(8);
+          expect(inner).toBe(outer);
+        }
+      }
+    }
+  });
+}

@@ -145,14 +145,7 @@ const App = () => {
             </TextLabel>
           </Tooltip>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['inside', 'outside'].map(value => (
             <Button
               key={value}
@@ -171,14 +164,7 @@ const App = () => {
             size
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['auto', 'xs', 'sm', 'md', 'lg', 'xl', 'full'].map(value => (
             <Button
               key={value}
@@ -274,14 +260,7 @@ const App = () => {
             Initial content height
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['default', '-webkit-fill-available'].map(value => (
             <Button
               disabled={size === 'full'}
@@ -301,14 +280,7 @@ const App = () => {
             Vertical padding
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {['default', '3rem'].map(value => (
             <Button
               disabled={size === 'full'}

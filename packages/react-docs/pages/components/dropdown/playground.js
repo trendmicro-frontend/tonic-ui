@@ -110,9 +110,6 @@ const App = () => {
         <ButtonGroup
           variant="secondary"
           sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            },
             mb: '1x',
           }}
         >
@@ -137,9 +134,6 @@ const App = () => {
         <ButtonGroup
           variant="secondary"
           sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            },
             mb: '1x',
           }}
         >

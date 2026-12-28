@@ -12,11 +12,23 @@ import { ButtonGroup } from '@tonic-ui/react';
 
 ### Basic button group
 
+By default, `ButtonGroup` joins adjacent buttons without a gap. The inner corners are square.
+
 {render('./basic')}
+
+### Group layouts
+
+Set `layout` to control the spacing and corners between buttons:
+
+- `joined` (default): Buttons touch and have square inner corners. The group adds a separator between buttons.
+- `compact`: Buttons have a small gap and slightly rounded inner corners.
+- `separate`: Buttons keep their rounded corners and have a `2x` gap.
+
+{render('./layout')}
 
 ### Equal-width buttons
 
-Set `equalWidth` to give buttons in a horizontal group the same width. Use `sx={{ width: '100%' }}` to also make the group fill its parent. Vertical groups retain their existing stacked layout.
+Set `equalWidth` to give each direct child of a horizontal group the same width. To fill the parent, also set `sx={{ width: '100%' }}`. Vertical groups ignore `equalWidth`.
 
 {render('./equal-width')}
 
@@ -24,7 +36,15 @@ Set `equalWidth` to give buttons in a horizontal group the same width. Use `sx={
 
 Set `variant` on `ButtonGroup` to apply a [button variant](../button/#variants) to all buttons. Set `variant` on an individual button to override the group style.
 
+In a joined group, adjacent `outline` buttons share one border. The `neutral`, `ghost`, and `solid` variants have built-in separators. Do not add negative margins.
+
 {render('./variants')}
+
+### Icon buttons
+
+Give each icon-only `Button` an `aria-label` that describes its action. Select the arrows to change the page.
+
+{render('./icon-buttons')}
 
 ### Group sizes
 
@@ -34,7 +54,7 @@ Use the `size` prop to change the size of the `ButtonGroup`. You can set the val
 
 ### Group orientation
 
-Make a set of buttons appear vertically stacked rather than horizontally, by adding `orientation="vertical"` to the `ButtonGroup` component.
+Set `orientation="vertical"` to stack the buttons. In the joined layout, each separator spans the width of the group.
 
 {render('./orientation')}
 
@@ -45,6 +65,16 @@ The following example shows different states (i.e. normal, disabled, and selecte
 * Use the `selected` prop to make the `Button` appear selected.
 
 {render('./states')}
+
+### Loading
+
+While an action is in progress, disable only its button and set `aria-busy="true"`. Add a [Spinner](../spinner/) and a label that describes the action.
+
+{render('./loading')}
+
+### Migrate from manual dividers
+
+Remove `Divider` elements between buttons. Use the default `joined` layout for built-in separators. In a horizontal group with `equalWidth`, each divider would occupy a full column.
 
 ## API
 

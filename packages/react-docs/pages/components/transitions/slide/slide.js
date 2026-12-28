@@ -31,14 +31,7 @@ const App = () => {
         <Space width="2x" />
         <Text>Show</Text>
       </TextLabel>
-      <ButtonGroup
-        variant="secondary"
-        sx={{
-          '> *:not(:first-of-type)': {
-            marginLeft: -1
-          }
-        }}
-      >
+      <ButtonGroup variant="secondary">
         {['up', 'down', 'left', 'right'].map(value => {
           const changeDirection = changeDirectionBy(value);
           const onClick = () => {

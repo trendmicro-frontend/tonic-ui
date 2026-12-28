@@ -203,6 +203,26 @@ Its `assets/tokens.json` inventory and `scripts/lookup-tokens.mjs` (both relativ
 
 ---
 
+## B. ButtonGroup layouts
+
+Check `packages/react/src/button/ButtonGroup.js` and `packages/react/src/button/styles.js` at the target revision. Apply these rules only if the group supports `layout` and defaults to `joined`.
+
+**B1 · Remove redundant separators — NEC for groups with manual separators.**
+Inspect horizontal and vertical groups, including shared wrappers. Remove `Divider` children used between buttons. The joined layout supplies separators. Remove negative margins used to overlap adjacent `outline` borders because these buttons now share a border. This is a layout change, not a `Divider` deprecation. Leave unrelated dividers intact.
+
+**B2 · Preserve intentional spacing — MAN.**
+For groups with custom spacing, compare the existing design with `compact` (small gap, slightly rounded inner corners) and `separate` (standard gap, full corners). Remove only the styles that the selected layout replaces.
+
+**B3 · Equalize horizontal buttons — OPT.**
+Keep existing `equalWidth` settings. Do not add `equalWidth` as a routine upgrade step. Horizontal groups no longer reserve narrow columns for dividers. Each direct child gets an equal column. Set `sx={{ width: '100%' }}` only if the group must fill its parent. Vertical groups ignore `equalWidth`.
+
+**B4 · Simplify footer actions — OPT.**
+In `DrawerFooter` and `ModalFooter`, suggest `<ButtonGroup layout="separate" equalWidth>` instead of a `Grid` used only for equal-width buttons with a `2x` gap. Omit `equalWidth` for content-sized buttons. Preserve button order, variants, handlers and footer alignment. Keep custom layouts that also position other content.
+
+**Verify:** Check both orientations for unintended gaps and duplicate separators. For horizontal `equalWidth`, check that each button has the same width and no extra column appears.
+
+---
+
 ## X. Other source-verifiable v3 deprecations
 
 These props/deprecations still work in the target source. Most `warnDeprecatedProps` callsites are wrapped in `useOnceWhen`, so they warn at most once per mounted instance when the deprecated prop is set; a couple have no live runtime warning at all. Evidence below is the declaration site — read it before asserting what the console does.

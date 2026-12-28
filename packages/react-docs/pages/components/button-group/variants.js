@@ -1,32 +1,23 @@
 import {
   Button,
   ButtonGroup,
-  Divider,
   Stack,
+  Text,
 } from '@tonic-ui/react';
 
 const App = () => {
   return (
-    <Stack direction="column" spacing="3x">
-      <ButtonGroup variant="neutral">
-        <Button>One</Button>
-        <Divider orientation="vertical" />
-        <Button>Two</Button>
-        <Divider orientation="vertical" />
-        <Button>Three</Button>
-      </ButtonGroup>
-      <ButtonGroup
-        variant="outline"
-        sx={{
-          '> *:not(:first-of-type)': {
-            marginLeft: -1
-          }
-        }}
-      >
-        <Button>One</Button>
-        <Button>Two</Button>
-        <Button>Three</Button>
-      </ButtonGroup>
+    <Stack spacing="4x" alignItems="flex-start">
+      {['neutral', 'outline', 'ghost', 'solid'].map((variant) => (
+        <Stack key={variant} spacing="1x" alignItems="flex-start">
+          <Text sx={{ color: 'text.primary' }}>{variant}</Text>
+          <ButtonGroup variant={variant} role="group" aria-label={variant}>
+            <Button>One</Button>
+            <Button>Two</Button>
+            <Button>Three</Button>
+          </ButtonGroup>
+        </Stack>
+      ))}
     </Stack>
   );
 };

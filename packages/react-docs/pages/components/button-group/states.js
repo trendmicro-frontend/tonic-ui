@@ -1,6 +1,6 @@
-import { Box, Button, ButtonGroup, Divider, Flex, Icon, TextLabel } from '@tonic-ui/react';
+import { Box, Button, ButtonGroup, Flex, Icon, TextLabel } from '@tonic-ui/react';
 import { ChartBarIcon, ChartLineIcon, ChartPieIcon, ChartTableIcon } from '@tonic-ui/react-icons';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 
 const App = () => {
   const icons = [
@@ -34,19 +34,16 @@ const App = () => {
         </Box>
         <ButtonGroup variant="default">
           {icons.map(([key, icon], index) => (
-            <Fragment key={key}>
-              <Button
-                disabled={index === lastIconIndex}
-                selected={activeButton3 === key}
-                onClick={handleClick3(key)}
-                width="8x"
-              >
-                <Icon as={icon} />
-              </Button>
-              {(index !== lastIconIndex) && (
-                <Divider orientation="vertical" />
-              )}
-            </Fragment>
+            <Button
+              key={key}
+              aria-label={key}
+              disabled={index === lastIconIndex}
+              selected={activeButton3 === key}
+              onClick={handleClick3(key)}
+              width="8x"
+            >
+              <Icon as={icon} />
+            </Button>
           ))}
         </ButtonGroup>
       </Box>
@@ -56,25 +53,18 @@ const App = () => {
             Secondary
           </TextLabel>
         </Box>
-        <ButtonGroup
-          variant="secondary"
-          sx={{
-            '> *:not(:first-of-type)': {
-              marginLeft: -1
-            }
-          }}
-        >
+        <ButtonGroup variant="secondary">
           {icons.map(([key, icon], index) => (
-            <Fragment key={key}>
-              <Button
-                disabled={index === lastIconIndex}
-                selected={activeButton4 === key}
-                onClick={handleClick4(key)}
-                width="8x"
-              >
-                <Icon as={icon} />
-              </Button>
-            </Fragment>
+            <Button
+              key={key}
+              aria-label={key}
+              disabled={index === lastIconIndex}
+              selected={activeButton4 === key}
+              onClick={handleClick4(key)}
+              width="8x"
+            >
+              <Icon as={icon} />
+            </Button>
           ))}
         </ButtonGroup>
       </Box>

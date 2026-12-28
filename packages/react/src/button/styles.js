@@ -1,6 +1,6 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { ensureBoolean } from 'ensure-type';
-import { getFocusRingShadow } from '../shared/styles';
+import { equalWidthColumns, getFocusRingShadow } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // ---------------- Default Button ----------------//
@@ -248,7 +248,6 @@ const fillColorVariantStyle = ({
 
 const useButtonStyle = ({
   isInButtonGroup = false,
-  orientation, // No default value if not specified
   size,
   variant,
 }) => {
@@ -268,32 +267,6 @@ const useButtonStyle = ({
     px: theme.token.space(px).sub(theme.token.borderWidth(borderWidth)).css(),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
-  const orientationStyle = {
-    'horizontal': {
-      _not: {
-        ':first-of-type': {
-          borderTopLeftRadius: 0,
-          borderBottomLeftRadius: 0,
-        },
-        ':last-of-type': {
-          borderTopRightRadius: 0,
-          borderBottomRightRadius: 0,
-        },
-      },
-    },
-    'vertical': {
-      _not: {
-        ':first-of-type': {
-          borderTopLeftRadius: 0,
-          borderTopRightRadius: 0,
-        },
-        ':last-of-type': {
-          borderBottomLeftRadius: 0,
-          borderBottomRightRadius: 0,
-        },
-      },
-    },
-  }[orientation];
   const sizeStyle = {
     lg: {
       minHeight: '10x',
@@ -325,7 +298,6 @@ const useButtonStyle = ({
 
   return {
     ...baseStyle,
-    ...orientationStyle,
     ...sizeStyle,
     ...variantStyle,
   };
@@ -344,24 +316,56 @@ const useButtonBaseStyle = ({ disabled }) => {
   };
 };
 
-const useButtonGroupStyle = ({ equalWidth, orientation, tracks }) => {
-  const orientationStyle = {
-    vertical: {
-      flexDirection: 'column',
-    },
-    horizontal: {
-      flexDirection: 'row',
-    },
-  }[orientation];
+const outlined = 'button:is([data-variant="outline"], [data-variant="secondary"])';
+const nonOutlined = `button:not(:where(${outlined}))`;
+const filled = 'button:is([data-variant="solid"], [data-variant="primary"], [data-variant="emphasis"])';
 
-  return {
+const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
+  const { token } = useTheme();
+  const vertical = orientation === 'vertical';
+  const equalColumns = equalWidth && !vertical;
+  const edgeColor = vertical ? 'borderBlockStartColor' : 'borderInlineStartColor';
+  const style = {
     display: 'inline-flex',
-    ...orientationStyle,
-    ...(equalWidth && {
-      display: 'inline-grid',
-      gridAutoFlow: 'column',
-      gridAutoColumns: 'minmax(0, 1fr)',
-      ...(tracks.includes('auto') && { gridTemplateColumns: tracks.join(' ') }),
+    flexDirection: vertical ? 'column' : 'row',
+    ...(equalColumns && equalWidthColumns),
+  };
+  if (layout === 'separate') {
+    return { ...style, gap: '2x' };
+  }
+
+  const joined = layout === 'joined';
+  const radius = joined ? 0 : 'xs';
+  return {
+    ...style,
+    gap: joined ? 0 : '1h',
+    '& > button:not(:first-of-type)': {
+      borderStartStartRadius: radius,
+      [vertical ? 'borderStartEndRadius' : 'borderEndStartRadius']: radius,
+    },
+    '& > button:not(:last-of-type)': {
+      borderEndEndRadius: radius,
+      [vertical ? 'borderEndStartRadius' : 'borderStartEndRadius']: radius,
+    },
+    ...(joined && {
+      // Negative margins enlarge stretched grid items. Keep the border box intact instead.
+      ...(equalColumns
+        ? {
+            [`& > ${outlined} + ${outlined}:not(:focus-visible)`]: {
+              borderInlineStartColor: 'transparent',
+            },
+          }
+        : {
+            [`& > ${outlined} + ${outlined}`]: {
+              [vertical ? 'marginBlockStart' : 'marginInlineStart']: token.borderWidth(1).negate().css(),
+            },
+          }),
+      [`& > ${nonOutlined} + button:is([data-variant="neutral"], [data-variant="default"], [data-variant="ghost"]):not(:focus-visible)`]: {
+        [edgeColor]: 'border.subtle',
+      },
+      [`& > ${nonOutlined} + ${filled}:not(:focus-visible)`]: {
+        [edgeColor]: 'color-mix(in srgb, currentColor 40%, transparent)',
+      },
     }),
   };
 };
