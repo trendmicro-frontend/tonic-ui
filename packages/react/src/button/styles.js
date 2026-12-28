@@ -363,7 +363,7 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
       [`& > ${nonOutlined} + button:is(${neutral}, ${filled}):not(:focus-visible)`]: {
         position: 'relative',
         // Paint across the border box without the diagonal join between border edges.
-        '&::after': {
+        '&::before': {
           content: '""',
           position: 'absolute',
           pointerEvents: 'none',
@@ -371,7 +371,7 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
           inset: token.borderWidth(1).negate().css(),
           [vertical ? 'blockSize' : 'inlineSize']: '1q',
         },
-        [`&:is(${filled})::after`]: {
+        [`&:is(${filled})::before`]: {
           backgroundColor: 'color-mix(in srgb, currentColor 40%, transparent)',
         },
       },

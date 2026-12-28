@@ -66,11 +66,11 @@ for (const orientation of ['horizontal', 'vertical']) {
         expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
         const color = variant === 'outline'
           ? await last.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), `${edge}-color`)
-          : await last.evaluate(el => getComputedStyle(el, '::after').backgroundColor);
+          : await last.evaluate(el => getComputedStyle(el, '::before').backgroundColor);
         if (variant !== 'outline') {
           await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
           const [thickness, length, top, left] = await last.evaluate((el, vertical) => {
-            const seam = getComputedStyle(el, '::after');
+            const seam = getComputedStyle(el, '::before');
             return vertical
               ? [seam.height, seam.width, seam.top, seam.left]
               : [seam.width, seam.height, seam.top, seam.left];
@@ -139,7 +139,7 @@ for (const orientation of ['horizontal', 'vertical']) {
       await expect(first).toHaveCSS('border-bottom-right-radius', inner);
       await expect(first).toHaveCSS(vertical ? 'border-bottom-left-radius' : 'border-top-right-radius', inner);
       await expect(last).toHaveCSS(vertical ? 'border-top-right-radius' : 'border-bottom-left-radius', inner);
-      const divider = await last.evaluate(el => getComputedStyle(el, '::after').content);
+      const divider = await last.evaluate(el => getComputedStyle(el, '::before').content);
       if (layout === 'joined') {
         expect(gap).toBe(0);
         expect(inner).toBe('0px');
