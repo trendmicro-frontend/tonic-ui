@@ -31,7 +31,7 @@
       "name": "tonic-ui-upgrade",
       "source": "./plugins/tonic-ui-upgrade",
       "description": "Tonic UI application upgrades and migration.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "author": {
         "name": "Tonic UI Team"
       },
