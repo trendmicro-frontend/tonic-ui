@@ -129,44 +129,29 @@ for (const orientation of ['horizontal', 'vertical']) {
         const [a, b] = await buttons.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
         expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(outlined ? -1 : 0);
         expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
-        const color = outlined
-          ? await last.evaluate(el => getComputedStyle(el).borderColor)
-          : await last.evaluate(el => getComputedStyle(el, '::before').backgroundColor);
-        if (!outlined) {
-          await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
-          const [thickness, length, top, left] = await last.evaluate((el, vertical) => {
-            const seam = getComputedStyle(el, '::before');
-            return vertical
-              ? [seam.height, seam.width, seam.top, seam.left]
-              : [seam.width, seam.height, seam.top, seam.left];
-          }, vertical);
-          expect(thickness).toBe('1px');
-          expect(parseFloat(length)).toBeCloseTo(vertical ? b.width : b.height, 2);
-          expect([top, left]).toEqual(['-1px', '-1px']);
-        }
+        const color = await last.evaluate((el, edge) => getComputedStyle(el).getPropertyValue(`${edge}-color`), edge);
         expect(color).not.toBe('rgba(0, 0, 0, 0)');
-        if (variant === 'solid') {
-          expect(color).not.toBe(subtle);
-          // Resolve color-mix() and rgba() alike, then check contrast against the actual fill.
-          const { alpha, fill, separator } = await last.evaluate((el, border) => {
-            const context = new OffscreenCanvas(1, 1).getContext('2d');
-            const paint = value => {
-              context.fillStyle = value;
-              context.fillRect(0, 0, 1, 1);
-              return [...context.getImageData(0, 0, 1, 1).data];
-            };
-            const alpha = paint(border)[3];
-            context.clearRect(0, 0, 1, 1);
-            const fill = paint(getComputedStyle(el).backgroundColor);
-            return { alpha, fill, separator: paint(border) };
-          }, color);
-          expect(alpha).toBeGreaterThan(0);
-          expect(alpha).toBeLessThan(255);
-          expect(separator).not.toEqual(fill);
-        } else if (outlined) {
-          const restingShadow = await last.evaluate(el => getComputedStyle(el).boxShadow);
-          expect(restingShadow).toContain(color);
-          await expect(first).toHaveCSS('box-shadow', restingShadow);
+        if (!outlined) {
+          await expect(first).toHaveCSS('border-width', '0px');
+          await expect(last).toHaveCSS('border-width', vertical ? '1px 0px 0px' : '0px 0px 0px 1px');
+          for (const control of [first, last]) {
+            await expect(control).toHaveCSS('padding-left', '12px');
+            await expect(control).toHaveCSS('padding-right', '12px');
+            await control.hover();
+            await expect(last).toHaveCSS(`${edge}-color`, color);
+            if (variant === 'ghost') {
+              expect(color).toBe(subtle);
+            } else {
+              await expect(control).toHaveCSS('background-color', color);
+            }
+          }
+          await page.mouse.move(1, 1);
+          await first.focus();
+          await page.keyboard.press('Tab');
+          await expect(last).toBeFocused();
+          await expect(last).toHaveCSS('box-shadow', /0px 0px 0px 1px, .*0px 0px 0px 2px$/);
+          expect(await last.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(b);
+        } else {
           await expectJoinedEdge(last, vertical, false);
           for (const control of [first, last]) {
             await control.hover();
@@ -179,20 +164,16 @@ for (const orientation of ['horizontal', 'vertical']) {
           await last.focus();
           await page.keyboard.press('Shift+Tab');
           await expect(first).toBeFocused();
-          await expect(first).not.toHaveCSS('box-shadow', 'none');
-          await expect(first).not.toHaveCSS('box-shadow', restingShadow);
+          await expect(first).toHaveCSS('box-shadow', /0px 0px 0px 1px, .*0px 0px 0px 2px$/);
           expect(await first.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(a);
           const x = vertical ? a.left + a.width / 2 : a.right - 0.5;
           const y = vertical ? a.bottom - 0.5 : a.top + a.height / 2;
           expect(await first.evaluate((el, point) => el.contains(document.elementFromPoint(...point)), [x, y])).toBe(true);
           await page.keyboard.press('Tab');
           await expect(last).toBeFocused();
-          await expect(last).not.toHaveCSS(`${edge}-color`, color);
-          await expect(last).not.toHaveCSS('box-shadow', 'none');
-          await expect(last).not.toHaveCSS('box-shadow', restingShadow);
+          await expect(last).toHaveCSS(`${edge}-color`, color);
+          await expect(last).toHaveCSS('box-shadow', /0px 0px 0px 1px, .*0px 0px 0px 2px$/);
           expect(await last.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(b);
-        } else {
-          expect(color).toBe(subtle);
         }
       }
     });
@@ -216,13 +197,13 @@ for (const orientation of ['horizontal', 'vertical']) {
       await expect(first).toHaveCSS('border-bottom-right-radius', inner);
       await expect(first).toHaveCSS(vertical ? 'border-bottom-left-radius' : 'border-top-right-radius', inner);
       await expect(last).toHaveCSS(vertical ? 'border-top-right-radius' : 'border-bottom-left-radius', inner);
-      const divider = await last.evaluate(el => getComputedStyle(el, '::before').content);
+      const divider = vertical ? 'border-top-width' : 'border-left-width';
       if (layout === 'joined') {
         expect(gap).toBe(0);
         expect(inner).toBe('0px');
-        expect(divider).toBe('""');
+        await expect(last).toHaveCSS(divider, '1px');
       } else {
-        expect(divider).toBe('none');
+        await expect(last).toHaveCSS(divider, '0px');
         if (layout === 'compact') {
           expect(gap).toBeGreaterThan(0);
           expect(gap).toBeLessThan(8);

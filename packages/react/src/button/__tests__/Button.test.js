@@ -39,9 +39,11 @@ describe('Button', () => {
               Button
             </Button>
           );
-          expect(getByRole('button')).toHaveStyleRule('border-width', 'var(--tonic-borderWidth-1)');
-          expect(getByRole('button')).toHaveStyleRule('padding-left', 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))');
-          expect(getByRole('button')).toHaveStyleRule('padding-right', 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))');
+          const outlined = variant === 'secondary';
+          const padding = outlined ? 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))' : 'var(--tonic-space-3x)';
+          expect(getByRole('button')).toHaveStyleRule('border-width', outlined ? 'var(--tonic-borderWidth-1)' : '0');
+          expect(getByRole('button')).toHaveStyleRule('padding-left', padding);
+          expect(getByRole('button')).toHaveStyleRule('padding-right', padding);
           expect(asFragment()).toMatchSnapshot();
         });
       });
@@ -58,7 +60,7 @@ describe('Button', () => {
     const theme = createTheme({ space: { '3x': '5%' }, borderWidth: { 1: '1px' } });
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const padding = useCSSVariables ? 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))' : 'calc(5% - 1px)';
@@ -88,7 +90,7 @@ describe('Button', () => {
     const theme = { space: { '3x': '24px' }, borderWidth: { 1: '2q' }, size: { '2q': '4px' } };
     const { getByRole } = render(
       <TonicProvider theme={theme}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const button = getByRole('button');
@@ -103,7 +105,7 @@ describe('Button', () => {
     const theme = createTheme({ borderWidth: { 1: { _light: 2, _dark: 3 } } });
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables colorMode={{ value: mode }}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const button = getByRole('button');
@@ -115,7 +117,7 @@ describe('Button', () => {
     const theme = { space: { '3x': '24px' }, borderWidth: { 1: { _light: '2px' } } };
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables} colorMode={{ value: 'dark' }}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const button = getByRole('button');
