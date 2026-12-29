@@ -151,9 +151,9 @@ const useCircularProgressIndicatorStyle = ({
   const radius = (size - thickness) / 2;
   const circumference = radius * 2 * Math.PI;
   const animationKeyframe = useMemo(() => {
-    // On small rings (e.g. size=16, thickness=4), the stroke adjustment can exceed
-    // the available travel. Clamp the distance to zero to prevent reverse motion.
-    // Negate the number in JavaScript to avoid a double minus sign in the CSS.
+    // For size=16 and thickness=4, the calculated distance is negative at 50%.
+    // If the distance is negative, use zero to prevent reverse motion.
+    // Negate the value before interpolation to avoid two minus signs in the CSS.
     return keyframes`
       0% {
         stroke-dasharray: 0, ${circumference};
