@@ -2,4 +2,4 @@
 '@tonic-ui/react': patch
 ---
 
-fix(react/progress): prevent clipped strokes in `CircularProgress` and `Spinner` and correct the animation of small rings with thick strokes.
+fix(react/progress): correct dash offsets in `CircularProgress` for small rings with thick strokes.

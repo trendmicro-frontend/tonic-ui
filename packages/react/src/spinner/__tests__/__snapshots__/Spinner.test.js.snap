@@ -44,7 +44,6 @@ exports[`Spinner renders correctly 1`] = `
 
 .emotion-2 {
   display: block;
-  overflow: visible;
 }
 
 .emotion-4 {

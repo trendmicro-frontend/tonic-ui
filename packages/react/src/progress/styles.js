@@ -106,22 +106,12 @@ const useCircularProgressRootStyle = ({
   return baseStyle;
 };
 
-const getCircleProps = (size, thickness) => ({
-  fill: 'none',
-  cx: size / 2,
-  cy: size / 2,
-  r: (size - thickness) / 2,
-  stroke: 'currentColor',
-  strokeWidth: thickness,
-});
-
 const useCircularProgressSVGStyle = ({
   size,
 }) => {
   const viewBox = `0 0 ${size} ${size}`;
   return {
     display: 'block',
-    overflow: 'visible',
 
     // The following are SVG element attributes
     viewBox,
@@ -133,10 +123,21 @@ const useCircularProgressTrackStyle = ({
   thickness,
   trackColor: deprecatedTrackColor, // deprecated
 }) => {
-  return {
-    color: deprecatedTrackColor ?? 'overlay.thin',
-    ...getCircleProps(size, thickness),
+  const color = deprecatedTrackColor ?? 'overlay.thin';
+  const radius = (size - thickness) / 2;
+  const baseStyle = {
+    color,
+
+    // The following are SVG element attributes
+    fill: 'none',
+    cx: size / 2,
+    cy: size / 2,
+    r: radius,
+    stroke: 'currentColor',
+    strokeWidth: thickness,
   };
+
+  return baseStyle;
 };
 
 const useCircularProgressIndicatorStyle = ({
@@ -146,29 +147,36 @@ const useCircularProgressIndicatorStyle = ({
   thickness,
   variant,
 }) => {
-  const circle = getCircleProps(size, thickness);
-  const circumference = circle.r * 2 * Math.PI;
+  const radius = (size - thickness) / 2;
+  const circumference = radius * 2 * Math.PI;
   const animationKeyframe = useMemo(() => {
-    const arcRatio = 0.6;
-    // On small rings, the stroke adjustment can exceed the available travel.
-    const offset = distance => -Math.max(0, distance - thickness * 4);
     return keyframes`
       0% {
         stroke-dasharray: 0, ${circumference};
         stroke-dashoffset: 0;
       }
       50% {
-        stroke-dasharray: ${circumference * arcRatio}, ${circumference};
-        stroke-dashoffset: ${offset(circumference * (1 - arcRatio))};
+        stroke-dasharray: ${circumference * 0.6}, ${circumference};
+        stroke-dashoffset: ${-Math.max(0, circumference * (1 - 0.6) - thickness * 4)};
       }
       100% {
-        stroke-dasharray: ${circumference * arcRatio}, ${circumference};
-        stroke-dashoffset: ${offset(circumference)};
+        stroke-dasharray: ${circumference * 0.6}, ${circumference};
+        stroke-dashoffset: ${-Math.max(0, circumference - thickness * 4)};
       }
     `;
   }, [circumference, thickness]);
 
-  const baseStyle = { color, ...circle };
+  const baseStyle = {
+    color,
+
+    // The following are SVG element attributes
+    fill: 'none',
+    cx: size / 2,
+    cy: size / 2,
+    r: radius,
+    stroke: 'currentColor',
+    strokeWidth: thickness,
+  };
 
   if (variant === 'determinate') {
     const percentage = 100 - scale * 100;

@@ -4,7 +4,6 @@ import { visit } from '../helpers.mjs';
 test('small progress rings keep a valid midpoint when the stroke is thick', { tag: '@progress' }, async ({ page }) => {
   const scope = await visit(page, 'progress');
   const ring = scope.getByRole('progressbar', { name: 'Loading' });
-  await expect(ring.locator('svg')).toHaveCSS('overflow', 'visible');
   const indicator = ring.locator('circle').last();
   const offsets = await indicator.evaluate(async (circle) => {
     const [animation] = circle.getAnimations();
