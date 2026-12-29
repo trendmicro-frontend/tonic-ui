@@ -70,6 +70,27 @@ test('equalWidth is independent of group width and preserves vertical layout', {
   await capture(page, 'button-group', 'equal-width', { colorMode: null, reason: 'Geometry is independent of color mode.' });
 });
 
+test('joined pagination keeps custom padding and both button positions during keyboard navigation', { tag: ['@button-group', '@focus'] }, async ({ page }) => {
+  const scope = await visit(page, 'button-group');
+  const buttons = scope.getByRole('group', { name: 'Pagination' }).getByRole('button');
+  const geometry = () => buttons.evaluateAll(elements => elements.map(el => {
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return { x, y, width, height };
+  }));
+  const previous = buttons.first();
+  const next = buttons.last();
+  await expect(previous).toHaveCSS('padding-left', '20px');
+  await expect(next).toHaveCSS('padding-right', '20px');
+  const initial = await geometry();
+  await next.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(previous).toBeFocused();
+  expect(await geometry()).toEqual(initial);
+  await page.keyboard.press('Tab');
+  await expect(next).toBeFocused();
+  expect(await geometry()).toEqual(initial);
+});
+
 for (const orientation of ['horizontal', 'vertical']) {
   for (const colorMode of ['light', 'dark']) {
     test(`${orientation} joined edges and outline focus in ${colorMode} mode`, { tag: ['@button-group', '@focus'] }, async ({ page }) => {
@@ -91,7 +112,6 @@ for (const orientation of ['horizontal', 'vertical']) {
       const scope = await visit(page, 'button-group', { colorMode, orientation });
       const subtle = await scope.getByTestId('joined').evaluate(el => getComputedStyle(el).borderLeftColor);
       const edge = vertical ? 'border-top' : 'border-left';
-      const opposite = vertical ? 'border-bottom' : 'border-right';
       const mixed = scope.getByTestId('mixed').getByRole('button');
       // Hidden siblings must not flatten the outer corners in RTL.
       await expect(mixed.first()).not.toHaveCSS('border-top-right-radius', '0px');
@@ -161,7 +181,6 @@ for (const orientation of ['horizontal', 'vertical']) {
           await expect(first).toBeFocused();
           await expect(first).not.toHaveCSS('box-shadow', 'none');
           await expect(first).not.toHaveCSS('box-shadow', restingShadow);
-          await expect(first).toHaveCSS(`${opposite}-width`, '1px');
           expect(await first.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(a);
           const x = vertical ? a.left + a.width / 2 : a.right - 0.5;
           const y = vertical ? a.bottom - 0.5 : a.top + a.height / 2;

@@ -31,8 +31,11 @@ const useIconButtonStyle = ({
   };
 };
 
-const getFocusRingShadow = (token, variant) => {
-  const ring = (size, color) => `inset 0 0 0 ${token.size(size).css()} ${token.color(color).css()}`;
+const getFocusRingShadow = (token, variant, offset) => {
+  const ring = (size, color) => {
+    const spread = token.size(size);
+    return `inset 0 0 0 ${(offset ? spread.add(offset) : spread).css()} ${token.color(color).css()}`;
+  };
   const outer = ring('1q', 'component.keyboardFocused.outerFocusRing');
   if (variant === 'ghost') {
     return outer;

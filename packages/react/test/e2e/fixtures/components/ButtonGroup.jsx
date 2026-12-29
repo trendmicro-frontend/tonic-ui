@@ -24,6 +24,10 @@ const JoinedVariants = ({ orientation }) => (
 
 const Layouts = () => (
   <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3x', alignItems: 'flex-start', width: 300 }}>
+    <ButtonGroup role="group" aria-label="Pagination" variant="outline">
+      <Button sx={{ px: '5x' }}>Previous page</Button>
+      <Button sx={{ px: '5x' }}>Next page</Button>
+    </ButtonGroup>
     <ButtonGroup data-testid="natural">
       <Button>One</Button><Button>Much longer</Button>
     </ButtonGroup>

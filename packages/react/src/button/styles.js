@@ -253,7 +253,8 @@ const useButtonStyle = ({
 }) => {
   const theme = useTheme();
   const borderWidth = 1;
-  const px = '3x';
+  const px = theme.token.space('3x').sub(theme.token.borderWidth(borderWidth)).css();
+  const groupedOutline = isInButtonGroup && (variant === 'outline' || variant === 'secondary');
   const baseStyle = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -264,7 +265,9 @@ const useButtonStyle = ({
     borderStyle: 'solid',
     borderWidth,
     borderRadius: 'sm',
-    px: theme.token.space(px).sub(theme.token.borderWidth(borderWidth)).css(),
+    // Keep group defaults at Button specificity so consumer sx still wins.
+    px: groupedOutline ? `var(--tonic-ui-button-px, ${px})` : px,
+    ...(groupedOutline && { py: 'var(--tonic-ui-button-py, 0px)' }),
     transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
   };
   const sizeStyle = {
@@ -338,18 +341,21 @@ const joinedOutlineStyle = (token, vertical) => {
     [`& > ${outlined}:enabled:hover + ${outlined}`]: {
       '--tonic-ui-button-mask-start': width.css(),
     },
-    [`& > ${outlined}:has(+ ${outlined}):not(:focus-visible), & > ${outlined} + ${outlined}:not(:focus-visible)`]: {
-      // Move the border space into padding so the inset stroke follows the
-      // same box as the native border restored on keyboard focus.
+    [`& > ${outlined}:has(+ ${outlined}), & > ${outlined} + ${outlined}`]: {
+      // Keep the same box on focus. The inset ring also covers the space
+      // occupied by the native border in forced colors mode.
       '@media (forced-colors: none)': {
+        '--tonic-ui-button-px': token.space('3x').css(),
+        '--tonic-ui-button-py': width.css(),
         borderWidth: 0,
-        paddingInline: '3x',
-        paddingBlock: width.css(),
         boxShadow: stroke('enabled'),
         '&:disabled': { boxShadow: stroke('disabled') },
+        '&:focus-visible': { boxShadow: getFocusRingShadow(token, 'secondary', width) },
       },
-      maskImage: mask(vertical ? 'bottom' : 'right'),
-      ...(!vertical && { '&:dir(rtl)': { maskImage: mask('left') } }),
+      '&:not(:focus-visible)': {
+        maskImage: mask(vertical ? 'bottom' : 'right'),
+        ...(!vertical && { '&:dir(rtl)': { maskImage: mask('left') } }),
+      },
     },
   };
 };
