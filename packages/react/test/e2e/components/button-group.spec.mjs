@@ -127,6 +127,7 @@ for (const orientation of ['horizontal', 'vertical']) {
         const first = buttons.first();
         const last = buttons.last();
         const [a, b] = await buttons.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
+        await expect(last).not.toHaveCSS('transition-property', /box-shadow|all/);
         expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(outlined ? -1 : 0);
         expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
         const color = await last.evaluate((el, edge) => getComputedStyle(el).getPropertyValue(`${edge}-color`), edge);
@@ -149,6 +150,8 @@ for (const orientation of ['horizontal', 'vertical']) {
           await first.focus();
           await page.keyboard.press('Tab');
           await expect(last).toBeFocused();
+          await expect(last).toHaveCSS('transition-property', 'background-color, color');
+          await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
           await expect(last).toHaveCSS('box-shadow', /0px 0px 0px 1px, .*0px 0px 0px 2px$/);
           expect(await last.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(b);
         } else {

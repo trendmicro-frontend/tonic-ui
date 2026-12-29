@@ -237,7 +237,7 @@ const useButtonStyle = ({
         outlineOffset: '1px',
       },
     },
-    transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
+    transition: createTransitionStyle(['background-color', 'border-color', 'color'], { duration: 200 }),
   };
   const sizeStyle = {
     lg: {
@@ -362,14 +362,19 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
           }
         : joinedOutlineStyle(token, vertical)),
       '& > button:hover:not(:focus-visible)': { zIndex: 'auto' },
+      [`& > ${nonOutlined}`]: {
+        transition: createTransitionStyle(['background-color', 'color'], { duration: 200 }),
+      },
       [`& > ${nonOutlined} + ${nonOutlined}`]: {
-        backgroundClip: 'padding-box',
         [vertical ? 'borderBlockStartWidth' : 'borderInlineStartWidth']: 1,
         ...(vertical && { paddingBlockEnd: token.borderWidth(1).css() }),
-        borderColor: 'border.subtle',
-        '&:is([data-variant="default"], [data-variant="neutral"])': { borderColor: 'foreground.tertiary.hovered' },
-        '&:is([data-variant="primary"], [data-variant="solid"])': { borderColor: 'foreground.primary.hovered' },
-        '&[data-variant="emphasis"]': { borderColor: 'red.500' },
+        '&:where(:not(:focus-visible))': {
+          backgroundClip: 'padding-box',
+          borderColor: 'border.subtle',
+          '&:is([data-variant="default"], [data-variant="neutral"])': { borderColor: 'foreground.tertiary.hovered' },
+          '&:is([data-variant="primary"], [data-variant="solid"])': { borderColor: 'foreground.primary.hovered' },
+          '&[data-variant="emphasis"]': { borderColor: 'red.500' },
+        },
       },
       [`& > ${nonOutlined}:disabled + ${nonOutlined}:disabled`]: { borderColor: 'border.subtle' },
     }),
