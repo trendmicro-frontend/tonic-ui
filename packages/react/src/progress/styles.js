@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { useTheme } from '../theme';
 
 const baseAnimationDuration = 2; // in seconds
+const maxArcRatio = 0.6;
 
 const linearProgressBarKeyframe = keyframes`
   0% {
@@ -156,11 +157,11 @@ const useCircularProgressIndicatorStyle = ({
         stroke-dashoffset: 0;
       }
       50% {
-        stroke-dasharray: ${circumference * 0.6}, ${circumference};
-        stroke-dashoffset: ${-Math.max(0, circumference * (1 - 0.6) - thickness * 4)};
+        stroke-dasharray: ${circumference * maxArcRatio}, ${circumference};
+        stroke-dashoffset: ${-Math.max(0, circumference * (1 - maxArcRatio) - thickness * 4)};
       }
       100% {
-        stroke-dasharray: ${circumference * 0.6}, ${circumference};
+        stroke-dasharray: ${circumference * maxArcRatio}, ${circumference};
         stroke-dashoffset: ${-Math.max(0, circumference - thickness * 4)};
       }
     `;
