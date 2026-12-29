@@ -321,6 +321,46 @@ const nonOutlined = `button:not(:where(${outlined}))`;
 const filled = '[data-variant="solid"], [data-variant="primary"], [data-variant="emphasis"]';
 const neutral = '[data-variant="neutral"], [data-variant="default"], [data-variant="ghost"]';
 
+// Hide the entire shared edge, including the corners of translucent borders.
+const joinedOutlineStyle = (token, vertical) => {
+  const width = token.borderWidth(1);
+  const start = 'var(--tonic-ui-button-mask-start, 0px)';
+  const end = 'var(--tonic-ui-button-mask-end, 0px)';
+  const mask = direction => `linear-gradient(to ${direction}, transparent ${start}, #000 ${start} calc(100% - ${end}), transparent 0)`;
+  return {
+    [`& > ${outlined} + ${outlined}`]: {
+      [vertical ? 'marginBlockStart' : 'marginInlineStart']: width.negate().css(),
+      '&:enabled:not(:focus-visible)::before': {
+        [vertical ? 'borderBlockStartStyle' : 'borderInlineStartStyle']: 'solid',
+      },
+    },
+    [`& > ${outlined}:has(+ ${outlined}):enabled:hover:not(:focus-visible)::before`]: {
+      [vertical ? 'borderBlockEndStyle' : 'borderInlineEndStyle']: 'solid',
+    },
+    [`& > ${outlined}:has(+ ${outlined}):not(:enabled:hover)`]: {
+      '--tonic-ui-button-mask-end': width.css(),
+    },
+    [`& > ${outlined}:enabled:hover + ${outlined}`]: {
+      '--tonic-ui-button-mask-start': width.css(),
+    },
+    [`& > ${outlined}:has(+ ${outlined}):not(:focus-visible), & > ${outlined} + ${outlined}:not(:focus-visible)`]: {
+      position: 'relative',
+      // Chromium antialiases the square ends of a 1px border when the outer
+      // corners are rounded. Extend the enabled stroke across both end pixels.
+      '&:enabled::before': {
+        content: '""',
+        position: 'absolute',
+        pointerEvents: 'none',
+        inset: width.negate().css(),
+        borderColor: 'inherit',
+        borderWidth: 'inherit',
+      },
+      maskImage: mask(vertical ? 'bottom' : 'right'),
+      ...(!vertical && { '&:dir(rtl)': { maskImage: mask('left') } }),
+    },
+  };
+};
+
 const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
   const { token } = useTheme();
   const vertical = orientation === 'vertical';
@@ -355,11 +395,7 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
               borderInlineStartColor: 'transparent',
             },
           }
-        : {
-            [`& > ${outlined} + ${outlined}`]: {
-              [vertical ? 'marginBlockStart' : 'marginInlineStart']: token.borderWidth(1).negate().css(),
-            },
-          }),
+        : joinedOutlineStyle(token, vertical)),
       [`& > ${nonOutlined} + button:is(${neutral}, ${filled}):not(:focus-visible)`]: {
         position: 'relative',
         // Paint across the border box without the diagonal join between border edges.

@@ -2,6 +2,36 @@ import { expect, test } from '@playwright/test';
 import { visit } from '../helpers.mjs';
 import { capture } from '../../../../../test/e2e/screenshots.mjs';
 
+// Compare every divider pixel, including both corners, with the outer border.
+const expectJoinedEdge = async (control, vertical, first) => {
+  const clip = await control.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    const x = Math.round(rect.left);
+    const y = Math.round(rect.top);
+    return { x, y, width: Math.round(rect.right) - x, height: Math.round(rect.bottom) - y };
+  });
+  const page = control.page();
+  const png = await page.screenshot({ clip, animations: 'disabled', scale: 'css' });
+  const { outer, seam } = await page.evaluate(async ({ image, vertical, first }) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
+    const { width, height } = bitmap;
+    const ctx = new OffscreenCanvas(width, height).getContext('2d');
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    const border = vertical
+      ? ctx.getImageData(0, Math.floor(height / 2), 1, 1)
+      : ctx.getImageData(Math.floor(width / 2), 0, 1, 1);
+    const strip = vertical
+      ? ctx.getImageData(0, first ? height - 1 : 0, width, 1)
+      : ctx.getImageData(first ? width - 1 : 0, 0, 1, height);
+    return {
+      outer: new Uint32Array(border.data.buffer)[0],
+      seam: [...new Set(new Uint32Array(strip.data.buffer))],
+    };
+  }, { image: png.toString('base64'), vertical, first });
+  expect(seam).toEqual([outer]);
+};
+
 const bounds = group => group.getByRole('button').evaluateAll(buttons => buttons.map(button => {
   const { width, y } = button.getBoundingClientRect();
   return { width, y };
@@ -103,6 +133,15 @@ for (const orientation of ['horizontal', 'vertical']) {
           await expect(first).toHaveCSS(`${opposite}-width`, '1px');
           await expect(first).toHaveCSS(`${opposite}-color`, color);
           await expect(last).toHaveCSS(`${opposite}-color`, color);
+          await expectJoinedEdge(last, vertical, false);
+          for (const control of [first, last]) {
+            await control.hover();
+            await expectJoinedEdge(control, vertical, control === first);
+            await page.mouse.down();
+            await expectJoinedEdge(control, vertical, control === first);
+            await page.mouse.up();
+          }
+          await page.mouse.move(1, 1);
           await last.focus();
           await page.keyboard.press('Shift+Tab');
           await expect(first).toBeFocused();
