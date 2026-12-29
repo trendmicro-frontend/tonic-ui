@@ -13,7 +13,7 @@ const JoinedVariants = ({ orientation }) => (
       <Button variant="solid">Six</Button>
       <Box hidden />
     </ButtonGroup>
-    {['neutral', 'ghost', 'solid', 'outline'].map(variant => (
+    {['neutral', 'ghost', 'solid', 'outline', 'secondary'].map(variant => (
       <ButtonGroup key={variant} data-testid={variant} orientation={orientation} variant={variant}>
         <Button>One</Button>
         <Button>Two</Button>

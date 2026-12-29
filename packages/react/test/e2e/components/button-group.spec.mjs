@@ -73,9 +73,23 @@ test('equalWidth is independent of group width and preserves vertical layout', {
 for (const orientation of ['horizontal', 'vertical']) {
   for (const colorMode of ['light', 'dark']) {
     test(`${orientation} joined edges and outline focus in ${colorMode} mode`, { tag: ['@button-group', '@focus'] }, async ({ page }) => {
+      const vertical = orientation === 'vertical';
+      const themed = await visit(page, 'button-group', { colorMode, orientation, translucentBorder: true });
+      const secondary = themed.getByTestId('secondary').getByRole('button');
+      await expect(secondary.last()).toHaveCSS('border-top-color', 'rgba(0, 64, 128, 0.5)');
+      expect(await secondary.last().evaluate(el => getComputedStyle(el).boxShadow)).toContain('rgba(0, 64, 128, 0.5)');
+      await expectJoinedEdge(secondary.last(), vertical, false);
+      for (const [index, control] of (await secondary.all()).entries()) {
+        const first = index === 0;
+        await control.hover();
+        await expectJoinedEdge(control, vertical, first);
+        await page.mouse.down();
+        await expectJoinedEdge(control, vertical, first);
+        await page.mouse.up();
+      }
+      await page.mouse.move(1, 1);
       const scope = await visit(page, 'button-group', { colorMode, orientation });
       const subtle = await scope.getByTestId('joined').evaluate(el => getComputedStyle(el).borderLeftColor);
-      const vertical = orientation === 'vertical';
       const edge = vertical ? 'border-top' : 'border-left';
       const opposite = vertical ? 'border-bottom' : 'border-right';
       const mixed = scope.getByTestId('mixed').getByRole('button');
@@ -87,17 +101,18 @@ for (const orientation of ['horizontal', 'vertical']) {
         await expect(mixed.nth(index)).not.toHaveCSS(`border-${axis}-end-color`, 'rgba(0, 0, 0, 0)');
         await expect(mixed.nth(index + 1)).toHaveCSS(`border-${axis}-start-color`, 'rgba(0, 0, 0, 0)');
       }
-      for (const variant of ['neutral', 'ghost', 'solid', 'outline']) {
+      for (const variant of ['neutral', 'ghost', 'solid', 'outline', 'secondary']) {
+        const outlined = variant === 'outline' || variant === 'secondary';
         const buttons = scope.getByTestId(variant).getByRole('button');
         const first = buttons.first();
         const last = buttons.last();
         const [a, b] = await buttons.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
-        expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(variant === 'outline' ? -1 : 0);
+        expect(vertical ? b.top - a.bottom : b.left - a.right).toBe(outlined ? -1 : 0);
         expect(vertical ? [b.left, b.right] : [b.top, b.bottom]).toEqual(vertical ? [a.left, a.right] : [a.top, a.bottom]);
-        const color = variant === 'outline'
-          ? await last.evaluate((el, property) => getComputedStyle(el).getPropertyValue(property), `${edge}-color`)
+        const color = outlined
+          ? await last.evaluate(el => getComputedStyle(el).borderColor)
           : await last.evaluate(el => getComputedStyle(el, '::before').backgroundColor);
-        if (variant !== 'outline') {
+        if (!outlined) {
           await expect(last).toHaveCSS(`${edge}-color`, 'rgba(0, 0, 0, 0)');
           const [thickness, length, top, left] = await last.evaluate((el, vertical) => {
             const seam = getComputedStyle(el, '::before');
@@ -128,11 +143,10 @@ for (const orientation of ['horizontal', 'vertical']) {
           expect(alpha).toBeGreaterThan(0);
           expect(alpha).toBeLessThan(255);
           expect(separator).not.toEqual(fill);
-        } else if (variant === 'outline') {
-          await expect(last).toHaveCSS(`${edge}-width`, '1px');
-          await expect(first).toHaveCSS(`${opposite}-width`, '1px');
-          await expect(first).toHaveCSS(`${opposite}-color`, color);
-          await expect(last).toHaveCSS(`${opposite}-color`, color);
+        } else if (outlined) {
+          const restingShadow = await last.evaluate(el => getComputedStyle(el).boxShadow);
+          expect(restingShadow).toContain(color);
+          await expect(first).toHaveCSS('box-shadow', restingShadow);
           await expectJoinedEdge(last, vertical, false);
           for (const control of [first, last]) {
             await control.hover();
@@ -146,6 +160,9 @@ for (const orientation of ['horizontal', 'vertical']) {
           await page.keyboard.press('Shift+Tab');
           await expect(first).toBeFocused();
           await expect(first).not.toHaveCSS('box-shadow', 'none');
+          await expect(first).not.toHaveCSS('box-shadow', restingShadow);
+          await expect(first).toHaveCSS(`${opposite}-width`, '1px');
+          expect(await first.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(a);
           const x = vertical ? a.left + a.width / 2 : a.right - 0.5;
           const y = vertical ? a.bottom - 0.5 : a.top + a.height / 2;
           expect(await first.evaluate((el, point) => el.contains(document.elementFromPoint(...point)), [x, y])).toBe(true);
@@ -153,6 +170,8 @@ for (const orientation of ['horizontal', 'vertical']) {
           await expect(last).toBeFocused();
           await expect(last).not.toHaveCSS(`${edge}-color`, color);
           await expect(last).not.toHaveCSS('box-shadow', 'none');
+          await expect(last).not.toHaveCSS('box-shadow', restingShadow);
+          expect(await last.evaluate(el => el.getBoundingClientRect().toJSON())).toEqual(b);
         } else {
           expect(color).toBe(subtle);
         }

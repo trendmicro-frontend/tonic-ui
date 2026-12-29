@@ -29,7 +29,18 @@ import ButtonGroupFixture from './components/ButtonGroup';
 
 const params = new URLSearchParams(window.location.search);
 const component = params.get('component') || 'menu';
-const theme = createTheme();
+const translucentBorder = {
+  color: {
+    border: {
+      interactive: {
+        primary: {
+          enabled: { _light: 'rgba(0, 64, 128, 0.5)', _dark: 'rgba(0, 64, 128, 0.5)' },
+        },
+      },
+    },
+  },
+};
+const theme = createTheme(params.has('translucentBorder') ? translucentBorder : {});
 const fixtures = {
   menu: MenuFixture,
   popover: PopoverFixture,
