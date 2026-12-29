@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { useTheme } from '../theme';
 
 const baseAnimationDuration = 2; // in seconds
+const maxArcRatio = 0.6;
 
 const linearProgressBarKeyframe = keyframes`
   0% {
@@ -150,18 +151,21 @@ const useCircularProgressIndicatorStyle = ({
   const radius = (size - thickness) / 2;
   const circumference = radius * 2 * Math.PI;
   const animationKeyframe = useMemo(() => {
+    // For size=16 and thickness=4, the calculated distance is negative at 50%.
+    // If the distance is negative, use zero to prevent reverse motion.
+    // Negate the value before interpolation to avoid two minus signs in the CSS.
     return keyframes`
       0% {
         stroke-dasharray: 0, ${circumference};
         stroke-dashoffset: 0;
       }
       50% {
-        stroke-dasharray: ${circumference * 0.6}, ${circumference};
-        stroke-dashoffset: -${circumference * (1 - 0.6) - thickness * 4};
+        stroke-dasharray: ${circumference * maxArcRatio}, ${circumference};
+        stroke-dashoffset: ${-Math.max(0, circumference * (1 - maxArcRatio) - thickness * 4)};
       }
       100% {
-        stroke-dasharray: ${circumference * 0.6}, ${circumference};
-        stroke-dashoffset: -${(circumference * 1 - thickness * 4)};
+        stroke-dasharray: ${circumference * maxArcRatio}, ${circumference};
+        stroke-dashoffset: ${-Math.max(0, circumference - thickness * 4)};
       }
     `;
   }, [circumference, thickness]);

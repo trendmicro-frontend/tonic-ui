@@ -4,7 +4,7 @@ import { CacheProvider } from '@emotion/react';
 import React, { useCallback, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { Box, Button, createTheme, Drawer, DrawerContent, Modal, ModalContent, ModalOverlay, TonicProvider } from '../../../src';
+import { Box, Button, CircularProgress, createTheme, Drawer, DrawerContent, Modal, ModalContent, ModalOverlay, TonicProvider } from '../../../src';
 import MenuFixture from './components/Menu';
 import PopoverFixture from './components/Popover';
 import ModalFixture from './components/Modal';
@@ -31,6 +31,7 @@ const params = new URLSearchParams(window.location.search);
 const component = params.get('component') || 'menu';
 const theme = createTheme();
 const fixtures = {
+  progress: () => <CircularProgress aria-label="Loading" size={16} thickness={4} />,
   menu: MenuFixture,
   popover: PopoverFixture,
   modal: ModalFixture,
