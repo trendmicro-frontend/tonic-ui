@@ -49,6 +49,20 @@
       "prompt": "One skill reference adds an uncovered rule that applies only to public APIs. Another edit fixes a typo without changing meaning. The skill validator passes. What else must I do for each edit?",
       "expected_output": "Adds or updates evals for the new decision, including a private API counterexample. Explains why the typo needs no new case. Runs validate-ai-tooling and distinguishes structural checks from observed model behavior.",
       "files": []
+    },
+    {
+      "id": 7,
+      "name": "rule-of-three-independent-consumers",
+      "prompt": "Two component style hooks have the same three grid properties. One hook uses them in two branches. Should we extract a shared style object?",
+      "expected_output": "Keeps the style local. Counts two independent consumers, not three occurrences. A shared style object is subject to the same rule as a shared function or hook.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "rule-of-three-third-consumer",
+      "prompt": "A third component needs the same focus ring behavior as two existing components. Must we extract a hook? Should an existing public helper with only two known consumers be removed?",
+      "expected_output": "Evaluates a hook now that there are three independent consumers. Checks whether the callers need to change together and whether sharing improves maintenance. Recommends keeping the code local or extracting it, with reasons. Waits for the maintainer to decide. Does not remove the public helper based on local caller count.",
+      "files": []
     }
   ]
 }

@@ -322,6 +322,13 @@
       "prompt": "Review a component guide PR. The current desktop screenshot shows a focused menu trigger. Is this enough to verify keyboard navigation and the open menu at narrow widths?",
       "expected_output": "No. Inspect a narrow open-state capture and exercise keyboard behavior separately. Identify missing required evidence without inventing a defect.",
       "files": []
+    },
+    {
+      "id": 46,
+      "name": "review-shared-style-threshold",
+      "prompt": "Review a PR that extracts a three-property layout object shared only by ButtonGroup and ToggleButtonGroup. No behavior changed. Is the abstraction justified?",
+      "expected_output": "Applies the component conventions Rule of Three. Counts two independent consumers and recommends keeping the style local. Does not invent a behavior defect or edit files in review mode.",
+      "files": []
     }
   ]
 }
