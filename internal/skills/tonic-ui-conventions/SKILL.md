@@ -19,7 +19,9 @@ To write or review documentation, use [tonic-ui-technical-writing](../tonic-ui-t
 
 ## Rule of Three
 
-Keep code local when one or two independent sites use the same logic. At the third site, consider a shared function, hook, or style object. Share the code only if the sites need to change together and the abstraction makes the code easier to maintain.
+Keep code local when one or two independent sites use the same logic. At the third site, evaluate a shared function, hook, or style object. Do not extract one automatically.
+
+Use the evidence from current callers. Check whether they need to change together and whether sharing would make the code easier to maintain. Recommend keeping the code local or extracting it. Give the reasons and let the maintainer decide before changing the code.
 
 Count independent users of the rule, not calls within one implementation. For example, keep a three-property grid style local to two components. If three components use the same focus ring behavior, a shared hook can keep them consistent.
 

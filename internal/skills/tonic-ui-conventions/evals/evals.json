@@ -61,7 +61,7 @@
       "id": 8,
       "name": "rule-of-three-third-user",
       "prompt": "A third component needs the same focus ring behavior as two existing components. Must we extract a hook? Should an existing public helper with only two known users be removed?",
-      "expected_output": "Considers a hook now that there are three independent consumers. Recommends sharing only if they must change together and sharing improves maintenance. Does not remove the public helper based on local caller count.",
+      "expected_output": "Evaluates a hook now that there are three independent consumers. Checks whether the callers need to change together and whether sharing improves maintenance. Recommends keeping the code local or extracting it, with reasons. Waits for the maintainer to decide. Does not remove the public helper based on local caller count.",
       "files": []
     }
   ]
