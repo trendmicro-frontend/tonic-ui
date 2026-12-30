@@ -63,6 +63,13 @@
       "prompt": "A desktop spec gives a panel a maximum width of 480px. Its default has no maximum. The demo uses sx to cap the width at 480px and shrink to fit a narrow parent. No height is specified. Draft the size table and accompanying text for the component guide.",
       "expected_output": "Lists a desktop maximum width of 480px, not a fixed width. Omits height. Distinguishes the example override from the unrestricted default and explains how it fits narrow parents. Does not propose changing the component.",
       "files": []
+    },
+    {
+      "id": 9,
+      "name": "migration-scope",
+      "prompt": "Replace OldCaption with Text in an example. The adjacent button group already has aria-label=\"Size\". Should the migration change how the group gets its name? What if the task explicitly requires the group to use the visible caption as its name via aria-labelledby?",
+      "expected_output": "For the component replacement alone, keeps aria-label=\"Size\" without adding an ID or aria-labelledby. For the explicit request, gives the visible caption a unique ID and references it with aria-labelledby instead of aria-label. Leaves unrelated controls and behavior unchanged.",
+      "files": []
     }
   ]
 }
