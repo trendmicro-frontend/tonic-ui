@@ -8,7 +8,7 @@ import {
   Text,
   Toast,
   useToastManager,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastContent } from '@tonic-ui/react';
 import { forwardRef } from 'react';
 
 const ActionButton = forwardRef((props, ref) => (
@@ -21,85 +21,101 @@ const ActionButton = forwardRef((props, ref) => (
 ActionButton.displayName = 'ActionButton';
 
 const ToastSimple = ({ onClose }) => (
-  <Toast isClosable onClose={onClose}>
-    <Text>This is a toast notification.</Text>
+  <Toast onClose={onClose}>
+    <ToastIcon />
+    <ToastContent>
+      <Text>This is a toast notification.</Text>
+    </ToastContent>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithIcon = ({ onClose }) => (
-  <Toast isClosable onClose={onClose} py="4x">
-    <Flex alignItems="flex-start">
-      <Box
-        bg="gray.400"
-        height={48}
-        minWidth={48}
-      />
-      <Space minWidth="4x" />
-      <Text>This is a toast notification.</Text>
-    </Flex>
+  <Toast onClose={onClose} py="4x">
+    <ToastIcon />
+    <ToastContent>
+      <Flex alignItems="flex-start">
+        <Box bg="gray.400" height={48} minWidth={48} />
+        <Space minWidth="4x" />
+        <Text>This is a toast notification.</Text>
+      </Flex>
+    </ToastContent>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithTitle = ({ onClose }) => (
-  <Toast isClosable onClose={onClose} py="4x">
-    <Box mb="2x">
-      <Text fontWeight="bold">Notification Title</Text>
-    </Box>
-    <Box mr="-10x">
-      <Text>This is a toast notification.</Text>
-    </Box>
+  <Toast onClose={onClose} py="4x">
+    <ToastIcon />
+    <ToastContent>
+      <Box mb="2x">
+        <Text fontWeight="bold">Notification Title</Text>
+      </Box>
+      <Box mr="-10x">
+        <Text>This is a toast notification.</Text>
+      </Box>
+    </ToastContent>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithActionButton = ({ onClose }) => (
-  <Toast isClosable onClose={onClose} py="4x">
-    <Box mb="6x">
-      <Text>This is a toast notification.</Text>
-    </Box>
-    <Flex justifyContent="flex-end" mr="-10x">
-      <ActionButton
-        // See above for the ActionButton component
-        size="sm"
-      >
-        Action Button
-      </ActionButton>
-    </Flex>
+  <Toast onClose={onClose} py="4x">
+    <ToastIcon />
+    <ToastContent>
+      <Box mb="6x">
+        <Text>This is a toast notification.</Text>
+      </Box>
+      <Flex justifyContent="flex-end" mr="-10x">
+        <ActionButton
+          // See above for the ActionButton component
+          size="sm"
+        >
+          Action Button
+        </ActionButton>
+      </Flex>
+    </ToastContent>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithActionLink = ({ onClose }) => (
-  <Toast isClosable onClose={onClose} py="4x">
-    <Box mb="6x">
-      <Text>This is a toast notification.</Text>
-    </Box>
-    <Flex justifyContent="flex-end" mr="-10x">
-      <Link>Action Link</Link>
-    </Flex>
+  <Toast onClose={onClose} py="4x">
+    <ToastIcon />
+    <ToastContent>
+      <Box mb="6x">
+        <Text>This is a toast notification.</Text>
+      </Box>
+      <Flex justifyContent="flex-end" mr="-10x">
+        <Link>Action Link</Link>
+      </Flex>
+    </ToastContent>
+    <ToastCloseButton />
   </Toast>
 );
 
 const ToastWithAllTogether = ({ onClose }) => (
-  <Toast isClosable onClose={onClose} py="4x">
-    <Box mb="2x">
-      <Text fontWeight="bold">Notification Title</Text>
-    </Box>
-    <Flex alignItems="flex-start" mb="6x">
-      <Box
-        bg="gray.400"
-        height={48}
-        minWidth={48}
-      />
-      <Space minWidth="4x" />
-      <Text>This is a toast notification.</Text>
-    </Flex>
-    <Flex justifyContent="flex-end" mr="-10x">
-      <ActionButton
-        // See above for the ActionButton component
-        size="sm"
-      >
-        Action Button
-      </ActionButton>
-    </Flex>
+  <Toast onClose={onClose} py="4x">
+    <ToastIcon />
+    <ToastContent>
+      <Box mb="2x">
+        <Text fontWeight="bold">Notification Title</Text>
+      </Box>
+      <Flex alignItems="flex-start" mb="6x">
+        <Box bg="gray.400" height={48} minWidth={48} />
+        <Space minWidth="4x" />
+        <Text>This is a toast notification.</Text>
+      </Flex>
+      <Flex justifyContent="flex-end" mr="-10x">
+        <ActionButton
+          // See above for the ActionButton component
+          size="sm"
+        >
+          Action Button
+        </ActionButton>
+      </Flex>
+    </ToastContent>
+    <ToastCloseButton />
   </Toast>
 );
 

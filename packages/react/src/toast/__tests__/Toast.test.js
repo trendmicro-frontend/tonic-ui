@@ -19,7 +19,7 @@ import {
   ToastTransition,
   ToastTransitionGroup,
   useColorStyle,
-} from '@tonic-ui/react/src';
+  ToastIcon, ToastDescription, ToastContent } from '@tonic-ui/react/src';
 import { useToggle } from '@tonic-ui/react-hooks';
 import { callEventHandlers, transitionDuration } from '@tonic-ui/utils';
 import React, { useState } from 'react';
@@ -51,11 +51,12 @@ describe('Toast', () => {
         <Collapse in={isOpen} unmountOnExit>
           <Toast
             data-testid="toast"
-            appearance="success"
-            isClosable
+            status="success"
             onClose={callEventHandlers(() => toggle(false), onClose)}
           >
-            {message}
+            <ToastIcon />
+            <ToastDescription>{message}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         </Collapse>
       );
@@ -123,8 +124,7 @@ describe('Toast', () => {
                     >
                       <Toast
                         data-testid="toast"
-                        appearance={toast.appearance}
-                        isClosable={true}
+                        status={toast.appearance}
                         onClose={onClose}
                         sx={{
                           mb: '2x',
@@ -133,13 +133,11 @@ describe('Toast', () => {
                           boxShadow: colorStyle.shadow.thin,
                         }}
                       >
-                        <Text pr="10x">{toast.content}</Text>
-                        <ToastCloseButton
-                          data-testid="toast-close-button"
-                          top={10}
-                          right={8}
-                          position="absolute"
-                        />
+                        <ToastIcon />
+                        <ToastContent>
+                          <Text pr="10x">{toast.content}</Text>
+                        </ToastContent>
+                        <ToastCloseButton data-testid="toast-close-button" />
                       </Toast>
                     </ToastController>
                   </ToastTransition>

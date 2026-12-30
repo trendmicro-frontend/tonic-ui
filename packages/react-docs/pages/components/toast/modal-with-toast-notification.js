@@ -16,7 +16,7 @@ import {
   ToastController,
   ToastTransition,
   ToastTransitionGroup,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 import { CloseSIcon } from '@tonic-ui/react-icons';
 import { useState } from 'react';
 
@@ -164,8 +164,7 @@ const App = () => {
                       onClose={onClose}
                     >
                       <Toast
-                        appearance={toast.appearance}
-                        isClosable={true}
+                        status={toast.appearance}
                         onClose={onClose}
                         sx={{
                           mb: '2x',
@@ -174,7 +173,9 @@ const App = () => {
                           boxShadow: 'down.high',
                         }}
                       >
-                        {toast.content}
+                        <ToastIcon />
+                        <ToastDescription>{toast.content}</ToastDescription>
+                        <ToastCloseButton />
                       </Toast>
                     </ToastController>
                   </ToastTransition>

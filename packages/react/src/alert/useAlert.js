@@ -1,9 +1,10 @@
 import { useContext } from 'react';
 import { AlertContext } from './context';
 
-const useAlert = () => {
-  const context = useContext(AlertContext);
-  return context;
-};
+/**
+ * Read the nearest Alert.
+ * @returns {import('./context').AlertContextValue | undefined}
+ */
+const useAlert = () => useContext(AlertContext);
 
 export default useAlert;

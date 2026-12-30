@@ -9,6 +9,8 @@ exports[`Toast should render correctly 1`] = `
 }
 
 .emotion-4 {
+  min-width: 0;
+  max-width: 100%;
   -webkit-print-color-scheme: light;
   color-scheme: light;
 }
@@ -18,23 +20,41 @@ exports[`Toast should render correctly 1`] = `
   display: -webkit-flex;
   display: -ms-flexbox;
   display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  position: relative;
+  overflow-wrap: anywhere;
+  gap: var(--tonic-size-2x);
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  padding-left: var(--tonic-space-4x);
+  padding-right: var(--tonic-space-4x);
+  padding-top: var(--tonic-space-3x);
+  padding-bottom: var(--tonic-space-3x);
+  border-radius: var(--tonic-radius-md);
+  background-color: var(--tonic-color-background-highest);
+  color: var(--tonic-color-text-primary);
+  border-inline-start-color: var(--tonic-color-success-icon);
+  border-inline-start-style: solid;
+  border-inline-start-width: var(--tonic-borderWidth-4);
+  -webkit-padding-start: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-4));
+  padding-inline-start: calc(var(--tonic-space-4x) - var(--tonic-borderWidth-4));
+}
+
+*:where(.emotion-6:has(> [data-tonic="ToastContent"])) {
   -webkit-align-items: flex-start;
   -webkit-box-align: flex-start;
   -ms-flex-align: flex-start;
   align-items: flex-start;
-  -webkit-box-pack: justify;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  position: relative;
-  padding-left: var(--tonic-space-3x);
-  padding-right: var(--tonic-space-4x);
+  width: 480px;
   padding-top: var(--tonic-space-4x);
   padding-bottom: var(--tonic-space-4x);
-  background-color: var(--tonic-color-background-highest);
-  color: var(--tonic-color-text-primary);
-  border-left-color: var(--tonic-color-success-icon);
-  border-left-style: solid;
-  border-left-width: var(--tonic-borderWidth-4);
 }
 
 .emotion-8 {
@@ -43,8 +63,17 @@ exports[`Toast should render correctly 1`] = `
   display: -webkit-inline-flex;
   display: -ms-inline-flexbox;
   display: inline-flex;
-  margin-right: var(--tonic-space-2x);
-  margin-top: var(--tonic-space-1h);
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-flex-shrink: 0;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+}
+
+*:where([data-tonic="Toast"]:has(> [data-tonic="ToastContent"]) > .emotion-8) {
+  height: 1lh;
 }
 
 .emotion-10 {
@@ -61,8 +90,10 @@ exports[`Toast should render correctly 1`] = `
 }
 
 .emotion-12 {
-  padding-right: var(--tonic-space-10x);
-  width: 100%;
+  -webkit-flex: 1 1 auto;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .emotion-14 {
@@ -70,9 +101,9 @@ exports[`Toast should render correctly 1`] = `
   -moz-appearance: none;
   -ms-appearance: none;
   appearance: none;
-  background-color: inherit;
+  background-color: var(--tonic-color-transparent);
   border: none;
-  color: inherit;
+  color: var(--tonic-color-text-tertiary);
   cursor: pointer;
   outline: 0;
   padding: 0;
@@ -88,13 +119,17 @@ exports[`Toast should render correctly 1`] = `
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  color: var(--tonic-color-text-tertiary);
-  width: var(--tonic-size-8x);
-  height: var(--tonic-size-8x);
-  background-color: var(--tonic-color-transparent);
-  position: absolute;
-  top: var(--tonic-space-10q);
-  right: var(--tonic-space-2x);
+  width: var(--tonic-size-6x);
+  height: var(--tonic-size-6x);
+  -webkit-flex-shrink: 0;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  -webkit-margin-start: auto;
+  margin-inline-start: auto;
+}
+
+*:where([data-tonic="Toast"]:has(> [data-tonic="ToastContent"]) > .emotion-14) {
+  margin-block: calc((1lh - var(--tonic-size-6x)) / 2);
 }
 
 .emotion-14:focus-visible {
@@ -156,7 +191,7 @@ exports[`Toast should render correctly 1`] = `
           </div>
           <div
             class="emotion-12 emotion-1"
-            data-tonic="ToastMessage"
+            data-tonic="ToastDescription"
           >
             This is a toast message
           </div>

@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Collapse } from '@tonic-ui/react';
+import { Alert, Box, Button, Collapse, AlertIcon, AlertCloseButton, AlertDescription } from '@tonic-ui/react';
 import { useState } from 'react';
 
 const App = () => {
@@ -9,8 +9,10 @@ const App = () => {
   return (
     <>
       <Collapse in={isOpen}>
-        <Alert isClosable severity="info" onClose={handleClose}>
-          Click the close button on the right side.
+        <Alert status="info" onClose={handleClose}>
+          <AlertIcon />
+          <AlertDescription>Click the close button on the right side.</AlertDescription>
+          <AlertCloseButton />
         </Alert>
       </Collapse>
       <Box mt="4x">

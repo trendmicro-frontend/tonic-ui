@@ -9,7 +9,7 @@ import {
   Space,
   Stack,
   Text,
-} from '@tonic-ui/react';
+  AlertIcon, AlertContent } from '@tonic-ui/react';
 import SkeletonBlock from '@/components/SkeletonBlock';
 
 const App = () => {
@@ -20,8 +20,11 @@ const App = () => {
           Modal Title
         </ModalHeader>
         <ModalBody>
-          <Alert variant="outline" severity="warning" mb="4x">
-            <Text>This is a warning alert</Text>
+          <Alert variant="surface" status="warning" mb="4x">
+            <AlertIcon />
+            <AlertContent>
+              <Text>This is a warning alert</Text>
+            </AlertContent>
           </Alert>
           <Text mb="4x">
             Modal body text goes here.

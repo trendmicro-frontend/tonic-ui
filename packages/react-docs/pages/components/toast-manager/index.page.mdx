@@ -41,7 +41,7 @@ Next, wrap your application with `ToastManager`:
 Once `ToastManager` is set up, you can use the `useToastManager` Hook to create and manage toasts from any component:
 
 ```jsx
-import { useToastManager } from '@tonic-ui/react';
+import { Box, Button, Toast, ToastDescription, ToastCloseButton, useToastManager } from '@tonic-ui/react';
 
 function MyComponent() {
   const toast = useToastManager();
@@ -56,9 +56,9 @@ function MyComponent() {
 
       return (
         <Box sx={styleProps}>
-          <Toast data-toast-id={id} isClosable onClose={onClose}>
+          <Toast data-toast-id={id} onClose={onClose}><ToastDescription>
             This is a toast notification
-          </Toast>
+          </ToastDescription><ToastCloseButton /></Toast>
         </Box>
       );
     });
@@ -82,9 +82,9 @@ The `toast` method accepts a function that generates the toast element to displa
 
 ```jsx
 toast(({ id, data, onClose, placement }) => (
-  <Toast isClosable onClose={onClose}>
+  <Toast onClose={onClose}><ToastDescription>
     This is a toast notification
-  </Toast>
+  </ToastDescription><ToastCloseButton /></Toast>
 ));
 ```
 

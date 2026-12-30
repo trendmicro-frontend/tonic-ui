@@ -17,7 +17,7 @@ import {
   ToastController,
   ToastTransition,
   usePortalManager,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 import { ErrorIcon, InfoIcon, SuccessIcon, WarningMinorIcon } from '@tonic-ui/react-icons';
 import { forwardRef, useRef, useState } from 'react';
 import { TransitionGroup } from 'react-transition-group';
@@ -146,14 +146,15 @@ const ModalExample = forwardRef((
                   onClose={toast?.onClose}
                 >
                   <Toast
-                    appearance={toast?.appearance}
-                    isClosable={toast?.isClosable}
+                    status={toast?.appearance}
                     onClose={toast?.onClose}
                     mb="2x"
                     minWidth={280} // The toast has a minimum width of 280 pixels
                     width="fit-content"
                   >
-                    {toast?.content}
+                    <ToastIcon />
+                    <ToastDescription>{toast?.content}</ToastDescription>
+                    {toast?.isClosable ? <ToastCloseButton /> : null}
                   </Toast>
                 </ToastController>
               </ToastTransition>

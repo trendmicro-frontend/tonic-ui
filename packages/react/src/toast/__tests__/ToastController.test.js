@@ -2,7 +2,7 @@ import React from 'react';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Toast, ToastController } from '@tonic-ui/react/src';
+import { Toast, ToastController, ToastIcon, ToastDescription } from '@tonic-ui/react/src';
 
 jest.useFakeTimers();
 
@@ -22,7 +22,8 @@ describe('ToastController', () => {
         onClose={onClose}
       >
         <Toast data-testid="toast">
-          This is a toast
+          <ToastIcon />
+          <ToastDescription>This is a toast</ToastDescription>
         </Toast>
       </ToastController>
     );

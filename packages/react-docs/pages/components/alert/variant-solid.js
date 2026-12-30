@@ -1,8 +1,11 @@
-import { Alert, Text } from '@tonic-ui/react';
+import { Alert, Text, AlertIcon, AlertContent } from '@tonic-ui/react';
 
 const App = () => (
-  <Alert variant="solid" severity="info">
-    <Text>This is an important message.</Text>
+  <Alert variant="banner" status="info">
+    <AlertIcon />
+    <AlertContent>
+      <Text>This is an important message.</Text>
+    </AlertContent>
   </Alert>
 );
 

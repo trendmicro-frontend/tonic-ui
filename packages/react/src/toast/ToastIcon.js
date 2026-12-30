@@ -4,60 +4,37 @@ import {
   WarningMinorIcon,
   ErrorIcon,
 } from '@tonic-ui/react-icons';
-import React, { forwardRef, useMemo } from 'react';
+import { composeSx } from '@tonic-ui/utils/internal';
+import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
-import { Icon } from '../icon';
-import {
-  useToastIconStyle,
-} from './styles';
+import { useToastIconStyle } from './styles';
 import useToast from './useToast';
+
+const statusIcons = {
+  success: SuccessIcon,
+  info: InfoIcon,
+  warning: WarningMinorIcon,
+  error: ErrorIcon,
+};
 
 /**
  * @typedef {Object} ToastIconProps
- * @property {React.ReactNode} [children] - The content of the toast icon.
+ * @property {React.ReactNode} [children] - The custom icon.
  */
 
-/**
- * @type {ForwardRefComponent<'div', ToastIconProps>}
- */
+/** @type {ForwardRefComponent<'div', ToastIconProps, HTMLDivElement>} */
 const ToastIcon = forwardRef((inProps, ref) => {
-  const props = useDefaultProps({ props: inProps, name: 'ToastIcon' });
-  const toastContext = useToast(); // context might be an undefined value
-  const {
-    appearance,
-    icon: iconProp,
-  } = { ...toastContext };
-  const styleProps = useToastIconStyle({ appearance });
-  const icon = useMemo(() => {
-    if (typeof iconProp === 'string') {
-      return (
-        <Icon icon={iconProp} />
-      );
-    }
-    if (iconProp === undefined) {
-      const IconComponent = {
-        success: SuccessIcon,
-        info: InfoIcon,
-        warning: WarningMinorIcon,
-        error: ErrorIcon,
-      }[appearance];
-      return IconComponent ? <IconComponent size="4x" /> : null;
-    }
-    return iconProp;
-  }, [appearance, iconProp]);
-
-  if (!icon) {
+  const { __sx: __sxProp, children, ...rest } = useDefaultProps({ props: inProps, name: 'ToastIcon' });
+  const context = useToast();
+  const StatusIcon = statusIcons[context?.status];
+  const styleProps = useToastIconStyle({ status: context?.status });
+  if (children === false || (!StatusIcon && (children === null || children === undefined))) {
     return null;
   }
-
   return (
-    <Box
-      ref={ref}
-      {...styleProps}
-      {...props}
-    >
-      {icon}
+    <Box ref={ref} {...rest} __sx={composeSx(styleProps, __sxProp)}>
+      {children ?? <StatusIcon size="4x" />}
     </Box>
   );
 });

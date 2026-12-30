@@ -1,2 +1,2 @@
-export const defaultSeverity = 'success';
-export const defaultVariant = 'solid';
+export const defaultStatus = 'info';
+export const defaultVariant = 'banner';

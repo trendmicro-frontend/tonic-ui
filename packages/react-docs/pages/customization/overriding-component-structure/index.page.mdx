@@ -20,21 +20,17 @@ You customize a slot in two independent ways:
 
 ## Passing props to a slot
 
-Use `slotProps` to forward props to a slot's element without replacing it. The `Alert`, `Drawer`, `Modal`, `Tag`, and `Toast` components support a `closeButton` slot. Use `slotProps.closeButton` to pass additional props to the close button, or `slots.closeButton` to replace the default close button implementation.
+Use `slotProps` to forward props to a slot's element without replacing it. The `Drawer`, `Modal`, and `Tag` components support a `closeButton` slot. Use `slotProps.closeButton` to pass additional props to the close button, or `slots.closeButton` to replace the default close button implementation.
 
-For `Alert`, `Tag`, and `Toast`, specify `slotProps.closeButton` directly on the component.
+For `Tag`, specify `slotProps.closeButton` directly on the component. For Alert and Toast, add the CloseButton explicitly and pass props directly to it.
 
 ```jsx
 <Alert
-  isClosable
   onClose={onClose}
-  slotProps={{
-    closeButton: {
-      'data-test': 'alert-close-button',
-    },
-  }}
 >
-  Alert content
+  <AlertIcon />
+  <AlertDescription>Alert content</AlertDescription>
+  <AlertCloseButton data-test="alert-close-button" />
 </Alert>
 ```
 

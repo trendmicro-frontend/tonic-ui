@@ -1,30 +1,54 @@
-import { Alert, Stack, Text } from '@tonic-ui/react';
+import { Alert, Stack, Text, AlertIcon, AlertContent } from '@tonic-ui/react';
 
 const App = () => (
   <Stack direction="column" spacing="4x">
-    <Alert variant="solid" severity="success">
-      <Text>This is a success alert.</Text>
+    <Alert variant="banner" status="success">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is a success alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="solid" severity="info">
-      <Text>This is an info alert.</Text>
+    <Alert variant="banner" status="info">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is an info alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="solid" severity="warning">
-      <Text>This is a warning alert.</Text>
+    <Alert variant="banner" status="warning">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is a warning alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="solid" severity="error">
-      <Text>This is an error alert.</Text>
+    <Alert variant="banner" status="error">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is an error alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="outline" severity="success">
-      <Text>This is a success alert.</Text>
+    <Alert variant="surface" status="success">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is a success alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="outline" severity="info">
-      <Text>This is an info alert.</Text>
+    <Alert variant="surface" status="info">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is an info alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="outline" severity="warning">
-      <Text>This is a warning alert.</Text>
+    <Alert variant="surface" status="warning">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is a warning alert.</Text>
+      </AlertContent>
     </Alert>
-    <Alert variant="outline" severity="error">
-      <Text>This is an error alert.</Text>
+    <Alert variant="surface" status="error">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is an error alert.</Text>
+      </AlertContent>
     </Alert>
   </Stack>
 );

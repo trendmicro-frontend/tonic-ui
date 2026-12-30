@@ -7,7 +7,7 @@
 ## Import
 
 ```js
-import { useToastManager } from '@tonic-ui/react';
+import { Box, Button, Toast, ToastDescription, ToastCloseButton, useToastManager } from '@tonic-ui/react';
 ```
 
 ## Reference
@@ -154,9 +154,9 @@ toast.setState({
     {
       id: 1,
       content: ({ id, data, onClose, placement }) => (
-        <Toast data-toast-id={id} isClosable onClose={onClose}>
+        <Toast data-toast-id={id} onClose={onClose}><ToastDescription>
           This is a toast
-        </Toast>
+        </ToastDescription><ToastCloseButton /></Toast>
       ),
       duration: 3000,
       placement: 'top',
@@ -180,9 +180,9 @@ toast.setState(prevState => ({
     {
       id: 1,
       content: ({ id, data, onClose, placement }) => (
-        <Toast data-toast-id={id} isClosable onClose={onClose}>
+        <Toast data-toast-id={id} onClose={onClose}><ToastDescription>
           This is a toast
-        </Toast>
+        </ToastDescription><ToastCloseButton /></Toast>
       ),
       duration: null,
       placement: 'top',
@@ -201,9 +201,9 @@ The toast state is a placement object, each placement contains an array of objec
     {
       id: 1, // A unique identifier that represents the toast
       content: ({ id, data, onClose, placement }) => (
-        <Toast data-toast-id={id} isClosable onClose={onClose}>
+        <Toast data-toast-id={id} onClose={onClose}><ToastDescription>
           This is a toast
-        </Toast>
+        </ToastDescription><ToastCloseButton /></Toast>
       ),
       data: {
         // The user-defined data supplied to the toast

@@ -8,7 +8,7 @@ import {
   useColorMode,
   useColorStyle,
   useToastManager,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 import { ErrorIcon, InfoIcon, SuccessIcon, WarningMinorIcon } from '@tonic-ui/react-icons';
 
 const MAX_TOASTS = 3;
@@ -65,8 +65,10 @@ const App = () => {
             width: 320,
           }}
         >
-          <Toast appearance={appearance} isClosable onClose={onClose}>
-            {content}
+          <Toast status={appearance} onClose={onClose}>
+            <ToastIcon />
+            <ToastDescription>{content}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         </ToastLayout>
       );

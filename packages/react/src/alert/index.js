@@ -1,15 +1,15 @@
 import Alert from './Alert';
 import AlertCloseButton from './AlertCloseButton';
 import AlertIcon from './AlertIcon';
-import AlertMessage from './AlertMessage';
-
-Alert.CloseButton = AlertCloseButton;
-Alert.Icon = AlertIcon;
-Alert.Message = AlertMessage;
+import AlertContent from './AlertContent';
+import AlertDescription from './AlertDescription';
+import AlertTitle from './AlertTitle';
 
 export {
   Alert,
   AlertCloseButton,
   AlertIcon,
-  AlertMessage,
+  AlertContent,
+  AlertDescription,
+  AlertTitle,
 };

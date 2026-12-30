@@ -4,7 +4,9 @@ import ToastContainer from './ToastContainer';
 import ToastController from './ToastController';
 import ToastIcon from './ToastIcon';
 import ToastManager from './ToastManager';
-import ToastMessage from './ToastMessage';
+import ToastContent from './ToastContent';
+import ToastDescription from './ToastDescription';
+import ToastTitle from './ToastTitle';
 import ToastTransition from './ToastTransition';
 import ToastTransitionGroup from './ToastTransitionGroup';
 import useToastManager from './useToastManager';
@@ -16,7 +18,9 @@ export {
   ToastController,
   ToastIcon,
   ToastManager,
-  ToastMessage,
+  ToastContent,
+  ToastDescription,
+  ToastTitle,
   ToastTransition,
   ToastTransitionGroup,
   useToastManager,

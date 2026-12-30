@@ -1,4 +1,4 @@
-import { Box, Button, Divider, Flex, TextLabel, Toast, ToastManager, useToastManager } from '@tonic-ui/react';
+import { Box, Button, Divider, Flex, TextLabel, Toast, ToastManager, useToastManager, ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 import { useRef, useState } from 'react';
 
 const FormGroup = (props) => (
@@ -22,8 +22,10 @@ const ToastApp = () => {
           };
           return (
             <Box sx={styleProps}>
-              <Toast isClosable onClose={onClose}>
-                This is a toast message #{data.index + 1}
+              <Toast onClose={onClose}>
+                <ToastIcon />
+                <ToastDescription>This is a toast message #{data.index + 1}</ToastDescription>
+                <ToastCloseButton />
               </Toast>
             </Box>
           );

@@ -1,7 +1,7 @@
 import { act, screen, waitFor, waitForElementToBeRemoved } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Box, Button, Toast, ToastCloseButton, ToastManager, useToastManager } from '@tonic-ui/react/src';
+import { Box, Button, Toast, ToastCloseButton, ToastManager, useToastManager, ToastIcon, ToastDescription } from '@tonic-ui/react/src';
 import { transitionDuration } from '@tonic-ui/utils';
 import React, { useCallback, useRef } from 'react';
 
@@ -20,13 +20,10 @@ describe('ToastManager', () => {
       const handleClick = useCallback(() => {
         toast(({ onClose, placement }) => {
           return (
-            <Toast
-              appearance="success"
-              isClosable
-              onClose={onClose}
-              data-testid="toast"
-            >
-              {message}
+            <Toast status="success" onClose={onClose} data-testid="toast">
+              <ToastIcon />
+              <ToastDescription>{message}</ToastDescription>
+              <ToastCloseButton />
             </Toast>
           );
         }, { placement });
@@ -74,13 +71,10 @@ describe('ToastManager', () => {
       const handleClick = useCallback(() => {
         toast(({ onClose, placement }) => {
           return (
-            <Toast
-              appearance="success"
-              isClosable
-              onClose={onClose}
-              data-testid="toast"
-            >
-              {message}
+            <Toast status="success" onClose={onClose} data-testid="toast">
+              <ToastIcon />
+              <ToastDescription>{message}</ToastDescription>
+              <ToastCloseButton />
             </Toast>
           );
         }, { placement });
@@ -124,13 +118,10 @@ describe('ToastManager', () => {
       const handleClick = useCallback(() => {
         toast(({ onClose, placement }) => {
           return (
-            <Toast
-              appearance="success"
-              isClosable
-              onClose={onClose}
-              data-testid="toast"
-            >
-              {message}
+            <Toast status="success" onClose={onClose} data-testid="toast">
+              <ToastIcon />
+              <ToastDescription>{message}</ToastDescription>
+              <ToastCloseButton />
             </Toast>
           );
         }, {
@@ -182,18 +173,10 @@ describe('ToastManager', () => {
         const toastCloseButtonTestId = `toast-close-button-${testId}`;
         toast(({ onClose, placement }) => {
           return (
-            <Toast
-              data-testid={toastTestId}
-              appearance="success"
-              onClose={onClose}
-            >
-              {message}
-              <ToastCloseButton
-                data-testid={toastCloseButtonTestId}
-                top={10}
-                right={8}
-                position="absolute"
-              />
+            <Toast data-testid={toastTestId} status="success" onClose={onClose}>
+              <ToastIcon />
+              <ToastDescription>{message}</ToastDescription>
+              <ToastCloseButton data-testid={toastCloseButtonTestId} />
             </Toast>
           );
         }, { placement });
@@ -253,13 +236,10 @@ describe('ToastManager', () => {
       const handleClickAddToast = useCallback(() => {
         toast(({ onClose, placement }) => {
           return (
-            <Toast
-              appearance="success"
-              isClosable
-              onClose={onClose}
-              data-testid="toast"
-            >
-              {message}
+            <Toast status="success" onClose={onClose} data-testid="toast">
+              <ToastIcon />
+              <ToastDescription>{message}</ToastDescription>
+              <ToastCloseButton />
             </Toast>
           );
         }, { placement });
@@ -318,13 +298,10 @@ describe('ToastManager', () => {
       const handleClick = useCallback(() => {
         toast(({ onClose, placement }) => {
           return (
-            <Toast
-              appearance="success"
-              isClosable
-              onClose={onClose}
-              data-testid="toast"
-            >
-              {message}
+            <Toast status="success" onClose={onClose} data-testid="toast">
+              <ToastIcon />
+              <ToastDescription>{message}</ToastDescription>
+              <ToastCloseButton />
             </Toast>
           );
         }, {
@@ -382,13 +359,10 @@ describe('ToastManager', () => {
       const toast = useToastManager();
       const handleClickAddToast = useCallback(() => {
         toast(({ onClose, placement }) => (
-          <Toast
-            appearance="success"
-            isClosable
-            onClose={onClose}
-            data-testid={toastId}
-          >
-            {message}
+          <Toast status="success" onClose={onClose} data-testid={toastId}>
+            <ToastIcon />
+            <ToastDescription>{message}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         ), { id: toastId });
       }, [toast]);
@@ -440,13 +414,10 @@ describe('ToastManager', () => {
       const toast = useToastManager();
       const handleClickAddToast = useCallback(() => {
         toast(({ onClose, placement }) => (
-          <Toast
-            appearance="success"
-            isClosable
-            onClose={onClose}
-            data-testid={toastId}
-          >
-            {message}
+          <Toast status="success" onClose={onClose} data-testid={toastId}>
+            <ToastIcon />
+            <ToastDescription>{message}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         ), { id: toastId });
       }, [toast]);
@@ -495,13 +466,10 @@ describe('ToastManager', () => {
     );
 
     const UpdatedToastContent = ({ onClose }) => (
-      <Toast
-        appearance="success"
-        isClosable
-        onClose={onClose}
-        data-testid={toastId}
-      >
-        {updatedMessage}
+      <Toast status="success" onClose={onClose} data-testid={toastId}>
+        <ToastIcon />
+        <ToastDescription>{updatedMessage}</ToastDescription>
+        <ToastCloseButton />
       </Toast>
     );
 
@@ -509,13 +477,10 @@ describe('ToastManager', () => {
       const toast = useToastManager();
       const handleClickAddToast = useCallback(() => {
         toast(({ onClose }) => (
-          <Toast
-            appearance="success"
-            isClosable
-            onClose={onClose}
-            data-testid={toastId}
-          >
-            {initialMessage}
+          <Toast status="success" onClose={onClose} data-testid={toastId}>
+            <ToastIcon />
+            <ToastDescription>{initialMessage}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         ), { id: toastId });
       }, [toast]);
@@ -580,13 +545,10 @@ describe('ToastManager', () => {
       const toast = useToastManager();
       const handleClick = useCallback(() => {
         const result = toast(({ onClose }) => (
-          <Toast
-            appearance="error"
-            isClosable
-            onClose={onClose}
-            data-testid={toastId}
-          >
-            {message}
+          <Toast status="error" onClose={onClose} data-testid={toastId}>
+            <ToastIcon />
+            <ToastDescription>{message}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         ), { placement });
         expect(result).toBe(false);
@@ -643,23 +605,19 @@ describe('ToastManager', () => {
       const handleClickAddToasts = useCallback(() => {
         // Add toast for top-right placement
         toast(({ onClose }) => (
-          <Toast
-            appearance="success"
-            isClosable
-            onClose={onClose}
-          >
-            {message}
+          <Toast status="success" onClose={onClose}>
+            <ToastIcon />
+            <ToastDescription>{message}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         ), { placement: topPlacement });
 
         // Add toast for bottom-right placement
         toast(({ onClose }) => (
-          <Toast
-            appearance="success"
-            isClosable
-            onClose={onClose}
-          >
-            {message}
+          <Toast status="success" onClose={onClose}>
+            <ToastIcon />
+            <ToastDescription>{message}</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         ), { placement: bottomPlacement });
       }, [toast]);

@@ -29,7 +29,7 @@ import {
   createTheme,
   useColorMode,
   useToastManager,
-} from '@tonic-ui/react';
+  ToastIcon, ToastCloseButton, ToastDescription } from '@tonic-ui/react';
 import {
   useToggle,
 } from '@tonic-ui/react-hooks';
@@ -263,13 +263,10 @@ const InsideShadowDOMComponent = () => {
       };
       return (
         <Box sx={styleProps}>
-          <Toast
-            appearance="info"
-            data-toast-id={id}
-            isClosable
-            onClose={onClose}
-          >
-            This is a toast notification
+          <Toast status="info" data-toast-id={id} onClose={onClose}>
+            <ToastIcon />
+            <ToastDescription>This is a toast notification</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         </Box>
       );
@@ -347,13 +344,10 @@ const OutsideShadowDOMComponent = () => {
       };
       return (
         <Box sx={styleProps}>
-          <Toast
-            appearance="info"
-            data-toast-id={id}
-            isClosable
-            onClose={onClose}
-          >
-            This is a toast notification
+          <Toast status="info" data-toast-id={id} onClose={onClose}>
+            <ToastIcon />
+            <ToastDescription>This is a toast notification</ToastDescription>
+            <ToastCloseButton />
           </Toast>
         </Box>
       );

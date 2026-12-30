@@ -1,20 +1,18 @@
-import { Alert, Stack, Text } from '@tonic-ui/react';
+import { Alert, Stack, Text, AlertIcon, AlertContent } from '@tonic-ui/react';
 
 const App = () => (
   <Stack direction="column" spacing="4x">
-    <Alert
-      variant="solid"
-      severity="none"
-      backgroundColor="promotion.overlay"
-    >
-      <Text>This is a promotion message</Text>
+    <Alert variant="banner" status="neutral" backgroundColor="promotion.overlay">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is a promotion message</Text>
+      </AlertContent>
     </Alert>
-    <Alert
-      variant="outline"
-      severity="none"
-      borderColor="promotion.icon"
-    >
-      <Text>This is a promotion message</Text>
+    <Alert variant="surface" status="neutral" borderColor="promotion.icon">
+      <AlertIcon />
+      <AlertContent>
+        <Text>This is a promotion message</Text>
+      </AlertContent>
     </Alert>
   </Stack>
 );
