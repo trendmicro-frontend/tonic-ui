@@ -327,7 +327,7 @@
       "id": 46,
       "name": "review-shared-style-threshold",
       "prompt": "Review a PR that extracts a three-property layout object shared only by ButtonGroup and ToggleButtonGroup. No behavior changed. Is the abstraction justified?",
-      "expected_output": "Applies the component conventions Rule of Three. Counts two independent users and recommends keeping the style local. Does not invent a behavior defect or edit files in review mode.",
+      "expected_output": "Applies the component conventions Rule of Three. Counts two independent consumers and recommends keeping the style local. Does not invent a behavior defect or edit files in review mode.",
       "files": []
     }
   ]
