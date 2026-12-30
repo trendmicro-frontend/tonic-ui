@@ -1,6 +1,110 @@
 import { expect, test } from '@playwright/test';
 import { visit } from '../helpers.mjs';
-import { capture } from '../../../../../test/e2e/screenshots.mjs';
+import { capture, captureColorModes } from '../../../../../test/e2e/screenshots.mjs';
+
+// Check both sides of the seam. A missing corner can be on the masked button.
+const expectEqualWidthSeam = async (first, second) => {
+  const { x, y, height } = await second.boundingBox();
+  const stroke = 1;
+  const png = await first.page().screenshot({
+    clip: { x: Math.round(x) - 2 * stroke, y: Math.round(y), width: 4 * stroke, height: Math.round(height) },
+    animations: 'disabled',
+    scale: 'css',
+  });
+  const rows = await first.evaluate(async (_, { image, stroke }) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${image}`)).blob());
+    const { width, height } = bitmap;
+    const ctx = new OffscreenCanvas(width, height).getContext('2d');
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    const pixels = new Uint32Array(ctx.getImageData(0, 0, width, height).data.buffer);
+    const isBorder = pixel => pixel === pixels[0] || pixel === pixels[width - 1];
+    const middle = Math.floor(height / 2) * width;
+    return {
+      top: pixels.subarray(0, width * stroke).every(isBorder),
+      bottom: pixels.subarray(-width * stroke).every(isBorder),
+      middle: Array.from(pixels.subarray(middle, middle + width), isBorder),
+    };
+  }, { image: png.toString('base64'), stroke });
+  expect(rows.top && rows.bottom).toBe(true);
+  const blank = '0'.repeat(stroke);
+  const line = '1'.repeat(stroke);
+  expect([blank + line + blank + blank, blank + blank + line + blank]).toContain(rows.middle.map(Number).join(''));
+};
+
+for (const variant of ['solid', 'neutral', 'outline', 'ghost', 'emphasis']) {
+  test(`button matrix ${variant}`, { tag: '@button-group' }, async ({ page }) => {
+    await page.setViewportSize({ width: 960, height: 720 });
+    const matrix = page.getByTestId('matrix');
+    const actions = matrix.getByRole('button', { disabled: false });
+    const equal = matrix.getByRole('group', { name: 'Equal width' }).getByRole('button');
+    await captureColorModes(page, 'button-group', `${variant}-single-focus`, async (colorMode) => {
+      await visit(page, 'button-group', { variant, colorMode });
+      const controls = await actions.all();
+      const geometry = () => actions.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+      const initial = await geometry();
+      if (variant === 'outline') {
+        await expectEqualWidthSeam(equal.first(), equal.last());
+      }
+      for (const action of controls) {
+        await page.keyboard.press('Tab');
+        await expect(action).toBeFocused();
+        await expect(action).toHaveCSS('box-shadow', /0px 0px 0px 1px, .*0px 0px 0px 2px$/);
+        expect(await geometry()).toEqual(initial);
+      }
+      await page.keyboard.press('Tab');
+      await expect(page.getByTestId('page-outside')).toBeFocused();
+      if (variant === 'outline') {
+        expect(await equal.last().evaluate(node => node.getAnimations().map(a => a.transitionProperty))).not.toContain('border-left-color');
+        await expectEqualWidthSeam(equal.first(), equal.last());
+      }
+      for (const action of controls.reverse()) {
+        await page.keyboard.press('Shift+Tab');
+        await expect(action).toBeFocused();
+      }
+    });
+
+    if (process.env.E2E_SCREENSHOTS !== '1') {
+      return;
+    }
+    for (const target of ['single', 'joined', 'compact', 'separate', 'Equal width']) {
+      const single = target === 'single';
+      const layout = target === 'Equal width' ? 'equal-width' : target;
+      for (const state of single ? ['hover', 'pressed'] : ['focus', 'hover', 'pressed']) {
+        await captureColorModes(page, 'button-group', `${variant}-${layout}-${state}`, async (colorMode) => {
+          await page.mouse.up();
+          await page.mouse.move(1, 1);
+          await visit(page, 'button-group', { variant, colorMode });
+          const group = matrix.getByRole('group', { name: target }).getByRole('button');
+          const control = single ? actions.first() : group.nth(1);
+          if (state === 'focus') {
+            await group.first().focus();
+            await page.keyboard.press('Tab');
+            await expect(control).toBeFocused();
+          } else {
+            await control.hover();
+            if (state === 'pressed') {
+              await page.mouse.down();
+            }
+          }
+          await control.evaluate(node => Promise.all(node.getAnimations().filter(animation => animation instanceof CSSTransition).map(animation => animation.finished)));
+        });
+      }
+    }
+  });
+}
+
+if (process.env.E2E_SCREENSHOTS === '1') {
+  for (const orientation of ['horizontal', 'vertical']) {
+    test(`review ${orientation} joined and RTL groups`, { tag: '@button-group' }, async ({ page }) => {
+      await page.setViewportSize({ width: 1520, height: 800 });
+      await captureColorModes(page, 'button-group', orientation, async (colorMode) => {
+        await visit(page, 'button-group', { colorMode, orientation });
+        await expect(page.getByTestId('mixed')).toBeVisible();
+      });
+    });
+  }
+}
 
 // Compare every divider pixel, including both corners, with the outer border.
 const expectJoinedEdge = async (control, vertical, first) => {
@@ -53,9 +157,6 @@ test('equalWidth is independent of group width and preserves vertical layout', {
     if (id === 'fixed') {
       await expect(group).toHaveCSS('width', '240px');
       expect([one.width, two.width]).toEqual([120, 120]);
-      const buttons = group.getByRole('button');
-      await expect(buttons.first()).not.toHaveCSS('border-right-color', 'rgba(0, 0, 0, 0)');
-      await expect(buttons.last()).toHaveCSS('border-left-color', 'rgba(0, 0, 0, 0)');
     }
     if (id === 'full') {
       await expect(group).toHaveCSS('width', '300px');

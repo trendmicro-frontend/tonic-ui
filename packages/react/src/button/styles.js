@@ -292,15 +292,22 @@ const outlined = 'button:is([data-variant="outline"], [data-variant="secondary"]
 const nonOutlined = 'button[data-variant]:not([data-variant="outline"], [data-variant="secondary"])';
 
 // Hide the entire shared edge, including the corners of translucent borders.
-const joinedOutlineStyle = (token, vertical) => {
+const joinedOutlineStyle = (token, vertical, equalColumns) => {
   const width = token.borderWidth(1);
   const stroke = state => `inset 0 0 0 ${width.css()} ${token.color(`border.interactive.primary.${state}`).css()}`;
   const start = 'var(--tonic-ui-button-mask-start, 0px)';
   const end = 'var(--tonic-ui-button-mask-end, 0px)';
-  const mask = direction => `linear-gradient(to ${direction}, transparent ${start}, #000 ${start} calc(100% - ${end}), transparent 0)`;
+  const mask = direction => {
+    const edge = `linear-gradient(to ${direction}, transparent ${start}, #000 ${start} calc(100% - ${end}), transparent 0)`;
+    // Equal-width cells touch without overlapping. Keep both horizontal borders intact.
+    const stroke = width.css();
+    return equalColumns
+      ? `${edge}, linear-gradient(#000 ${stroke}, transparent ${stroke} calc(100% - ${stroke}), #000 0)`
+      : edge;
+  };
   return {
     [`& > ${outlined} + ${outlined}`]: {
-      [vertical ? 'marginBlockStart' : 'marginInlineStart']: width.negate().css(),
+      ...(!equalColumns && { [vertical ? 'marginBlockStart' : 'marginInlineStart']: width.negate().css() }),
     },
     [`& > ${outlined}:has(+ ${outlined}):not(:enabled:hover, :focus-visible)`]: {
       '--tonic-ui-button-mask-end': width.css(),
@@ -353,14 +360,7 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
       [vertical ? 'borderEndStartRadius' : 'borderStartEndRadius']: radius,
     },
     ...(joined && {
-      // Negative margins enlarge stretched grid items. Keep the border box intact instead.
-      ...(equalColumns
-        ? {
-            [`& > ${outlined} + ${outlined}:not(:focus-visible)`]: {
-              borderInlineStartColor: 'transparent',
-            },
-          }
-        : joinedOutlineStyle(token, vertical)),
+      ...joinedOutlineStyle(token, vertical, equalColumns),
       '& > button:hover:not(:focus-visible)': { zIndex: 'auto' },
       [`& > ${nonOutlined}`]: {
         transition: createTransitionStyle(['background-color', 'color'], { duration: 200 }),

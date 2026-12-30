@@ -1,8 +1,33 @@
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Button, ButtonGroup, TonicProvider, createTheme } from '@tonic-ui/react/src';
+import { Button, ButtonGroup, Spinner, TonicProvider, createTheme } from '@tonic-ui/react/src';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 
 describe('Button', () => {
+  it('skips unavailable actions and activates the enabled override once per key', async () => {
+    const user = userEvent.setup();
+    const activate = jest.fn();
+    const unavailable = jest.fn();
+    const { getByRole } = render(
+      <ButtonGroup layout="separate" disabled>
+        <Button onClick={unavailable}>Previous</Button>
+        <Button aria-busy onClick={unavailable}>
+          Save<Spinner aria-hidden size="xs" />
+        </Button>
+        <Button disabled={false} onClick={activate}>Next</Button>
+      </ButtonGroup>
+    );
+    const saving = getByRole('button', { name: 'Save', busy: true });
+    expect(saving.lastChild).toHaveAttribute('role', 'progressbar');
+    await user.click(saving);
+    await user.tab();
+    expect(getByRole('button', { name: 'Next' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(activate).toHaveBeenCalledTimes(1);
+    await user.keyboard(' ');
+    expect(activate).toHaveBeenCalledTimes(2);
+    expect(unavailable).not.toHaveBeenCalled();
+  });
   it.each([
     ['solid', 'primary', 'primary', 'primary'],
     ['neutral', 'default', 'secondary', 'tertiary'],

@@ -1,8 +1,31 @@
 import React from 'react';
-import { Box, Button, ButtonGroup } from '../../../../src';
+import { Box, Button, ButtonGroup, Spinner } from '../../../../src';
+
+const ButtonMatrix = ({ variant }) => (
+  <Box data-testid="matrix" sx={{ display: 'grid', gridTemplateColumns: '140px 1fr', alignItems: 'center', gap: '4x', p: '4x', backgroundColor: 'background.highest', color: 'text.primary' }}>
+    <strong>{variant}</strong>
+    <Box sx={{ display: 'flex', gap: '3x' }}>
+      <Button variant={variant}>Save</Button>
+      <Button variant={variant} disabled>Save</Button>
+      <Button variant={variant} disabled aria-busy sx={{ gap: '1x' }}>Save<Spinner size="xs" aria-hidden /></Button>
+    </Box>
+    {['joined', 'compact', 'separate'].map(layout => (
+      <React.Fragment key={layout}>
+        <Box as="span">{layout}</Box>
+        <ButtonGroup variant={variant} layout={layout} role="group" aria-label={layout} sx={{ justifySelf: 'start' }}>
+          <Button>Day</Button><Button>Week</Button><Button>Year</Button>
+        </ButtonGroup>
+      </React.Fragment>
+    ))}
+    <Box as="span">Equal width</Box>
+    <ButtonGroup equalWidth variant={variant} role="group" aria-label="Equal width" sx={{ width: 240 }}>
+      <Button>Previous</Button><Button>Next</Button>
+    </ButtonGroup>
+  </Box>
+);
 
 const JoinedVariants = ({ orientation }) => (
-  <Box data-testid="joined" sx={{ display: 'flex', gap: '3x', borderColor: 'border.subtle' }}>
+  <Box data-testid="joined" sx={{ display: 'flex', gap: '3x', p: '4x', backgroundColor: 'background.highest', color: 'text.primary', borderColor: 'border.subtle' }}>
     <ButtonGroup data-testid="mixed" orientation={orientation} dir="rtl">
       <Box hidden />
       <Button variant="outline">One</Button>
@@ -60,8 +83,13 @@ const Layouts = () => (
   </Box>
 );
 
-const ButtonGroupFixture = ({ params }) => params.has('orientation')
-  ? <JoinedVariants orientation={params.get('orientation')} />
-  : <Layouts />;
+const ButtonGroupFixture = ({ params }) => {
+  if (params.has('variant')) {
+    return <ButtonMatrix variant={params.get('variant')} />;
+  }
+  return params.has('orientation')
+    ? <JoinedVariants orientation={params.get('orientation')} />
+    : <Layouts />;
+};
 
 export default ButtonGroupFixture;
