@@ -6,6 +6,15 @@ const defaultTheme = {
   space: [0, 4, 8, 16, 32, 64, 128, 256, 512],
 };
 
+test.each([
+  'paddingBlock', 'paddingBlockStart', 'paddingBlockEnd',
+  'paddingInline', 'paddingInlineStart', 'paddingInlineEnd',
+])('resolves %s from space and preserves CSS lengths', (property) => {
+  const theme = { space: { '3x': '0.75rem' } };
+  expect(padding({ theme, [property]: '3x' })).toEqual({ [property]: '0.75rem' });
+  expect(padding({ theme, [property]: '10%' })).toEqual({ [property]: '10%' });
+});
+
 test('returns style objects', () => {
   const styles = padding({
     theme: { ...defaultTheme },

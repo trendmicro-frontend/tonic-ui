@@ -6,6 +6,14 @@ const defaultTheme = {
   size: [0, 4, 8, 16, 32, 64, 128, 256, 512],
 };
 
+test.each([
+  'blockSize', 'inlineSize', 'minBlockSize', 'minInlineSize', 'maxBlockSize', 'maxInlineSize',
+])('resolves %s from the size scale and preserves raw CSS lengths', (property) => {
+  const theme = { ...defaultTheme, size: { '1q': '0.0625rem' } };
+  expect(layout({ theme, [property]: '1q' })).toEqual({ [property]: '0.0625rem' });
+  expect(layout({ theme, [property]: '50%' })).toEqual({ [property]: '50%' });
+});
+
 test('returns layout styles', () => {
   const style = layout({
     theme: { ...defaultTheme },

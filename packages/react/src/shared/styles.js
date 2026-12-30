@@ -31,15 +31,11 @@ const useIconButtonStyle = ({
   };
 };
 
-const getFocusRingShadow = (token, variant) => {
+const getFocusRingShadow = (token) => {
   const ring = (size, color) => `inset 0 0 0 ${token.size(size).css()} ${token.color(color).css()}`;
   const outer = ring('1q', 'component.keyboardFocused.outerFocusRing');
-  if (variant === 'ghost') {
-    return outer;
-  }
   const inner = ring('2q', 'component.keyboardFocused.innerFocusRing');
-  const shadow = `${outer}, ${inner}`;
-  return variant === 'secondary' ? `${shadow}, ${ring('3q', 'border.interactive.primary.enabled')}` : shadow;
+  return `${outer}, ${inner}`;
 };
 
 const equalWidthColumns = {

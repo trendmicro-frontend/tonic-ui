@@ -63,6 +63,30 @@ const config = {
     property: 'scrollPadding',
     scale: 'space',
   },
+  scrollPaddingBlock: {
+    property: 'scrollPaddingBlock',
+    scale: 'space',
+  },
+  scrollPaddingBlockStart: {
+    property: 'scrollPaddingBlockStart',
+    scale: 'space',
+  },
+  scrollPaddingBlockEnd: {
+    property: 'scrollPaddingBlockEnd',
+    scale: 'space',
+  },
+  scrollPaddingInline: {
+    property: 'scrollPaddingInline',
+    scale: 'space',
+  },
+  scrollPaddingInlineStart: {
+    property: 'scrollPaddingInlineStart',
+    scale: 'space',
+  },
+  scrollPaddingInlineEnd: {
+    property: 'scrollPaddingInlineEnd',
+    scale: 'space',
+  },
   scrollPaddingTop: {
     property: 'scrollPaddingTop',
     scale: 'space',

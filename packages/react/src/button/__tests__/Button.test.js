@@ -1,8 +1,33 @@
 import { render } from '@tonic-ui/react/test-utils/render';
-import { Button, ButtonGroup, TonicProvider, createTheme } from '@tonic-ui/react/src';
+import { Button, ButtonGroup, Spinner, TonicProvider, createTheme } from '@tonic-ui/react/src';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 
 describe('Button', () => {
+  it('skips unavailable actions and activates the enabled override once per key', async () => {
+    const user = userEvent.setup();
+    const activate = jest.fn();
+    const unavailable = jest.fn();
+    const { getByRole } = render(
+      <ButtonGroup layout="separate" disabled>
+        <Button onClick={unavailable}>Previous</Button>
+        <Button aria-busy onClick={unavailable}>
+          Save<Spinner aria-hidden size="xs" />
+        </Button>
+        <Button disabled={false} onClick={activate}>Next</Button>
+      </ButtonGroup>
+    );
+    const saving = getByRole('button', { name: 'Save', busy: true });
+    expect(saving.lastChild).toHaveAttribute('role', 'progressbar');
+    await user.click(saving);
+    await user.tab();
+    expect(getByRole('button', { name: 'Next' })).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(activate).toHaveBeenCalledTimes(1);
+    await user.keyboard(' ');
+    expect(activate).toHaveBeenCalledTimes(2);
+    expect(unavailable).not.toHaveBeenCalled();
+  });
   it.each([
     ['solid', 'primary', 'primary', 'primary'],
     ['neutral', 'default', 'secondary', 'tertiary'],
@@ -39,9 +64,11 @@ describe('Button', () => {
               Button
             </Button>
           );
-          expect(getByRole('button')).toHaveStyleRule('border-width', 'var(--tonic-borderWidth-1)');
-          expect(getByRole('button')).toHaveStyleRule('padding-left', 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))');
-          expect(getByRole('button')).toHaveStyleRule('padding-right', 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))');
+          const outlined = variant === 'secondary';
+          const padding = outlined ? 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))' : 'var(--tonic-space-3x)';
+          expect(getByRole('button')).toHaveStyleRule('border-width', outlined ? 'var(--tonic-borderWidth-1)' : '0');
+          expect(getByRole('button')).toHaveStyleRule('padding-left', padding);
+          expect(getByRole('button')).toHaveStyleRule('padding-right', padding);
           expect(asFragment()).toMatchSnapshot();
         });
       });
@@ -58,7 +85,7 @@ describe('Button', () => {
     const theme = createTheme({ space: { '3x': '5%' }, borderWidth: { 1: '1px' } });
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const padding = useCSSVariables ? 'calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1))' : 'calc(5% - 1px)';
@@ -88,7 +115,7 @@ describe('Button', () => {
     const theme = { space: { '3x': '24px' }, borderWidth: { 1: '2q' }, size: { '2q': '4px' } };
     const { getByRole } = render(
       <TonicProvider theme={theme}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const button = getByRole('button');
@@ -103,7 +130,7 @@ describe('Button', () => {
     const theme = createTheme({ borderWidth: { 1: { _light: 2, _dark: 3 } } });
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables colorMode={{ value: mode }}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const button = getByRole('button');
@@ -115,7 +142,7 @@ describe('Button', () => {
     const theme = { space: { '3x': '24px' }, borderWidth: { 1: { _light: '2px' } } };
     const { getByRole } = render(
       <TonicProvider theme={theme} useCSSVariables={useCSSVariables} colorMode={{ value: 'dark' }}>
-        <Button>Button</Button>
+        <Button variant="outline">Button</Button>
       </TonicProvider>
     );
     const button = getByRole('button');

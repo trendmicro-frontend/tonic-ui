@@ -1,11 +1,10 @@
 import { createTransitionStyle } from '@tonic-ui/utils';
 import { ensureBoolean } from 'ensure-type';
-import { equalWidthColumns, getFocusRingShadow } from '../shared/styles';
+import { equalWidthColumns } from '../shared/styles';
 import { useTheme } from '../theme';
 
 // ---------------- Default Button ----------------//
 const defaultVariantStyle = ({
-  theme,
   isInButtonGroup = false,
 }) => {
   // normal
@@ -27,10 +26,6 @@ const defaultVariantStyle = ({
     ? 'foreground.tertiary.active'
     : 'foreground.secondary.active';
 
-  // focusVisible
-  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
-
   // disabled
   const disabledBackgroundColor = isInButtonGroup
     ? 'foreground.tertiary.disabled'
@@ -45,12 +40,6 @@ const defaultVariantStyle = ({
     backgroundColor,
     borderColor: 'transparent',
     color,
-    _focusVisible: {
-      borderColor: focusVisibleBorderColor,
-      boxShadow: focusVisibleBoxShadow,
-      // Bring overlapping border to front when focused
-      zIndex: 1,
-    },
     _hover: {
       backgroundColor: hoverBackgroundColor,
       color: hoverColor,
@@ -78,7 +67,6 @@ const defaultVariantStyle = ({
 
 // ---------------- Secondary Button ----------------//
 const secondaryVariantStyle = ({
-  theme,
   isInButtonGroup = false,
 }) => {
   // normal
@@ -96,10 +84,6 @@ const secondaryVariantStyle = ({
   const activeBackgroundColor = 'foreground.subtle.active';
   const activeColor = 'text.accent';
 
-  // focusVisible
-  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = getFocusRingShadow(theme.token, 'secondary');
-
   // disabled
   const disabledBorderColor = 'border.interactive.primary.disabled';
   const disabledBackgroundColor = 'foreground.subtle.disabled';
@@ -114,12 +98,6 @@ const secondaryVariantStyle = ({
     borderColor,
     backgroundColor,
     color,
-    _focusVisible: {
-      borderColor: focusVisibleBorderColor,
-      boxShadow: focusVisibleBoxShadow,
-      // Bring overlapping border to front when focused
-      zIndex: 1,
-    },
     _hover: {
       color: hoverColor,
       '&:not(:focus-visible)': {
@@ -153,30 +131,16 @@ const secondaryVariantStyle = ({
 };
 
 // ---------------- Ghost Button ----------------//
-const ghostVariantStyle = ({
-  theme,
-}) => {
-  const style = secondaryVariantStyle({
-    theme,
-  });
+const ghostVariantStyle = () => {
+  const style = secondaryVariantStyle({});
   const color = 'text.secondary';
   const hoverColor = 'text.accent';
   const activeColor = 'text.accent';
-
-  // focusVisible
-  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = getFocusRingShadow(theme.token, 'ghost');
 
   return {
     ...style,
     borderColor: 'transparent',
     color,
-    _focusVisible: {
-      borderColor: focusVisibleBorderColor,
-      boxShadow: focusVisibleBoxShadow,
-      // Bring overlapping border to front when focused
-      zIndex: 1,
-    },
     _hover: {
       ...style._hover,
       color: hoverColor,
@@ -200,7 +164,6 @@ const ghostVariantStyle = ({
 // ---------------- Emphasis / Primary Button ----------------//
 const fillColorVariantStyle = ({
   type, // 'emphasis' | 'primary' | 'solid'
-  theme,
 }) => {
   // normal
   const backgroundColor = type === 'emphasis' ? 'red.600' : 'foreground.primary.enabled';
@@ -212,10 +175,6 @@ const fillColorVariantStyle = ({
   // active
   const activeBackgroundColor = type === 'emphasis' ? 'red.700' : 'foreground.primary.active';
 
-  // focusVisible
-  const focusVisibleBorderColor = 'component.keyboardFocused.outerFocusRing';
-  const focusVisibleBoxShadow = getFocusRingShadow(theme.token);
-
   // disabled
   const disabledBackgroundColor = 'foreground.primary.disabled';
   const disabledColor = 'text.disabled';
@@ -224,12 +183,6 @@ const fillColorVariantStyle = ({
     backgroundColor,
     borderColor: 'transparent',
     color,
-    _focusVisible: {
-      borderColor: focusVisibleBorderColor,
-      boxShadow: focusVisibleBoxShadow,
-      // Bring overlapping border to front when focused
-      zIndex: 1,
-    },
     _hover: {
       backgroundColor: hoverBackgroundColor,
       // Use a higher z-index value to bring overlapping border to front when hovered
@@ -246,14 +199,21 @@ const fillColorVariantStyle = ({
   };
 };
 
+const outerFocusRing = (token) => {
+  const ring = (size, color) => `0 0 0 ${token.size(size).css()} ${token.color(color).css()}`;
+  const inner = ring('1q', 'component.keyboardFocused.innerFocusRing');
+  const outer = ring('2q', 'component.keyboardFocused.outerFocusRing');
+  return `${inner}, ${outer}`;
+};
+
 const useButtonStyle = ({
   isInButtonGroup = false,
   size,
   variant,
 }) => {
-  const theme = useTheme();
-  const borderWidth = 1;
-  const px = '3x';
+  const { token } = useTheme();
+  const hasBorder = variant === 'outline' || variant === 'secondary';
+  const px = hasBorder ? token.space('3x').sub(token.borderWidth(1)).css() : '3x';
   const baseStyle = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -262,10 +222,22 @@ const useButtonStyle = ({
     userSelect: 'none',
     whiteSpace: 'nowrap',
     borderStyle: 'solid',
-    borderWidth,
+    borderWidth: hasBorder ? 1 : 0,
     borderRadius: 'sm',
-    px: theme.token.space(px).sub(theme.token.borderWidth(borderWidth)).css(),
-    transition: createTransitionStyle(['background-color', 'border-color', 'box-shadow', 'color'], { duration: 200 }),
+    px,
+    ...(hasBorder && isInButtonGroup && {
+      px: `var(--tonic-ui-button-px, ${px})`,
+      py: 'var(--tonic-ui-button-py, 0px)',
+    }),
+    _focusVisible: {
+      boxShadow: outerFocusRing(token),
+      zIndex: 1,
+      '@media (forced-colors: active)': {
+        outline: '1px solid Highlight',
+        outlineOffset: '1px',
+      },
+    },
+    transition: createTransitionStyle(['background-color', 'border-color', 'color'], { duration: 200 }),
   };
   const sizeStyle = {
     lg: {
@@ -294,7 +266,7 @@ const useButtonStyle = ({
     emphasis: fillColorVariantStyle,
     primary: fillColorVariantStyle,
     default: defaultVariantStyle,
-  }[variant]?.({ type: variant, theme, isInButtonGroup });
+  }[variant]?.({ type: variant, isInButtonGroup });
 
   return {
     ...baseStyle,
@@ -317,14 +289,54 @@ const useButtonBaseStyle = ({ disabled }) => {
 };
 
 const outlined = 'button:is([data-variant="outline"], [data-variant="secondary"])';
-const nonOutlined = `button:not(:where(${outlined}))`;
-const filled = 'button:is([data-variant="solid"], [data-variant="primary"], [data-variant="emphasis"])';
+const nonOutlined = 'button[data-variant]:not([data-variant="outline"], [data-variant="secondary"])';
+
+// Hide the entire shared edge, including the corners of translucent borders.
+const joinedOutlineStyle = (token, vertical, equalColumns) => {
+  const width = token.borderWidth(1);
+  const stroke = state => `inset 0 0 0 ${width.css()} ${token.color(`border.interactive.primary.${state}`).css()}`;
+  const start = 'var(--tonic-ui-button-mask-start, 0px)';
+  const end = 'var(--tonic-ui-button-mask-end, 0px)';
+  const mask = direction => {
+    const edge = `linear-gradient(to ${direction}, transparent ${start}, #000 ${start} calc(100% - ${end}), transparent 0)`;
+    // Equal-width cells touch without overlapping. Keep both horizontal borders intact.
+    const stroke = width.css();
+    return equalColumns
+      ? `${edge}, linear-gradient(#000 ${stroke}, transparent ${stroke} calc(100% - ${stroke}), #000 0)`
+      : edge;
+  };
+  return {
+    [`& > ${outlined} + ${outlined}`]: {
+      ...(!equalColumns && { [vertical ? 'marginBlockStart' : 'marginInlineStart']: width.negate().css() }),
+    },
+    [`& > ${outlined}:has(+ ${outlined}):not(:enabled:hover, :focus-visible)`]: {
+      '--tonic-ui-button-mask-end': width.css(),
+    },
+    [`& > ${outlined}:is(:enabled:hover, :focus-visible) + ${outlined}`]: {
+      '--tonic-ui-button-mask-start': width.css(),
+    },
+    [`& > ${outlined}:has(+ ${outlined}), & > ${outlined} + ${outlined}`]: {
+      // Paint a single translucent stroke, including the two 1px corners.
+      '@media (forced-colors: none)': {
+        '--tonic-ui-button-px': token.space('3x').css(),
+        '--tonic-ui-button-py': width.css(),
+        borderWidth: 0,
+        boxShadow: stroke('enabled'),
+        '&:disabled': { boxShadow: stroke('disabled') },
+        '&:focus-visible': { boxShadow: `${stroke('enabled')}, ${outerFocusRing(token)}` },
+      },
+      '&:not(:focus-visible)': {
+        maskImage: mask(vertical ? 'bottom' : 'right'),
+        ...(!vertical && { '&:dir(rtl)': { maskImage: mask('left') } }),
+      },
+    },
+  };
+};
 
 const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
   const { token } = useTheme();
   const vertical = orientation === 'vertical';
   const equalColumns = equalWidth && !vertical;
-  const edgeColor = vertical ? 'borderBlockStartColor' : 'borderInlineStartColor';
   const style = {
     display: 'inline-flex',
     flexDirection: vertical ? 'column' : 'row',
@@ -348,24 +360,23 @@ const useButtonGroupStyle = ({ equalWidth, layout, orientation }) => {
       [vertical ? 'borderEndStartRadius' : 'borderStartEndRadius']: radius,
     },
     ...(joined && {
-      // Negative margins enlarge stretched grid items. Keep the border box intact instead.
-      ...(equalColumns
-        ? {
-            [`& > ${outlined} + ${outlined}:not(:focus-visible)`]: {
-              borderInlineStartColor: 'transparent',
-            },
-          }
-        : {
-            [`& > ${outlined} + ${outlined}`]: {
-              [vertical ? 'marginBlockStart' : 'marginInlineStart']: token.borderWidth(1).negate().css(),
-            },
-          }),
-      [`& > ${nonOutlined} + button:is([data-variant="neutral"], [data-variant="default"], [data-variant="ghost"]):not(:focus-visible)`]: {
-        [edgeColor]: 'border.subtle',
+      ...joinedOutlineStyle(token, vertical, equalColumns),
+      '& > button:hover:not(:focus-visible)': { zIndex: 'auto' },
+      [`& > ${nonOutlined}`]: {
+        transition: createTransitionStyle(['background-color', 'color'], { duration: 200 }),
       },
-      [`& > ${nonOutlined} + ${filled}:not(:focus-visible)`]: {
-        [edgeColor]: 'color-mix(in srgb, currentColor 40%, transparent)',
+      [`& > ${nonOutlined} + ${nonOutlined}`]: {
+        [vertical ? 'borderBlockStartWidth' : 'borderInlineStartWidth']: 1,
+        ...(vertical && { paddingBlockEnd: token.borderWidth(1).css() }),
+        '&:where(:not(:focus-visible))': {
+          backgroundClip: 'padding-box',
+          borderColor: 'border.subtle',
+          '&:is([data-variant="default"], [data-variant="neutral"])': { borderColor: 'foreground.tertiary.hovered' },
+          '&:is([data-variant="primary"], [data-variant="solid"])': { borderColor: 'foreground.primary.hovered' },
+          '&[data-variant="emphasis"]': { borderColor: 'red.500' },
+        },
       },
+      [`& > ${nonOutlined}:disabled + ${nonOutlined}:disabled`]: { borderColor: 'border.subtle' },
     }),
   };
 };

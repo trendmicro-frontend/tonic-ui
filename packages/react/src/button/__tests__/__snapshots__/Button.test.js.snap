@@ -31,12 +31,12 @@ exports[`Button states should render disabled state 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -44,9 +44,15 @@ exports[`Button states should render disabled state 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -115,12 +121,12 @@ exports[`Button states should render selected state 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -128,9 +134,15 @@ exports[`Button states should render selected state 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -199,12 +211,12 @@ exports[`Button variants should render default variant with lg size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-10x);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
@@ -212,9 +224,15 @@ exports[`Button variants should render default variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -282,12 +300,12 @@ exports[`Button variants should render default variant with md size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -295,9 +313,15 @@ exports[`Button variants should render default variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -365,12 +389,12 @@ exports[`Button variants should render default variant with sm size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-6x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -378,9 +402,15 @@ exports[`Button variants should render default variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -448,12 +478,12 @@ exports[`Button variants should render emphasis variant with lg size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-10x);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
@@ -461,9 +491,15 @@ exports[`Button variants should render emphasis variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -530,12 +566,12 @@ exports[`Button variants should render emphasis variant with md size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -543,9 +579,15 @@ exports[`Button variants should render emphasis variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -612,12 +654,12 @@ exports[`Button variants should render emphasis variant with sm size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-6x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -625,9 +667,15 @@ exports[`Button variants should render emphasis variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -694,12 +742,12 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-10x);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
@@ -707,9 +755,15 @@ exports[`Button variants should render ghost variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -785,12 +839,12 @@ exports[`Button variants should render ghost variant with md size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -798,9 +852,15 @@ exports[`Button variants should render ghost variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -876,12 +936,12 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-6x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -889,9 +949,15 @@ exports[`Button variants should render ghost variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -967,12 +1033,12 @@ exports[`Button variants should render primary variant with lg size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-10x);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
@@ -980,9 +1046,15 @@ exports[`Button variants should render primary variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -1049,12 +1121,12 @@ exports[`Button variants should render primary variant with md size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -1062,9 +1134,15 @@ exports[`Button variants should render primary variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -1131,12 +1209,12 @@ exports[`Button variants should render primary variant with sm size 1`] = `
   user-select: none;
   white-space: nowrap;
   border-style: solid;
-  border-width: var(--tonic-borderWidth-1);
+  border-width: 0;
   border-radius: var(--tonic-radius-sm);
-  padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  padding-left: var(--tonic-space-3x);
+  padding-right: var(--tonic-space-3x);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-6x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -1144,9 +1222,15 @@ exports[`Button variants should render primary variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -1217,8 +1301,8 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
   border-radius: var(--tonic-radius-sm);
   padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-10x);
   font-size: var(--tonic-fontSize-md);
   line-height: var(--tonic-lineHeight-md);
@@ -1226,9 +1310,15 @@ exports[`Button variants should render secondary variant with lg size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-interactive-primary-enabled);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -1308,8 +1398,8 @@ exports[`Button variants should render secondary variant with md size 1`] = `
   border-radius: var(--tonic-radius-sm);
   padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-8x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -1317,9 +1407,15 @@ exports[`Button variants should render secondary variant with md size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-interactive-primary-enabled);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
@@ -1399,8 +1495,8 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
   border-radius: var(--tonic-radius-sm);
   padding-left: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
   padding-right: calc(var(--tonic-space-3x) - var(--tonic-borderWidth-1));
-  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),color 200ms cubic-bezier(0.4, 0, 0.2, 1);
   min-height: var(--tonic-size-6x);
   font-size: var(--tonic-fontSize-sm);
   line-height: var(--tonic-lineHeight-sm);
@@ -1408,9 +1504,15 @@ exports[`Button variants should render secondary variant with sm size 1`] = `
 }
 
 .emotion-0:focus-visible {
-  border-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  box-shadow: inset 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-outerFocusRing),inset 0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-innerFocusRing),inset 0 0 0 var(--tonic-size-3q) var(--tonic-color-border-interactive-primary-enabled);
+  box-shadow: 0 0 0 var(--tonic-size-1q) var(--tonic-color-component-keyboardFocused-innerFocusRing),0 0 0 var(--tonic-size-2q) var(--tonic-color-component-keyboardFocused-outerFocusRing);
   z-index: 1;
+}
+
+@media (forced-colors: active) {
+  .emotion-0:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 1px;
+  }
 }
 
 .emotion-0:hover,
