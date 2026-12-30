@@ -17,6 +17,14 @@ an alternative to the `sx` / `__sx` precedence rules.
 For a component audit, parity comparison or fix verification, use [Component review](../tonic-ui-component-review/SKILL.md).
 To write or review documentation, use [tonic-ui-technical-writing](../tonic-ui-technical-writing/SKILL.md).
 
+## Rule of Three
+
+Keep code local when one or two independent sites use the same logic. At the third site, consider a shared function, hook, or style object. Share the code only if the sites need to change together and the abstraction makes the code easier to maintain.
+
+Count independent users of the rule, not calls within one implementation. For example, keep a three-property grid style local to two components. If three components use the same focus ring behavior, a shared hook can keep them consistent.
+
+Apply this rule to new abstractions and abstractions under review. Do not remove an existing public API just because it has fewer than three known users.
+
 ## Border-aware padding
 
 Use three distinct forms in a style hook:

@@ -56,7 +56,7 @@ Read only the applicable rows. Combine rows for a full review. Links are relativ
 |---|---|
 | Cross-project comparison, including fixes and verification | [Feature parity](references/feature-parity.md) before collecting differences |
 | Public API, defaults, styling or migration | [Backward compatibility](references/backward-compatibility.md) before classifying changes |
-| Implementation or public API | [Implementation](references/implementation-review.md) before checking behavior |
+| Implementation or public API | [Implementation](references/implementation-review.md) before checking behavior. For a proposed shared abstraction, also use the [Rule of Three](../tonic-ui-conventions/SKILL.md#rule-of-three). |
 | Checking whether the public API supports required variants or states | [API reachability](references/api-reachability.md) before classifying coverage |
 | Design specifications in scope | Check the supplied design revision and required states before assessing visual differences. Do not infer requirements from a similar component. |
 | Guides, examples, or playgrounds | Read [Documentation](references/documentation-review.md) and [Visual review](references/visual-review.md) before comparing content and rendered screenshots. |
