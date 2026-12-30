@@ -7,6 +7,8 @@ description: Write, translate, or review repository documentation. Apply ASD-STE
 
 For example or playground parity, use [Component review](../tonic-ui-component-review/SKILL.md). A wording review does not authorize changes to interactions or controls.
 
+Change only what the task requires in existing examples. Do not refactor them unless requested or necessary to preserve behavior. For example, keep an existing `aria-label` instead of adding an ID and `aria-labelledby` during a component migration. Report unrelated issues separately.
+
 Use ASD-STE100 as a style guide for English documentation. Do not claim formal conformance without a review against the standard.
 
 - Use short, active sentences. Start each instruction with a direct verb. Give one instruction per sentence. Use numbered steps when order matters.
