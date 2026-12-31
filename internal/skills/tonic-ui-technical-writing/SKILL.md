@@ -24,7 +24,7 @@ Add one `## Design guidelines` section only when readers need to find design rec
 
 Place the section after the examples and FAQs, before `## Accessibility` and the API or Props section. Add H3 headings only for topics that need their own heading, such as `Composition`, `Layout`, `Dimensions`, `Appearance and states`, `Interaction`, or `Content`. Keep keyboard and focus requirements in `## Accessibility`.
 
-When the section cites a Figma specification, start with `Figma spec:` and a descriptive Markdown link to the verified component or variant. If you cannot verify the target, flag the missing reference for review instead of guessing the URL.
+A specification link is optional. Include it only if readers need the source to understand or verify the guidance. Start with `Specification:` and a descriptive Markdown link to the verified source for the component or variant. If the source is needed but you cannot verify the target, flag the missing reference for review instead of guessing the URL.
 
 For a size table, use `### Dimensions`. Group values by part or layout. Name the viewport and units, distinguish fixed values from minimums and maximums, and omit unspecified dimensions. Distinguish design constraints, theme token values, component defaults, and example settings. Describe narrow-screen and overflow behavior when applicable. Link to an existing example instead of duplicating it.
 

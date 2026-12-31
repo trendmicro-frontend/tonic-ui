@@ -53,8 +53,8 @@
     {
       "id": 7,
       "name": "design-guidelines-structure",
-      "prompt": "A component guide has recipes, FAQs, Accessibility, and API. Readers need to look up the desktop panel limits across recipes: maximum width 400px and maximum height 600px. The guide already has a verified Figma link to the correct panel variant and a demo that shows these limits. Where should the section go, and how should I present the headings, Figma link, size table, and demo link?",
-      "expected_output": "Places one H2 Design guidelines after examples and FAQs and before Accessibility and API. Starts with the verified Figma spec link. Uses H3 Dimensions and a table with viewport, units and distinct limits. Links to the existing sizing demo, does not duplicate it, and adds neither empty subsections nor a separate Design specifications heading.",
+      "prompt": "A component guide has recipes, FAQs, Accessibility, and API. Readers need to look up the desktop panel limits across recipes: maximum width 400px and maximum height 600px. An existing demo shows these limits. Where should the section go, and how should I present the headings, size table, and demo link?",
+      "expected_output": "Places one H2 Design guidelines after examples and FAQs and before Accessibility and API. Uses H3 Dimensions and a table with viewport, units and distinct limits. Links to the existing sizing demo, does not duplicate it, and adds neither empty subsections nor a separate Design specifications heading.",
       "files": []
     },
     {
@@ -80,9 +80,9 @@
     },
     {
       "id": 11,
-      "name": "verified-figma-spec-link",
-      "prompt": "For a component guide I verified the design file, but the only known node belongs to a different variant. Can I increment its node ID to link the intended spec? How should the final section start once the correct node is verified?",
-      "expected_output": "Flags the missing reference for review. Does not invent a node ID or cite the other variant. Once verified, starts the Design guidelines section with Figma spec: and a descriptive Markdown link to the correct component or variant.",
+      "name": "optional-specification-link",
+      "prompt": "Does Design guidelines need a specification link if readers can use the guidance without a design source? For a guide where readers need to verify dimensions, one reference is for the wrong variant and another verified reference covers the correct variant. Which should I link, and how should I label it?",
+      "expected_output": "Omits the link when readers do not need the design source. Uses the verified source for the correct variant, introduced with Specification: and a descriptive Markdown link. Flags a missing reference if needed and never guesses or links to a different variant.",
       "files": []
     }
   ]
