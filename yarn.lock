@@ -6713,6 +6713,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@tonic-ui/create-react-app@workspace:packages/create-react-app":
+  version: 0.0.0-use.local
+  resolution: "@tonic-ui/create-react-app@workspace:packages/create-react-app"
+  bin:
+    create-react-app: ./bin/create.js
+  languageName: unknown
+  linkType: soft
+
 "@tonic-ui/eslint-plugin@workspace:*, @tonic-ui/eslint-plugin@workspace:packages/eslint-plugin":
   version: 0.0.0-use.local
   resolution: "@tonic-ui/eslint-plugin@workspace:packages/eslint-plugin"
