@@ -18,11 +18,15 @@ Use ASD-STE100 as a style guide for English documentation. Do not claim formal c
 
 Before completion, check instructions against the code or product. Check commands, labels, and local links.
 
-## Document design specifications
+## Document design guidelines
 
-When a component guide includes design constraints, use one `## Design specifications` section after the usage examples and FAQs, before `## Accessibility` and the API or Props section. Do not nest it under an example or recipe.
+Add one `## Design guidelines` section only when readers need to find design recommendations or constraints independently of the examples and API reference. Keep guidance that applies only to one example beside that example. Omit the section if the guide already covers the necessary guidance where readers need it. Do not add a separate `Design specifications` section.
 
-For size limits, start with `### Dimensions`. Show a table by part or layout. Name the viewport and units, distinguish fixed values from minimums and maximums, and omit unspecified dimensions. Explain which limits apply by default and which the example sets. Describe narrow-screen and overflow behavior, then show the live example. Use additional H3 headings only for other documented constraints.
+Place the section after the examples and FAQs, before `## Accessibility` and the API or Props section. Add H3 headings only for topics that need their own heading, such as `Composition`, `Layout`, `Dimensions`, `Appearance and states`, `Interaction`, or `Content`. Keep keyboard and focus requirements in `## Accessibility`.
+
+When the section cites a Figma specification, start with `Figma spec:` and a descriptive Markdown link to the verified component or variant. If you cannot verify the target, flag the missing reference for review instead of guessing the URL.
+
+For a size table, use `### Dimensions`. Group values by part or layout. Name the viewport and units, distinguish fixed values from minimums and maximums, and omit unspecified dimensions. Distinguish design constraints, theme token values, component defaults, and example settings. Describe narrow-screen and overflow behavior when applicable. Link to an existing example instead of duplicating it.
 
 ## Size option buttons in interactive examples
 
