@@ -6,7 +6,7 @@ import trendmicroConfig from 'eslint-config-trendmicro';
 
 export default defineConfig([
   ...trendmicroConfig,
-  nextPlugin.flatConfig.coreWebVitals,
+  nextPlugin.configs['core-web-vitals'],
   {
     files: ['**/*.js', '**/*.jsx', '**/*.mjs'],
     languageOptions: {

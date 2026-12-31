@@ -134,7 +134,7 @@ const nextCli = isE2E
   : require.resolve('next/dist/bin/next');
 const childArgs = isE2E
   ? [nextCli, String(port)]
-  : [nextCli, 'dev', '--hostname', '0.0.0.0', ...getNextArgs(args, port)];
+  : [nextCli, 'dev', '--webpack', '--hostname', '0.0.0.0', ...getNextArgs(args, port)];
 const child = spawn(process.execPath, childArgs, {
   env: { ...process.env, NODE_ENV: 'development' },
   stdio: 'inherit',
