@@ -1,0 +1,32 @@
+{
+  "name": "@tonic-ui/create-react-app",
+  "version": "1.0.0",
+  "description": "Create a React application preconfigured with Tonic UI.",
+  "license": "MIT",
+  "bin": "./bin/create.js",
+  "files": [
+    "bin",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tonic-ui",
+    "react",
+    "create-react-app",
+    "starter"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trendmicro-frontend/tonic-ui.git",
+    "directory": "packages/create-react-app"
+  },
+  "bugs": {
+    "url": "https://github.com/trendmicro-frontend/tonic-ui/issues"
+  },
+  "homepage": "https://github.com/trendmicro-frontend/tonic-ui"
+}
