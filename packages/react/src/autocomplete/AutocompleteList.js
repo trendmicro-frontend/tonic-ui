@@ -75,14 +75,12 @@ const AutocompleteList = forwardRef((inProps, ref) => {
   const combinedRef = useMergeRefs(nodeRef, ref);
   const {
     anchorRef,
-    contentRef,
     getListProps,
     isOpen,
     matchWidth,
     placement,
     portalled,
   } = { ...useAutocompleteContext() };
-  const listProps = (typeof getListProps === 'function') ? getListProps() : {};
   const styleProps = useAutocompleteListStyle({
     contentWidth: widthProp,
     inputWidth: anchorRef?.current?.offsetWidth,
@@ -115,7 +113,6 @@ const AutocompleteList = forwardRef((inProps, ref) => {
     name: 'popper',
     ownerName: AutocompleteList.displayName,
     props: {
-      ref: contentRef,
       isOpen: Boolean(isOpen && hasContent),
       matchWidth,
       placement,
@@ -128,6 +125,14 @@ const AutocompleteList = forwardRef((inProps, ref) => {
     slot: slots.popper ?? PopperComponent ?? Popper,
     slotProps: { ...PopperProps, ...slotProps.popper },
   });
+
+  const listProps = (typeof getListProps === 'function')
+    ? getListProps({
+        ref: popperSlotProps?.ref,
+        onMouseDown: popperSlotProps?.onMouseDown,
+        onMouseMove: popperSlotProps?.onMouseMove,
+      })
+    : {};
 
   const mergedPopperModifiers = useMemo(() => [
     ...popperModifiers,

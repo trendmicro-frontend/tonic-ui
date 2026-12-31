@@ -11,7 +11,7 @@ import { Icon } from '../icon';
 import {
   useAlertIconStyle,
 } from './styles';
-import useAlert from './useAlert';
+import useAlertContext from './useAlertContext';
 
 /**
  * @typedef {Object} AlertIconProps
@@ -23,7 +23,7 @@ import useAlert from './useAlert';
  */
 const AlertIcon = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'AlertIcon' });
-  const alertContext = useAlert(); // context might be an undefined value
+  const alertContext = useAlertContext(); // context might be an undefined value
   const {
     icon: iconProp,
     severity,

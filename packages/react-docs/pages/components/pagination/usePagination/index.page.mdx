@@ -1,6 +1,6 @@
 # usePagination
 
-The `usePagination` Hook is provided for advanced customization use cases. It accepts almost the same options as the `Pagination` component except for the props related to JSX rendering. The `Pagination` component is built on top of this Hook.
+Use `usePagination` to build page controls with native buttons. For styled controls, use [Pagination](../).
 
 ## Import
 
@@ -8,15 +8,17 @@ The `usePagination` Hook is provided for advanced customization use cases. It ac
 import { usePagination } from '@tonic-ui/react';
 ```
 
-## Usage
+## Custom page controls
 
-```js
-const { items } = usePagination({ count: 10 });
-```
-
-## Demos
+Select an ellipsis to jump to a page outside the visible range. Use **Return to page 1** to request a page with `setPage`.
 
 {render('./usePagination')}
+
+Spread `getRootProps()` on the navigation container. Supply a unique `aria-label` if there is more than one navigation landmark.
+
+Spread `getItemProps({ item })` on each button. The getter supplies the native button type, disabled state, accessible name, and `aria-current="page"`. Pass additional button attributes, refs and event handlers to the getter. Call `event.preventDefault()` in the callback to cancel the page change.
+
+For controlled pagination, pass `page` and update it in `onChange`. Otherwise use `defaultPage` to set the initial page.
 
 ## API
 

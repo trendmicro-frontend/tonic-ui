@@ -7,7 +7,7 @@ import { useDefaultProps } from '../default-props';
 import config from '../shared/config';
 import useShallowMemo from '../utils/useShallowMemo';
 import { AccordionItemContext } from './context';
-import useAccordion from './useAccordion';
+import useAccordionContext from './useAccordionContext';
 
 /**
  * @typedef {Object} AccordionItemProps
@@ -31,7 +31,7 @@ const AccordionItem = forwardRef((inProps, ref) => {
     ...rest
   } = useDefaultProps({ props: inProps, name: 'AccordionItem' });
   const shallowMemo = useShallowMemo();
-  const accordionContext = useAccordion();
+  const accordionContext = useAccordionContext();
   const defaultId = useId();
   const accordionToggleId = `${config.name}:AccordionToggle-${defaultId}`;
   const accordionContentId = `${config.name}:AccordionContent-${defaultId}`;

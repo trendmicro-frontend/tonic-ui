@@ -4,7 +4,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useModalHeaderStyle,
 } from './styles';
-import useModal from './useModal';
+import useModalContext from './useModalContext';
 
 /**
  * @typedef {Object} ModalHeaderProps
@@ -16,7 +16,7 @@ import useModal from './useModal';
  */
 const ModalHeader = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'ModalHeader' });
-  const modalContext = useModal(); // context might be an undefined value
+  const modalContext = useModalContext(); // context might be an undefined value
   const {
     isClosable,
   } = { ...modalContext };

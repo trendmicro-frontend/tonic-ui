@@ -3,7 +3,7 @@ import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { usePopoverArrowStyle } from './styles';
-import usePopover from './usePopover';
+import usePopoverContext from './usePopoverContext';
 
 /**
  * @typedef {Object} PopoverArrowProps
@@ -24,7 +24,7 @@ const PopoverArrow = forwardRef((inProps, ref) => {
   const {
     placement,
     popoverContentRef,
-  } = usePopover();
+  } = usePopoverContext();
   const popoverContentEl = popoverContentRef?.current;
   const styleProps = usePopoverArrowStyle({ arrowHeight, arrowWidth });
 

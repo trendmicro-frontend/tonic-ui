@@ -11,7 +11,7 @@ import React, { forwardRef, useCallback, useRef } from 'react';
 import { Box } from '../../../box';
 import { Button } from '../../../button';
 import { Text } from '../../../text';
-import useDateCalendar from '../useDateCalendar';
+import useDateCalendarContext from '../useDateCalendarContext';
 import {
   useYearMonthPickerStyle,
   useYearMonthPickerMonthButtonStyle,
@@ -28,7 +28,7 @@ import {
  * @type {ForwardRefComponent<'div', YearMonthPickerProps>}
  */
 const YearMonthPicker = forwardRef((props, ref) => {
-  const dateCalendarContext = useDateCalendar();
+  const dateCalendarContext = useDateCalendarContext();
   const {
     activeDate,
     formatDate,

@@ -5,7 +5,7 @@ The `Autocomplete` component combines a text input with a filterable dropdown li
 ## Import
 
 ```js
-import { Autocomplete, AutocompleteInput } from '@tonic-ui/react';
+import { Autocomplete, AutocompleteInput, useAutocomplete } from '@tonic-ui/react';
 ```
 
 ## Usage
@@ -187,15 +187,25 @@ For very long option lists (~500+ items), render the list via a virtualizer (e.g
 
 {render('./virtualized')}
 
+## Headless autocomplete
+
+Use `useAutocomplete` to supply your own markup and styles. The hook does not require `TonicProvider`. Use `Autocomplete` for a styled popup with built-in positioning.
+
+Type `p` and press ArrowDown. The highlight moves from Paris to Porto because Prague is disabled. Press Enter to select Porto.
+
+{render('./headless')}
+
+Keep the items array and its objects stable between renders unless the data changes. Render `filteredItems` in order. Pass each item's filtered index to `getItemProps`.
+
 ## Accessibility
 
 When an option is clicked or `Enter` is pressed on a highlighted item:
 * The input value updates to `getItemLabel(item)`
-* `onInputChange` is triggered with the new label
+* If the text changes, `onInputChange` fires once with the new label
 * `onChange` is triggered with the item; the popup closes and focus remains on the input
 
 With `autoHighlight=true`:
-* The first option is automatically highlighted whenever the filtered list changes or the popup opens (or reopens), allowing `Enter` to select the top match without needing to navigate first
+* The first enabled option is automatically highlighted whenever the filtered list changes or the popup opens (or reopens), allowing `Enter` to select the top match without needing to navigate first
 
 ### Mouse interaction
 

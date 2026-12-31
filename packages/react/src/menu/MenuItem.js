@@ -5,7 +5,7 @@ import { ButtonBase } from '../button';
 import { useDefaultProps } from '../default-props';
 import useButtonEventHandlers from '../utils/useButtonEventHandlers';
 import { useMenuItemStyle } from './styles';
-import useMenu from './useMenu';
+import useMenuContext from './useMenuContext';
 
 /**
  * @typedef {Object} MenuItemProps
@@ -25,7 +25,7 @@ const MenuItem = forwardRef((inProps, ref) => {
     role = 'menuitem',
     ...rest
   } = useDefaultProps({ props: inProps, name: 'MenuItem' });
-  const menuContext = useMenu(); // context might be an undefined value
+  const menuContext = useMenuContext(); // context might be an undefined value
   const {
     closeOnSelect,
     onClose: closeMenu,

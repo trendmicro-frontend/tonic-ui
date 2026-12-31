@@ -7,7 +7,7 @@ import { useDefaultProps } from '../default-props';
 import { VisuallyHidden } from '../visually-hidden';
 import { defaultSize, defaultVariantColor } from './constants';
 import RadioControlBox from './RadioControlBox';
-import useRadioGroup from './useRadioGroup';
+import useRadioGroupContext from './useRadioGroupContext';
 import { useRadioStyle } from './styles';
 
 /**
@@ -62,7 +62,7 @@ const Radio = forwardRef((inProps, ref) => {
 
   const inputRef = useRef();
   const combinedInputRef = useMergeRefs(inputRefProp, inputRef);
-  const radioGroupContext = useRadioGroup();
+  const radioGroupContext = useRadioGroupContext();
   let warningMessage = '';
 
   if (radioGroupContext) {

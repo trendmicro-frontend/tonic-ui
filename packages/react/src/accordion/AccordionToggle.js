@@ -4,7 +4,7 @@ import React, { forwardRef } from 'react';
 import { ButtonBase } from '../button';
 import { useDefaultProps } from '../default-props';
 import useButtonEventHandlers from '../utils/useButtonEventHandlers';
-import useAccordionItem from './useAccordionItem';
+import useAccordionItemContext from './useAccordionItemContext';
 import { useAccordionToggleStyle } from './styles';
 
 /**
@@ -29,7 +29,7 @@ const AccordionToggle = forwardRef((inProps, ref) => {
     disabled: accordionItemDisabled,
     isExpanded,
     onToggle: toggleAccordionItem,
-  } = useAccordionItem();
+  } = useAccordionItemContext();
   const disabled = ensureBoolean(disabledProp ?? accordionItemDisabled);
   const styleProps = useAccordionToggleStyle();
 

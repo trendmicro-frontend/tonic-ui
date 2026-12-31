@@ -6,7 +6,7 @@ import { ButtonBase } from '../button';
 import { useDefaultProps } from '../default-props';
 import config from '../shared/config';
 import { useTabStyle } from './styles';
-import useTabs from './useTabs';
+import useTabsContext from './useTabsContext';
 
 const isIndexEqual = (index1, index2) => !isNullOrUndefined(index1) && !isNullOrUndefined(index2) && (index1 === index2);
 
@@ -30,7 +30,7 @@ const Tab = forwardRef((inProps, ref) => {
     ...rest
   } = useDefaultProps({ props: inProps, name: 'Tab' });
   const [index, setIndex] = useState(indexProp);
-  const context = useTabs();
+  const context = useTabsContext();
   const registerTab = ensureFunction(context?.registerTab);
   const unregisterTab = ensureFunction(context?.unregisterTab);
   const tabId = `${config.name}:Tab-${index}`;

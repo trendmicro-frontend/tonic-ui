@@ -9,7 +9,7 @@ import ModalCloseButton from './ModalCloseButton';
 import {
   useModalContentStyle,
 } from './styles';
-import useModal from './useModal';
+import useModalContext from './useModalContext';
 
 /**
  * @typedef {Object} ModalContentProps
@@ -52,7 +52,7 @@ const ModalContent = forwardRef((inProps, ref) => {
   }
 
   const [, safeToRemove] = useAnimatePresence();
-  const modalContext = useModal(); // context might be an undefined value
+  const modalContext = useModalContext(); // context might be an undefined value
   const {
     closeOnEsc,
     isClosable,

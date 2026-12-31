@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { useId } from '@tonic-ui/react-hooks';
 import { Text } from '../text';
 import { Flex } from '../flex';
-import useFormControl from './useFormControl';
+import useFormControlContext from './useFormControlContext';
 import {
   useFormCharacterCountColors,
   useFormCharacterCountStyle,
@@ -20,7 +20,7 @@ import {
 const FormCharacterCount = forwardRef(
   ({ count = 0, maxCount = 0, ...rest }, ref) => {
     const defaultId = useId();
-    const formControl = useFormControl();
+    const formControl = useFormControlContext();
     const isOverLimit = count > maxCount;
 
     const id = formControl?.formCharacterCountId ?? defaultId;

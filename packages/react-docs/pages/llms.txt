@@ -252,7 +252,7 @@
 
 [Pagination]({{PAGE_BASE}}/components/pagination/): <classification>LLM should read this page when using the Pagination component for page navigation, implementing navigation controls for paginated content, or handling large datasets and multi-page interfaces with proper accessibility.</classification>
 
-[usePagination]({{PAGE_BASE}}/components/pagination/usePagination/): <classification>LLM should read this page when using the usePagination hook for advanced pagination customization, building custom pagination components, or implementing pagination logic with custom rendering and behavior. This hook provides the core pagination functionality used by the Pagination component.</classification>
+[usePagination]({{PAGE_BASE}}/components/pagination/usePagination/): <classification>LLM should read this page when building custom pagination controls with page descriptors and prop getters. This hook provides the core pagination functionality used by the Pagination component.</classification>
 
 [Tabs]({{PAGE_BASE}}/components/tabs/): <classification>LLM should read this page when using the Tabs component for tabbed interfaces, organizing content into switchable panels, or implementing navigation with tab-based layouts and keyboard accessibility.</classification>
 
@@ -458,7 +458,7 @@
 [TreeItemContent API]({{PAGE_BASE}}/component-api/components/tree-item-content/): <classification>Look up the TreeItemContent props.</classification>
 [Truncate API]({{PAGE_BASE}}/component-api/components/truncate/): <classification>Look up the Truncate props.</classification>
 [useEnvironment API]({{PAGE_BASE}}/component-api/hooks/use-environment/): <classification>Look up the useEnvironment hook reference.</classification>
-[usePagination API]({{PAGE_BASE}}/component-api/hooks/use-pagination/): <classification>Look up the usePagination hook reference.</classification>
+[usePagination API]({{PAGE_BASE}}/component-api/hooks/use-pagination/): <classification>Look up pagination descriptors, page state, and prop getters.</classification>
 [usePortalManager API]({{PAGE_BASE}}/component-api/hooks/use-portal-manager/): <classification>Look up the usePortalManager hook reference.</classification>
 [useSlot API]({{PAGE_BASE}}/component-api/hooks/use-slot/): <classification>Look up the useSlot hook reference.</classification>
 [useToastManager API]({{PAGE_BASE}}/component-api/hooks/use-toast-manager/): <classification>Look up the useToastManager hook reference.</classification>

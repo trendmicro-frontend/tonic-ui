@@ -23,8 +23,19 @@ function UsePaginationExample() {
     const disabled = firstItem.disabled;
     const selected = firstItem.selected;
 
-    // Call onClick
-    firstItem.onClick({} as React.MouseEvent);
+    pagination.setPage(firstItem.page);
+    pagination.page.toFixed();
+    pagination.getRootProps({ 'aria-label': 'Search results' });
+    pagination.getItemProps({
+      item: firstItem,
+      onClick: event => event.currentTarget.focus(),
+    });
+    // @ts-expect-error Descriptors have no DOM handlers.
+    firstItem.onClick();
+    // @ts-expect-error Page numbers are numeric.
+    pagination.setPage('2');
+    // @ts-expect-error The getter owns the native button type.
+    pagination.getItemProps({ item: firstItem, type: 'submit' });
   }
 
   return null;

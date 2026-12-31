@@ -4,7 +4,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useAlertMessageStyle,
 } from './styles';
-import useAlert from './useAlert';
+import useAlertContext from './useAlertContext';
 
 /**
  * @typedef {Object} AlertMessageProps
@@ -16,7 +16,7 @@ import useAlert from './useAlert';
  */
 const AlertMessage = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'AlertMessage' });
-  const alertContext = useAlert(); // context might be an undefined value
+  const alertContext = useAlertContext(); // context might be an undefined value
   const {
     isClosable,
   } = { ...alertContext };

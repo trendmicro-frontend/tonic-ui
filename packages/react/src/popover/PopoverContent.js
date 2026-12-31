@@ -19,7 +19,7 @@ import { Grow } from '../transitions';
 import { useSlot } from '../slot';
 import PopoverArrow from './PopoverArrow';
 import { usePopoverContentStyle } from './styles';
-import usePopover from './usePopover';
+import usePopoverContext from './usePopoverContext';
 import useDeferredCallback from '../utils/useDeferredCallback';
 
 const mapPlacementToTransformOrigin = placement => ({
@@ -150,7 +150,7 @@ const PopoverContent = forwardRef((inProps, ref) => {
     popoverTriggerId,
     popoverTriggerRef,
     trigger,
-  } = usePopover();
+  } = usePopoverContext();
   const role = {
     'click': 'dialog',
     'hover': 'tooltip',

@@ -7,7 +7,7 @@ import useButtonEventHandlers from '../utils/useButtonEventHandlers';
 import {
   useTreeItemToggleStyle,
 } from './styles';
-import useTreeItem from './useTreeItem';
+import useTreeItemContext from './useTreeItemContext';
 
 /**
  * @typedef {Object} TreeItemToggleProps
@@ -29,7 +29,7 @@ const TreeItemToggle = forwardRef((inProps, ref) => {
   const {
     isExpanded,
     toggleExpansion,
-  } = useTreeItem();
+  } = useTreeItemContext();
   const preventNodeSelection = useCallback((event) => {
     // Stop event bubbling to prevent the node from being selected
     event.stopPropagation();

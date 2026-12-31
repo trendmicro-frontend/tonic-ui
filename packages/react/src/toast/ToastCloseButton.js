@@ -6,7 +6,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useToastCloseButtonStyle,
 } from './styles';
-import useToast from './useToast';
+import useToastContext from './useToastContext';
 
 /**
  * @typedef {Object} ToastCloseButtonProps
@@ -22,7 +22,7 @@ const ToastCloseButton = forwardRef((inProps, ref) => {
     onClick: onClickProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'ToastCloseButton' });
-  const alertContext = useToast(); // context might be an undefined value
+  const alertContext = useToastContext(); // context might be an undefined value
   const {
     // The `isClosable` prop determines whether the close button should be displayed and allows for control over its positioning
     isClosable,

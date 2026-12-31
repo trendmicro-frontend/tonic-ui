@@ -10,7 +10,7 @@ import { useAnimatePresence } from '../utils/animate-presence';
 import {
   useModalOverlayStyle,
 } from './styles';
-import useModal from './useModal';
+import useModalContext from './useModalContext';
 
 /**
  * @typedef {Object} ModalOverlayProps
@@ -52,7 +52,7 @@ const ModalOverlay = forwardRef((inProps, ref) => {
 
   const { getWindow } = useEnvironment();
   const [, safeToRemove] = useAnimatePresence();
-  const modalContext = useModal(); // context might be an undefined value
+  const modalContext = useModalContext(); // context might be an undefined value
   const {
     isOpen,
     scrollBehavior,

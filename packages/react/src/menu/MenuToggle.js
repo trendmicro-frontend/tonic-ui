@@ -8,7 +8,7 @@ import useButtonEventHandlers from '../utils/useButtonEventHandlers';
 import {
   useMenuToggleStyle,
 } from './styles';
-import useMenu from './useMenu';
+import useMenuContext from './useMenuContext';
 
 /**
  * @typedef {Object} MenuToggleUserProps
@@ -43,7 +43,7 @@ const MenuToggle = forwardRef((inProps, ref) => {
     onKeyDown: onKeyDownProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'MenuToggle' });
-  const menuContext = useMenu(); // context might be an undefined value
+  const menuContext = useMenuContext(); // context might be an undefined value
   const {
     isOpen,
     menuId,

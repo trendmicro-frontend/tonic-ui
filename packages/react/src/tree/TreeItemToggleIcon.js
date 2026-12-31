@@ -9,7 +9,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useTreeItemToggleIconStyle,
 } from './styles';
-import useTreeItem from './useTreeItem';
+import useTreeItemContext from './useTreeItemContext';
 
 /**
  * @typedef {Object} TreeItemToggleIconProps
@@ -62,7 +62,7 @@ const TreeItemToggleIcon = forwardRef((inProps, ref) => {
     timeout = defaultTimeout,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TreeItemToggleIcon' });
-  const context = useTreeItem();
+  const context = useTreeItemContext();
   const nodeRef = useRef(null);
   const combinedRef = useMergeRefs(nodeRef, ref);
   const isExpanded = ensureBoolean(context?.isExpanded);

@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { useTabListStyle } from './styles';
-import useTabs from './useTabs';
+import useTabsContext from './useTabsContext';
 
 /**
  * @typedef {Object} TabListProps
@@ -18,7 +18,7 @@ const TabList = forwardRef((inProps, ref) => {
     'aria-label': ariaLabel,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TabList' });
-  const context = useTabs();
+  const context = useTabsContext();
   const orientation = context?.orientation;
   const styleProps = useTabListStyle({ orientation });
 

@@ -5,7 +5,7 @@ import useShallowMemo from '../utils/useShallowMemo';
 import { GROUP_VARIANT_HEADER, LAYOUT_TABLE } from './constants';
 import { TableGroupContext } from './context';
 import { useTableHeaderStyle } from './styles';
-import useTable from './useTable';
+import useTableContext from './useTableContext';
 
 /**
  * @typedef {Object} TableHeaderProps
@@ -20,7 +20,7 @@ const TableHeader = forwardRef((inProps, ref) => {
     role: roleProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'TableHeader' });
-  const { layout } = useTable();
+  const { layout } = useTableContext();
   const as = layout === LAYOUT_TABLE ? 'thead' : undefined;
   const role = roleProp ?? 'rowgroup';
   const groupVariant = GROUP_VARIANT_HEADER;

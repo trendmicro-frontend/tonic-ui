@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
-import useDrawer from './useDrawer';
+import useDrawerContext from './useDrawerContext';
 import {
   useDrawerFooterStyle,
 } from './styles';
@@ -16,7 +16,7 @@ import {
  */
 const DrawerFooter = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'DrawerFooter' });
-  const context = useDrawer(); // context might be an undefined value
+  const context = useDrawerContext(); // context might be an undefined value
   const {
     placement,
   } = { ...context };

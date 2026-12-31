@@ -6,7 +6,6 @@ import InputGroup from './InputGroup';
 import InputGroupAddon from './InputGroupAddon';
 import InputGroupAppend from './InputGroupAppend';
 import InputGroupPrepend from './InputGroupPrepend';
-import useInputGroup from './useInputGroup';
 
 export {
   Input,
@@ -17,5 +16,4 @@ export {
   InputGroupAddon,
   InputGroupAppend,
   InputGroupPrepend,
-  useInputGroup,
 };

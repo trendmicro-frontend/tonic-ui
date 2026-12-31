@@ -3,7 +3,7 @@ import { ensureArray } from 'ensure-type';
 import { useId } from '@tonic-ui/react-hooks';
 import { Text } from '../text';
 import { Box } from '../box';
-import useFormControl from './useFormControl';
+import useFormControlContext from './useFormControlContext';
 import {
   useFormErrorMessageStyle,
   useFormErrorMessageListStyle,
@@ -19,7 +19,7 @@ import {
  */
 const FormErrorMessage = forwardRef(({ errors = [], ...rest }, ref) => {
   const defaultId = useId();
-  const { error, formErrorMessageId } = useFormControl() ?? {};
+  const { error, formErrorMessageId } = useFormControlContext() ?? {};
   const id = formErrorMessageId ?? defaultId;
   const styleProps = useFormErrorMessageStyle();
   const listStyleProps = useFormErrorMessageListStyle();

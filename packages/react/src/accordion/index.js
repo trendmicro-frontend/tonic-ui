@@ -5,8 +5,6 @@ import AccordionHeader from './AccordionHeader';
 import AccordionItem from './AccordionItem';
 import AccordionToggle from './AccordionToggle';
 import AccordionToggleIcon from './AccordionToggleIcon';
-import useAccordion from './useAccordion';
-import useAccordionItem from './useAccordionItem';
 
 Accordion.Body = AccordionBody;
 Accordion.Content = AccordionContent;
@@ -23,6 +21,4 @@ export {
   AccordionItem,
   AccordionToggle,
   AccordionToggleIcon,
-  useAccordion,
-  useAccordionItem,
 };

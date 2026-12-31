@@ -5,7 +5,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useModalContainerStyle,
 } from './styles';
-import useModal from './useModal';
+import useModalContext from './useModalContext';
 
 /**
  * @typedef {Object} ModalContainerProps
@@ -17,7 +17,7 @@ import useModal from './useModal';
  */
 const ModalContainer = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'ModalContainer' });
-  const modalContext = useModal(); // context might be an undefined value
+  const modalContext = useModalContext(); // context might be an undefined value
   const {
     closeOnInteractOutside,
     containerRef, // internal use only

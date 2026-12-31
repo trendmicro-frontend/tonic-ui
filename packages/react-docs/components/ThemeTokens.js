@@ -21,7 +21,6 @@ import {
   Tag,
   Text,
   Tooltip,
-  useAccordionItem,
   useTheme,
 } from '@tonic-ui/react';
 import {
@@ -195,13 +194,10 @@ const flattenTokens = (obj, prefix = '') => {
 };
 
 const CustomToggleIcon = () => {
-  const context = useAccordionItem();
-  const isExpanded = context?.isExpanded;
-
   return (
     <AccordionToggleIcon>
       {(state, { ref, style: styleProps }) => {
-        styleProps.transform = isExpanded ? 'rotate(90deg)' : 'rotate(0deg)';
+        styleProps.transform = (state === 'entering' || state === 'entered') ? 'rotate(90deg)' : 'rotate(0deg)';
         return <AngleRightIcon ref={ref} size="4x" {...styleProps} />;
       }}
     </AccordionToggleIcon>

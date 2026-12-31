@@ -5,7 +5,6 @@ import PopoverContent from './PopoverContent';
 import PopoverFooter from './PopoverFooter';
 import PopoverHeader from './PopoverHeader';
 import PopoverTrigger from './PopoverTrigger';
-import usePopover from './usePopover';
 
 Popover.Arrow = PopoverArrow;
 Popover.Header = PopoverHeader;
@@ -23,5 +22,4 @@ export {
   PopoverFooter,
   PopoverHeader,
   PopoverTrigger,
-  usePopover,
 };

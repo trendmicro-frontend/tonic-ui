@@ -10,7 +10,6 @@ import {
   TreeItemToggle,
   TreeItemToggleIcon,
   Tree,
-  useTree,
 } from '@tonic-ui/react';
 import {
   useConst,
@@ -33,13 +32,11 @@ const TreeItemRender = ({
 }) => {
   const nodeId = node.id;
   const nodeLabel = node.label;
-  const { multiSelect } = useTree();
 
   const render = useCallback(({
     isExpandable,
     isExpanded,
     isSelected,
-    select,
     selectRange,
     toggleSelection,
   }) => {
@@ -75,24 +72,10 @@ const TreeItemRender = ({
           // Prevent default event handler to manage tree item selection
           event.preventDefault();
 
-          const isCtrlPressed = event.ctrlKey;
-          const isMetaPressed = event.metaKey;
-          const isShiftPressed = event.shiftKey;
-
-          if (multiSelect && isShiftPressed) {
+          if (event.shiftKey) {
             selectRange();
-            return;
-          }
-
-          if (multiSelect && (isCtrlPressed || isMetaPressed)) {
-            toggleSelection();
-            return;
-          }
-
-          if (multiSelect) {
-            toggleSelection();
           } else {
-            select();
+            toggleSelection();
           }
         }}
       >
@@ -137,7 +120,7 @@ const TreeItemRender = ({
         </OverflowTooltip>
       </TreeItemContent>
     );
-  }, [multiSelect, nodeDepth, nodeLabel]);
+  }, [nodeDepth, nodeLabel]);
 
   return (
     <TreeItem

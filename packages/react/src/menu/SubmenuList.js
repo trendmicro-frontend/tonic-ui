@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { useDefaultProps } from '../default-props';
 import SubmenuContent from './SubmenuContent';
 import { useSubmenuListStyle } from './styles';
-import useSubmenu from './useSubmenu';
+import useSubmenuContext from './useSubmenuContext';
 
 /**
  * @typedef {Object} SubmenuListProps
@@ -14,7 +14,7 @@ import useSubmenu from './useSubmenu';
  */
 const SubmenuList = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'SubmenuList' });
-  const submenuContext = useSubmenu(); // context might be an undefined value
+  const submenuContext = useSubmenuContext(); // context might be an undefined value
   const {
     isOpen,
     placement,

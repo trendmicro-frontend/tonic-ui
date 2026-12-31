@@ -2,7 +2,7 @@ import { addDays, startOfWeek } from 'date-fns';
 import React, { forwardRef } from 'react';
 import { Box } from '../../../box';
 import { Grid } from '../../../grid';
-import useDateCalendar from '../useDateCalendar';
+import useDateCalendarContext from '../useDateCalendarContext';
 import { useDaysOfWeekStyle } from '../styles';
 
 /**
@@ -13,7 +13,7 @@ import { useDaysOfWeekStyle } from '../styles';
  * @type {ForwardRefComponent<'div', DaysOfWeekProps>}
  */
 const DaysOfWeek = forwardRef((props, ref) => {
-  const dateCalendarContext = useDateCalendar();
+  const dateCalendarContext = useDateCalendarContext();
   const {
     activeDate,
     firstDayOfWeek,

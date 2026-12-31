@@ -4,7 +4,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useModalBodyStyle,
 } from './styles';
-import useModal from './useModal';
+import useModalContext from './useModalContext';
 
 /**
  * @typedef {Object} ModalBodyProps
@@ -16,7 +16,7 @@ import useModal from './useModal';
  */
 const ModalBody = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'ModalBody' });
-  const modalContext = useModal(); // context might be an undefined value
+  const modalContext = useModalContext(); // context might be an undefined value
   const {
     scrollBehavior,
   } = { ...modalContext };

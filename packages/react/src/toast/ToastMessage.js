@@ -4,7 +4,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useToastMessageStyle,
 } from './styles';
-import useToast from './useToast';
+import useToastContext from './useToastContext';
 
 /**
  * @typedef {Object} ToastMessageProps
@@ -16,7 +16,7 @@ import useToast from './useToast';
  */
 const ToastMessage = forwardRef((inProps, ref) => {
   const props = useDefaultProps({ props: inProps, name: 'ToastMessage' });
-  const alertContext = useToast(); // context might be an undefined value
+  const alertContext = useToastContext(); // context might be an undefined value
   const {
     isClosable,
   } = { ...alertContext };

@@ -3,7 +3,7 @@ import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
 import { defaultSize, defaultVariant } from './constants';
 import { useInputGroupAddonStyle } from './styles';
-import useInputGroup from './useInputGroup';
+import useInputGroupContext from './useInputGroupContext';
 
 /**
  * @typedef {Object} InputGroupAddonProps
@@ -21,7 +21,7 @@ const InputGroupAddon = forwardRef((inProps, ref) => {
     variant: variantProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'InputGroupAddon' });
-  const inputGroupContext = useInputGroup();
+  const inputGroupContext = useInputGroupContext();
   const {
     size: inputGroupSize,
     variant: inputGroupVariant,

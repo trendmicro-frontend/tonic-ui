@@ -4,7 +4,7 @@ import React, { forwardRef } from 'react';
 import { Box } from '../../../box';
 import useButtonEventHandlers from '../../../utils/useButtonEventHandlers';
 import { useDayStyle } from '../styles';
-import useDateCalendar from '../useDateCalendar';
+import useDateCalendarContext from '../useDateCalendarContext';
 
 /**
  * @typedef {Object} DayProps
@@ -25,7 +25,7 @@ const Day = forwardRef((
   },
   ref,
 ) => {
-  const dateCalendarContext = useDateCalendar();
+  const dateCalendarContext = useDateCalendarContext();
   const {
     activeDate,
     date: selectedDate,

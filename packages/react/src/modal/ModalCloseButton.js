@@ -6,7 +6,7 @@ import { useDefaultProps } from '../default-props';
 import {
   useModalCloseButtonStyle,
 } from './styles';
-import useModal from './useModal';
+import useModalContext from './useModalContext';
 
 /**
  * @typedef {Object} ModalCloseButtonProps
@@ -22,7 +22,7 @@ const ModalCloseButton = forwardRef((inProps, ref) => {
     onClick: onClickProp,
     ...rest
   } = useDefaultProps({ props: inProps, name: 'ModalCloseButton' });
-  const modalContext = useModal(); // context might be an undefined value
+  const modalContext = useModalContext(); // context might be an undefined value
   const {
     onClose,
   } = { ...modalContext };
