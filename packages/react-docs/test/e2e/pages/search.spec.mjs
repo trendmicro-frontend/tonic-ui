@@ -139,7 +139,8 @@ test.describe('documentation search', { tag: ['@docs', '@search'] }, () => {
 
   test('indexes the current contributor skills catalog', async ({ page }) => {
     await page.goto('../contributing/ai-contributing-skills/');
-    const row = page.locator('#main table tbody tr').first();
+    const catalog = page.locator('#main').getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Skill', exact: true }) });
+    const row = catalog.locator('tbody tr').first();
     const name = await row.getByRole('link').innerText();
     const description = (await row.getByRole('cell').nth(1).innerText()).replace(/\s+/g, ' ').trim();
     expect(description).not.toBe('');

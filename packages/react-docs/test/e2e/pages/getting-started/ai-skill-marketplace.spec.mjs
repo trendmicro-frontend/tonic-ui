@@ -82,7 +82,7 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   await main.getByRole('link', { name: 'AI contributing skills', exact: true }).click();
   await expect(page).toHaveURL(new URL('../../contributing/ai-contributing-skills/', baseURL).href);
   await expect(main.getByRole('heading', { level: 1, name: 'AI contributing skills', exact: true })).toBeVisible();
-  const catalog = main.getByRole('table');
+  const catalog = main.getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Skill', exact: true }) });
   await expect(catalog.getByRole('columnheader')).toHaveText(['Skill', 'Description']);
   const row = catalog.locator('tbody tr').first();
   const skill = row.getByRole('link');
