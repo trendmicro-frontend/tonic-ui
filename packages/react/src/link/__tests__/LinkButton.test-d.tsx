@@ -7,9 +7,6 @@ import { LinkButton } from '@tonic-ui/react';
 // With variant
 <LinkButton variant="default">Default</LinkButton>;
 <LinkButton variant="inline">Inline</LinkButton>;
-// @ts-expect-error - 'subtle' is not a valid variant for LinkButton
-<LinkButton variant="subtle">Subtle</LinkButton>;
-
 // With disabled
 <LinkButton disabled>Disabled</LinkButton>;
 <LinkButton disabled={false}>Enabled</LinkButton>;

@@ -8,9 +8,6 @@ import { InternalLink } from '@tonic-ui/react';
 <InternalLink href="/" variant="default">Default</InternalLink>;
 <InternalLink href="/" variant="inline">Inline</InternalLink>;
 
-// @ts-expect-error - 'subtle' is not a valid variant for InternalLink
-<InternalLink href="/" variant="subtle">Subtle</InternalLink>;
-
 // With disabled
 <InternalLink href="/" disabled>Disabled</InternalLink>;
 

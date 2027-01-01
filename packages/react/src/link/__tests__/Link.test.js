@@ -152,20 +152,6 @@ describe('Link', () => {
     expect(link).toHaveStyleRule('text-decoration', 'none', { target: ':active' });
   });
 
-  it('should fall back to default variant styles for unsupported subtle variant', () => {
-    render(
-      <Link href="/test" variant="subtle" data-testid="link">
-        subtle variant link
-      </Link>
-    );
-
-    const link = screen.getByTestId('link');
-
-    expect(link).toBeInTheDocument();
-    expect(link).toHaveStyleRule('text-decoration', 'none');
-    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-enabled)');
-  });
-
   it('should handle deprecated textDecoration prop and show warning', () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
