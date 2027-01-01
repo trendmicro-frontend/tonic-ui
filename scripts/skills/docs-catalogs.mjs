@@ -37,7 +37,8 @@ function readCatalog(repoRoot, directory, label, entries) {
 function renderTable(label, directory, rows, revision) {
   const table = [`| ${label} | Description |`, '| --- | --- |'];
   for (const { name, path, description } of rows) {
-    const text = description.replace(/[<{}]/g, '\\$&');
+    // Preserve escaped pipes so they remain inside the Markdown table cell.
+    const text = description.replace(/\\\||[\\<{}]/g, token => token === '\\|' ? token : `\\${token}`);
     table.push(`| [${name}](${repository}/blob/${revision}/${directory}/${path}) | ${text} |`);
   }
   return table.join('\n');
