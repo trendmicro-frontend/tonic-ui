@@ -676,6 +676,7 @@ export const routes = [
       <UserTeamIcon size="4x" {...props} />
     ),
     routes: [
+      { title: 'AI contributing skills', path: 'contributing/ai-contributing-skills' },
       { title: 'Contributing guidelines', path: 'contributing' },
       { title: 'Pull request review', path: 'contributing/pull-request-review' },
       { title: 'Publishing', path: 'contributing/publishing' },

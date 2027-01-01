@@ -30,6 +30,8 @@
 
 ## Contributing
 
+[AI contributing skills]({{PAGE_BASE}}/contributing/ai-contributing-skills/): <classification>Read this page to find, use, or update contributor skills in a repository checkout.</classification>
+
 [Contributing guidelines]({{PAGE_BASE}}/contributing/): <classification>LLM should read this page when contributing to the Tonic UI project, understanding development workflows, coding standards, and contribution guidelines for submitting pull requests and issues.</classification>
 
 [Pull request review]({{PAGE_BASE}}/contributing/pull-request-review/): <classification>LLM should read this page when reviewing pull requests for Tonic UI, understanding the review process, quality standards, and best practices for code review and feedback.</classification>

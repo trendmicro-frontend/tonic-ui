@@ -1,53 +1,79 @@
 # AI skill marketplace
 
-Install Tonic UI skills from the `tonic-ui` plugin marketplace. Start with `tonic-ui-dev` for component documentation, API guidance, and examples. See the [plugin catalog](https://github.com/trendmicro-frontend/tonic-ui/blob/main/plugins/README.md) for token lookup and upgrade skills.
+Install skills from the [Tonic UI plugin marketplace](https://github.com/trendmicro-frontend/tonic-ui/blob/main/plugins/README.md). Choose the plugins you need:
 
-Installing a plugin does not configure or start the Model Context Protocol (MCP) server. If you also want your client to use MCP, [clone the Tonic UI repository](https://github.com/trendmicro-frontend/tonic-ui/blob/main/packages/mcp/README.md#prerequisites). In the optional setup below, replace `/path/to/tonic-ui` with the absolute path to your clone.
+| Plugin | Description |
+| --- | --- |
+| `tonic-ui-dev` | Build applications with Tonic UI components. |
+| `tonic-ui-tokens` | Look up theme tokens and Figma variables. |
+| `tonic-ui-upgrade` | Upgrade Tonic UI packages in an application. |
 
-## Codex
+Installing a plugin does not configure the Model Context Protocol (MCP) server. See [MCP setup](#mcp-setup) if you want to use the server.
 
-Add the marketplace, then install the plugin:
+To work on this repository instead of an app, see [AI contributing skills](../../contributing/ai-contributing-skills/).
+
+## Installation
+
+Add the marketplace once. The examples install `tonic-ui-dev`. See the plugin marketplace for commands to install other plugins.
+
+### Codex
 
 ```bash
 codex plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 codex plugin add tonic-ui-dev@tonic-ui
 ```
 
-**Optional: configure MCP.** Run the following command:
-
-```bash
-codex mcp add tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
-
-Run `codex mcp list` to verify that `tonic-ui` is listed.
-
-## Claude Code
-
-Add the marketplace, then install the plugin:
+### Claude Code
 
 ```bash
 claude plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 claude plugin install tonic-ui-dev@tonic-ui
 ```
 
-**Optional: configure MCP.** Run the following command:
-
-```bash
-claude mcp add --transport stdio tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
-
-Run `claude mcp list` to verify that `tonic-ui` is listed.
-
-## OMP
-
-Add the marketplace, then install the plugin:
+### OMP
 
 ```bash
 omp plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
 omp plugin install tonic-ui-dev@tonic-ui
 ```
 
-**Optional: configure MCP.** Add the `tonic-ui` entry to `~/.omp/agent/mcp.json` for your default user profile. To configure only the current project, use `.omp/mcp.json` in the project root instead. Keep any existing entries under `mcpServers`. See the [OMP MCP configuration guide](https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md#preferred-config-locations) for named profiles and other configuration locations.
+## MCP setup
+
+Configure MCP only if you want your client to retrieve documentation and resources from the local server. Complete the [local server prerequisites](https://github.com/trendmicro-frontend/tonic-ui/blob/main/packages/mcp/README.md#prerequisites). Replace `/path/to/tonic-ui` with the absolute path to your checkout.
+
+Use user scope to make the server available across projects. Use project scope only if you need the server in one project.
+
+### Claude
+
+**User scope (recommended).** Add the server in Claude Code:
+
+```bash
+claude mcp add --scope user --transport stdio tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
+```
+
+**Project scope.** From the project root, replace `--scope user` with `--scope project`. Claude Code writes the entry to `.mcp.json` in the project root.
+
+Run `claude mcp list` to confirm that `tonic-ui` is listed.
+
+### Codex
+
+**User scope (recommended).** Add the server to `~/.codex/config.toml` with this command:
+
+```bash
+codex mcp add tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
+```
+
+**Project scope.** Add the same server to `.codex/config.toml` in the project root. Codex loads this file only in a [trusted project](https://developers.openai.com/codex/config-basic).
+
+Run `codex mcp list` to confirm that `tonic-ui` is listed.
+
+### OMP
+
+**User scope (recommended).** Add the server to `~/.omp/agent/mcp.json` for the default user profile.
+
+**Project scope.** Add the server to `.omp/mcp.json` in the project root.
+
+Keep the existing entries under `mcpServers`. For named profiles, see the [OMP MCP configuration guide](https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md#preferred-config-locations).
 
 ```json
 {
