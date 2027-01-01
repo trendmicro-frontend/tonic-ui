@@ -8,9 +8,6 @@ const App = () => (
     <ExternalLink href={location.href} disabled variant="inline">
       Inline link
     </ExternalLink>
-    <ExternalLink href={location.href} disabled variant="subtle">
-      Subtle link
-    </ExternalLink>
   </Stack>
 );
 

@@ -7,6 +7,8 @@ import { ExternalLink } from '@tonic-ui/react';
 // With variant
 <ExternalLink href="https://example.com" variant="default">Default</ExternalLink>;
 <ExternalLink href="https://example.com" variant="inline">Inline</ExternalLink>;
+
+// @ts-expect-error - 'subtle' is not a valid variant for ExternalLink
 <ExternalLink href="https://example.com" variant="subtle">Subtle</ExternalLink>;
 
 // Opens in a new window by default, and can be overridden

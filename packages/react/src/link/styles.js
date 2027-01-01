@@ -1,8 +1,9 @@
 import { VARIANT_INLINE, VARIANT_SUBTLE } from './constants';
 
-const useLinkStyle = ({
+const useLinkStyleInternal = ({
   disabled,
   variant,
+  allowSubtle = false,
 }) => {
   const color = 'link.enabled';
   const secondaryColor = 'text.secondary';
@@ -45,7 +46,7 @@ const useLinkStyle = ({
     variantStyle.textDecoration = 'underline';
     variantStyle._hover.textDecoration = 'none';
     variantStyle._active.textDecoration = 'none';
-  } else if (variant === VARIANT_SUBTLE) {
+  } else if (allowSubtle && variant === VARIANT_SUBTLE) {
     variantStyle.color = secondaryColor;
     variantStyle.textDecoration = 'underline';
     variantStyle._hover.textDecoration = 'underline';
@@ -61,7 +62,8 @@ const useLinkStyle = ({
   };
 };
 
-const useLinkButtonStyle = useLinkStyle;
+const useLinkStyle = (props) => useLinkStyleInternal({ ...props, allowSubtle: false });
+const useLinkButtonStyle = (props) => useLinkStyleInternal({ ...props, allowSubtle: true });
 
 export {
   useLinkStyle,

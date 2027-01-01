@@ -15,17 +15,11 @@ describe('Link', () => {
         <Link variant="inline" href="/inline">
           Inline Link
         </Link>
-        <Link variant="subtle" href="/subtle">
-          Subtle Link
-        </Link>
         <Link variant="default" disabled href="/default">
           Default Link (disabled)
         </Link>
         <Link variant="inline" disabled href="/inline">
           Inline Link (disabled)
-        </Link>
-        <Link variant="subtle" disabled href="/subtle">
-          Subtle Link (disabled)
         </Link>
       </>
     );
@@ -158,7 +152,7 @@ describe('Link', () => {
     expect(link).toHaveStyleRule('text-decoration', 'none', { target: ':active' });
   });
 
-  it('should apply subtle variant styles correctly', () => {
+  it('should fall back to default variant styles for unsupported subtle variant', () => {
     render(
       <Link href="/test" variant="subtle" data-testid="link">
         subtle variant link
@@ -168,15 +162,8 @@ describe('Link', () => {
     const link = screen.getByTestId('link');
 
     expect(link).toBeInTheDocument();
-    expect(link).toHaveStyleRule('text-decoration', 'underline');
-
-    // :hover
-    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-hovered)', { target: ':hover' });
-    expect(link).toHaveStyleRule('text-decoration', 'underline', { target: ':hover' });
-
-    // :active
-    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-active)', { target: ':active' });
-    expect(link).toHaveStyleRule('text-decoration', 'underline', { target: ':active' });
+    expect(link).toHaveStyleRule('text-decoration', 'none');
+    expect(link).toHaveStyleRule('color', 'var(--tonic-color-link-enabled)');
   });
 
   it('should handle deprecated textDecoration prop and show warning', () => {

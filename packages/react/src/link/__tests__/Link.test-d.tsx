@@ -7,6 +7,8 @@ import { Link } from '@tonic-ui/react';
 // With variant
 <Link href="/" variant="default">Default</Link>;
 <Link href="/" variant="inline">Inline</Link>;
+
+// @ts-expect-error - 'subtle' is not a valid variant for Link
 <Link href="/" variant="subtle">Subtle</Link>;
 
 // With disabled

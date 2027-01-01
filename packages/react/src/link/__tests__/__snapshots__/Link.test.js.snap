@@ -90,10 +90,10 @@ exports[`Link should render correctly 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  color: var(--tonic-color-text-secondary);
+  color: var(--tonic-color-link-enabled);
   cursor: pointer;
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
+  -webkit-text-decoration: none;
+  text-decoration: none;
 }
 
 .emotion-4:focus-visible {
@@ -121,6 +121,17 @@ exports[`Link should render correctly 1`] = `
   text-decoration: underline;
 }
 
+.emotion-4:disabled,
+.emotion-4:disabled:focus,
+.emotion-4:disabled:hover,
+.emotion-4[aria-disabled=true],
+.emotion-4[aria-disabled=true]:focus,
+.emotion-4[aria-disabled=true]:hover,
+.emotion-4[data-disabled] {
+  color: var(--tonic-color-link-disabled);
+  cursor: not-allowed;
+}
+
 .emotion-6 {
   display: -webkit-inline-box;
   display: -webkit-inline-flex;
@@ -132,8 +143,8 @@ exports[`Link should render correctly 1`] = `
   align-items: center;
   color: var(--tonic-color-link-enabled);
   cursor: pointer;
-  -webkit-text-decoration: none;
-  text-decoration: none;
+  -webkit-text-decoration: underline;
+  text-decoration: underline;
 }
 
 .emotion-6:focus-visible {
@@ -150,15 +161,15 @@ exports[`Link should render correctly 1`] = `
 .emotion-6:hover,
 .emotion-6[data-hover] {
   color: var(--tonic-color-link-hovered);
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
+  -webkit-text-decoration: none;
+  text-decoration: none;
 }
 
 .emotion-6:active,
 .emotion-6[data-active] {
   color: var(--tonic-color-link-active);
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
+  -webkit-text-decoration: none;
+  text-decoration: none;
 }
 
 .emotion-6:disabled,
@@ -168,108 +179,6 @@ exports[`Link should render correctly 1`] = `
 .emotion-6[aria-disabled=true]:focus,
 .emotion-6[aria-disabled=true]:hover,
 .emotion-6[data-disabled] {
-  color: var(--tonic-color-link-disabled);
-  cursor: not-allowed;
-}
-
-.emotion-8 {
-  display: -webkit-inline-box;
-  display: -webkit-inline-flex;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  color: var(--tonic-color-link-enabled);
-  cursor: pointer;
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
-}
-
-.emotion-8:focus-visible {
-  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  outline-offset: 0;
-  outline-style: solid;
-  outline-width: var(--tonic-outlineWidth-1);
-}
-
-.emotion-8:visited {
-  color: var(--tonic-color-link-visited);
-}
-
-.emotion-8:hover,
-.emotion-8[data-hover] {
-  color: var(--tonic-color-link-hovered);
-  -webkit-text-decoration: none;
-  text-decoration: none;
-}
-
-.emotion-8:active,
-.emotion-8[data-active] {
-  color: var(--tonic-color-link-active);
-  -webkit-text-decoration: none;
-  text-decoration: none;
-}
-
-.emotion-8:disabled,
-.emotion-8:disabled:focus,
-.emotion-8:disabled:hover,
-.emotion-8[aria-disabled=true],
-.emotion-8[aria-disabled=true]:focus,
-.emotion-8[aria-disabled=true]:hover,
-.emotion-8[data-disabled] {
-  color: var(--tonic-color-link-disabled);
-  cursor: not-allowed;
-}
-
-.emotion-10 {
-  display: -webkit-inline-box;
-  display: -webkit-inline-flex;
-  display: -ms-inline-flexbox;
-  display: inline-flex;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  color: var(--tonic-color-text-secondary);
-  cursor: pointer;
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
-}
-
-.emotion-10:focus-visible {
-  outline-color: var(--tonic-color-component-keyboardFocused-outerFocusRing);
-  outline-offset: 0;
-  outline-style: solid;
-  outline-width: var(--tonic-outlineWidth-1);
-}
-
-.emotion-10:visited {
-  color: var(--tonic-color-link-visited);
-}
-
-.emotion-10:hover,
-.emotion-10[data-hover] {
-  color: var(--tonic-color-link-hovered);
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
-}
-
-.emotion-10:active,
-.emotion-10[data-active] {
-  color: var(--tonic-color-link-active);
-  -webkit-text-decoration: underline;
-  text-decoration: underline;
-}
-
-.emotion-10:disabled,
-.emotion-10:disabled:focus,
-.emotion-10:disabled:hover,
-.emotion-10[aria-disabled=true],
-.emotion-10[aria-disabled=true]:focus,
-.emotion-10[aria-disabled=true]:hover,
-.emotion-10[data-disabled] {
   color: var(--tonic-color-link-disabled);
   cursor: not-allowed;
 }
@@ -290,15 +199,8 @@ exports[`Link should render correctly 1`] = `
     Inline Link
   </a>
   <a
-    class="emotion-4 emotion-1"
-    data-tonic="Link"
-    href="/subtle"
-  >
-    Subtle Link
-  </a>
-  <a
     aria-disabled="true"
-    class="emotion-6 emotion-1"
+    class="emotion-4 emotion-1"
     data-tonic="Link"
     href="/default"
   >
@@ -306,19 +208,11 @@ exports[`Link should render correctly 1`] = `
   </a>
   <a
     aria-disabled="true"
-    class="emotion-8 emotion-1"
+    class="emotion-6 emotion-1"
     data-tonic="Link"
     href="/inline"
   >
     Inline Link (disabled)
-  </a>
-  <a
-    aria-disabled="true"
-    class="emotion-10 emotion-1"
-    data-tonic="Link"
-    href="/subtle"
-  >
-    Subtle Link (disabled)
   </a>
 </div>
 `;

@@ -8,9 +8,6 @@ const App = () => (
     <Link href="#" disabled variant="inline">
       Inline link
     </Link>
-    <Link href="#" disabled variant="subtle">
-      Subtle link
-    </Link>
   </Stack>
 );
 
