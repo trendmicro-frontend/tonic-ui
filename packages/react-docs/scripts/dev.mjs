@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Two Next.js dev servers that share one dist directory corrupt each other's
-// webpack cache. The result is a Fast Refresh full-reload loop after any file
+// build cache. The result is a Fast Refresh full-reload loop after any file
 // edit. Hold a lock for the lifetime of this server so a second `yarn dev`
 // fails with a clear message instead of silently sharing `.next/`.
 const require = createRequire(import.meta.url);
@@ -134,7 +134,7 @@ const nextCli = isE2E
   : require.resolve('next/dist/bin/next');
 const childArgs = isE2E
   ? [nextCli, String(port)]
-  : [nextCli, 'dev', '--webpack', '--hostname', '0.0.0.0', ...getNextArgs(args, port)];
+  : [nextCli, 'dev', '--hostname', '0.0.0.0', ...getNextArgs(args, port)];
 const child = spawn(process.execPath, childArgs, {
   env: { ...process.env, NODE_ENV: 'development' },
   stdio: 'inherit',

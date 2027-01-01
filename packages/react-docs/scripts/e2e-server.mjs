@@ -10,7 +10,7 @@ const hostname = '0.0.0.0';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const searchDir = path.join(rootDir, '.e2e', SEARCH_INDEX_DIR);
 const indexPattern = new RegExp(`^${SEARCH_INDEX_BASENAME}\\.[0-9a-f]+\\.json$`);
-const app = next({ dev: true, webpack: true, hostname, port, dir: rootDir });
+const app = next({ dev: true, turbopack: true, hostname, port, dir: rootDir });
 const handle = app.getRequestHandler();
 
 await app.prepare();
