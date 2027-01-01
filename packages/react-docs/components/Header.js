@@ -3,7 +3,6 @@ import {
   Button,
   ButtonBase,
   Flex,
-  Image,
   Link,
   Menu,
   MenuButton,
@@ -30,6 +29,7 @@ import { forwardRef, useCallback, useEffect } from 'react';
 import useTrack from '../hooks/useTrack';
 import CodeSandboxIcon from '../icons/CodeSandboxIcon';
 import GitHubIcon from '../icons/GitHubIcon';
+import TrendAIIcon from '../icons/TrendAIIcon';
 import { open as openInCodeSandbox } from '../sandbox/codesandbox';
 import persistColorMode from '../utils/persist-color-mode';
 import SearchModal from './SearchModal';
@@ -114,11 +114,6 @@ const Header = forwardRef((
     persistColorMode(colorMode);
   }, [colorMode]);
 
-  const logo = {
-    light: 'tonic-logo-light.svg',
-    dark: 'tonic-logo-dark.svg',
-  }[colorMode];
-
   return (
     <Box
       as="header"
@@ -188,11 +183,7 @@ const Header = forwardRef((
                 }}
               >
                 <Flex alignItems="center" columnGap="2x">
-                  <Image
-                    alt=""
-                    src={`${BASE_PATH}/images/${logo}`}
-                    height="8x"
-                  />
+                  <TrendAIIcon aria-hidden size="6x" />
                   <Text>Tonic UI</Text>
                   {isPrerelease ? (
                     <Tag

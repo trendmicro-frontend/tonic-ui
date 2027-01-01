@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { captureColorModes } from '../../../../../../test/e2e/screenshots.mjs';
 
-test('shows marketplace installation before optional MCP setup and loads the public SVG logo', { tag: '@docs' }, async ({ page, baseURL }) => {
+test('shows marketplace installation before optional MCP setup and renders the header logo', { tag: '@docs' }, async ({ page, baseURL }) => {
   await page.goto('./');
 
   const main = page.getByRole('main');
@@ -83,12 +84,19 @@ test('shows marketplace installation before optional MCP setup and loads the pub
     },
   });
 
-  const logo = page.locator('img[src*="/images/tonic-logo-"]:visible').first();
-  await expect(logo).toBeVisible();
-  const colorScheme = await page.locator('html').getAttribute('data-color-scheme');
-  const logoURL = new URL(`../../images/tonic-logo-${colorScheme}.svg`, baseURL);
-  await expect.poll(() => logo.evaluate(image => image.currentSrc)).toBe(logoURL.href);
-  await expect.poll(() => logo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  const logo = '[data-icon="TrendAIIcon"]';
+  const header = page.locator('header');
+  const headerLink = header.getByRole('link', { name: /^Tonic UI/ });
+  await expect(headerLink).toHaveAttribute('href', new URL('../../', baseURL).pathname);
+  await captureColorModes(page, 'docs-brand', 'header', async (mode) => {
+    const root = page.locator('html');
+    if (await root.getAttribute('data-color-scheme') !== mode) {
+      await page.getByTitle('Toggle color mode').click();
+    }
+    await expect(root).toHaveAttribute('data-color-scheme', mode);
+    await expect(headerLink.locator(logo)).toBeVisible();
+    await expect(headerLink.locator(logo)).toHaveAttribute('aria-hidden', 'true');
+  });
 
   await main.getByRole('link', { name: 'AI contributing skills', exact: true }).click();
   await expect(page).toHaveURL(new URL('../../contributing/ai-contributing-skills/', baseURL).href);
@@ -107,4 +115,12 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   await expect(main.getByRole('link', { name: 'contributor skills catalog' })).toHaveAttribute(
     'href', 'https://github.com/trendmicro-frontend/tonic-ui/blob/main/internal/skills/README.md',
   );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await header.getByRole('button').filter({ has: page.locator('[data-icon="MenuIcon"]') }).click();
+  const mobileHome = sidebar.getByRole('link', { name: 'Tonic UI', exact: true });
+  await expect(mobileHome.locator(logo)).toBeVisible();
+  await mobileHome.click();
+  await expect(page).toHaveURL(new URL('../../', baseURL).href);
+  await expect(header.locator(logo)).toBeVisible();
 });

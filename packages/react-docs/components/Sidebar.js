@@ -7,7 +7,6 @@ import {
   Box,
   Divider,
   Flex,
-  Image,
   Link,
   OverflowTooltip,
   Text,
@@ -25,6 +24,7 @@ import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { forwardRef, useEffect, useRef } from 'react';
 import { routes } from '../config/sidebar-routes';
+import TrendAIIcon from '../icons/TrendAIIcon';
 import x from '../utils/json-stringify';
 import IconButton from './IconButton';
 import NavLink from './NavLink';
@@ -43,8 +43,6 @@ const isElementInViewport = (el) => {
   );
 };
 
-const BASE_PATH = ensureString(process.env.TONIC_UI_REACT_DOCS_BASE_PATH);
-
 const Sidebar = forwardRef((
   {
     children,
@@ -60,11 +58,6 @@ const Sidebar = forwardRef((
   const combinedRef = useMergeRefs(nodeRef, ref);
   const router = useRouter();
   const currentPath = ensureString(router.pathname).slice(1);
-  const logo = {
-    light: 'tonic-logo-light.svg',
-    dark: 'tonic-logo-dark.svg',
-  }[colorMode];
-
   useEffect(() => {
     const sidebar = nodeRef.current;
     const el = sidebar.querySelector(`[data-path="${currentPath}"]`);
@@ -124,12 +117,7 @@ const Sidebar = forwardRef((
                 color: colorStyle.color.primary,
               }}
             >
-              <Image
-                alt=""
-                src={`${BASE_PATH}/images/${logo}`}
-                height="8x"
-                marginRight="2x"
-              />
+              <TrendAIIcon aria-hidden size="6x" sx={{ marginRight: '1x' }} />
               <Text>Tonic UI</Text>
             </Link>
           </NextLink>
