@@ -107,7 +107,7 @@ a text export and complete the reachable work.
 
 The plugins declare no MCP servers, hooks, provider settings, credentials or
 automatic setup. Root `.mcp.json` is removed. `packages/mcp`,
-`tonic-ui-mcp.config.js` and the [AI skill marketplace guide](../packages/react-docs/pages/getting-started/ai-skill-marketplace/index.page.mdx)
+`tonic-ui-mcp.config.js` and the [AI skill marketplace guide](https://trendmicro-frontend.github.io/tonic-ui-docs/v3/getting-started/ai-skill-marketplace/)
 remain available for explicit setup.
 
 ## Tokens and Figma captures

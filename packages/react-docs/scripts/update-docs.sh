@@ -17,6 +17,6 @@ node ${SCRIPT_PATH}/update-tonic-ui-vars.mjs \
   ${ROOT_PATH}/pages/getting-started/versions/index.page.mdx.template \
   ${ROOT_PATH}/pages/getting-started/versions/index.page.mdx
 
-node "${ROOT_PATH}/../../scripts/skills/contributor-catalog.mjs"
+node "${ROOT_PATH}/../../scripts/skills/docs-catalogs.mjs"
 
 

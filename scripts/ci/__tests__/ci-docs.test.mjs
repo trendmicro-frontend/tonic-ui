@@ -49,8 +49,10 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const styleProps = 'packages/react-docs/pages/styled-system/style-props/index.page.mdx';
     const catalog = 'packages/react-docs/pages/contributing/ai-contributing-skills/index.page.mdx';
+    const marketplace = 'packages/react-docs/pages/getting-started/ai-skill-marketplace/index.page.mdx';
     const files = ['packages/react/dist/index.js', 'packages/react-icons/@types/index.d.ts',
-      'packages/react-docs/public/example.js', styleProps + '.template', catalog + '.template', styleProps];
+      'packages/react-docs/public/example.js', ...[styleProps, catalog, marketplace].map(page => page + '.template'),
+      styleProps, catalog];
     for (const file of files) {
       mkdirSync(dirname(join(root, file)), { recursive: true });
       writeFileSync(join(root, file), file);
@@ -58,7 +60,7 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
     const env = { RUNNER_TEMP: root };
     const pack = step('build', 'Package test inputs').run;
     assert.notEqual(run(pack, root, env).status, 0);
-    writeFileSync(join(root, catalog), catalog);
+    writeFileSync(join(root, marketplace), marketplace);
     const packed = run(pack, root, env);
     assert.equal(packed.status, 0, packed.stderr);
     for (const name of consumers) {
@@ -66,7 +68,7 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
       mkdirSync(cwd);
       const restore = step(name, 'Restore test inputs').run;
       assert.equal(run(restore, cwd, env).status, 0);
-      for (const file of [...files, catalog]) assert.equal(readFileSync(join(cwd, file), 'utf8'), file);
+      for (const file of [...files, marketplace]) assert.equal(readFileSync(join(cwd, file), 'utf8'), file);
     }
   });
 

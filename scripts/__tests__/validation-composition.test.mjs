@@ -16,7 +16,7 @@ const paths = [
   'internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs',
   'internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs',
   'scripts/validate-public-links.mjs',
-  'scripts/skills/contributor-catalog.mjs',
+  'scripts/skills/docs-catalogs.mjs',
 ];
 
 describe('scripts / Validation composition', () => {
@@ -57,7 +57,7 @@ describe('scripts / Validation composition', () => {
           assert.equal(call.base, configured ? 'base-ref' : undefined);
           assert.equal(call.branch, configured ? 'main' : undefined);
           assert.equal(call.mcp, configured ? (scenario === 'success' ? '1' : '0') : undefined);
-          if (paths[call.index] === 'scripts/skills/contributor-catalog.mjs') {
+          if (paths[call.index] === 'scripts/skills/docs-catalogs.mjs') {
             assert.deepEqual(call.args, ['--check']);
           } else {
             assert.deepEqual(call.args, call.index === 5 && scenario === 'success' ? ['--mcp'] : []);

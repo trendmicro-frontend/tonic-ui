@@ -12,7 +12,7 @@ const checks = [
   ['internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs', []],
   ['internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs', process.env.VALIDATION_MCP === '1' ? ['--mcp'] : []],
   ['scripts/validate-public-links.mjs', []],
-  ['scripts/skills/contributor-catalog.mjs', ['--check']],
+  ['scripts/skills/docs-catalogs.mjs', ['--check']],
 ];
 
 let failed = false;

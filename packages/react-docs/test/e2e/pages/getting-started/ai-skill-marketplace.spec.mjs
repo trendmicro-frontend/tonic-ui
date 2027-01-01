@@ -6,7 +6,11 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1, name: 'AI skill marketplace' })).toBeVisible();
   await expect(main.getByText('Installing a plugin does not configure', { exact: false })).toBeVisible();
-  await expect(main.getByRole('table').getByRole('columnheader')).toHaveText(['Plugin', 'Description']);
+  const marketplaceTable = main.getByRole('table');
+  await expect(marketplaceTable.getByRole('columnheader')).toHaveText(['Plugin', 'Description']);
+  const pluginLinks = marketplaceTable.locator('tbody').getByRole('link');
+  await expect(pluginLinks.first()).toBeVisible();
+  const pluginNames = await pluginLinks.allTextContents();
   await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Installation', 'MCP setup']);
 
   const configPath = '/path/to/tonic-ui/tonic-ui-mcp.config.js';
@@ -20,21 +24,24 @@ test('shows marketplace installation before optional MCP setup and loads the pub
     {
       name: 'Codex',
       anchor: '#codex',
-      install: 'codex plugin add tonic-ui-dev@tonic-ui',
+      client: 'codex',
+      action: 'add',
       setup: blocks.filter({ hasText: `codex mcp add tonic-ui -- ${command}` }),
       verify: 'codex mcp list',
     },
     {
       name: 'Claude Code',
       anchor: '#claude-code',
-      install: 'claude plugin install tonic-ui-dev@tonic-ui',
+      client: 'claude',
+      action: 'install',
       setup: blocks.filter({ hasText: `claude mcp add --scope user --transport stdio tonic-ui -- ${command}` }),
       verify: 'claude mcp list',
     },
     {
       name: 'OMP',
       anchor: '#omp',
-      install: 'omp plugin install tonic-ui-dev@tonic-ui',
+      client: 'omp',
+      action: 'install',
       setup: ompConfig,
       verify: '/mcp list',
     },
@@ -43,18 +50,22 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   await expect(links).toHaveText(['Installation', ...clients.map(({ name }) => name), 'MCP setup', 'Claude', 'Codex', 'OMP']);
   await expect(links.and(page.getByRole('link', { name: 'MCP setup', exact: true }))).toHaveAttribute('href', '#mcp-setup');
 
-  for (const { name, anchor, install, setup, verify } of clients) {
+  for (const { name, anchor, client, action, setup, verify } of clients) {
     const heading = main.getByRole('heading', { level: 3, name, exact: true }).first();
     const link = links.and(page.getByRole('link', { name, exact: true })).first();
-    const client = install.split(' ')[0];
     const marketplace = `${client} plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git`;
-    const installBlock = blocks.filter({ hasText: `${marketplace} ${install}` });
+    const installBlock = blocks.filter({ hasText: marketplace });
     const confirm = main.getByText(verify, { exact: true });
     const steps = [heading, installBlock, mcp, setup, confirm];
     const orderedSteps = steps.reduce((previous, step) => previous.or(step));
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', anchor);
     await expect(heading).toHaveAttribute('id', anchor.slice(1));
+    await expect(installBlock).toHaveCount(1);
+    expect((await installBlock.innerText()).trim().split('\n')).toEqual([
+      marketplace,
+      ...pluginNames.map(plugin => `${client} plugin ${action} ${plugin}@tonic-ui`),
+    ]);
     for (const [stepIndex, step] of steps.entries()) {
       await expect(orderedSteps.nth(stepIndex).and(step)).toBeVisible();
     }

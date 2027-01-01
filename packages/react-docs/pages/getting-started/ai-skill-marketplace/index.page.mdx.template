@@ -2,11 +2,7 @@
 
 Install skills from the [Tonic UI plugin marketplace](https://github.com/trendmicro-frontend/tonic-ui/blob/main/plugins/README.md). Choose the plugins you need:
 
-| Plugin | Description |
-| --- | --- |
-| `tonic-ui-dev` | Build applications with Tonic UI components. |
-| `tonic-ui-tokens` | Look up theme tokens and Figma variables. |
-| `tonic-ui-upgrade` | Upgrade Tonic UI packages in an application. |
+{{MARKETPLACE_TABLE}}
 
 Installing a plugin does not configure the Model Context Protocol (MCP) server. See [MCP setup](#mcp-setup) if you want to use the server.
 
@@ -14,27 +10,24 @@ To work on this repository instead of an app, see [AI contributing skills](../..
 
 ## Installation
 
-Add the marketplace once. The examples install `tonic-ui-dev`. See the plugin marketplace for commands to install other plugins.
+Add the marketplace once. Run the install command for each plugin you need.
 
 ### Codex
 
 ```bash
-codex plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
-codex plugin add tonic-ui-dev@tonic-ui
+{{CODEX_INSTALL}}
 ```
 
 ### Claude Code
 
 ```bash
-claude plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
-claude plugin install tonic-ui-dev@tonic-ui
+{{CLAUDE_INSTALL}}
 ```
 
 ### OMP
 
 ```bash
-omp plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git
-omp plugin install tonic-ui-dev@tonic-ui
+{{OMP_INSTALL}}
 ```
 
 ## MCP setup
