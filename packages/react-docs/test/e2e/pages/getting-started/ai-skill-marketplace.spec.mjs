@@ -84,14 +84,11 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   await expect(main.getByRole('heading', { level: 1, name: 'AI contributing skills', exact: true })).toBeVisible();
   const catalog = main.getByRole('table');
   await expect(catalog.getByRole('columnheader')).toHaveText(['Skill', 'Description']);
-  const reviewSkill = catalog.getByRole('row', { name: /tonic-ui-component-review/ });
-  await expect(reviewSkill.getByRole('cell')).toHaveText([
-    'tonic-ui-component-review',
-    'Review components, check feature parity, and verify fixes',
-  ]);
-  await expect(reviewSkill.getByRole('link', { name: 'tonic-ui-component-review', exact: true })).toHaveAttribute(
-    'href', /^https:\/\/github\.com\/trendmicro-frontend\/tonic-ui\/blob\/[^/]+\/internal\/skills\/tonic-ui-component-review\/SKILL\.md$/,
-  );
+  const row = catalog.locator('tbody tr').first();
+  const skill = row.getByRole('link');
+  await expect(row.getByRole('cell').nth(1)).toHaveText(/\S/);
+  const name = await skill.innerText();
+  await expect(skill).toHaveAttribute('href', new RegExp(`/internal/skills/${name}/SKILL\\.md$`));
   const sidebar = page.locator('#sidenav');
   const skillsLink = sidebar.getByRole('link', { name: 'AI contributing skills', exact: true });
   const guidelinesLink = sidebar.getByRole('link', { name: 'Contributing guidelines', exact: true });

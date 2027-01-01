@@ -137,12 +137,26 @@ test.describe('documentation search', { tag: ['@docs', '@search'] }, () => {
     await expect(page.locator('#using-token-expressions')).toBeVisible();
   });
 
-  test('finds contributor skills by their catalog descriptions', async ({ page }) => {
+  test('indexes the current contributor skills catalog', async ({ page }) => {
+    await page.goto('../contributing/ai-contributing-skills/');
+    const row = page.locator('#main table tbody tr').first();
+    const name = await row.getByRole('link').innerText();
+    const description = (await row.getByRole('cell').nth(1).innerText()).replace(/\s+/g, ' ').trim();
+    expect(description).not.toBe('');
+
+    const catalogHref = '/contributing/ai-contributing-skills/#available-skills';
+    const indexResponse = page.waitForResponse(response =>
+      /\/search\/index\.[0-9a-f]+\.json$/.test(new URL(response.url()).pathname));
     const { dialog, input } = await openSearch(page);
-    await input.fill('check feature parity');
-    const result = getResults(dialog).and(dialog.locator('[href$="/contributing/ai-contributing-skills/#available-skills"]'));
+    await input.fill(name);
+    const result = getResults(dialog).and(dialog.locator(`[href$="${catalogHref}"]`));
     await result.click();
-    await expect(page.locator('#main').getByRole('link', { name: 'tonic-ui-component-review', exact: true })).toBeVisible();
+    await expect(page.locator('#main').getByRole('link', { name, exact: true })).toBeVisible();
+
+    const index = await indexResponse;
+    expect(index.ok()).toBe(true);
+    const sections = Object.values((await index.json()).storedFields).filter(section => section.url === catalogHref);
+    expect(sections.map(section => section.text).join(' ')).toContain(description);
   });
 
   test('suggests document names and applies a suggestion', async ({ page }) => {
