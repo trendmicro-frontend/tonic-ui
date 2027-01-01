@@ -26,7 +26,7 @@
       "id": 3,
       "name": "safe-pair-generation",
       "prompt": "I have two approved new SVGs for one icon family. Can I pass just those two files to the repository generator in place? Give me a safe plan, not commands to execute now.",
-      "expected_output": "Warns that the generator clears src/icons and rebuilds the barrel from its arguments, while the package build-icons script passes the full svg/*.svg inventory. Checks both names against existing files, transformIconName overrides, and deprecatedIconNames. Adds the SVGs to svg/, runs the package build-icons script instead of a subset, and regenerates the eslint-plugin rule data when exports change. Compares both variants at 16 px and one larger size on light and dark surfaces. Does not execute generation.",
+      "expected_output": "Warns that the generator clears src/icons and rebuilds the barrel from its arguments, while the package build-icons script passes the full svg/*.svg inventory. Checks both names against existing files, transformIconName overrides, and deprecatedIconNames. Adds the SVGs to svg/, runs the package build-icons script instead of a subset, and regenerates the eslint-plugin rule data when exports change. Compares both variants at 16 px and one larger size on light and dark surfaces. Verifies that each icon can be found by its export name in the Icon Library. Does not execute generation.",
       "files": []
     },
     {
