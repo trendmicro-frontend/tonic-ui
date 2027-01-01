@@ -7,7 +7,6 @@ import {
   ButtonLink,
   Checkbox,
   Flex,
-  Image,
   Input,
   InputGroup,
   InputGroupAddon,
@@ -58,9 +57,8 @@ import SkeletonBlock from '../components/SkeletonBlock';
 import useTrack from '../hooks/useTrack';
 import CodeSandboxIcon from '../icons/CodeSandboxIcon';
 import GitHubIcon from '../icons/GitHubIcon';
+import TrendAIIcon from '../icons/TrendAIIcon';
 import { open as openInCodeSandbox } from '../sandbox/codesandbox';
-
-const BASE_PATH = ensureString(process.env.TONIC_UI_REACT_DOCS_BASE_PATH);
 
 const GITHUB_REPO_URL = 'https://github.com/trendmicro-frontend/tonic-ui';
 
@@ -357,10 +355,6 @@ const DefaultPage = ({ onColorModeChange, ...props }) => {
 const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
   const portal = usePortalManager();
   const [colorMode] = useColorMode();
-  const logo = {
-    light: 'tonic-logo-light.svg',
-    dark: 'tonic-logo-dark.svg',
-  }[colorMode];
   const track = useTrack();
 
   const openSearchModal = useCallback(() => {
@@ -431,11 +425,7 @@ const DefaultPageHeader = forwardRef(({ onColorModeChange, ...props }, ref) => {
               }}
             >
               <Flex alignItems="center" columnGap="2x">
-                <Image
-                  alt=""
-                  src={`${BASE_PATH}/images/${logo}`}
-                  height="8x"
-                />
+                <TrendAIIcon aria-hidden size="6x" />
                 <Text>Tonic UI</Text>
                 <sup>{TONIC_UI_REACT_DOCS_VERSION}</sup>
               </Flex>

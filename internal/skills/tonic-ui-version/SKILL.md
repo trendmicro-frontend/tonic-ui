@@ -35,7 +35,7 @@ Before editing anything, see what's already out of sync:
 node internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs
 ```
 
-It resolves the expected label from `tonic-ui-version.config.js`, then requires all four duplicated-literal files plus `README.md` and its expected `(current)` marker, comparing each label against it. Run it again at the end — it's the verification step, and it exits non-zero on mismatch or a missing required file/marker so it works in a pre-commit hook.
+It resolves the expected label from `tonic-ui-version.config.js`, then requires the three files in Step 3 plus `README.md` and its expected `(current)` marker. Run it again at the end. It exits non-zero if a label does not match or a required file or marker is missing.
 
 It prints how it resolved the label, which is worth a glance before trusting the result:
 
@@ -95,16 +95,15 @@ Editing this one file automatically updates:
 
 Don't hand-edit any of those.
 
-## Step 3: The duplicated version label — four files, one string
+## Step 3: The MCP version label
 
-The MCP docs-package label has no single source. All four files are required and must exist and match, and only the first is load-bearing:
+Keep the MCP docs-package label in these three files in sync:
 
-1. `tonic-ui-mcp.config.js` → `version: 'v3'` — the real config the MCP server loads
+1. `tonic-ui-mcp.config.js` → `version: 'v3'` — the config the MCP server loads
 2. `packages/react-docs/pages/llms.txt` → line 1 heading, `# @tonic-ui/react v3`
-3. `packages/react-docs/pages/getting-started/mcp/index.page.mdx` → the sample-config code block (documented as a verbatim copy of file 1)
-4. `packages/mcp/README.md` → the same sample-config code block again
+3. `packages/mcp/README.md` → the sample-config code block
 
-Files 3 and 4 are prose copies, so nothing breaks when they go stale — which is exactly why they get missed. The checker in Step 1 requires all four and fails if any is missing.
+The checker in Step 1 requires all three files. The AI skill marketplace guide links to the package README instead of duplicating the sample config.
 
 `version` is a free-form label, not a semver string; the MCP server just concatenates it into the package selector `@tonic-ui/react@v3` that the `use-docs` / `fetch-pages` tools match against (`packages/mcp/src/server.ts`).
 

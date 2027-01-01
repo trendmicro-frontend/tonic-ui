@@ -27,7 +27,7 @@ export const routes = [
       { title: 'Installation', path: 'getting-started/installation' },
       { title: 'Installation for PR build', path: 'getting-started/installation-for-pr-builds' },
       { title: 'Usage', path: 'getting-started/usage' },
-      { title: 'AI assistant with MCP', path: 'getting-started/mcp' },
+      { title: 'AI skill marketplace', path: 'getting-started/ai-skill-marketplace' },
       { title: 'Versions', path: 'getting-started/versions' },
     ],
   },
@@ -676,6 +676,7 @@ export const routes = [
       <UserTeamIcon size="4x" {...props} />
     ),
     routes: [
+      { title: 'AI contributing skills', path: 'contributing/ai-contributing-skills' },
       { title: 'Contributing guidelines', path: 'contributing' },
       { title: 'Pull request review', path: 'contributing/pull-request-review' },
       { title: 'Publishing', path: 'contributing/publishing' },

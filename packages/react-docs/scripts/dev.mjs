@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Two Next.js dev servers that share one dist directory corrupt each other's
-// webpack cache. The result is a Fast Refresh full-reload loop after any file
+// build cache. The result is a Fast Refresh full-reload loop after any file
 // edit. Hold a lock for the lifetime of this server so a second `yarn dev`
 // fails with a clear message instead of silently sharing `.next/`.
 const require = createRequire(import.meta.url);

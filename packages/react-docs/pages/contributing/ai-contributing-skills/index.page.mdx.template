@@ -1,0 +1,31 @@
+# AI contributing skills
+
+Use these skills when you work on the Tonic UI repository. They help you plan changes, follow component conventions, review changes, and write documentation.
+
+If you build an app with Tonic UI instead, install plugins from the [AI skill marketplace](../../getting-started/ai-skill-marketplace/).
+
+## Use skills in a checkout
+
+1. Open a local checkout of the Tonic UI repository.
+2. Start your coding agent from the checkout or one of its subdirectories. You do not need to install a marketplace plugin or configure MCP to use these skills.
+3. Choose a skill from [Available skills](#available-skills). Use the syntax for your coding agent.
+
+These examples invoke the repository conventions skill:
+
+| Coding agent | Example |
+| --- | --- |
+| Claude Code | `/tonic-ui-conventions` |
+| Codex | `$tonic-ui-conventions` |
+| OMP | `/skill:tonic-ui-conventions` |
+
+To use the OMP command, enable `skills.enableSkillCommands` in OMP.
+
+## Available skills
+
+{{CONTRIBUTOR_SKILLS_TABLE}}
+
+## Update a skill
+
+Edit the source in `internal/skills/`. The entries under `.claude/skills/` and `.agents/skills/` point to the same source files. Follow the maintenance instructions in the [contributor skills catalog](https://github.com/trendmicro-frontend/tonic-ui/blob/main/internal/skills/README.md) before you submit changes.
+
+Update the table in `internal/skills/README.md` when you add, rename, or remove a skill, or change its description. The docs build generates the table on this page from that README.

@@ -2,7 +2,7 @@
 
 These skills support work on this library.
 
-| Skill | Use it for |
+| Skill | Description |
 | --- | --- |
 | [tonic-ui-component-review](tonic-ui-component-review/SKILL.md) | Review components, check feature parity, and verify fixes |
 | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
@@ -20,13 +20,13 @@ These skills support work on this library.
 
 ## Use in a checkout
 
-Start the client from the repository checkout or a subdirectory. The
+Start your coding agent from the repository checkout or a subdirectory. The
 `.claude/skills/` and `.agents/skills/` directories contain relative symlink
 adapters to these contributor skills:
 
 - **Claude Code:** `.claude/skills/<name>`; for example `/tonic-ui-conventions`.
 - **Codex:** `.agents/skills/<name>`; for example `$tonic-ui-conventions`.
-- **omp:** the native adapters; for example `skill://tonic-ui-conventions`.
+- **OMP:** `/skill:tonic-ui-conventions` in the interactive session when `skills.enableSkillCommands` is enabled.
 
 Use a checkout that preserves symlinks. Edit the skill in `internal/skills/`,
 not its discovery adapters. See the [contributor guide](../../CONTRIBUTING.md#shared-agent-skills)

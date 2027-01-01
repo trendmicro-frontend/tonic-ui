@@ -2,6 +2,8 @@
 
 A Model Context Protocol (MCP) server for Tonic UI.
 
+For AI assistant setup, start with the [Tonic UI plugin marketplace](https://github.com/trendmicro-frontend/tonic-ui/blob/main/plugins/README.md). Installing a plugin does not configure or start MCP. If you also want to use MCP, follow the manual setup below.
+
 ## Overview
 
 The Tonic UI MCP server provides structured access to Tonic UI documentation and resources. It enables AI agents and tools to retrieve detailed information about Tonic UI, including:
@@ -20,34 +22,38 @@ To get started, first clone the Tonic UI repository by running:
 git clone https://github.com/trendmicro-frontend/tonic-ui.git
 ```
 
-Be sure to replace the `/path/to/tonic-ui` placeholder with the actual location of your repository when following this guide.
+Replace `/path/to/tonic-ui` with the absolute path to your local clone.
 
 > ⚠️ The current MCP solution for Tonic UI is not a cloud-hosted service. You must clone the repository and run the MCP server locally in order to use it.
 
 ### Configure MCP servers in AI coding assistants
 
-For use with the Tonic UI MCP server, the recommended AI coding assistants are **Claude Code** and **Roo Code**.
+Choose the instructions for your client. Each client starts the server locally over stdio.
+
+#### Codex
+
+Run the following command:
+
+```bash
+codex mcp add tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
+```
+
+Run `codex mcp list` to verify that `tonic-ui` is listed.
 
 #### Claude Code
 
-Claude Code supports three different scopes. Choose one based on your requirements:
+Run the following command:
 
-**Local scope** *(default)*
-* Accessible only to you.
 ```bash
-claude mcp add tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-
-# Or explicitly specify local scope
-claude mcp add -s local tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
+claude mcp add --transport stdio tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
 ```
 
-**Project scope**
-* Shared within the team
-```bash
-claude mcp add -s project tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
+Run `claude mcp list` to verify that `tonic-ui` is listed.
 
-This will generate a `.mcp.json` file similar to the following:
+#### OMP
+
+Add the `tonic-ui` entry to `~/.omp/agent/mcp.json` for your default user profile. To configure only the current project, use `.omp/mcp.json` in the project root instead. Keep any existing entries under `mcpServers`. See the [OMP MCP configuration guide](https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md#preferred-config-locations) for named profiles and other configuration locations.
+
 ```json
 {
   "mcpServers": {
@@ -65,87 +71,32 @@ This will generate a `.mcp.json` file similar to the following:
 }
 ```
 
-**User scope**
-* Accessible only to you.
-* Usable across all projects.
-```bash
-claude mcp add -s user tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
+Start or reload OMP. Run `/mcp list` in OMP to verify that `tonic-ui` is listed.
 
-#### Roo Code
+## Read package changelogs
 
-Roo Code is an open-source Visual Studio Code extension designed to enhance the coding workflow with AI capabilities.
-
-Once Roo Code is properly configured:
-1. Open the "View and More Actions..." dropdown at the top right and choose "MCP Servers"
-
-2. Click **Edit Global MCP** to modify global MCP server settings
-
-Paste the following into your `mcp_settings.json` file:
+If you configured MCP, use `fetch-pages` to read documentation pages or a known package `CHANGELOG.md`.
+For a configuration file at the Tonic UI repository root, pass:
 
 ```json
 {
-  "mcpServers": {
-    "tonic-ui": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@tonic-ui/mcp",
-        "--config",
-        "/path/to/tonic-ui/tonic-ui-mcp.config.js"
-      ]
-    },
-  }
+  "urls": [
+    "packages/react/CHANGELOG.md",
+    "packages/react-icons/CHANGELOG.md"
+  ]
 }
 ```
 
-#### GitHub Copilot
+Relative paths resolve from the configuration file's directory on the MCP server,
+not from the consuming app's working directory. Absolute local paths and `file://`
+URLs are also supported. HTTP(S) requests remain limited to `localhost` and
+`127.0.0.1`; a GitHub web link is not automatically a readable MCP resource.
 
-For information on configuring the GitHub MCP server, see [Using the GitHub MCP Server](https://docs.github.com/en/copilot/customizing-copilot/using-model-context-protocol/using-the-github-mcp-server).
-
-1. Add the following configuration to your `.vscode/mcp.json` file:
-    ```json
-    {
-      "servers": {
-        "tonic-ui": {
-          "type": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@tonic-ui/mcp",
-            "--config",
-            "/path/to/tonic-ui/tonic-ui-mcp.config.js"
-          ]
-        },
-      }
-    }
-    ```
-
-2. Save the `.vscode/mcp.json` file.
-
-3. A "Start" button will appear in your `.vscode/mcp.json` file, at the top of the list of servers. Click the "Start" button to start the MCP servers. This will trigger the input dialog and discover the server tools, which are then stored for later sessions.
-
-4. Open Copilot Chat by clicking the Copilot icon in the title bar of Visual Studio Code.
-
-5. In the Copilot Chat box, select **Agent** from the popup menu.
-
-6. To view your list of available MCP servers, click the gear icon at the top right and choose "MCP Servers". This will display the MCP server list, where you can see all the MCP servers and associated tools that are currently available in your Visual Studio Code instance.
-
-For more information on configuring MCP servers in Visual Studio Code, see [Use MCP servers in Visual Studio Code](https://aka.ms/vscode-add-mcp) in the Visual Studio Code documentation.
-
----
-
-Visual Studio Code requires specific settings to enable MCP functionality:
-
-1. Enable Agent mode (for Copilot Chat)
-2. Add the following configuration to your `settings.json`:
-    ```json
-    {
-      "chat.mcp.enabled": true,
-      "chat.mcp.discovery.enabled": true
-    }
-    ```
+This tool returns file content, not a version-selected change report. Resolve each
+app package's installed version first; for an upgrade, select entries in
+`(source version, target version]` using prerelease-aware version comparison.
+Record the source revision and check implementation claims against the matching
+package source. A `v3` documentation label alone does not establish that match.
 
 ## Supported transports
 
@@ -156,24 +107,6 @@ The Tonic UI MCP server supports **stdio**, **Streamable HTTP**, and **Server-Se
 Run the server with stdio transport (default):
 ```bash
 npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
-
-Configuration for stdio transport:
-```json
-{
-  "mcpServers": {
-    "tonic-ui": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@tonic-ui/mcp",
-        "--config",
-        "/path/to/tonic-ui/tonic-ui-mcp.config.js"
-      ]
-    }
-  }
-}
 ```
 
 ### Streamable HTTP

@@ -22,38 +22,24 @@ To change the icon color and size, simply pass the `color` and `size` props:
 
 ### `as` prop
 
-You can use the `SVGIcon` component even if your icons are saved in the `.svg` format. [svgr](https://github.com/gregberge/svgr) has loaders import SVG files and use them as React components.
+To use an SVG file with `SVGIcon`, copy its markup into a React component.
+Pass the component to `as`. Keep the `viewBox` on the `<svg>` and forward props
+to that element so `SVGIcon` can set its size and accessibility attributes.
 
-For example, with Webpack:
+```jsx
+import { SVGIcon } from '@tonic-ui/react-icons';
 
-```js
-// webpack.config.js
-{
-  test: /\.svg$/,
-  use: ['@svgr/webpack'],
+function PlusIcon(props) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" {...props}>
+      <path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z" />
+    </svg>
+  );
 }
-```
 
-```js
-import PlusIcon from './plus.svg';
-
-<SVGIcon as={PlusIcon} />
-```
-
-It's also possible to use it with `url-loader` or `file-loader`.
-
-```js
-// webpack.config.js
-{
-  test: /\.svg$/,
-  use: ['@svgr/webpack', 'url-loader'],
+export default function Example() {
+  return <SVGIcon as={PlusIcon} />;
 }
-```
-
-```js
-import { ReactComponent as PlusIcon } from './plus.svg';
-
-<SVGIcon as={PlusIcon} />
 ```
 
 ### createSVGIcon

@@ -16,6 +16,7 @@ const paths = [
   'internal/skills/tonic-ui-version/scripts/check-mcp-version.mjs',
   'internal/skills/tonic-ui-version/scripts/check-mcp-llms.mjs',
   'scripts/validate-public-links.mjs',
+  'scripts/skills/docs-catalogs.mjs',
 ];
 
 describe('scripts / Validation composition', () => {
@@ -25,6 +26,7 @@ describe('scripts / Validation composition', () => {
     { scenario: 'early-failure', failing: 1 },
     { scenario: 'version-failure', failing: 4 },
     { scenario: 'privacy-failure', failing: 6 },
+    { scenario: 'catalog-failure', failing: 7 },
     { scenario: 'missing-check', missing: 1 },
   ]) {
     test(`${scenario} runs all checks and propagates failures`, () => {
@@ -55,7 +57,11 @@ describe('scripts / Validation composition', () => {
           assert.equal(call.base, configured ? 'base-ref' : undefined);
           assert.equal(call.branch, configured ? 'main' : undefined);
           assert.equal(call.mcp, configured ? (scenario === 'success' ? '1' : '0') : undefined);
-          assert.deepEqual(call.args, call.index === 5 && scenario === 'success' ? ['--mcp'] : []);
+          if (paths[call.index] === 'scripts/skills/docs-catalogs.mjs') {
+            assert.deepEqual(call.args, ['--check']);
+          } else {
+            assert.deepEqual(call.args, call.index === 5 && scenario === 'success' ? ['--mcp'] : []);
+          }
         }
         if (failing >= 0 || missing >= 0) {
           assert.match(result.stderr, new RegExp(`Validation failed: ${paths[Math.max(failing, missing)].replaceAll('.', '\\.')}`));

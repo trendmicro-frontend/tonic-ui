@@ -31,7 +31,7 @@ import AutoSizer from 'react-virtualized-auto-sizer';
 import TablePagination from '@/components/TablePagination';
 import ConditionalWrapper from './ConditionalWrapper';
 import Draggable from './Draggable';
-import DragIcon from './icons/drag.svg';
+import DragIcon from './icons/DragIcon';
 
 /**
  * Uses canvas.measureText to compute and return the width of the given text of given font in pixels.

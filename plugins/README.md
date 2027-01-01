@@ -3,7 +3,7 @@
 The `tonic-ui` marketplace offers independent plugins for applications that use
 Tonic UI. Install only the plugins you need; none installs another.
 
-| Plugin | Use it for |
+| Plugin | Description |
 | --- | --- |
 | [tonic-ui-dev](tonic-ui-dev/skills/tonic-ui-dev/SKILL.md) | Develop and integrate Tonic UI in an app using relevant APIs and examples |
 | [tonic-ui-tokens](tonic-ui-tokens/skills/tonic-ui-tokens/SKILL.md) | Resolve theme tokens or captured Figma variables and report the evidence |
