@@ -65,10 +65,7 @@ export default withMDX({
     root: path.resolve(import.meta.dirname, '../..'),
     rules: {
       '*.js': { condition: { query: '?raw' }, type: 'text' },
-      '*.svg': [
-        { condition: { query: '?url' }, type: 'asset' },
-        { condition: { not: { query: '?url' } }, loaders: ['@svgr/webpack'], as: '*.js' },
-      ],
+      '*.svg': { condition: { query: '?url' }, type: 'asset' },
     },
   },
   env: {
