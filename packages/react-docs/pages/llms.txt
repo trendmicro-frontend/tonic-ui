@@ -18,7 +18,7 @@
 
 [Getting started with icons]({{PAGE_BASE}}/getting-started/icons/): <classification>LLM should read this page for links to predefined icons, custom SVG icons, and icon migration guidance.</classification>
 
-[Tonic UI skills for AI assistants]({{PAGE_BASE}}/getting-started/mcp/): <classification>LLM should read this page for Tonic UI plugin marketplace installation or optional Model Context Protocol (MCP) server setup.</classification>
+[AI skill marketplace]({{PAGE_BASE}}/getting-started/ai-skill-marketplace/): <classification>LLM should read this page for Tonic UI plugin marketplace installation or optional Model Context Protocol (MCP) server setup.</classification>
 
 [Micro frontend architecture]({{PAGE_BASE}}/integrations/micro-frontend/): <classification>LLM should read this page when integrating Tonic UI components into micro frontend architectures, configuring providers for micro frontend environments, or understanding how to share theme and provider context across independently deployed frontend applications.</classification>
 

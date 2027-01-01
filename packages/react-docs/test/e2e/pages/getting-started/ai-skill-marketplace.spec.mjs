@@ -4,7 +4,7 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   await page.goto('./');
 
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { level: 1, name: 'Tonic UI skills for AI assistants' })).toBeVisible();
+  await expect(main.getByRole('heading', { level: 1, name: 'AI skill marketplace' })).toBeVisible();
   await expect(main.getByText('Installing a plugin does not configure or start', { exact: false })).toBeVisible();
 
   const configPath = '/path/to/tonic-ui/tonic-ui-mcp.config.js';
@@ -12,8 +12,7 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   const blocks = main.locator('pre');
   const ompConfig = blocks.filter({ hasText: '"stdio"' });
   const optional = main.getByText('Optional: configure MCP.', { exact: true });
-  const contents = page.locator('#toc');
-  await expect(contents.getByRole('link', { name: /configure MCP/i })).toHaveCount(0);
+  const links = page.locator('#toc').getByRole('link');
 
   const clients = [
     {
@@ -39,9 +38,11 @@ test('shows marketplace installation before optional MCP setup and loads the pub
     },
   ];
 
+  await expect(links).toHaveText(clients.map(({ name }) => name));
+
   for (const [index, { name, anchor, install, setup, verify }] of clients.entries()) {
     const heading = main.getByRole('heading', { name, exact: true });
-    const link = contents.getByRole('link', { name, exact: true });
+    const link = links.nth(index);
     const client = install.split(' ')[0];
     const marketplace = `${client} plugin marketplace add https://github.com/trendmicro-frontend/tonic-ui.git`;
     const installBlock = blocks.filter({ hasText: `${marketplace} ${install}` });
@@ -56,6 +57,7 @@ test('shows marketplace installation before optional MCP setup and loads the pub
     }
   }
 
+  await expect(main.getByText('~/.omp/agent/mcp.json', { exact: true })).toBeVisible();
   await expect(main.getByText('.omp/mcp.json', { exact: true })).toBeVisible();
   expect(JSON.parse(await ompConfig.innerText())).toEqual({
     mcpServers: {
@@ -73,4 +75,14 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   const logoURL = new URL(`../../images/tonic-logo-${colorScheme}.svg`, baseURL);
   await expect.poll(() => logo.evaluate(image => image.currentSrc)).toBe(logoURL.href);
   await expect.poll(() => logo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('opens the marketplace from the old MCP bookmark without JavaScript', { tag: '@docs' }, async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto(new URL('../mcp/', baseURL).href);
+    await expect(page).toHaveURL(baseURL);
+  } finally {
+    await page.close();
+  }
 });

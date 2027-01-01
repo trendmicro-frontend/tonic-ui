@@ -52,7 +52,7 @@ Run `claude mcp list` to verify that `tonic-ui` is listed.
 
 #### OMP
 
-Add the `tonic-ui` entry to `.omp/mcp.json` in your project root. Keep any existing entries under `mcpServers`.
+Add the `tonic-ui` entry to `~/.omp/agent/mcp.json` for your default user profile. To configure only the current project, use `.omp/mcp.json` in the project root instead. Keep any existing entries under `mcpServers`. See the [OMP MCP configuration guide](https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md#preferred-config-locations) for named profiles and other configuration locations.
 
 ```json
 {
@@ -72,6 +72,31 @@ Add the `tonic-ui` entry to `.omp/mcp.json` in your project root. Keep any exist
 ```
 
 Start or reload OMP. Run `/mcp list` in OMP to verify that `tonic-ui` is listed.
+
+## Read package changelogs
+
+If you configured MCP, use `fetch-pages` to read documentation pages or a known package `CHANGELOG.md`.
+For a configuration file at the Tonic UI repository root, pass:
+
+```json
+{
+  "urls": [
+    "packages/react/CHANGELOG.md",
+    "packages/react-icons/CHANGELOG.md"
+  ]
+}
+```
+
+Relative paths resolve from the configuration file's directory on the MCP server,
+not from the consuming app's working directory. Absolute local paths and `file://`
+URLs are also supported. HTTP(S) requests remain limited to `localhost` and
+`127.0.0.1`; a GitHub web link is not automatically a readable MCP resource.
+
+This tool returns file content, not a version-selected change report. Resolve each
+app package's installed version first; for an upgrade, select entries in
+`(source version, target version]` using prerelease-aware version comparison.
+Record the source revision and check implementation claims against the matching
+package source. A `v3` documentation label alone does not establish that match.
 
 ## Supported transports
 

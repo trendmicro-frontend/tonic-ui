@@ -13,14 +13,12 @@ const label = 'v3';
 const REQUIRED_FILES = [
   'tonic-ui-mcp.config.js',
   'packages/react-docs/pages/llms.txt',
-  'packages/react-docs/pages/getting-started/mcp/index.page.mdx',
   'packages/mcp/README.md',
 ];
 
 const labelledFiles = (versionLabel) => ({
   'tonic-ui-mcp.config.js': `module.exports = { version: '${versionLabel}' };\n`,
   'packages/react-docs/pages/llms.txt': `# @tonic-ui/react ${versionLabel}\n`,
-  'packages/react-docs/pages/getting-started/mcp/index.page.mdx': `\`\`\`js\nmodule.exports = { version: '${versionLabel}' };\n\`\`\`\n`,
   'packages/mcp/README.md': `\`\`\`js\nmodule.exports = { version: '${versionLabel}' };\n\`\`\`\n`,
 });
 
@@ -132,7 +130,7 @@ describe('internal/skills/tonic-ui-version / Version label consistency', () => {
       (root) => {
         const result = run(root, { env: { ...process.env, VALIDATION_BRANCH: branch } });
         assert.equal(result.status, 0, result.stdout + result.stderr);
-        assert.match(result.stdout, /expected label:  v1/);
+        assert.match(result.stdout, /expected label: {2}v1/);
       },
       { ...releaseLineFixture, ...labelledFiles('v1') }
     ));
@@ -148,7 +146,7 @@ describe('internal/skills/tonic-ui-version / Version label consistency', () => {
         const result = run(root, { env: { ...process.env, VALIDATION_BRANCH: branch } });
         assert.equal(result.status, 0, result.stdout + result.stderr);
         assert.match(result.stdout, new RegExp(`VALIDATION_BRANCH ${branch} -> release line v2`));
-        assert.match(result.stdout, /expected label:  v2/);
+        assert.match(result.stdout, /expected label: {2}v2/);
       },
       releaseLineFixture
     ));
@@ -174,7 +172,7 @@ describe('internal/skills/tonic-ui-version / Version label consistency', () => {
       const result = run(root, { env: withoutValidationBranch() });
       assert.equal(result.status, 0, result.stdout + result.stderr);
       assert.match(result.stdout, /release line v2-alpha -> v2/);
-      assert.match(result.stdout, /expected label:  v2/);
+      assert.match(result.stdout, /expected label: {2}v2/);
     },
     releaseLineFixture
   ));
@@ -195,7 +193,7 @@ describe('internal/skills/tonic-ui-version / Version label consistency', () => {
       const nested = join(root, 'packages/react-docs/pages');
       const active = run(root, { script: cached, cwd: nested, env: { ...process.env, VALIDATION_BRANCH: 'v2' } });
       assert.equal(active.status, 0, active.stdout + active.stderr);
-      assert.match(active.stdout, /expected label:  v2/);
+      assert.match(active.stdout, /expected label: {2}v2/);
 
       const missing = run(root, { script: cached, cwd: cache, env: withoutValidationBranch() });
       assert.equal(missing.status, 1, missing.stdout + missing.stderr);
@@ -208,11 +206,11 @@ describe('internal/skills/tonic-ui-version / Version label consistency', () => {
       }
       const fallback = run(root, { script: join(sourceDir, 'check-mcp-version.mjs'), cwd: cache, args: ['--label=v3'] });
       assert.equal(fallback.status, 0, fallback.stdout + fallback.stderr);
-      assert.match(fallback.stdout, /expected label:  v3/);
+      assert.match(fallback.stdout, /expected label: {2}v3/);
 
       const preferred = run(root, { script: join(sourceDir, 'check-mcp-version.mjs'), cwd: nested, env: { ...process.env, VALIDATION_BRANCH: 'v2' } });
       assert.equal(preferred.status, 0, preferred.stdout + preferred.stderr);
-      assert.match(preferred.stdout, /expected label:  v2/);
+      assert.match(preferred.stdout, /expected label: {2}v2/);
     },
     releaseLineFixture
   ));

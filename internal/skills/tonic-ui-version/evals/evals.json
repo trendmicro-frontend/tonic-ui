@@ -12,7 +12,7 @@
       "id": 1,
       "name": "duplicated-labels",
       "prompt": "The MCP config still shows the old version label but the server starts fine. Which files hold the duplicated label and how is the drift caught?",
-      "expected_output": "Four duplicated-label files: tonic-ui-mcp.config.js version, the llms.txt heading, the getting-started/mcp page sample config and packages/mcp/README.md sample. The checker requires all four plus README.md and its (current) marker. The last two are prose copies, so nothing breaks when they go stale.",
+      "expected_output": "Three files contain the MCP label: the version in tonic-ui-mcp.config.js, the llms.txt heading and the sample config in packages/mcp/README.md. The checker requires all three plus the root README.md and its (current) marker. The AI skill marketplace guide does not duplicate the sample config.",
       "files": []
     },
     {

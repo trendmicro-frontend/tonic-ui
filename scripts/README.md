@@ -74,7 +74,7 @@ directories, and each plugin manifest declares only its own skill.
 
 The version helpers require a Tonic UI checkout. They prefer the active CWD's
 checkout, work from nested folders, and fail when a cache-loaded helper has no
-checkout. The version checker requires all four duplicated-label files and the
+checkout. The version checker requires the three MCP label files and the
 root `README.md`; missing files or a missing `(current)` version-table marker
 fail rather than skip.
 
@@ -107,7 +107,7 @@ a text export and complete the reachable work.
 
 The plugins declare no MCP servers, hooks, provider settings, credentials or
 automatic setup. Root `.mcp.json` is removed. `packages/mcp`,
-`tonic-ui-mcp.config.js` and the [manual MCP setup guide](../packages/react-docs/pages/getting-started/mcp/index.page.mdx)
+`tonic-ui-mcp.config.js` and the [AI skill marketplace guide](../packages/react-docs/pages/getting-started/ai-skill-marketplace/index.page.mdx)
 remain available for explicit setup.
 
 ## Tokens and Figma captures

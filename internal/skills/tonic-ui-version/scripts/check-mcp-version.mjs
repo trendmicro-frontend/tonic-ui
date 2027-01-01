@@ -156,11 +156,6 @@ const checks = [
     find: (s) => s.split('\n')[0].match(/^#\s*@tonic-ui\/react\s+(\S+)/)?.[1] ?? null,
   },
   {
-    file: 'packages/react-docs/pages/getting-started/mcp/index.page.mdx',
-    note: 'sample-config snippet (copy of the root config)',
-    find: (s) => s.match(/version:\s*'([^']+)'/)?.[1] ?? null,
-  },
-  {
     file: 'packages/mcp/README.md',
     note: 'sample-config snippet (copy of the root config)',
     find: (s) => s.match(/version:\s*'([^']+)'/)?.[1] ?? null,
