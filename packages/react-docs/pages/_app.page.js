@@ -45,7 +45,7 @@ const EmotionCacheProvider = ({
   );
 };
 
-const ThemedApp = (props) => {
+const App = (props) => {
   const customTheme = useConst(() => createTheme({
     cssVariables: {
       rootSelector: ':root',
@@ -136,17 +136,6 @@ const ThemedApp = (props) => {
       </TonicProvider>
     </EmotionCacheProvider>
   );
-};
-
-const App = (props) => {
-  const { pathname } = useRouter();
-
-  // Render the legacy redirect and its fallback link without waiting for the theme.
-  if (pathname === '/getting-started/mcp') {
-    return <NextApp {...props} />;
-  }
-
-  return <ThemedApp {...props} />;
 };
 
 const DefaultPage = (props) => {

@@ -76,13 +76,3 @@ test('shows marketplace installation before optional MCP setup and loads the pub
   await expect.poll(() => logo.evaluate(image => image.currentSrc)).toBe(logoURL.href);
   await expect.poll(() => logo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
 });
-
-test('opens the marketplace from the old MCP bookmark without JavaScript', { tag: '@docs' }, async ({ browser, baseURL }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false });
-  try {
-    await page.goto(new URL('../mcp/', baseURL).href);
-    await expect(page).toHaveURL(baseURL);
-  } finally {
-    await page.close();
-  }
-});
