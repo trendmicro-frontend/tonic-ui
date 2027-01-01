@@ -100,53 +100,6 @@ Paste the following into your `mcp_settings.json` file:
 }
 ```
 
-#### GitHub Copilot
-
-For information on configuring the GitHub MCP server, see [Using the GitHub MCP Server](https://docs.github.com/en/copilot/customizing-copilot/using-model-context-protocol/using-the-github-mcp-server).
-
-1. Add the following configuration to your `.vscode/mcp.json` file:
-    ```json
-    {
-      "servers": {
-        "tonic-ui": {
-          "type": "stdio",
-          "command": "npx",
-          "args": [
-            "-y",
-            "@tonic-ui/mcp",
-            "--config",
-            "/path/to/tonic-ui/tonic-ui-mcp.config.js"
-          ]
-        },
-      }
-    }
-    ```
-
-2. Save the `.vscode/mcp.json` file.
-
-3. A "Start" button will appear in your `.vscode/mcp.json` file, at the top of the list of servers. Click the "Start" button to start the MCP servers. This will trigger the input dialog and discover the server tools, which are then stored for later sessions.
-
-4. Open Copilot Chat by clicking the Copilot icon in the title bar of Visual Studio Code.
-
-5. In the Copilot Chat box, select **Agent** from the popup menu.
-
-6. To view your list of available MCP servers, click the gear icon at the top right and choose "MCP Servers". This will display the MCP server list, where you can see all the MCP servers and associated tools that are currently available in your Visual Studio Code instance.
-
-For more information on configuring MCP servers in Visual Studio Code, see [Use MCP servers in Visual Studio Code](https://aka.ms/vscode-add-mcp) in the Visual Studio Code documentation.
-
----
-
-Visual Studio Code requires specific settings to enable MCP functionality:
-
-1. Enable Agent mode (for Copilot Chat)
-2. Add the following configuration to your `settings.json`:
-    ```json
-    {
-      "chat.mcp.enabled": true,
-      "chat.mcp.discovery.enabled": true
-    }
-    ```
-
 ## Supported transports
 
 The Tonic UI MCP server supports **stdio**, **Streamable HTTP**, and **Server-Sent Events (SSE)**. The transport can be specified via the `--type` option. For HTTP-based transports, if the designated port is unavailable, the server will automatically bind to the next available port. The bind address is set with `--host` and defaults to `127.0.0.1`.
