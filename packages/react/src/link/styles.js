@@ -1,12 +1,10 @@
-import { VARIANT_INLINE, VARIANT_SUBTLE } from './constants';
+import { VARIANT_INLINE } from './constants';
 
-const useLinkStyleInternal = ({
+const useLinkStyle = ({
   disabled,
   variant,
-  allowSubtle = false,
 }) => {
   const color = 'link.enabled';
-  const secondaryColor = 'text.secondary';
   const hoverColor = 'link.hovered';
   const activeColor = 'link.active';
   const visitedColor = 'link.visited';
@@ -46,11 +44,6 @@ const useLinkStyleInternal = ({
     variantStyle.textDecoration = 'underline';
     variantStyle._hover.textDecoration = 'none';
     variantStyle._active.textDecoration = 'none';
-  } else if (allowSubtle && variant === VARIANT_SUBTLE) {
-    variantStyle.color = secondaryColor;
-    variantStyle.textDecoration = 'underline';
-    variantStyle._hover.textDecoration = 'underline';
-    variantStyle._active.textDecoration = 'underline';
   } else {
     variantStyle.textDecoration = 'none';
     variantStyle._hover.textDecoration = 'underline';
@@ -62,10 +55,5 @@ const useLinkStyleInternal = ({
   };
 };
 
-const useLinkStyle = (props) => useLinkStyleInternal({ ...props, allowSubtle: false });
-const useLinkButtonStyle = (props) => useLinkStyleInternal({ ...props, allowSubtle: true });
-
-export {
-  useLinkStyle,
-  useLinkButtonStyle,
-};
+export default useLinkStyle;
+export { useLinkStyle };
