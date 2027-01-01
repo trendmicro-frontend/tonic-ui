@@ -27,7 +27,7 @@ export const routes = [
       { title: 'Installation', path: 'getting-started/installation' },
       { title: 'Installation for PR build', path: 'getting-started/installation-for-pr-builds' },
       { title: 'Usage', path: 'getting-started/usage' },
-      { title: 'AI assistant with MCP', path: 'getting-started/mcp' },
+      { title: 'Tonic UI skills for AI assistants', path: 'getting-started/mcp' },
       { title: 'Versions', path: 'getting-started/versions' },
     ],
   },

@@ -2,6 +2,8 @@
 
 A Model Context Protocol (MCP) server for Tonic UI.
 
+For AI assistant setup, start with the [Tonic UI plugin marketplace](https://github.com/trendmicro-frontend/tonic-ui/blob/main/plugins/README.md). Installing a plugin does not configure or start MCP. If you also want to use MCP, follow the manual setup below.
+
 ## Overview
 
 The Tonic UI MCP server provides structured access to Tonic UI documentation and resources. It enables AI agents and tools to retrieve detailed information about Tonic UI, including:
@@ -20,34 +22,38 @@ To get started, first clone the Tonic UI repository by running:
 git clone https://github.com/trendmicro-frontend/tonic-ui.git
 ```
 
-Be sure to replace the `/path/to/tonic-ui` placeholder with the actual location of your repository when following this guide.
+Replace `/path/to/tonic-ui` with the absolute path to your local clone.
 
 > ⚠️ The current MCP solution for Tonic UI is not a cloud-hosted service. You must clone the repository and run the MCP server locally in order to use it.
 
 ### Configure MCP servers in AI coding assistants
 
-For use with the Tonic UI MCP server, the recommended AI coding assistants are **Claude Code** and **Roo Code**.
+Choose the instructions for your client. Each client starts the server locally over stdio.
+
+#### Codex
+
+Run the following command:
+
+```bash
+codex mcp add tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
+```
+
+Run `codex mcp list` to verify that `tonic-ui` is listed.
 
 #### Claude Code
 
-Claude Code supports three different scopes. Choose one based on your requirements:
+Run the following command:
 
-**Local scope** *(default)*
-* Accessible only to you.
 ```bash
-claude mcp add tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-
-# Or explicitly specify local scope
-claude mcp add -s local tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
+claude mcp add --transport stdio tonic-ui -- npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
 ```
 
-**Project scope**
-* Shared within the team
-```bash
-claude mcp add -s project tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
+Run `claude mcp list` to verify that `tonic-ui` is listed.
 
-This will generate a `.mcp.json` file similar to the following:
+#### OMP
+
+Add the `tonic-ui` entry to `.omp/mcp.json` in your project root. Keep any existing entries under `mcpServers`.
+
 ```json
 {
   "mcpServers": {
@@ -65,40 +71,7 @@ This will generate a `.mcp.json` file similar to the following:
 }
 ```
 
-**User scope**
-* Accessible only to you.
-* Usable across all projects.
-```bash
-claude mcp add -s user tonic-ui npx -- -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
-
-#### Roo Code
-
-Roo Code is an open-source Visual Studio Code extension designed to enhance the coding workflow with AI capabilities.
-
-Once Roo Code is properly configured:
-1. Open the "View and More Actions..." dropdown at the top right and choose "MCP Servers"
-
-2. Click **Edit Global MCP** to modify global MCP server settings
-
-Paste the following into your `mcp_settings.json` file:
-
-```json
-{
-  "mcpServers": {
-    "tonic-ui": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@tonic-ui/mcp",
-        "--config",
-        "/path/to/tonic-ui/tonic-ui-mcp.config.js"
-      ]
-    },
-  }
-}
-```
+Start or reload OMP. Run `/mcp list` in OMP to verify that `tonic-ui` is listed.
 
 ## Supported transports
 
@@ -109,24 +82,6 @@ The Tonic UI MCP server supports **stdio**, **Streamable HTTP**, and **Server-Se
 Run the server with stdio transport (default):
 ```bash
 npx -y @tonic-ui/mcp --config /path/to/tonic-ui/tonic-ui-mcp.config.js
-```
-
-Configuration for stdio transport:
-```json
-{
-  "mcpServers": {
-    "tonic-ui": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@tonic-ui/mcp",
-        "--config",
-        "/path/to/tonic-ui/tonic-ui-mcp.config.js"
-      ]
-    }
-  }
-}
 ```
 
 ### Streamable HTTP
