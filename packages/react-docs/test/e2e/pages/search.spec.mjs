@@ -137,6 +137,14 @@ test.describe('documentation search', { tag: ['@docs', '@search'] }, () => {
     await expect(page.locator('#using-token-expressions')).toBeVisible();
   });
 
+  test('finds contributor skills by their catalog descriptions', async ({ page }) => {
+    const { dialog, input } = await openSearch(page);
+    await input.fill('check feature parity');
+    const result = getResults(dialog).and(dialog.locator('[href$="/contributing/ai-contributing-skills/#available-skills"]'));
+    await result.click();
+    await expect(page.locator('#main').getByRole('link', { name: 'tonic-ui-component-review', exact: true })).toBeVisible();
+  });
+
   test('suggests document names and applies a suggestion', async ({ page }) => {
     const { dialog, input } = await openSearch(page);
 

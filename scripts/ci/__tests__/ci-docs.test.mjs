@@ -47,17 +47,18 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
   test(type + ': generated files survive transfer but a missing page fails packaging', t => {
     const root = mkdtempSync(join(tmpdir(), 'docs-ci-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
-    const page = 'packages/react-docs/pages/styled-system/style-props/index.page.mdx';
+    const styleProps = 'packages/react-docs/pages/styled-system/style-props/index.page.mdx';
+    const catalog = 'packages/react-docs/pages/contributing/ai-contributing-skills/index.page.mdx';
     const files = ['packages/react/dist/index.js', 'packages/react-icons/@types/index.d.ts',
-      'packages/react-docs/public/example.js', page + '.template'];
-    for (const file of [...files, page]) {
+      'packages/react-docs/public/example.js', styleProps + '.template', catalog + '.template', styleProps];
+    for (const file of files) {
       mkdirSync(dirname(join(root, file)), { recursive: true });
-      if (file !== page) writeFileSync(join(root, file), file);
+      writeFileSync(join(root, file), file);
     }
     const env = { RUNNER_TEMP: root };
     const pack = step('build', 'Package test inputs').run;
     assert.notEqual(run(pack, root, env).status, 0);
-    writeFileSync(join(root, page), page);
+    writeFileSync(join(root, catalog), catalog);
     const packed = run(pack, root, env);
     assert.equal(packed.status, 0, packed.stderr);
     for (const name of consumers) {
@@ -65,7 +66,7 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
       mkdirSync(cwd);
       const restore = step(name, 'Restore test inputs').run;
       assert.equal(run(restore, cwd, env).status, 0);
-      for (const file of [...files, page]) assert.equal(readFileSync(join(cwd, file), 'utf8'), file);
+      for (const file of [...files, catalog]) assert.equal(readFileSync(join(cwd, file), 'utf8'), file);
     }
   });
 

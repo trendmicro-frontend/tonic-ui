@@ -2,7 +2,7 @@
 
 These skills support work on this library.
 
-| Skill | Use it for |
+| Skill | Description |
 | --- | --- |
 | [tonic-ui-component-review](tonic-ui-component-review/SKILL.md) | Review components, check feature parity, and verify fixes |
 | [tonic-ui-conventions](tonic-ui-conventions/SKILL.md) | Repository component structure, hooks, exports and conventions |
