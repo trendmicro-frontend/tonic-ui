@@ -52,9 +52,9 @@
     },
     {
       "id": 7,
-      "name": "design-specifications-structure",
-      "prompt": "A component guide has usage examples, recipes, FAQs, Accessibility, and API. A verified desktop width range and a maximum height apply to a recipe. Where should the size table, explanation, and live demo go? Give a heading outline.",
-      "expected_output": "Places one H2 Design specifications after examples and FAQs and before Accessibility and API, not under Recipes. Uses H3 Dimensions, a table with viewport, units and distinct limits, an explanation, then the live example.",
+      "name": "design-guidelines-structure",
+      "prompt": "A component guide has recipes, FAQs, Accessibility, and API. Readers need to look up the desktop panel limits across recipes: maximum width 400px and maximum height 600px. An existing demo shows these limits. Where should the section go, and how should I present the headings, size table, and demo link?",
+      "expected_output": "Places one H2 Design guidelines after examples and FAQs and before Accessibility and API. Uses H3 Dimensions and a table with viewport, units and distinct limits. Links to the existing sizing demo, does not duplicate it, and adds neither empty subsections nor a separate Design specifications heading.",
       "files": []
     },
     {
@@ -69,6 +69,20 @@
       "name": "migration-scope",
       "prompt": "Replace OldCaption with Text in an example. The adjacent button group already has aria-label=\"Size\". Should the migration change how the group gets its name? What if the task explicitly requires the group to use the visible caption as its name via aria-labelledby?",
       "expected_output": "For the component replacement alone, keeps aria-label=\"Size\" without adding an ID or aria-labelledby. For the explicit request, gives the visible caption a unique ID and references it with aria-labelledby instead of aria-label. Leaves unrelated controls and behavior unchanged.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "example-only-design-guidance",
+      "prompt": "A Popover guide already has a Scrolling content demo. Only that demo caps the width to help long text fit. There is no separately useful design guidance or size table, but adjacent guides have Design guidelines. Where should I describe this cap, and should I add any headings?",
+      "expected_output": "Keeps the cap beside the Scrolling content demo and identifies it as an example setting, not a component default. Adds neither Design guidelines nor Dimensions headings merely for consistency.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "optional-specification-link",
+      "prompt": "Does Design guidelines need a specification link if readers can use the guidance without a design source? For a guide where readers need to verify dimensions, one reference is for the wrong variant and another verified reference covers the correct variant. Which should I link, and how should I label it?",
+      "expected_output": "Omits the link when readers do not need the design source. Uses the verified source for the correct variant, introduced with Specification: and a descriptive Markdown link. Flags a missing reference if needed and never guesses or links to a different variant.",
       "files": []
     }
   ]
