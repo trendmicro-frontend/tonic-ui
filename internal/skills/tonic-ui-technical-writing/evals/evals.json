@@ -88,15 +88,15 @@
     {
       "id": 12,
       "name": "related-component-choice",
-      "prompt": "A static label guide has Accessibility and an API footer. Readers confuse the label with a selectable chip. A demo uses Stack for layout. Where should the links go?",
-      "expected_output": "Keeps the introduction focused on the label. Adds Related components after Accessibility and before API. Links the chip guide in a bullet with an em dash and the selection task. Excludes Stack.",
+      "prompt": "A static label guide explains that labels cannot be selected. Readers sometimes need a selectable chip. A demo uses Stack for layout. Where should the links go?",
+      "expected_output": "Keeps the introduction focused on the label. Links to the chip guide where selection is discussed. Does not add a separate list of alternatives or link Stack.",
       "files": []
     },
     {
       "id": 13,
       "name": "omit-layout-links",
       "prompt": "A spinner guide uses Box and Stack for layout. Readers have no similar component to choose from. Draft the closing sections.",
-      "expected_output": "Omits Related components. Does not link layout helpers merely because the demo uses them.",
+      "expected_output": "Omits cross-links and a separate list of alternatives. Does not link layout helpers merely because the demo uses them.",
       "files": []
     }
   ]
