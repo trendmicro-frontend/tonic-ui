@@ -15,7 +15,41 @@ defaults:
     shell: bash
 
 jobs:
+  tag-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      - name: Lint
+        run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
+
+      - name: Upload CI failure logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
   tag-build:
+    needs: tag-lint
     runs-on: ubuntu-latest
     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idoutputs
     outputs:
@@ -107,100 +141,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  tag-workspaces:
-    needs: tag-build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          check-latest: true
-
-      - name: Install packages
-        run: |
-          mkdir -p "$RUNNER_TEMP/ci-logs"
-          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
-          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
-
-      - name: Download test inputs
-        uses: actions/download-artifact@v4
-        with:
-          name: test-inputs
-          path: ${{ runner.temp }}
-
-      - name: Restore test inputs
-        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
-
-      - name: Test workspaces
-        run: yarn test 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: workspace-coverage
-          path: packages/*/coverage/lcov.info
-          if-no-files-found: error
-          overwrite: true
-
-      - name: Upload CI failure logs
-        if: failure() && !cancelled()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/ci-logs/*.log
-          retention-days: 7
-          if-no-files-found: ignore
-
-  tag-lint:
-    needs: tag-build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          check-latest: true
-
-      - name: Install packages
-        run: |
-          mkdir -p "$RUNNER_TEMP/ci-logs"
-          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
-          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
-
-      - name: Download test inputs
-        uses: actions/download-artifact@v4
-        with:
-          name: test-inputs
-          path: ${{ runner.temp }}
-
-      - name: Restore test inputs
-        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
-
-      - name: Lint
-        run: yarn lint 2>&1 | tee "$CI_LOG_DIR/lint.log"
-
-      - name: Upload CI failure logs
-        if: failure() && !cancelled()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/ci-logs/*.log
-          retention-days: 7
-          if-no-files-found: ignore
-
-  tag-tooling:
+  tag-check-tooling:
     needs: tag-build
     runs-on: ubuntu-latest
     steps:
@@ -251,8 +192,58 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  tag-test-workspaces:
+    needs: tag-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Install packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/ci-logs"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ci-logs" >> "$GITHUB_ENV"
+          yarn install --immutable 2>&1 | tee "$RUNNER_TEMP/ci-logs/install.log"
+
+      - name: Download test inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: test-inputs
+          path: ${{ runner.temp }}
+
+      - name: Restore test inputs
+        run: tar -xzf "$RUNNER_TEMP/test-inputs.tar.gz"
+
+      - name: Test workspaces
+        run: node scripts/test-workspaces.mjs --verbose 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workspace-coverage
+          path: packages/*/coverage/lcov.info
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Upload CI failure logs
+        if: failure() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-logs/*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
   tag-coverage:
-    needs: tag-workspaces
+    needs: tag-test-workspaces
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -282,7 +273,7 @@ jobs:
           files: ${{ steps.reports.outputs.files }}
 
   tag-deploy:
-    needs: [tag-build, tag-workspaces, tag-lint, tag-tooling, tag-coverage]
+    needs: [tag-build, tag-test-workspaces, tag-lint, tag-check-tooling, tag-coverage]
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-tonic-ui-docs

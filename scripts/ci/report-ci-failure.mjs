@@ -24,7 +24,7 @@ function describeJob(name, checks, needs, job, reviewFailed) {
   const steps = [];
   if (result === 'skipped' || result === 'unknown') {
     const blockedBy = name === 'pr-deploy' && result === 'skipped'
-      ? ['pr-build', 'pr-workspaces'].filter((id) => needs[id] && needs[id].result !== 'success')
+      ? ['pr-build', 'pr-test-workspaces'].filter((id) => needs[id] && needs[id].result !== 'success')
       : [];
     return { name, result, steps, blockedBy };
   }
@@ -39,11 +39,11 @@ function describeJob(name, checks, needs, job, reviewFailed) {
     const step = apiSteps.find((entry) => entry.name === label);
     const outcome = stepOutcome(result, step?.conclusion, outputKey, outputs);
     // Show both sides of paired checks, even when only one failed.
-    if (outcome && (outcome !== 'success' || name === 'pr-tooling' || name === 'pr-e2e')) {
+    if (outcome && (outcome !== 'success' || name === 'pr-check-tooling' || name === 'pr-test-e2e')) {
       steps.push({ label, outcome });
     }
   }
-  if (name === 'pr-plugin-review' && result === 'success' && reviewFailed) {
+  if (name === 'pr-review-plugins' && result === 'success' && reviewFailed) {
     steps.push({ label: 'Plugin review output', outcome: 'unknown' });
   }
   return { name, result, steps, logs: getLogArtifact(name, outputs) };
