@@ -28,8 +28,8 @@ if (!targets) {
   throw new Error(`Unknown e2e suite "${suite}". Use all, react, examples, docs, docs:demos, or docs:pages.`);
 }
 
-for (const target of targets) {
-  process.stdout.write(`\n[e2e] ${target.name}\n`);
+for (const [index, target] of targets.entries()) {
+  process.stdout.write(`\n[e2e] [${index + 1}/${targets.length}] ${target.name}\n`);
   const code = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [cli, 'test', '--config', target.config, ...args], {
       cwd: root,
