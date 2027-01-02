@@ -149,7 +149,7 @@
 
 [Accordion]({{PAGE_BASE}}/components/accordion/): <classification>LLM should read this page when using the Accordion component for collapsible content sections, implementing expandable/collapsible panels, or creating space-efficient content organization with proper accessibility.</classification>
 
-[Badge]({{PAGE_BASE}}/components/badge/): <classification>LLM should read this page when using the Badge component for highlighting item status, displaying notification counts, creating status indicators, or implementing visual badges with various placements, colors, and variants including dot badges and standalone badges.</classification>
+[Badge]({{PAGE_BASE}}/components/badge/): <classification>Use NumberBadge for counts, DotBadge for unlabeled notifications, and Badge for custom content. See live examples for attaching, placing, hiding, and styling badges.</classification>
 
 [Divider]({{PAGE_BASE}}/components/divider/): <classification>LLM should read this page when using the Divider component for visually separating content, creating horizontal or vertical dividing lines, or implementing content separation in lists, groups, and layouts with different line styles.</classification>
 
@@ -341,6 +341,7 @@
 [DateCalendar API]({{PAGE_BASE}}/component-api/components/date-calendar/): <classification>Look up the DateCalendar props.</classification>
 [DatePicker API]({{PAGE_BASE}}/component-api/components/date-picker/): <classification>Look up the DatePicker props.</classification>
 [Divider API]({{PAGE_BASE}}/component-api/components/divider/): <classification>Look up the Divider props.</classification>
+[DotBadge API]({{PAGE_BASE}}/component-api/components/dot-badge/): <classification>Look up the DotBadge props.</classification>
 [Drawer API]({{PAGE_BASE}}/component-api/components/drawer/): <classification>Look up the Drawer props.</classification>
 [DrawerBody API]({{PAGE_BASE}}/component-api/components/drawer-body/): <classification>Look up the DrawerBody props.</classification>
 [DrawerCloseButton API]({{PAGE_BASE}}/component-api/components/drawer-close-button/): <classification>Look up the DrawerCloseButton props.</classification>
@@ -399,6 +400,7 @@
 [ModalFooter API]({{PAGE_BASE}}/component-api/components/modal-footer/): <classification>Look up the ModalFooter props.</classification>
 [ModalHeader API]({{PAGE_BASE}}/component-api/components/modal-header/): <classification>Look up the ModalHeader props.</classification>
 [ModalOverlay API]({{PAGE_BASE}}/component-api/components/modal-overlay/): <classification>Look up the ModalOverlay props.</classification>
+[NumberBadge API]({{PAGE_BASE}}/component-api/components/number-badge/): <classification>Look up the NumberBadge props.</classification>
 [Option API]({{PAGE_BASE}}/component-api/components/option/): <classification>Look up the Option props.</classification>
 [OptionGroup API]({{PAGE_BASE}}/component-api/components/option-group/): <classification>Look up the OptionGroup props.</classification>
 [OverflowTooltip API]({{PAGE_BASE}}/component-api/components/overflow-tooltip/): <classification>Look up the OverflowTooltip props.</classification>

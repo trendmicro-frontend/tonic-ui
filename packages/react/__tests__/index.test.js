@@ -31,6 +31,8 @@ test('should match expected exports', () => {
 
     // badge
     'Badge',
+    'DotBadge',
+    'NumberBadge',
 
     // box
     'Box', // imported from '@tonic-ui/react-base'
