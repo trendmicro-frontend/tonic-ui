@@ -18,9 +18,38 @@ Use ASD-STE100 as a style guide for English documentation. Do not claim formal c
 
 Before completion, check instructions against the code or product. Check commands, labels, and local links.
 
+## Order component guide sections
+
+Start with the component name as the H1, a short statement of purpose, and the smallest useful example. Choose descriptive H2 headings for the reader's tasks. Order topics such as Sizes, Variants, and States by usefulness, not by a fixed template.
+
+After the main examples and any FAQs, keep the following H2 sections in order. Omit optional sections that add no guidance. Keep advice for one example beside that example.
+
+1. `Customization` — Show how to adapt styling or compose a custom pattern.
+2. `Limitations` — Explain technical restrictions that affect multiple examples and give alternatives where available.
+3. `Design specifications` — Give design recommendations or constraints that readers need to find separately.
+4. `Accessibility` — Explain keyboard operation, focus, and accessible names.
+5. `Anatomy` — Identify the parts of a compound component when their structure helps readers use it.
+6. `API` — End with the reference links. If the guide still documents props inline, keep its API or Props section last instead.
+
 ## Link to alternatives in context
 
 Keep the introduction focused on the current component. If readers need to choose another component for a specific task, link to its guide where you explain that task. Do not add a separate list of alternatives or link to components only because a demo imports them. Verify each link in the rendered guide.
+
+## End the guide with API links
+
+For guides with separate references, write the footer in MDX. Use this exact sentence once, followed by one linked JSX name per bullet. For example:
+
+```md
+## API
+
+See the documentation below for a complete reference to all of the props and classes available to the components mentioned here.
+
+- `<Button />`
+```
+
+The example shows the visible link text. Link the entire code span to the component API page. For Button, the destination relative to its guide is `../../component-api/components/button/`.
+
+List the main component first, then each public part the guide teaches, once in demonstration order. Exclude layout helpers and incidental imports. Resolve links relative to the guide and verify each destination. Do not add this introduction to inline prop tables or API reference pages.
 
 ## Write component API references
 

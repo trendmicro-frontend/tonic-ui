@@ -98,6 +98,27 @@
       "prompt": "A spinner guide uses Box and Stack for layout. Readers have no similar component to choose from. Draft the closing sections.",
       "expected_output": "Omits cross-links and a separate list of alternatives. Does not link layout helpers merely because the demo uses them.",
       "files": []
+    },
+    {
+      "id": 14,
+      "name": "guide-section-order",
+      "prompt": "Outline a compound control guide with size demos, styling recipes, shared technical restrictions, independent design constraints, keyboard behavior, a parts diagram and separate API references.",
+      "expected_output": "Starts with purpose and a basic demo, then task-specific topics. Ends with Customization, Limitations, Design specifications, Accessibility, Anatomy and API in that order. Does not use a generic heading for the main topics.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "name": "guide-api-footer",
+      "prompt": "Finish the Button guide. Only Button has a separate reference to list. Stack is a layout helper. There is no additional guidance. Show what to author and what readers see.",
+      "expected_output": "Writes one manual API footer with a relative link to the Button reference. The final H2 is API. It contains exactly this introduction once: See the documentation below for a complete reference to all of the props and classes available to the components mentioned here. A single linked code bullet displays <Button />. Omits Stack and empty optional sections.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "name": "inline-props-ending",
+      "prompt": "A simple guide has an inline Props table and no separate reference. A single demo has a layout caveat. How should the guide end?",
+      "expected_output": "Keeps the caveat beside its demo and Props last. Adds no empty sections, API link footer or boilerplate introduction.",
+      "files": []
     }
   ]
 }
