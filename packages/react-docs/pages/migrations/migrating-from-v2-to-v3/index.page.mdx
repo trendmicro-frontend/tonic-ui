@@ -299,7 +299,14 @@ See [Overriding component structure](../../customization/overriding-component-st
 
 ### `Badge`
 
-Replace `badgeContent` with `content`. Both `badgeContent` and `isInvisible` still work, but each logs a warning in development. Both props will be removed in the next major release.
+`Badge` remains supported. The `badgeContent` and `isInvisible` props are deprecated. They still work in v3, but each logs a warning in development and is scheduled for removal in the next major release. To avoid these warnings while keeping `Badge`, use the alternatives below.
+
+```jsx
+import { Badge, DotBadge, NumberBadge } from '@tonic-ui/react';
+import { AlertIcon } from '@tonic-ui/react-icons';
+```
+
+Replace `badgeContent` with `content`.
 
 ```diff
 - <Badge badgeContent={count}><AlertIcon /></Badge>
@@ -308,7 +315,7 @@ Replace `badgeContent` with `content`. Both `badgeContent` and `isInvisible` sti
 
 If you pass both props for the badge content, `content` takes precedence unless it is `undefined`.
 
-A solid badge displays `0`. To hide the badge when the count is zero, pass `null` instead of `0`.
+A solid badge displays `0`. To replace `isInvisible`, pass `null` as `content` when you want to hide the badge without hiding its child.
 
 ```diff
 - <Badge badgeContent={count} isInvisible={count === 0}>
@@ -324,6 +331,32 @@ A dot ignores `content`. Use `sx` to hide the dot without hiding the icon.
 + <Badge variant="dot" sx={{ display: hidden ? 'none' : 'inline-flex' }}>
     <AlertIcon />
   </Badge>
+```
+
+**Optional: Adopt `NumberBadge` or `DotBadge`.** Use `NumberBadge` for a number or a string such as `"99+"`. Pass `undefined` as `label` to hide only the badge. Pass `0` to show zero. If the old code hid zero, keep that condition explicit:
+
+```diff
+- <Badge badgeContent={count} isInvisible={count === 0} placement="bottom-left">
++ <NumberBadge label={count === 0 ? undefined : count} placement="bottom-left">
+    <AlertIcon />
+- </Badge>
++ </NumberBadge>
+```
+
+Use `DotBadge` without a `label`. Use `sx` to hide the dot while keeping its child visible:
+
+```diff
+- <Badge variant="dot" isInvisible={hidden} placement="bottom-left">
++ <DotBadge sx={hidden ? { display: 'none' } : undefined} placement="bottom-left">
+    <AlertIcon />
+- </Badge>
++ </DotBadge>
+```
+
+Both components accept the same `placement` values as `Badge` and default to `top-right` when attached to a child. Omit `children` for a standalone badge. If the content is JSX, keep `Badge` and pass it through `content`:
+
+```jsx
+<Badge content={<strong>New</strong>} />
 ```
 
 ### `ButtonGroup`
@@ -502,7 +535,7 @@ See [Theme](../../theme) for the full token list.
 - [ ] Replace `transformOrigin` / placement logic that relied on the preferred placement with `computedPlacement` where applicable.
 
 ### Component upgrades
-- [ ] Replace `badgeContent` and `isInvisible` on [Badge](../../components/badge).
+- [ ] Review deprecated `badgeContent` and `isInvisible` on [Badge](../../components/badge). Keep `Badge` with the supported alternatives or optionally adopt `NumberBadge` or `DotBadge`.
 - [ ] Remove manual dividers and border overlap styles from [ButtonGroup](../../components/button-group/). Check spacing and separators in both orientations.
 
 - [ ] Migrate `AutocompleteList` from `PopperComponent` / `PopperProps` / `TransitionComponent` / `TransitionProps` to `slots` / `slotProps`.

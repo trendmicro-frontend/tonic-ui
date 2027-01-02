@@ -1,14 +1,28 @@
 # Badge
 
-Use `Badge` to show a count, a short label, or a notification dot on or near another element.
+Use `NumberBadge` for a count, `DotBadge` for a notification without a label, or `Badge` for custom content such as JSX.
 
 ## Import
 
 ```js
-import { Badge } from '@tonic-ui/react';
+import { Badge, DotBadge, NumberBadge } from '@tonic-ui/react';
 ```
 
 ## Usage
+
+### NumberBadge
+
+Pass a number or a formatted string such as `"99+"` to `label`. A label of `0` is visible. If `label` is `undefined`, the badge is hidden and its child stays visible.
+
+{render('./number-badge')}
+
+### DotBadge
+
+Use `DotBadge` to show a dot without a label. To hide the dot without hiding its child, set `sx={{ display: 'none' }}`.
+
+{render('./dot-badge')}
+
+For both components, pass a child to attach the indicator to it, or omit the child for a standalone indicator. When attached, `placement` selects the corner and defaults to `top-right`. Box props, `sx`, and `ref` apply to the indicator, not the child.
 
 ### Basic badge
 
@@ -62,4 +76,8 @@ You can customize the badge style by passing style props. See the following exam
 
 ## API
 
+See the documentation below for a complete reference to all of the props and classes available to the components mentioned here.
+
 - [`<Badge />`](../../component-api/components/badge/)
+- [`<DotBadge />`](../../component-api/components/dot-badge/)
+- [`<NumberBadge />`](../../component-api/components/number-badge/)

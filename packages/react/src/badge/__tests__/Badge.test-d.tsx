@@ -1,5 +1,5 @@
 import React, { createRef } from 'react';
-import { Badge, Icon } from '@tonic-ui/react';
+import { Badge, DotBadge, Icon, NumberBadge } from '@tonic-ui/react';
 
 // === Badge ===
 <Badge>Badge</Badge>;
@@ -50,3 +50,13 @@ const wrongRef = createRef<SVGSVGElement>();
 
 // @ts-expect-error - 'center' is not a valid placement for Badge
 <Badge placement="center">Invalid placement</Badge>;
+
+<NumberBadge label={0} />;
+<NumberBadge label="999+" placement="bottom-left">Inbox</NumberBadge>;
+<NumberBadge />;
+<DotBadge ref={createRef<HTMLDivElement>()} />;
+<DotBadge placement="top-left">Inbox</DotBadge>;
+// @ts-expect-error Use Badge for JSX content.
+<NumberBadge label={<span>New</span>} />;
+// @ts-expect-error Placement must be a corner.
+<DotBadge placement="center" />;

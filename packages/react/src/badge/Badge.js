@@ -1,14 +1,8 @@
 import { useOnceWhen } from '@tonic-ui/react-hooks';
 import { isNullish, warnDeprecatedProps } from '@tonic-ui/utils';
-import { composeSx } from '@tonic-ui/utils/internal';
 import React, { forwardRef } from 'react';
-import { Box } from '../box';
 import { useDefaultProps } from '../default-props';
-import {
-  useBadgeStyle,
-  useBadgeContentStyle,
-  useBadgeContentPlacementStyle,
-} from './styles';
+import BadgeBase from './BadgeBase';
 
 /**
  * @typedef {Object} BadgeProps
@@ -25,12 +19,10 @@ import {
  */
 const Badge = forwardRef((inProps, ref) => {
   const {
-    __sx: __sxProp,
     badgeContent, // deprecated
     children,
     content: contentProp = badgeContent,
     isInvisible, // deprecated
-    placement = 'top-right', // One of: 'top-left', 'top-right', 'bottom-left', 'bottom-right'
     variant = 'solid',
     ...rest
   } = useDefaultProps({ props: inProps, name: 'Badge' });
@@ -55,37 +47,11 @@ const Badge = forwardRef((inProps, ref) => {
 
   const content = variant === 'dot' ? null : contentProp;
   const hidden = isInvisible ?? (variant !== 'dot' && isNullish(content));
-  const badgeStyle = useBadgeStyle();
-  const badgeContentStyle = useBadgeContentStyle({ variant });
-  const badgeContentPlacementStyle = useBadgeContentPlacementStyle({ placement });
-
-  if (isNullish(children) && !hidden) {
-    return (
-      <Box
-        ref={ref}
-        {...rest}
-        __sx={composeSx(badgeContentStyle, __sxProp)}
-      >
-        {content}
-      </Box>
-    );
-  }
 
   return (
-    <Box
-      __sx={badgeStyle}
-    >
+    <BadgeBase ref={ref} {...rest} variant={variant} content={content} invisible={hidden}>
       {children}
-      {!hidden && (
-        <Box
-          ref={ref}
-          {...rest}
-          __sx={composeSx(badgeContentStyle, badgeContentPlacementStyle, __sxProp)}
-        >
-          {content}
-        </Box>
-      )}
-    </Box>
+    </BadgeBase>
   );
 });
 
