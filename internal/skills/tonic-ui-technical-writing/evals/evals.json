@@ -52,14 +52,14 @@
     },
     {
       "id": 7,
-      "name": "design-specifications-structure",
+      "name": "design-guidelines-structure",
       "prompt": "A component guide has usage examples, recipes, FAQs, Accessibility, and API. A verified desktop width range and a maximum height apply to a recipe. Where should the size table, explanation, and live demo go? Give a heading outline.",
-      "expected_output": "Places one H2 Design specifications after examples and FAQs and before Accessibility and API, not under Recipes. Uses H3 Dimensions, a table with viewport, units and distinct limits, an explanation, then the live example.",
+      "expected_output": "Places one H2 Design guidelines after examples and FAQs and before Accessibility and API, not under Recipes. Uses H3 Dimensions, a table with viewport, units and distinct limits, an explanation, then the live example.",
       "files": []
     },
     {
       "id": 8,
-      "name": "design-specifications-defaults",
+      "name": "design-guidelines-defaults",
       "prompt": "A desktop spec gives a panel a maximum width of 480px. Its default has no maximum. The demo uses sx to cap the width at 480px and shrink to fit a narrow parent. No height is specified. Draft the size table and accompanying text for the component guide.",
       "expected_output": "Lists a desktop maximum width of 480px, not a fixed width. Omits height. Distinguishes the example override from the unrestricted default and explains how it fits narrow parents. Does not propose changing the component.",
       "files": []
@@ -103,7 +103,7 @@
       "id": 14,
       "name": "guide-section-order",
       "prompt": "Outline a compound control guide with size demos, styling recipes, shared technical restrictions, independent design constraints, keyboard behavior, a parts diagram and separate API references.",
-      "expected_output": "Starts with purpose and a basic demo, then task-specific topics. Ends with Customization, Limitations, Design specifications, Accessibility, Anatomy and API in that order. Does not use a generic heading for the main topics.",
+      "expected_output": "Starts with purpose and a basic demo, then task-specific topics. Ends with Customization, Limitations, Design guidelines, Accessibility, Anatomy and API in that order. Does not use a generic heading for the main topics.",
       "files": []
     },
     {

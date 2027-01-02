@@ -26,7 +26,7 @@ After the main examples and any FAQs, keep the following H2 sections in order. O
 
 1. `Customization` — Show how to adapt styling or compose a custom pattern.
 2. `Limitations` — Explain technical restrictions that affect multiple examples and give alternatives where available.
-3. `Design specifications` — Give design recommendations or constraints that readers need to find separately.
+3. `Design guidelines` — Give design recommendations or constraints that readers need to find separately.
 4. `Accessibility` — Explain keyboard operation, focus, and accessible names.
 5. `Anatomy` — Identify the parts of a compound component when their structure helps readers use it.
 6. `API` — End with the reference links. If the guide still documents props inline, keep its API or Props section last instead.
@@ -60,9 +60,9 @@ Apply these rules to separate component API pages and inline API sections in gui
 - Keep usage examples, customization recipes, visual specifications, and design rationale in the guide. Include a dimension in the API only when it defines a prop value, default, or constraint.
 - Add sections beyond Props only when they clarify a component-specific contract.
 
-## Document design specifications
+## Document design guidelines
 
-When a component guide includes design constraints, use one `## Design specifications` section after the usage examples and FAQs, before `## Accessibility` and the API or Props section. Do not nest it under an example or recipe.
+When a component guide includes design constraints, use one `## Design guidelines` section after the usage examples and FAQs, before `## Accessibility` and the API or Props section. Do not nest it under an example or recipe.
 
 For size limits, start with `### Dimensions`. Show a table by part or layout. Name the viewport and units, distinguish fixed values from minimums and maximums, and omit unspecified dimensions. Explain which limits apply by default and which the example sets. Describe narrow-screen and overflow behavior, then show the live example. Use additional H3 headings only for other documented constraints.
 
