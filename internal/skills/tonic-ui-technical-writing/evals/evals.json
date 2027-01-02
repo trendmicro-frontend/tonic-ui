@@ -84,6 +84,20 @@
       "prompt": "Edit an inline Props section in a component guide. The width prop accepts numbers from 16 to 64 px and defaults to 32 px. A supplied width overrides size. The example uses a 4 px gap. Should all dimensions move out of Props?",
       "expected_output": "Keeps the numeric width range, default, and precedence over size in Props. Leaves the example gap with the example. Does not add unrelated sections.",
       "files": []
+    },
+    {
+      "id": 12,
+      "name": "related-component-choice",
+      "prompt": "A static label guide has Accessibility and an API footer. Readers confuse the label with a selectable chip. A demo uses Stack for layout. Where should the links go?",
+      "expected_output": "Keeps the introduction focused on the label. Adds Related components after Accessibility and before API. Links the chip guide in a bullet with an em dash and the selection task. Excludes Stack.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "name": "omit-layout-links",
+      "prompt": "A spinner guide uses Box and Stack for layout. Readers have no similar component to choose from. Draft the closing sections.",
+      "expected_output": "Omits Related components. Does not link layout helpers merely because the demo uses them.",
+      "files": []
     }
   ]
 }

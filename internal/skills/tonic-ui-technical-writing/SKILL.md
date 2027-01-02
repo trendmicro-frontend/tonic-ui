@@ -18,6 +18,12 @@ Use ASD-STE100 as a style guide for English documentation. Do not claim formal c
 
 Before completion, check instructions against the code or product. Check commands, labels, and local links.
 
+## Link to related components
+
+In a component guide, describe the current component's purpose in the introduction. Add `## Related components` only when readers need to choose between similar components. Place it after Accessibility, if present, and before the API section or footer. If neither exists, put it last.
+
+Use one bullet per alternative: link its public name to its guide, then add an em dash and a short task that distinguishes it. Do not list components just because a demo imports them. Check the links in the rendered guide.
+
 ## Write component API references
 
 Apply these rules to separate component API pages and inline API sections in guides.
