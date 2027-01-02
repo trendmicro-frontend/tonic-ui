@@ -70,6 +70,20 @@
       "prompt": "Replace OldCaption with Text in an example. The adjacent button group already has aria-label=\"Size\". Should the migration change how the group gets its name? What if the task explicitly requires the group to use the visible caption as its name via aria-labelledby?",
       "expected_output": "For the component replacement alone, keeps aria-label=\"Size\" without adding an ID or aria-labelledby. For the explicit request, gives the visible caption a unique ID and references it with aria-labelledby instead of aria-label. Leaves unrelated controls and behavior unchanged.",
       "files": []
+    },
+    {
+      "id": 10,
+      "name": "component-api-contract",
+      "prompt": "Review only packages/react-docs/pages/component-api/components/indicator/index.page.mdx. The draft lists a fixed 6 px dot, a customization demo, internal hooks, and standard Box behavior. The placement prop accepts start or end, defaults to end, and is ignored without an anchor. Box styles target the dot instead of the wrapper. What belongs here?",
+      "expected_output": "Keeps placement values, default, anchor dependency, and the unusual style target. Leaves the fixed diameter and demo for the guide. Omits implementation details, standard behavior, and unnecessary sections.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "name": "inline-api-constraints",
+      "prompt": "Edit an inline Props section in a component guide. The width prop accepts numbers from 16 to 64 px and defaults to 32 px. A supplied width overrides size. The example uses a 4 px gap. Should all dimensions move out of Props?",
+      "expected_output": "Keeps the numeric width range, default, and precedence over size in Props. Leaves the example gap with the example. Does not add unrelated sections.",
+      "files": []
     }
   ]
 }

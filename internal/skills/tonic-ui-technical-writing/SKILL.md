@@ -1,6 +1,6 @@
 ---
 name: tonic-ui-technical-writing
-description: Write, translate, or review repository documentation. Apply ASD-STE100 principles to English README files, guides, API documentation, and contributor instructions.
+description: Write, translate, or review repository documentation, including component guides and API references. Apply ASD-STE100 principles to English README files, guides, API documentation, and contributor instructions.
 ---
 
 # Technical writing
@@ -17,6 +17,15 @@ Use ASD-STE100 as a style guide for English documentation. Do not claim formal c
 - If a document has translations, use its English source for comparison. Keep sections, links, and images aligned. Follow the repository's localization rules.
 
 Before completion, check instructions against the code or product. Check commands, labels, and local links.
+
+## Write component API references
+
+Apply these rules to separate component API pages and inline API sections in guides.
+
+- Describe the public contract. Give each component-specific prop's type, accepted values, default, and observable effect. Explain precedence, dependencies, and unsupported combinations when relevant.
+- Describe inherited props only when their behavior or target differs from the base component. Do not repeat standard behavior or describe internal implementation details.
+- Keep usage examples, customization recipes, visual specifications, and design rationale in the guide. Include a dimension in the API only when it defines a prop value, default, or constraint.
+- Add sections beyond Props only when they clarify a component-specific contract.
 
 ## Document design specifications
 
