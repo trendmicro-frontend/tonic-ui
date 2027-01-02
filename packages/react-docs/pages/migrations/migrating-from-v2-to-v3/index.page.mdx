@@ -360,6 +360,21 @@ In `DrawerFooter` and `ModalFooter`, you can replace a `Grid` that only gives ac
 
 See [ButtonGroup](../../components/button-group/) for layout examples.
 
+### `Link`, `InternalLink`, `ExternalLink`, and `LinkButton`
+
+The `subtle` variant is no longer supported on `Link`, `InternalLink`, `ExternalLink`, or `LinkButton`. A `variant="subtle"` value falls back to `default` styling. Use `default` for standalone links or `inline` for links within text, and add `color="text.secondary"` when you need reduced emphasis:
+
+```diff
+- <Link href="/settings" variant="subtle">Settings</Link>
++ <Link href="/settings" color="text.secondary">Settings</Link>
+- <InternalLink href="/settings" variant="subtle">Settings</InternalLink>
++ <InternalLink href="/settings" color="text.secondary">Settings</InternalLink>
+- <ExternalLink href="https://example.com" variant="subtle">Example</ExternalLink>
++ <ExternalLink href="https://example.com" color="text.secondary">Example</ExternalLink>
+- <LinkButton variant="subtle">Settings</LinkButton>
++ <LinkButton color="text.secondary">Settings</LinkButton>
+```
+
 ### `Menu`
 
 Replace `closeOnBlur` with `closeOnInteractOutside` on `Menu`. The new prop defaults to `true`:
@@ -502,6 +517,7 @@ See [Theme](../../theme) for the full token list.
 - [ ] Replace `transformOrigin` / placement logic that relied on the preferred placement with `computedPlacement` where applicable.
 
 ### Component upgrades
+- [ ] Replace `variant="subtle"` on [Link](../../components/link), [InternalLink](../../components/internal-link), [ExternalLink](../../components/external-link), and [LinkButton](../../components/link-button) with `default` or `inline` (add `color="text.secondary"` for reduced emphasis).
 - [ ] Replace `badgeContent` and `isInvisible` on [Badge](../../components/badge).
 - [ ] Remove manual dividers and border overlap styles from [ButtonGroup](../../components/button-group/). Check spacing and separators in both orientations.
 

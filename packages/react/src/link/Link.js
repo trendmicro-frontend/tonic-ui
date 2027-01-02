@@ -11,7 +11,7 @@ import { useLinkStyle } from './styles';
  * @property {React.ReactNode} [children] -
  * @property {boolean} [disabled] - The link will be disabled. This sets `aria-disabled=true` and you can style this state by using the `_disabled` prop.
  * @property {React.MouseEventHandler<HTMLAnchorElement>} [onClick] - A callback called when the link is clicked.
- * @property {'default' | 'inline' | 'subtle'} [variant='default'] - Defines the visual style of the link: 'default' for standalone links or navigation items, 'inline' for inline links within text or paragraphs, 'subtle' for links with reduced visual emphasis but still interactive.
+ * @property {'default' | 'inline'} [variant='default'] - Defines the visual style of the link: 'default' for standalone links or navigation items, 'inline' for inline links within text or paragraphs.
  */
 
 /**

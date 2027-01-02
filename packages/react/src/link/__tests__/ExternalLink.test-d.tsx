@@ -7,7 +7,6 @@ import { ExternalLink } from '@tonic-ui/react';
 // With variant
 <ExternalLink href="https://example.com" variant="default">Default</ExternalLink>;
 <ExternalLink href="https://example.com" variant="inline">Inline</ExternalLink>;
-<ExternalLink href="https://example.com" variant="subtle">Subtle</ExternalLink>;
 
 // Opens in a new window by default, and can be overridden
 <ExternalLink href="https://example.com" target="_self" rel="nofollow">

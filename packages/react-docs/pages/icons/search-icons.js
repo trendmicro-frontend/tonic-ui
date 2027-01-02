@@ -31,8 +31,10 @@ const IconView = ({ component: IconComponent, name, ...rest }) => {
   const handleClick = (e) => {
     portal((onClose) => (
       <Modal
+        autoFocus
         closeOnEsc
         closeOnInteractOutside
+        ensureFocus
         isClosable
         isOpen
         onClose={onClose}

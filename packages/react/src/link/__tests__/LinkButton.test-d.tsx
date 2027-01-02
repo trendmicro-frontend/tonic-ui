@@ -7,8 +7,6 @@ import { LinkButton } from '@tonic-ui/react';
 // With variant
 <LinkButton variant="default">Default</LinkButton>;
 <LinkButton variant="inline">Inline</LinkButton>;
-<LinkButton variant="subtle">Subtle</LinkButton>;
-
 // With disabled
 <LinkButton disabled>Disabled</LinkButton>;
 <LinkButton disabled={false}>Enabled</LinkButton>;

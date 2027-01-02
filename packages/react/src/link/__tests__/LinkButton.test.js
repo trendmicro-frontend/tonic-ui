@@ -15,17 +15,11 @@ describe('LinkButton', () => {
         <LinkButton variant="inline">
           inline link
         </LinkButton>
-        <LinkButton variant="subtle">
-          subtle link
-        </LinkButton>
         <LinkButton variant="default" disabled>
           default link (disabled)
         </LinkButton>
         <LinkButton variant="inline" disabled>
           inline link (disabled)
-        </LinkButton>
-        <LinkButton variant="subtle" disabled>
-          subtle link (disabled)
         </LinkButton>
       </>
     );
@@ -113,27 +107,6 @@ describe('LinkButton', () => {
     );
 
     consoleSpy.mockRestore();
-  });
-
-  it('should apply subtle variant styles correctly', () => {
-    render(
-      <LinkButton variant="subtle" data-testid="button">
-        subtle variant button
-      </LinkButton>
-    );
-
-    const button = screen.getByTestId('button');
-
-    expect(button).toBeInTheDocument();
-    expect(button).toHaveStyleRule('text-decoration', 'underline');
-
-    // :hover
-    expect(button).toHaveStyleRule('color', 'var(--tonic-color-link-hovered)', { target: ':hover' });
-    expect(button).toHaveStyleRule('text-decoration', 'underline', { target: ':hover' });
-
-    // :active
-    expect(button).toHaveStyleRule('color', 'var(--tonic-color-link-active)', { target: ':active' });
-    expect(button).toHaveStyleRule('text-decoration', 'underline', { target: ':active' });
   });
 
   it('should render with custom props', () => {

@@ -7,7 +7,6 @@ import { InternalLink } from '@tonic-ui/react';
 // With variant
 <InternalLink href="/" variant="default">Default</InternalLink>;
 <InternalLink href="/" variant="inline">Inline</InternalLink>;
-<InternalLink href="/" variant="subtle">Subtle</InternalLink>;
 
 // With disabled
 <InternalLink href="/" disabled>Disabled</InternalLink>;
