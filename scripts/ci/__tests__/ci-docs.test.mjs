@@ -20,10 +20,15 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
   const { jobs, defaults } = workflow(type);
   const job = name => jobs[prefix + '-' + name];
   const step = (name, label) => job(name).steps.find(item => item.name === label);
-  const consumers = ['workspaces', 'lint', 'tooling'];
+  const consumers = ['check-tooling', 'test-workspaces'];
 
   test(type + ': deployment requires every check, not just a successful build', () => {
-    const required = ['build', ...consumers, 'coverage'].map(name => prefix + '-' + name);
+    const required = ['lint', 'build', ...consumers, 'coverage'].map(name => prefix + '-' + name);
+    assert.equal(job('lint').needs, undefined);
+    assert.equal(job('build').needs, prefix + '-lint');
+    assert.equal(job('build').if, undefined);
+    assert.ok(!job('lint').steps.some(({ name }) => name === 'Download test inputs' || name === 'Restore test inputs'));
+    assert.equal(step('test-workspaces', 'Test workspaces').run, 'node scripts/test-workspaces.mjs --verbose 2>&1 | tee "$CI_LOG_DIR/test-workspaces.log"');
     assert.deepEqual(new Set(job('deploy').needs), new Set(required));
     // The implicit success() condition blocks deployment on failure, cancellation or a skipped check.
     assert.equal(job('deploy').if, undefined);
@@ -38,7 +43,7 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
     const install = step('build', 'Install packages');
     assert.match(install.run, /yarn install --immutable/);
     assert.equal(step('build', 'Upload artifact').with.overwrite, true);
-    for (const name of ['build', ...consumers]) {
+    for (const name of ['lint', 'build', ...consumers]) {
       const logs = step(name, 'Upload CI failure logs');
       assert.equal(logs.with.name, 'ci-logs-${{ github.job }}-${{ github.run_attempt }}');
     }
@@ -73,8 +78,8 @@ for (const [type, prefix] of [['branch', 'ci'], ['tag', 'tag']]) {
   });
 
   test(type + ': validation runs after failed scripts but not cancellation', () => {
-    const scripts = step('tooling', 'Test scripts');
-    const validate = step('tooling', 'Validate AI tooling');
+    const scripts = step('check-tooling', 'Test scripts');
+    const validate = step('check-tooling', 'Validate AI tooling');
     const steps = { [scripts.id]: { outcome: 'failure' } };
     for (const cancelled of [true, false]) {
       assert.equal(runInNewContext(validate.if.slice(3, -2), { steps, cancelled: () => cancelled }), !cancelled);
@@ -88,7 +93,7 @@ for (const [type, prefix] of [['pr', 'pr'], ['branch', 'ci'], ['tag', 'tag']]) {
   test(type + ': Codecov receives every transferred workspace LCOV report', t => {
     const { jobs } = workflow(type);
     const coverage = jobs[prefix + '-coverage'];
-    assert.equal(coverage.needs, prefix + '-workspaces');
+    assert.equal(coverage.needs, prefix + '-test-workspaces');
     const upload = jobs[coverage.needs].steps.find(item => item.with?.name === 'workspace-coverage');
     const download = coverage.steps.find(item => item.with?.name === upload.with.name);
     assert.equal(upload.with.path, 'packages/*/coverage/lcov.info');
